@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-06
+
 ### Added
 
 - Linux: the desktop entry installed by `--install-desktop-entry` declares the folder and file
