@@ -72,8 +72,13 @@ def _build_parser(*, frozen: bool | None = None) -> argparse.ArgumentParser:
         "directory",
         nargs="?",
         default=None,
-        metavar="DIR",
-        help="Working directory (default: current working directory)",
+        metavar="PATH",
+        help=(
+            "Directory to work in (default: the current directory). If PATH "
+            "is a file, its directory is used and only that file is "
+            "selected, so only it is renamed; with --select, it is selected "
+            "only if a GLOB matches it"
+        ),
     )
 
     # ── Headless rename options ───────────────────────────────────────────────
@@ -714,12 +719,31 @@ def _report_conflicts(changes, conflict_paths: set[str]) -> None:
     )
 
 
+def _split_start_path(path: str | None) -> tuple[str | None, str | None]:
+    """Split the positional PATH into (directory, file).
+
+    A file stands for its directory with that file selected; anything else
+    (a directory, a path that does not exist) is the directory itself."""
+    if not path:
+        return None, None
+    path = os.path.abspath(path)
+    if os.path.isfile(path):
+        return os.path.dirname(path), path
+    return path, None
+
+
 def _resolve_selection(
     entries: list[tuple[str, str]],
     ns: argparse.Namespace,
+    start_file: str | None = None,
 ) -> set[str] | None:
-    """Return the set of selected paths, or None if --select was not given
-    (meaning: no restriction, act on every entry).
+    """Return the set of selected paths, or None if neither --select nor a
+    *start_file* was given (meaning: no restriction, act on every entry).
+
+    *start_file* (a file given as PATH) is selected alone; with --select, it
+    stays selected only if a GLOB matches it (intersection, as --select
+    restricts a directory's entries). An unlisted *start_file* selects
+    nothing.
 
     Mirrors the GUI's selection: a glob may match several entries at once,
     and --select may be repeated (equivalent of Ctrl+click, additive). With
@@ -730,15 +754,25 @@ def _resolve_selection(
     """
     import fnmatch
 
-    if not ns.select:
+    if not ns.select and start_file is None:
         return None
 
     selected: set[str] = set()
-    for pattern in ns.select:
+    for pattern in ns.select or ():
         matched = [path for name, path in entries if fnmatch.fnmatch(name, pattern)]
         if not matched:
             print(f"warning: --select {pattern!r} matched no entry", file=sys.stderr)
         selected.update(matched)
+
+    if start_file is not None:
+        if start_file not in {path for _name, path in entries}:
+            print(f"warning: {start_file} is not listed", file=sys.stderr)
+            selected = set()
+        elif ns.select and start_file not in selected:
+            print(f"warning: --select does not match {start_file}", file=sys.stderr)
+            selected = set()
+        else:
+            selected = {start_file}
 
     if ns.sidecar_mode and selected:
         from pbrenamer import settings as _settings
@@ -757,7 +791,12 @@ def _resolve_selection(
 
 
 def _headless_run(ns: argparse.Namespace) -> None:
-    directory = os.path.abspath(ns.directory) if ns.directory else os.getcwd()
+    directory, start_file = _split_start_path(ns.directory)
+    directory = directory or os.getcwd()
+    if not os.path.isdir(directory):
+        what = "is not a directory" if os.path.exists(directory) else "does not exist"
+        print(f"error: {directory} {what}", file=sys.stderr)
+        sys.exit(1)
     list_mode = _LIST_MAP[ns.list]
 
     from pbrenamer.core import filetools
@@ -784,7 +823,7 @@ def _headless_run(ns: argparse.Namespace) -> None:
     if ns.sidecar_mode:
         plan = _apply_sidecar_grouping(plan, entries)
 
-    selection = _resolve_selection(entries, ns)
+    selection = _resolve_selection(entries, ns, start_file)
     if selection is not None:
         plan = [
             (path, name, new if path in selection else None) for path, name, new in plan
@@ -1060,9 +1099,9 @@ def _gui_main(_ns):  # pragma: no cover
 
     from pbrenamer.ui.main_window import MainWindow
 
-    start_dir = os.path.abspath(_ns.directory) if _ns.directory else None
+    start_dir, start_file = _split_start_path(_ns.directory)
     _log.debug("Start directory: %s", start_dir or os.getcwd())
-    window = MainWindow(start_dir=start_dir)
+    window = MainWindow(start_dir=start_dir, start_file=start_file)
     window.show()
     sys.exit(app.exec())
 

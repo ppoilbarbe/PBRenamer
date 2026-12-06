@@ -998,6 +998,16 @@ msgstr "Просмотрщик изображений"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
+msgid "“{path}” does not exist."
+msgstr "«{path}» не существует."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{name}” is not in the file list."
+msgstr "«{name}» нет в списке файлов."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
 msgid "{path} — {n} item(s)"
 msgstr "{path} — {n} элемент(а/ов)"
 

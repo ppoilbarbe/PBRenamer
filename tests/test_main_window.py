@@ -124,6 +124,31 @@ class TestInit:
         qtbot.addWidget(w)
         # No crash; _startup_navigate will run after singleShot fires
 
+    def test_start_file_is_selected(self, qtbot, tmp_path):
+        a = tmp_path / "a.txt"
+        b = tmp_path / "b.txt"
+        a.touch()
+        b.touch()
+        w = MainWindow(start_dir=str(tmp_path), start_file=str(b))
+        qtbot.addWidget(w)
+        w.show()
+        qtbot.waitExposed(w)
+        qtbot.waitUntil(lambda: w._files.selected_paths() == [str(b)])
+        # The list gets the focus, so the selection is not shown greyed.
+        assert w.focusWidget() is w._ui.tblFiles
+
+    def test_unlisted_start_file_selects_nothing(self, qtbot, tmp_path):
+        (tmp_path / "a.txt").touch()
+        hidden = tmp_path / "b.jpg"
+        hidden.touch()
+        w = MainWindow(start_dir=str(tmp_path))
+        qtbot.addWidget(w)
+        w._ui.edtFilter.setText("*.txt")
+        w._files.set_directory(str(tmp_path))
+        w._select_start_file(str(hidden))
+        assert w._files.selected_paths() == []
+        assert "b.jpg" in w.statusBar().currentMessage()
+
     def test_restore_last_dir_branch(self, qtbot, tmp_path):
         set_restore_last_dir(True)
         set_last_dir(str(tmp_path))
@@ -185,6 +210,27 @@ class TestNavigation:
         window._files.current_dir = None
         window._startup_navigate(str(tmp_path / "gone" / "deeper"))
         assert window._files.current_dir == str(tmp_path)
+        message = window.statusBar().currentMessage()
+        assert str(tmp_path / "gone" / "deeper") in message
+        assert "does not exist" in message
+
+    def test_missing_start_path_reported_after_startup(self, qtbot, tmp_path):
+        # Full startup: the message must survive the listing of the folder.
+        (tmp_path / "a.txt").touch()
+        missing = tmp_path / "nope.txt"
+        w = MainWindow(start_dir=str(missing))
+        qtbot.addWidget(w)
+        w.show()
+        qtbot.waitExposed(w)
+        qtbot.waitUntil(lambda: w._files.current_dir == str(tmp_path))
+        qtbot.wait(200)
+        assert str(missing) in w.statusBar().currentMessage()
+
+    def test_existing_start_dir_shows_no_missing_message(self, window, tmp_path):
+        window._files.current_dir = None
+        window._startup_navigate(str(tmp_path))
+        assert str(tmp_path) in window.statusBar().currentMessage()
+        assert "“" not in window.statusBar().currentMessage()
 
     def test_startup_navigate_missing_file_path(self, window, tmp_path):
         # A path that is now a file: its folder is shown.

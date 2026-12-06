@@ -17,6 +17,7 @@ from pbrenamer.__main__ import (
     _resolve_ns,
     _resolve_selection,
     _rule,
+    _split_start_path,
 )
 from pbrenamer.core import planner
 
@@ -872,6 +873,57 @@ class TestResolveSelection:
         assert _resolve_selection(entries, ns) == {xml}
 
 
+class TestSplitStartPath:
+    def test_none(self):
+        assert _split_start_path(None) == (None, None)
+
+    def test_directory(self, tmp_path):
+        assert _split_start_path(str(tmp_path)) == (str(tmp_path), None)
+
+    def test_file_stands_for_its_directory(self, tmp_path):
+        a = _make_files(tmp_path, "a.txt")[0]
+        assert _split_start_path(a) == (str(tmp_path), a)
+
+    def test_missing_path_is_kept_as_directory(self, tmp_path):
+        missing = str(tmp_path / "nope")
+        assert _split_start_path(missing) == (missing, None)
+
+    def test_relative_path_made_absolute(self, tmp_path, monkeypatch):
+        a = _make_files(tmp_path, "a.txt")[0]
+        monkeypatch.chdir(tmp_path)
+        assert _split_start_path("a.txt") == (str(tmp_path), a)
+
+
+class TestResolveSelectionStartFile:
+    def test_start_file_selected_alone(self, tmp_path):
+        a, b = _make_files(tmp_path, "a.txt", "b.txt")
+        entries = [("a.txt", a), ("b.txt", b)]
+        assert _resolve_selection(entries, _ns(), a) == {a}
+
+    def test_unlisted_start_file_selects_nothing(self, tmp_path, capsys):
+        a, b = _make_files(tmp_path, "a.txt", "b.jpg")
+        entries = [("a.txt", a)]  # b.jpg filtered out
+        assert _resolve_selection(entries, _ns(), b) == set()
+        assert "is not listed" in capsys.readouterr().err
+
+    def test_select_matching_start_file_keeps_it(self, tmp_path):
+        a, b = _make_files(tmp_path, "a.txt", "b.txt")
+        entries = [("a.txt", a), ("b.txt", b)]
+        assert _resolve_selection(entries, _ns(select=["*.txt"]), a) == {a}
+
+    def test_select_not_matching_start_file_selects_nothing(self, tmp_path, capsys):
+        a, b = _make_files(tmp_path, "a.txt", "b.txt")
+        entries = [("a.txt", a), ("b.txt", b)]
+        assert _resolve_selection(entries, _ns(select=["b.txt"]), a) == set()
+        assert "does not match" in capsys.readouterr().err
+
+    def test_start_file_expands_to_sidecar(self, tmp_path):
+        jpg, xmp, other = _make_files(tmp_path, "img.jpg", "img.xmp", "o.jpg")
+        entries = [("img.jpg", jpg), ("img.xmp", xmp), ("o.jpg", other)]
+        ns = _ns(sidecar_mode=True)
+        assert _resolve_selection(entries, ns, xmp) == {jpg, xmp}
+
+
 # ---------------------------------------------------------------------------
 # _headless_run (integration)
 # ---------------------------------------------------------------------------
@@ -1200,6 +1252,42 @@ class TestDryRun:
 
 
 class TestSelect:
+    def test_missing_path_is_an_error(self, tmp_path, capsys):
+        ns = _ns(search="_", replace="-", directory=str(tmp_path / "nope.txt"))
+        with pytest.raises(SystemExit) as exc:
+            _headless_run(ns)
+        assert exc.value.code == 1
+        assert "does not exist" in capsys.readouterr().err
+
+    def test_file_path_renames_only_that_file(self, tmp_path, capsys):
+        a = _make_files(tmp_path, "foo_bar.txt", "baz_qux.txt")[0]
+        ns = _ns(search="_", replace="-", mode="plain", directory=a)
+        _headless_run(ns)
+        assert (tmp_path / "foo-bar.txt").exists()
+        assert (tmp_path / "baz_qux.txt").exists()
+
+    def test_file_path_and_select_intersect(self, tmp_path, capsys):
+        a = _make_files(tmp_path, "foo_bar.txt", "baz_qux.txt")[0]
+        ns = _ns(search="_", replace="-", mode="plain", select=["baz*"], directory=a)
+        _headless_run(ns)
+        assert "No files" in capsys.readouterr().out
+        assert (tmp_path / "foo_bar.txt").exists()
+        assert (tmp_path / "baz_qux.txt").exists()
+
+    def test_unlisted_file_path_renames_nothing(self, tmp_path, capsys):
+        _make_files(tmp_path, "foo_bar.txt", "baz_qux.jpg")
+        ns = _ns(
+            search="_",
+            replace="-",
+            mode="plain",
+            filter_glob="*.jpg",
+            directory=str(tmp_path / "foo_bar.txt"),
+        )
+        _headless_run(ns)
+        assert "No files" in capsys.readouterr().out
+        assert (tmp_path / "foo_bar.txt").exists()
+        assert (tmp_path / "baz_qux.jpg").exists()
+
     def test_select_restricts_rename_to_matched_file(self, tmp_path, capsys):
         _make_files(tmp_path, "foo_bar.txt", "baz_qux.txt")
         ns = _ns(

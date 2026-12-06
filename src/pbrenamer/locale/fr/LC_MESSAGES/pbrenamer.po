@@ -778,6 +778,14 @@ msgid "Image viewer"
 msgstr "Visualiseur d'images"
 
 #, python-brace-format
+msgid "“{path}” does not exist."
+msgstr "« {path} » n'existe pas."
+
+#, python-brace-format
+msgid "“{name}” is not in the file list."
+msgstr "« {name} » n'est pas dans la liste des fichiers."
+
+#, python-brace-format
 msgid "{path} — {n} item(s)"
 msgstr "{path} : {n} élément(s)"
 

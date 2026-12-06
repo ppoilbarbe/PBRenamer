@@ -79,7 +79,10 @@ class MainWindow(QMainWindow):
     profile and the window state.
     """
 
-    def __init__(self, start_dir: str | None = None) -> None:
+    def __init__(
+        self, start_dir: str | None = None, start_file: str | None = None
+    ) -> None:
+        """*start_file*, a file of *start_dir*, is selected once listed."""
         super().__init__()
         self._ui = Ui_MainWindow()
         self._ui.setupUi(self)
@@ -129,6 +132,8 @@ class MainWindow(QMainWindow):
         else:
             initial_dir = os.getcwd()
         QTimer.singleShot(0, lambda: self._startup_navigate(initial_dir))
+        if start_file:
+            QTimer.singleShot(0, lambda: self._select_start_file(start_file))
         QTimer.singleShot(0, lambda: offer_v1_cleanup(self))
 
     # ── Initial setup ─────────────────────────────────────────────────────────
@@ -169,12 +174,32 @@ class MainWindow(QMainWindow):
         if existing is None:
             _log.warning("Start directory not found: %s", path)
             return
-        if existing != os.path.abspath(path):
+        missing = existing != os.path.abspath(path)
+        if missing:
             _log.info("Start directory %s not found, showing %s", path, existing)
-        path = existing
+        requested, path = path, existing
         self._navigate_to(path)
         if os.path.isdir(path) and self._files.current_dir != path:
             self._files.set_directory(path)
+        if missing:
+            # After the listing, whose item count would replace the message.
+            self.statusBar().showMessage(
+                _("“{path}” does not exist.").format(path=requested)
+            )
+
+    def _select_start_file(self, path: str) -> None:
+        """Select the file given on the command line, as if clicked; when it
+        is not listed (list mode, filter), say so and select nothing."""
+        if self._files.select_paths([path]):
+            _log.info("Start file selected: %s", path)
+            # Give the focus to the list, so the selection is shown as active
+            # (not greyed) and the keyboard acts on it.
+            self._ui.tblFiles.setFocus()
+            return
+        _log.warning("Start file not listed: %s", path)
+        self.statusBar().showMessage(
+            _("“{name}” is not in the file list.").format(name=os.path.basename(path))
+        )
 
     def _leave_removed_dir(self) -> None:
         """The folder shown no longer exists (removed because a deletion or a

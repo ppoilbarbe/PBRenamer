@@ -999,6 +999,16 @@ msgstr "Visor de imágenes"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
+msgid "“{path}” does not exist."
+msgstr "«{path}» no existe."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{name}” is not in the file list."
+msgstr "«{name}» no está en la lista de archivos."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
 msgid "{path} — {n} item(s)"
 msgstr "{path} — {n} elemento(s)"
 

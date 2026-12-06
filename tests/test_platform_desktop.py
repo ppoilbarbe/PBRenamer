@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from pbrenamer.platform import desktop
 from pbrenamer.platform.desktop import (
     _resolve_executable,
@@ -122,6 +124,89 @@ class TestDesktopEntryContent:
         assert "Exec=/usr/bin/pbrenamer %f" in content
         assert f"Comment={desktop._DESCRIPTION}" in content
 
+    def test_declares_directory_and_file_mime_types(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(desktop, "_LOCALE_DIR", tmp_path)
+        content = desktop._desktop_entry_content("/usr/bin/pbrenamer")
+        assert "MimeType=inode/directory;application/octet-stream;" in content
+
+
+class TestNemoActionContent:
+    def test_opens_single_selection_with_pbrenamer(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(desktop, "_LOCALE_DIR", tmp_path)
+        content = desktop._nemo_action_content("/usr/bin/pbrenamer")
+        assert content.startswith("[Nemo Action]\n")
+        assert "Name=Open with PBRenamer" in content
+        assert "Exec=/usr/bin/pbrenamer %F" in content
+        assert "Quote=double" in content
+        assert "Selection=s" in content
+        assert "Extensions=any;" in content
+
+    def test_name_is_localized(self, tmp_path, monkeypatch):
+        mo_dir = tmp_path / "fr" / "LC_MESSAGES"
+        mo_dir.mkdir(parents=True)
+        (mo_dir / "pbrenamer.mo").touch()
+        monkeypatch.setattr(desktop, "_LOCALE_DIR", tmp_path)
+
+        fake_translation = MagicMock()
+        fake_translation.gettext.side_effect = lambda s: (
+            "Ouvrir avec {app}" if s == desktop._OPEN_WITH else s
+        )
+        with patch("gettext.translation", return_value=fake_translation):
+            content = desktop._nemo_action_content("/usr/bin/pbrenamer")
+
+        assert "Name[fr]=Ouvrir avec PBRenamer" in content
+
+    def test_exec_path_with_spaces_is_quoted(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(desktop, "_LOCALE_DIR", tmp_path)
+        content = desktop._nemo_action_content("/opt/my apps/pbrenamer")
+        assert "Exec='/opt/my apps/pbrenamer' %F" in content
+
+
+class TestDesktopExecArg:
+    def test_plain_path_is_left_unquoted(self):
+        assert desktop._desktop_exec_arg("/usr/bin/pbrenamer") == "/usr/bin/pbrenamer"
+
+    def test_path_with_spaces_is_quoted(self):
+        assert (
+            desktop._desktop_exec_arg("/opt/my apps/pbrenamer")
+            == '"/opt/my apps/pbrenamer"'
+        )
+
+    def test_reserved_characters_are_escaped(self):
+        # Exec level: \" \` \$ \\ ; the key file doubles every backslash.
+        assert (
+            desktop._desktop_exec_arg('/a"b`c$d\\e')
+            == '"/a\\\\"b\\\\`c\\\\$d\\\\\\\\e"'
+        )
+
+
+class TestDolphinServiceMenuContent:
+    def test_top_level_single_selection_action(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(desktop, "_LOCALE_DIR", tmp_path)
+        content = desktop._dolphin_service_menu_content("/usr/bin/pbrenamer")
+        assert content.startswith("[Desktop Entry]\nType=Service\n")
+        assert "MimeType=all/all;" in content
+        assert "X-KDE-ServiceTypes=KonqPopupMenu/Plugin" in content
+        assert "X-KDE-Priority=TopLevel" in content
+        assert "Actions=openWithPBRenamer;" in content
+        action = content.split("[Desktop Action openWithPBRenamer]\n", 1)[1]
+        assert "Name=Open with PBRenamer" in action
+        assert "Exec=/usr/bin/pbrenamer %f" in action
+
+
+class TestFileManagerActionContent:
+    def test_single_selection_action(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(desktop, "_LOCALE_DIR", tmp_path)
+        content = desktop._file_manager_action_content("/usr/bin/pbrenamer")
+        assert content.startswith("[Desktop Entry]\nType=Action\n")
+        assert "Name=Open with PBRenamer" in content
+        assert f"Tooltip={desktop._DESCRIPTION}" in content
+        assert "Profiles=default;" in content
+        profile = content.split("[X-Action-Profile default]\n", 1)[1]
+        assert "Exec=/usr/bin/pbrenamer %f" in profile
+        assert "MimeTypes=all/all;" in profile
+        assert "SelectionCount==1" in profile
+
 
 class TestInstallDesktopEntry:
     def test_non_linux_rejected(self):
@@ -169,6 +254,65 @@ class TestInstallDesktopEntry:
         assert "Name=PBRenamer" in content
         assert f"Exec={script.resolve()} %f" in content
         assert "Icon=pbrenamer" in content
+
+    @pytest.mark.parametrize(
+        ("rel_path", "label", "exec_line"),
+        [
+            (
+                ("nemo", "actions", "pbrenamer.nemo_action"),
+                "Nemo action",
+                "Exec={exe} %F",
+            ),
+            (
+                ("kio", "servicemenus", "pbrenamer.desktop"),
+                "Dolphin service menu",
+                "Exec={exe} %f",
+            ),
+            (
+                ("file-manager", "actions", "pbrenamer.desktop"),
+                "Caja / PCManFM action",
+                "Exec={exe} %f",
+            ),
+        ],
+    )
+    def test_file_manager_actions_always_installed(
+        self, tmp_path, monkeypatch, rel_path, label, exec_line
+    ):
+        # No file manager on PATH and no data dir: the home may be shared with
+        # machines that run another file manager, so every action is written.
+        script = tmp_path / "bin" / "pbrenamer"
+        script.parent.mkdir()
+        script.touch()
+        monkeypatch.setattr(sys, "argv", [str(script)])
+        share = tmp_path / "share"
+        monkeypatch.setenv("XDG_DATA_HOME", str(share))
+
+        with patch.object(sys, "platform", "linux"):
+            with patch("shutil.which", return_value=None):
+                ok, message = install_desktop_entry()
+
+        assert ok is True
+        action = share.joinpath(*rel_path)
+        assert action.is_file()
+        assert f"{label} installed: {action}" in message
+        content = action.read_text(encoding="utf-8")
+        assert exec_line.format(exe=script.resolve()) in content
+
+    def test_dolphin_service_menu_is_executable(self, tmp_path, monkeypatch):
+        script = tmp_path / "bin" / "pbrenamer"
+        script.parent.mkdir()
+        script.touch()
+        monkeypatch.setattr(sys, "argv", [str(script)])
+        share = tmp_path / "share"
+        monkeypatch.setenv("XDG_DATA_HOME", str(share))
+
+        with patch.object(sys, "platform", "linux"):
+            with patch("shutil.which", return_value=None):
+                ok, _message = install_desktop_entry()
+
+        assert ok is True
+        service_menu = share / "kio" / "servicemenus" / "pbrenamer.desktop"
+        assert service_menu.stat().st_mode & 0o111
 
     def test_success_invokes_available_update_tools(self, tmp_path, monkeypatch):
         script = tmp_path / "bin" / "pbrenamer"
@@ -238,6 +382,26 @@ class TestUninstallDesktopEntry:
         assert str(desktop_path) in message
         assert not desktop_path.exists()
         assert not icon_path.exists()
+
+    def test_removes_file_manager_actions(self, tmp_path, monkeypatch):
+        share = tmp_path / "share"
+        monkeypatch.setenv("XDG_DATA_HOME", str(share))
+        actions = [
+            share / "nemo" / "actions" / "pbrenamer.nemo_action",
+            share / "kio" / "servicemenus" / "pbrenamer.desktop",
+            share / "file-manager" / "actions" / "pbrenamer.desktop",
+        ]
+        for action in actions:
+            action.parent.mkdir(parents=True)
+            action.write_text("[Desktop Entry]\n", encoding="utf-8")
+
+        with patch.object(sys, "platform", "linux"):
+            with patch("shutil.which", return_value=None):
+                ok, _message = uninstall_desktop_entry()
+
+        assert ok is True
+        for action in actions:
+            assert not action.exists()
 
     def test_invokes_available_update_tools(self, tmp_path, monkeypatch):
         monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "share"))

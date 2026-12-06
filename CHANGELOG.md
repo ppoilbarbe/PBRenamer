@@ -6,6 +6,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Linux: the desktop entry installed by `--install-desktop-entry` declares the folder and file
+  types, so the file manager offers PBRenamer in its *Open With* context menu; opening a file
+  shows its folder with that file selected. An *Open with PBRenamer* action is also added at the
+  top of the context menu of Nemo, Dolphin, Caja and PCManFM, since some file managers list under
+  *Open With* only the applications declared for the exact type of a file. These actions are
+  installed whatever file managers the machine has, as the home directory may be shared with
+  other machines (NFS); restart Nemo (`nemo --quit`) to see its action. Run
+  `pbrenamer --install-desktop-entry` again to update an installed entry.
+
+### Changed
+
+- A file given as the positional argument (now `PATH`) opens its directory with that file
+  selected, so that a rename only applies to it, in the GUI and in headless mode; it used to
+  stand for its whole directory in the GUI. With `--select`, the file stays selected only if a
+  glob matches it. A file that is not listed (list mode, filter) selects nothing: the GUI says so
+  in the status bar, and headless mode renames nothing.
+
+### Fixed
+
+- A `PATH` that does not exist is reported in the GUI status bar (its nearest existing parent
+  folder is still shown); in headless mode it is an error instead of a Python traceback.
+
 ## [2.5.0] - 2026-11-28
 
 ### Added

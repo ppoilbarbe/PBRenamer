@@ -138,7 +138,11 @@ menu entry and icon for the current user:
 pbrenamer --install-desktop-entry
 ```
 
-Remove it again with `pbrenamer --uninstall-desktop-entry`.
+The entry also adds PBRenamer to the file manager's *Open With* menu for
+folders and files (a file opens PBRenamer on its folder, with that file selected); with Nemo, Dolphin,
+Caja or PCManFM, an *Open with PBRenamer* action is added at the top of the
+context menu as well.
+Remove it all again with `pbrenamer --uninstall-desktop-entry`.
 
 ### From source
 
@@ -172,9 +176,13 @@ files directly from the terminal. All options that exist in the main window
 are available:
 
 ```text
-pbrenamer [DIR] --search TEXT [--replace TEXT] [OPTIONS]      # pattern mode
-pbrenamer [DIR] --schema "F1,F2,…,FN" [--dest ROOT] [OPTIONS]  # schema mode
+pbrenamer [PATH] --search TEXT [--replace TEXT] [OPTIONS]      # pattern mode
+pbrenamer [PATH] --schema "F1,F2,…,FN" [--dest ROOT] [OPTIONS]  # schema mode
 ```
+
+*PATH* is the working directory (default: the current one). A file as *PATH*
+stands for its directory with only that file selected, in the GUI as well;
+with `--select`, it stays selected only if a glob matches it.
 
 | Option | Default | Description |
 | --- | --- | --- |

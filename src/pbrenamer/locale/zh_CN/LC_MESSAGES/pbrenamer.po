@@ -976,6 +976,16 @@ msgstr "图片查看器"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
+msgid "“{path}” does not exist."
+msgstr "“{path}”不存在。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{name}” is not in the file list."
+msgstr "“{name}”不在文件列表中。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
 msgid "{path} — {n} item(s)"
 msgstr "{path} — {n} 个项目"
 

@@ -40,10 +40,14 @@ GUI mode
 
 Run the binary (or ``python -m pbrenamer`` from a development environment)::
 
-    pbrenamer [DIR]
+    pbrenamer [PATH]
 
-If *DIR* is omitted the current working directory is used as the starting
-folder.  ``--profile NAME`` opens the window on a given :ref:`profile
+*PATH* is the starting folder; if it is omitted the current working
+directory is used.  If *PATH* is a file, PBRenamer opens its folder with
+that file selected, so that a rename only applies to it; a file that the
+list does not show (list mode, filter) is reported in the status bar and
+nothing is selected.  A *PATH* that does not exist is reported in the status
+bar, and its nearest existing parent folder is shown.  ``--profile NAME`` opens the window on a given :ref:`profile
 <profiles>` instead of the default one.  Qt platform options such as
 ``--style`` and ``--platform`` are forwarded to Qt and can be appended after
 the positional argument.
@@ -54,9 +58,12 @@ Headless (no-GUI) mode
 Pass ``--search``, ``--saved`` or ``--schema`` to activate headless mode.
 PBRenamer will list, rename, and exit without opening any window::
 
-    pbrenamer --search PATTERN --replace REPLACEMENT [options] [DIR]
-    pbrenamer --saved  NAME    [overrides…]            [DIR]
-    pbrenamer --schema FIELDS  --dest ROOT [options]   [DIR]
+    pbrenamer --search PATTERN --replace REPLACEMENT [options] [PATH]
+    pbrenamer --saved  NAME    [overrides…]            [PATH]
+    pbrenamer --schema FIELDS  --dest ROOT [options]   [PATH]
+
+As in the GUI, a file as *PATH* stands for its folder with only that file
+selected (see ``--select``).  A *PATH* that does not exist is an error.
 
 See :ref:`cli-reference` for the full flag list and :ref:`cli-examples` for
 worked examples.
@@ -1543,7 +1550,7 @@ command exits with an error listing the conflicts.
               [-d | -v | -q]
               [-p NAME | --profile NAME]
               [--config-dir DIR]
-              [DIR]
+              [PATH]
 
 Rename source (mutually exclusive)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1631,7 +1638,11 @@ Rename options
     grouping the GUI applies when you click a row, including the same
     ambiguity handling (a sidecar matching more than one base file is still
     flagged and skipped, whether or not it was selected). Omit to act on
-    every listed entry (default).
+    every listed entry (default).  When *PATH* is a file, only that file is
+    selected, and with ``--select`` only if a ``GLOB`` matches it: the
+    globs restrict the file as they restrict the entries of a folder.  A
+    file that is not listed (``--list``, ``--filter``) selects nothing, and
+    nothing is renamed.
 
 ``--sep``
     Separator conversion applied after rename.  Default: ``none``.
@@ -1685,6 +1696,10 @@ Advanced
     Linux only: install (or remove) a desktop menu entry and icon for the
     current user, then exit.  Useful after a ``pip`` install, which has no
     post-install hook to do it.
+    The entry also adds PBRenamer to the file manager's *Open With* menu
+    for folders and files; opening a file selects it in its folder.  With Nemo,
+    Dolphin, Caja or PCManFM, an *Open with PBRenamer* action is also added
+    to the context menu.
 
 Self-update
 ~~~~~~~~~~~
