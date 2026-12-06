@@ -149,6 +149,41 @@ class TestInit:
         assert w._files.selected_paths() == []
         assert "b.jpg" in w.statusBar().currentMessage()
 
+    def test_open_path_file_selects_it_in_its_folder(self, window, qtbot, tmp_path):
+        # macOS Finder "Open With" / Dock drop, while the window is open.
+        other = tmp_path / "other"
+        other.mkdir()
+        folder = tmp_path / "photos"
+        folder.mkdir()
+        (folder / "a.jpg").touch()
+        b = folder / "b.jpg"
+        b.touch()
+        window._files.set_directory(str(other))
+        window.open_path(str(b))
+        qtbot.waitUntil(lambda: window._files.selected_paths() == [str(b)])
+        assert window._files.current_dir == str(folder)
+
+    def test_open_path_folder_shows_it(self, window, qtbot, tmp_path):
+        window.open_path(str(tmp_path))
+        qtbot.waitUntil(lambda: window._files.current_dir == str(tmp_path))
+        assert window._files.selected_paths() == []
+
+    def test_open_path_at_launch_wins_over_startup_dir(self, qtbot, tmp_path):
+        # The open event arrives right after launch: the startup navigation
+        # queued by __init__ must not take the window back to its own dir.
+        start = tmp_path / "start"
+        start.mkdir()
+        target = tmp_path / "target"
+        target.mkdir()
+        f = target / "f.txt"
+        f.touch()
+        w = MainWindow(start_dir=str(start))
+        qtbot.addWidget(w)
+        w.open_path(str(f))
+        qtbot.waitUntil(lambda: w._files.selected_paths() == [str(f)])
+        qtbot.wait(50)
+        assert w._files.current_dir == str(target)
+
     def test_restore_last_dir_branch(self, qtbot, tmp_path):
         set_restore_last_dir(True)
         set_last_dir(str(tmp_path))

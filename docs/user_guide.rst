@@ -52,6 +52,10 @@ bar, and its nearest existing parent folder is shown.  ``--profile NAME`` opens 
 ``--style`` and ``--platform`` are forwarded to Qt and can be appended after
 the positional argument.
 
+On macOS, the PBRenamer application is also offered in the Finder's **Open
+With** menu for folders and files, and accepts a folder or a file dropped on
+its Dock icon, even while it is running: it is opened as a *PATH* would be.
+
 Headless (no-GUI) mode
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -1693,13 +1697,23 @@ Advanced
     platform defaults.  Intended for testing.
 
 ``--install-desktop-entry`` / ``--uninstall-desktop-entry``
-    Linux only: install (or remove) a desktop menu entry and icon for the
-    current user, then exit.  Useful after a ``pip`` install, which has no
-    post-install hook to do it.
-    The entry also adds PBRenamer to the file manager's *Open With* menu
-    for folders and files; opening a file selects it in its folder.  With Nemo,
-    Dolphin, Caja or PCManFM, an *Open with PBRenamer* action is also added
-    to the context menu.
+    Install (or remove) the desktop integration for the current user, then
+    exit.  Opening a file from it selects the file in its folder.
+
+    Linux: a desktop menu entry and icon, useful after a ``pip`` install,
+    which has no post-install hook to do it.  The entry also adds PBRenamer
+    to the file manager's *Open With* menu for folders and files.  With
+    Nemo, Dolphin, Caja or PCManFM, an *Open with PBRenamer* action is also
+    added to the context menu.
+
+    Windows: an *Open with PBRenamer* entry in the Explorer context menu of
+    files, folders and folder backgrounds (under *Show more options* on
+    Windows 11), and a Start menu shortcut, without administrator rights.
+    The label is written in the language PBRenamer uses at that time.  Run
+    the command again after moving or renaming the executable.
+
+    macOS: nothing to install, the application integrates with the Finder
+    by itself.
 
 Self-update
 ~~~~~~~~~~~

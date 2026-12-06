@@ -17,7 +17,6 @@ from pbrenamer.__main__ import (
     _resolve_ns,
     _resolve_selection,
     _rule,
-    _split_start_path,
 )
 from pbrenamer.core import planner
 
@@ -871,27 +870,6 @@ class TestResolveSelection:
         entries = [("xxx.jpg", jpg), ("xxx.png", png), ("xxx.xml", xml)]
         ns = _ns(select=["xxx.xml"], sidecar_mode=True)
         assert _resolve_selection(entries, ns) == {xml}
-
-
-class TestSplitStartPath:
-    def test_none(self):
-        assert _split_start_path(None) == (None, None)
-
-    def test_directory(self, tmp_path):
-        assert _split_start_path(str(tmp_path)) == (str(tmp_path), None)
-
-    def test_file_stands_for_its_directory(self, tmp_path):
-        a = _make_files(tmp_path, "a.txt")[0]
-        assert _split_start_path(a) == (str(tmp_path), a)
-
-    def test_missing_path_is_kept_as_directory(self, tmp_path):
-        missing = str(tmp_path / "nope")
-        assert _split_start_path(missing) == (missing, None)
-
-    def test_relative_path_made_absolute(self, tmp_path, monkeypatch):
-        a = _make_files(tmp_path, "a.txt")[0]
-        monkeypatch.chdir(tmp_path)
-        assert _split_start_path("a.txt") == (str(tmp_path), a)
 
 
 class TestResolveSelectionStartFile:

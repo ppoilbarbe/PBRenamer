@@ -126,6 +126,18 @@ msgstr ""
 "``--platform`` được chuyển cho Qt và có thể thêm sau đối số vị trí."
 
 # ==AUTO== Automatically translated
+msgid ""
+"On macOS, the PBRenamer application is also offered in the Finder's "
+"**Open With** menu for folders and files, and accepts a folder or a file "
+"dropped on its Dock icon, even while it is running: it is opened as a "
+"*PATH* would be."
+msgstr ""
+"Trên macOS, ứng dụng PBRenamer cũng được đề xuất trong menu **Mở bằng** "
+"của Finder cho thư mục và tệp, và nhận một thư mục hoặc tệp được thả lên "
+"biểu tượng của nó trên Dock, kể cả khi đang chạy: nó được mở như một "
+"*PATH*."
+
+# ==AUTO== Automatically translated
 msgid "Headless (no-GUI) mode"
 msgstr "Chế độ không giao diện"
 
@@ -3872,19 +3884,45 @@ msgstr "``--install-desktop-entry`` / ``--uninstall-desktop-entry``"
 
 # ==AUTO== Automatically translated
 msgid ""
-"Linux only: install (or remove) a desktop menu entry and icon for the "
-"current user, then exit.  Useful after a ``pip`` install, which has no "
-"post-install hook to do it. The entry also adds PBRenamer to the file "
-"manager's *Open With* menu for folders and files; opening a file selects "
-"it in its folder.  With Nemo, Dolphin, Caja or PCManFM, an *Open with "
-"PBRenamer* action is also added to the context menu."
+"Install (or remove) the desktop integration for the current user, then "
+"exit.  Opening a file from it selects the file in its folder."
 msgstr ""
-"Chỉ Linux: cài đặt (hoặc gỡ) một mục menu và biểu tượng cho người dùng "
-"hiện tại, rồi thoát.  Hữu ích sau khi cài bằng ``pip``, vốn không có bước"
-" sau cài đặt để làm việc này. Mục này cũng thêm PBRenamer vào menu *Mở "
-"bằng* của trình quản lý tệp cho thư mục và tệp; mở một tệp sẽ chọn nó "
-"trong thư mục của nó.  Với Nemo, Dolphin, Caja hoặc PCManFM, một hành "
-"động *Mở bằng PBRenamer* cũng được thêm vào menu ngữ cảnh."
+"Cài đặt (hoặc gỡ) phần tích hợp với màn hình nền cho người dùng hiện tại,"
+" rồi thoát.  Mở một tệp theo cách này sẽ chọn nó trong thư mục của nó."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Linux: a desktop menu entry and icon, useful after a ``pip`` install, "
+"which has no post-install hook to do it.  The entry also adds PBRenamer "
+"to the file manager's *Open With* menu for folders and files.  With Nemo,"
+" Dolphin, Caja or PCManFM, an *Open with PBRenamer* action is also added "
+"to the context menu."
+msgstr ""
+"Linux: một mục menu và biểu tượng, hữu ích sau khi cài bằng ``pip``, vốn "
+"không có bước sau cài đặt để làm việc này.  Mục này cũng thêm PBRenamer "
+"vào menu *Mở bằng* của trình quản lý tệp cho thư mục và tệp.  Với Nemo, "
+"Dolphin, Caja hoặc PCManFM, một hành động *Mở bằng PBRenamer* cũng được "
+"thêm vào menu ngữ cảnh."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Windows: an *Open with PBRenamer* entry in the Explorer context menu of "
+"files, folders and folder backgrounds (under *Show more options* on "
+"Windows 11), and a Start menu shortcut, without administrator rights. The"
+" label is written in the language PBRenamer uses at that time.  Run the "
+"command again after moving or renaming the executable."
+msgstr ""
+"Windows: một mục *Mở bằng PBRenamer* trong menu ngữ cảnh của File "
+"Explorer cho tệp, thư mục và nền thư mục (trong *Hiển thị thêm tùy chọn* "
+"trên Windows 11), và một lối tắt trong menu Start, không cần quyền quản "
+"trị.  Nhãn được ghi bằng ngôn ngữ mà PBRenamer đang dùng lúc đó.  Hãy "
+"chạy lại lệnh sau khi di chuyển hoặc đổi tên tệp thực thi."
+
+# ==AUTO== Automatically translated
+msgid ""
+"macOS: nothing to install, the application integrates with the Finder by "
+"itself."
+msgstr "macOS: không có gì để cài, ứng dụng tự tích hợp với Finder."
 
 # ==AUTO== Automatically translated
 msgid "Self-update"

@@ -20,6 +20,19 @@ _log = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 
+def split_start_path(path: str | None) -> tuple[str | None, str | None]:
+    """Split a path to open into (directory, file).
+
+    A file stands for its directory with that file selected; anything else
+    (a directory, a path that does not exist) is the directory itself."""
+    if not path:
+        return None, None
+    path = os.path.abspath(path)
+    if os.path.isfile(path):
+        return os.path.dirname(path), path
+    return path, None
+
+
 def _escape_glob(pattern: str) -> str:
     return pattern.replace("[", "[[]")
 

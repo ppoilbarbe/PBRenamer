@@ -18,36 +18,23 @@ Publisher: PBMou | Author: Marcel Spock <mrspock@cardolan.net> | License: GPLv3
 
 ```
 src/pbrenamer/
-├── __init__.py          version, author metadata
-├── __main__.py          CLI entry point
-├── argparse_qt.py       argparse integration for Qt CLI options (add_qt_arguments)
-├── i18n.py              gettext bootstrap
-├── xdg.py               compat shim → platform.dirs (do not import directly)
-├── core/
-│   ├── filetools.py     file listing, transforms, rename engine
-│   └── undo.py          batch undo stack
-├── platform/            all OS-specific code
-│   ├── dirs.py          AppDirs factory: XdgDirs / _MacDirs / _WindowsDirs
-│   ├── fs.py            is_case_sensitive(), same_file_path(), conflict_key()
-│   └── locale.py        system_language()
-└── ui/
-    ├── main_window.py   main window (business logic)
-    ├── main_window_ui.py  UI layout (hand-written) — edit freely
-    ├── presets.py       pattern preset persistence
-    └── settings_dialog.py  language settings
+├── __main__.py      CLI entry point: parser, headless run, GUI start
+├── core/            pure logic, no UI (filetools.py: listing, rename engine)
+├── platform/        all OS-specific code (dirs, fs, desktop integration,
+│                    file_open.py for macOS Finder opens, open_with, trash)
+├── ui/              widgets; *_ui.py are hand-written layouts — edit freely
+├── locale/          .po catalogues (+ .pot); .mo are build outputs
+├── resources/       icons
+└── xdg.py           compat shim → platform.dirs (do not import directly)
 
-tools/
-├── extract_changelog.py    extracts CHANGELOG entry for a tag (CI)
-└── po_check.py             inspect .po files (stats, untranslated, search) — use instead of grep/msgfmt
-
-.github/workflows/ci.yml    CI pipeline
-pbrenamer.spec              PyInstaller spec
-pyproject.toml              project metadata + [tool.pixi.*] env/deps (conda-forge channel)
-pixi.lock                   pinned lockfile — commit this
+tools/po_check.py    inspect .po files — use instead of grep/msgfmt
+pbrenamer.spec       PyInstaller spec (macOS Info.plist document types)
+pixi.lock            pinned lockfile — commit this
 ```
 
 ## Key conventions
 - All OS-specific code goes in `src/pbrenamer/platform/`. Never import `xdg.py` directly.
+- A path to open (CLI `PATH`, macOS `QFileOpenEvent`) goes through `core.filetools.split_start_path()`: a folder is shown, a file is selected in its folder (`MainWindow(start_file=…)` / `MainWindow.open_path()`).
 - `*_ui.py` are **committed source files** — hand-written UI layouts; edit directly.
 - Conflict detection in `_refresh_conflicts()` uses `platform.fs.conflict_key()` and `platform.fs.same_file_path()` for case-insensitive filesystem support.
 - `make dist` calls `translate` first; CI compiles `.mo` then runs PyInstaller directly.

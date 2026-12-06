@@ -1747,3 +1747,26 @@ class TestRemoveEmptyDirs:
 class TestPathKey:
     def test_relative_path_without_existing_ancestor(self):
         assert filetools.path_key("x") in ("x", "x".lower())
+
+
+class TestSplitStartPath:
+    def test_none(self):
+        assert filetools.split_start_path(None) == (None, None)
+
+    def test_directory(self, tmp_path):
+        assert filetools.split_start_path(str(tmp_path)) == (str(tmp_path), None)
+
+    def test_file_stands_for_its_directory(self, tmp_path):
+        a = str(tmp_path / "a.txt")
+        (tmp_path / "a.txt").touch()
+        assert filetools.split_start_path(a) == (str(tmp_path), a)
+
+    def test_missing_path_is_kept_as_directory(self, tmp_path):
+        missing = str(tmp_path / "nope")
+        assert filetools.split_start_path(missing) == (missing, None)
+
+    def test_relative_path_made_absolute(self, tmp_path, monkeypatch):
+        a = str(tmp_path / "a.txt")
+        (tmp_path / "a.txt").touch()
+        monkeypatch.chdir(tmp_path)
+        assert filetools.split_start_path("a.txt") == (str(tmp_path), a)

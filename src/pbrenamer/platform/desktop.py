@@ -1,9 +1,13 @@
-"""Install a desktop menu entry for the current user (Linux/XDG only).
+"""Desktop integration for the current user: ``--install-desktop-entry``.
 
-pip installs cannot register themselves in the system application menu —
-there is no post-install hook in the wheel/pip install flow. This module
-implements the opt-in fallback: a CLI flag the user runs once after
-installing from PyPI.
+- Linux (XDG): a menu entry and icon, declared for folders and files, plus
+  "Open with PBRenamer" context menu actions for Nemo, Dolphin and
+  Caja / PCManFM.  pip installs cannot register themselves in the
+  application menu (no post-install hook), hence this opt-in command.
+- Windows: Explorer context menu verbs, the ``Applications`` registration
+  and a Start menu shortcut, all per user (see ``_desktop_windows``).
+- macOS: nothing to install, the ``.app`` bundle declares its document
+  types itself (``pbrenamer.spec``).
 """
 
 from __future__ import annotations
@@ -208,6 +212,8 @@ def _resolve_executable() -> str | None:
     this process. It is unusable when running via `python -m pbrenamer`
     (points at `__main__.py`), in which case fall back to a PATH lookup.
     """
+    if getattr(sys, "frozen", False):  # PyInstaller executable
+        return sys.executable
     script = Path(sys.argv[0])
     if script.suffix != ".py" and script.is_file():
         return str(script.resolve())
@@ -239,17 +245,54 @@ def _refresh_caches(data_home: Path) -> None:
             subprocess.run([resolved, arg], check=False, capture_output=True)
 
 
+_MACOS_MESSAGE = (
+    "error: nothing to install on macOS: the PBRenamer .app bundle "
+    "integrates with the Finder by itself (Open With, drop on its Dock icon)"
+)
+
+
+def _unsupported_message() -> str:
+    return f"error: desktop integration is not supported on {sys.platform}"
+
+
+def _ui_gettext() -> Callable[[str], str]:
+    """Return the gettext function of the language PBRenamer uses (settings
+    override, else the system language); identity when none applies."""
+    try:
+        from pbrenamer import i18n  # noqa: PLC0415 — Qt only needed here
+
+        lang = i18n.ui_language()
+    except (ImportError, OSError):
+        return lambda msgid: msgid
+    try:
+        t = gettext.translation(_DOMAIN, localedir=str(_LOCALE_DIR), languages=[lang])
+    except FileNotFoundError:
+        return lambda msgid: msgid
+    return t.gettext
+
+
+def _install_windows(exec_path: str) -> tuple[bool, str]:
+    from pbrenamer.platform import _desktop_windows  # noqa: PLC0415
+
+    tr = _ui_gettext()
+    label = tr(_OPEN_WITH).format(app=_APP_NAME)
+    try:
+        lines = _desktop_windows.install(exec_path, label, tr(_DESCRIPTION))
+    except OSError as exc:
+        return False, f"error: registry update failed: {exc}"
+    return True, "\n".join(lines)
+
+
 def install_desktop_entry() -> tuple[bool, str]:
-    """Install a .desktop entry + icon for the current user.
+    """Install the desktop integration for the current user (Linux, Windows).
 
     Returns (success, message) — the message is meant to be printed as-is.
     """
-    if not sys.platform.startswith("linux"):
-        return False, (
-            "error: desktop entry installation is only supported on Linux; "
-            "macOS and Windows builds already integrate via the native "
-            "app bundle / installer"
-        )
+    is_linux = sys.platform.startswith("linux")
+    if sys.platform == "darwin":
+        return False, _MACOS_MESSAGE
+    if not is_linux and sys.platform != "win32":
+        return False, _unsupported_message()
 
     exec_path = _resolve_executable()
     if exec_path is None:
@@ -257,6 +300,8 @@ def install_desktop_entry() -> tuple[bool, str]:
             "error: could not locate the 'pbrenamer' executable on PATH "
             "— desktop entry installation aborted"
         )
+    if not is_linux:
+        return _install_windows(exec_path)
 
     data_home = _xdg_data_home()
     desktop_path, icon_path = _paths(data_home)
@@ -283,18 +328,25 @@ def install_desktop_entry() -> tuple[bool, str]:
 
 
 def uninstall_desktop_entry() -> tuple[bool, str]:
-    """Remove the .desktop entry, icon and file manager actions installed by
-    `install_desktop_entry`.
+    """Remove what `install_desktop_entry` installed.
 
     Returns (success, message) — the message is meant to be printed as-is.
     Removing an entry that was never installed is not an error.
     """
+    if sys.platform == "darwin":
+        return False, _MACOS_MESSAGE
+    if sys.platform == "win32":
+        from pbrenamer.platform import _desktop_windows  # noqa: PLC0415
+
+        try:
+            lines = _desktop_windows.uninstall()
+        except OSError as exc:
+            return False, f"error: registry update failed: {exc}"
+        if lines:
+            return True, "\n".join(lines)
+        return True, "No desktop integration found (nothing to remove)."
     if not sys.platform.startswith("linux"):
-        return False, (
-            "error: desktop entry removal is only supported on Linux; "
-            "macOS and Windows builds already integrate via the native "
-            "app bundle / installer"
-        )
+        return False, _unsupported_message()
 
     data_home = _xdg_data_home()
     desktop_path, icon_path = _paths(data_home)

@@ -187,6 +187,27 @@ class MainWindow(QMainWindow):
                 _("“{path}” does not exist.").format(path=requested)
             )
 
+    def open_path(self, path: str) -> None:
+        """Show *path* as if given on the command line: a folder, or a file
+        selected in its folder.  Used for the paths the system asks to open
+        (macOS Finder), at launch or while running.
+
+        Deferred, so that at launch it comes after the startup navigation
+        already queued by __init__ instead of being overridden by it."""
+        directory, file = filetools.split_start_path(path)
+        if directory is None:
+            return
+        QTimer.singleShot(0, lambda: self._open_path_now(directory, file))
+
+    def _open_path_now(self, directory: str, file: str | None) -> None:
+        self._startup_navigate(directory)
+        if file:
+            self._select_start_file(file)
+        if self.isMinimized():
+            self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
     def _select_start_file(self, path: str) -> None:
         """Select the file given on the command line, as if clicked; when it
         is not listed (list mode, filter), say so and select nothing."""

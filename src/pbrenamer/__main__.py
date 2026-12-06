@@ -313,23 +313,23 @@ def _build_parser(*, frozen: bool | None = None) -> argparse.ArgumentParser:
     # ── Desktop integration (Linux) ──────────────────────────────────────────
     desktop_group = parser.add_argument_group(
         "desktop integration",
-        "Install a .desktop menu entry + icon for the current user and exit "
-        "(Linux only — pip installs have no post-install hook to do this "
-        "automatically).",
+        "Integrate PBRenamer with the desktop for the current user, then exit. "
+        "Linux: menu entry, icon and file manager context menu actions. "
+        "Windows: Explorer context menu, Start menu shortcut. "
+        "macOS: nothing to install, the .app bundle integrates by itself.",
     )
     desktop_target = desktop_group.add_mutually_exclusive_group()
     desktop_target.add_argument(
         "--install-desktop-entry",
         action="store_true",
         default=False,
-        help="Install a desktop menu entry + icon for the current user",
+        help="Install the desktop integration for the current user",
     )
     desktop_target.add_argument(
         "--uninstall-desktop-entry",
         action="store_true",
         default=False,
-        help="Remove the desktop menu entry + icon installed by "
-        "--install-desktop-entry",
+        help="Remove what --install-desktop-entry installed",
     )
 
     # ── Self-update (PyInstaller executables only) ───────────────────────────
@@ -719,19 +719,6 @@ def _report_conflicts(changes, conflict_paths: set[str]) -> None:
     )
 
 
-def _split_start_path(path: str | None) -> tuple[str | None, str | None]:
-    """Split the positional PATH into (directory, file).
-
-    A file stands for its directory with that file selected; anything else
-    (a directory, a path that does not exist) is the directory itself."""
-    if not path:
-        return None, None
-    path = os.path.abspath(path)
-    if os.path.isfile(path):
-        return os.path.dirname(path), path
-    return path, None
-
-
 def _resolve_selection(
     entries: list[tuple[str, str]],
     ns: argparse.Namespace,
@@ -791,7 +778,9 @@ def _resolve_selection(
 
 
 def _headless_run(ns: argparse.Namespace) -> None:
-    directory, start_file = _split_start_path(ns.directory)
+    from pbrenamer.core.filetools import split_start_path
+
+    directory, start_file = split_start_path(ns.directory)
     directory = directory or os.getcwd()
     if not os.path.isdir(directory):
         what = "is not a directory" if os.path.exists(directory) else "does not exist"
@@ -1059,6 +1048,11 @@ def _gui_main(_ns):  # pragma: no cover
     from pbrenamer.resources import path as _resource
 
     app = QApplication([sys.argv[0]] + _ns.qt_args)
+    # Catch the files the system asks to open (macOS Finder) from the start:
+    # the startup profile dialog may run its event loop before the window.
+    from pbrenamer.platform.file_open import FileOpenReceiver
+
+    file_open = FileOpenReceiver(app)
     _load_bundled_fonts(app)
     app.setApplicationName("PBRenamer")
     app.setApplicationVersion(__version__)
@@ -1097,12 +1091,15 @@ def _gui_main(_ns):  # pragma: no cover
         if not resolve_startup_profile():
             sys.exit(0)
 
+    from pbrenamer.core.filetools import split_start_path
     from pbrenamer.ui.main_window import MainWindow
 
-    start_dir, start_file = _split_start_path(_ns.directory)
+    start_dir, start_file = split_start_path(_ns.directory)
     _log.debug("Start directory: %s", start_dir or os.getcwd())
     window = MainWindow(start_dir=start_dir, start_file=start_file)
     window.show()
+    # macOS: files and folders opened from the Finder, at launch or later.
+    file_open.attach(window.open_path)
     sys.exit(app.exec())
 
 

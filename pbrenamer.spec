@@ -202,6 +202,24 @@ if sys.platform == "darwin":
             "NSHighResolutionCapable": True,
             "CFBundleShortVersionString": _version,
             "CFBundleName": "PBRenamer",
+            # Offer PBRenamer in the Finder's "Open With" menu, and accept a
+            # drop on its Dock icon, for any folder or file. "Alternate" rank:
+            # never made the default application of a type. The paths arrive
+            # as QFileOpenEvent (platform/file_open.py), not on argv.
+            "CFBundleDocumentTypes": [
+                {
+                    "CFBundleTypeName": "Folder",
+                    "CFBundleTypeRole": "Viewer",
+                    "LSHandlerRank": "Alternate",
+                    "LSItemContentTypes": ["public.folder"],
+                },
+                {
+                    "CFBundleTypeName": "File",
+                    "CFBundleTypeRole": "Viewer",
+                    "LSHandlerRank": "Alternate",
+                    "LSItemContentTypes": ["public.item"],
+                },
+            ],
         },
     )
 

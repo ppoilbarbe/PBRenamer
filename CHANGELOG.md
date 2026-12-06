@@ -16,6 +16,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   installed whatever file managers the machine has, as the home directory may be shared with
   other machines (NFS); restart Nemo (`nemo --quit`) to see its action. Run
   `pbrenamer --install-desktop-entry` again to update an installed entry.
+- Windows: `--install-desktop-entry` adds an *Open with PBRenamer* entry to the Explorer context
+  menu of files, folders and folder backgrounds (under *Show more options* on Windows 11),
+  registers the application for *Open with* and creates a Start menu shortcut, for the current
+  user without administrator rights; `--uninstall-desktop-entry` removes them.
+- macOS: the application is offered in the Finder's *Open With* menu for folders and files, and
+  accepts a folder or a file dropped on its Dock icon, at launch or while it is running; a file
+  opens its folder with that file selected, as on the command line.
 
 ### Changed
 
@@ -27,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `--install-desktop-entry` no longer claims on macOS and Windows that an installer already
+  integrates the application: on macOS it says there is nothing to install.
 - A `PATH` that does not exist is reported in the GUI status bar (its nearest existing parent
   folder is still shown); in headless mode it is an error instead of a Python traceback.
 

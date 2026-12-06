@@ -107,6 +107,10 @@ Pre-built standalone executables are attached to every
 
 No installation required — just download and run.
 
+On macOS, the application is offered in the Finder's *Open With* menu for
+folders and files, and accepts a drop on its Dock icon; a file opens
+PBRenamer on its folder, with that file selected.
+
 ## Installation from source
 
 ### Requirements
@@ -143,6 +147,11 @@ folders and files (a file opens PBRenamer on its folder, with that file selected
 Caja or PCManFM, an *Open with PBRenamer* action is added at the top of the
 context menu as well.
 Remove it all again with `pbrenamer --uninstall-desktop-entry`.
+
+On Windows, the same command (run with the downloaded executable) adds an
+*Open with PBRenamer* entry to the Explorer context menu of files and
+folders (under *Show more options* on Windows 11) and a Start menu shortcut,
+for the current user and without administrator rights.
 
 ### From source
 

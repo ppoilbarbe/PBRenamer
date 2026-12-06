@@ -34,6 +34,11 @@ class TestResolveExecutable:
         with patch("shutil.which", return_value=None):
             assert _resolve_executable() is None
 
+    def test_frozen_executable(self, monkeypatch):
+        monkeypatch.setattr(sys, "frozen", True, raising=False)
+        monkeypatch.setattr(sys, "executable", r"C:\Tools\pbrenamer.exe")
+        assert _resolve_executable() == r"C:\Tools\pbrenamer.exe"
+
     def test_missing_argv0_file_falls_back_to_path_lookup(self, monkeypatch):
         monkeypatch.setattr(sys, "argv", ["/nonexistent/pbrenamer"])
         with patch("shutil.which", return_value="/usr/bin/pbrenamer"):
@@ -209,11 +214,72 @@ class TestFileManagerActionContent:
 
 
 class TestInstallDesktopEntry:
-    def test_non_linux_rejected(self):
+    def test_macos_has_nothing_to_install(self):
+        with patch.object(sys, "platform", "darwin"):
+            ok, message = install_desktop_entry()
+        assert ok is False
+        assert "nothing to install on macOS" in message
+        assert "installer" not in message
+
+    def test_other_platform_rejected(self):
+        with patch.object(sys, "platform", "sunos5"):
+            ok, message = install_desktop_entry()
+        assert ok is False
+        assert "not supported on sunos5" in message
+
+    def test_windows_uses_the_registry(self, monkeypatch):
+        from pbrenamer.platform import _desktop_windows
+
+        calls = []
+        monkeypatch.setattr(
+            _desktop_windows,
+            "install",
+            lambda exe, label, description: calls.append((exe, label)) or ["done"],
+        )
+        monkeypatch.setattr(desktop, "_resolve_executable", lambda: r"C:\p.exe")
+        monkeypatch.setattr(desktop, "_ui_gettext", lambda: lambda msgid: msgid)
+        with patch.object(sys, "platform", "win32"):
+            ok, message = install_desktop_entry()
+        assert ok is True
+        assert message == "done"
+        assert calls == [(r"C:\p.exe", "Open with PBRenamer")]
+
+    def test_windows_label_is_translated(self, monkeypatch):
+        from pbrenamer.platform import _desktop_windows
+
+        labels = []
+        monkeypatch.setattr(
+            _desktop_windows,
+            "install",
+            lambda exe, label, description: labels.append(label) or [],
+        )
+        monkeypatch.setattr(desktop, "_resolve_executable", lambda: r"C:\p.exe")
+        monkeypatch.setattr(
+            desktop,
+            "_ui_gettext",
+            lambda: (
+                lambda msgid: (
+                    "Ouvrir avec {app}" if msgid == desktop._OPEN_WITH else msgid
+                )
+            ),
+        )
+        with patch.object(sys, "platform", "win32"):
+            install_desktop_entry()
+        assert labels == ["Ouvrir avec PBRenamer"]
+
+    def test_windows_registry_error(self, monkeypatch):
+        from pbrenamer.platform import _desktop_windows
+
+        def fail(*args):
+            raise PermissionError("denied")
+
+        monkeypatch.setattr(_desktop_windows, "install", fail)
+        monkeypatch.setattr(desktop, "_resolve_executable", lambda: r"C:\p.exe")
+        monkeypatch.setattr(desktop, "_ui_gettext", lambda: lambda msgid: msgid)
         with patch.object(sys, "platform", "win32"):
             ok, message = install_desktop_entry()
         assert ok is False
-        assert "only supported on Linux" in message
+        assert "registry update failed" in message
 
     def test_no_executable_found(self, monkeypatch):
         monkeypatch.setattr(sys, "argv", ["/some/path/__main__.py"])
@@ -337,11 +403,23 @@ class TestInstallDesktopEntry:
 
 
 class TestUninstallDesktopEntry:
-    def test_non_linux_rejected(self):
-        with patch.object(sys, "platform", "win32"):
+    def test_macos_has_nothing_to_remove(self):
+        with patch.object(sys, "platform", "darwin"):
             ok, message = uninstall_desktop_entry()
         assert ok is False
-        assert "only supported on Linux" in message
+        assert "nothing to install on macOS" in message
+
+    @pytest.mark.parametrize(
+        ("lines", "expected"), [(["removed"], "removed"), ([], "nothing to remove")]
+    )
+    def test_windows_uses_the_registry(self, monkeypatch, lines, expected):
+        from pbrenamer.platform import _desktop_windows
+
+        monkeypatch.setattr(_desktop_windows, "uninstall", lambda: lines)
+        with patch.object(sys, "platform", "win32"):
+            ok, message = uninstall_desktop_entry()
+        assert ok is True
+        assert expected in message
 
     def test_nothing_to_remove_is_not_an_error(self, tmp_path, monkeypatch):
         monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "share"))

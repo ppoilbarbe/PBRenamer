@@ -111,6 +111,16 @@ msgstr ""
 " Qt，可以添加在位置参数之后。"
 
 # ==AUTO== Automatically translated
+msgid ""
+"On macOS, the PBRenamer application is also offered in the Finder's "
+"**Open With** menu for folders and files, and accepts a folder or a file "
+"dropped on its Dock icon, even while it is running: it is opened as a "
+"*PATH* would be."
+msgstr ""
+"在 macOS 上，PBRenamer 应用程序还会出现在访达的 **打开方式** "
+"菜单中（适用于文件夹和文件），并接受拖放到其程序坞图标上的文件夹或文件，即使它已在运行：其打开方式与 *PATH* 相同。"
+
+# ==AUTO== Automatically translated
 msgid "Headless (no-GUI) mode"
 msgstr "无界面模式"
 
@@ -3485,17 +3495,39 @@ msgstr "``--install-desktop-entry`` / ``--uninstall-desktop-entry``"
 
 # ==AUTO== Automatically translated
 msgid ""
-"Linux only: install (or remove) a desktop menu entry and icon for the "
-"current user, then exit.  Useful after a ``pip`` install, which has no "
-"post-install hook to do it. The entry also adds PBRenamer to the file "
-"manager's *Open With* menu for folders and files; opening a file selects "
-"it in its folder.  With Nemo, Dolphin, Caja or PCManFM, an *Open with "
-"PBRenamer* action is also added to the context menu."
+"Install (or remove) the desktop integration for the current user, then "
+"exit.  Opening a file from it selects the file in its folder."
+msgstr "为当前用户安装（或删除）桌面集成，然后退出。通过它打开的文件会在其所在文件夹中被选中。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Linux: a desktop menu entry and icon, useful after a ``pip`` install, "
+"which has no post-install hook to do it.  The entry also adds PBRenamer "
+"to the file manager's *Open With* menu for folders and files.  With Nemo,"
+" Dolphin, Caja or PCManFM, an *Open with PBRenamer* action is also added "
+"to the context menu."
 msgstr ""
-"仅 Linux：为当前用户安装（或删除）桌面菜单项和图标，然后退出。适用于通过 ``pip`` "
-"安装之后，因为它没有执行此操作的安装后步骤。该条目还会将 PBRenamer 添加到文件管理器的 *打开方式* "
-"菜单中，适用于文件夹和文件；打开文件会在其所在文件夹中选中它。在 Nemo、Dolphin、Caja 或 PCManFM 中，还会在右键菜单中添加"
+"Linux：桌面菜单项和图标，适用于通过 ``pip`` 安装之后，因为它没有执行此操作的安装后步骤。该条目还会将 PBRenamer "
+"添加到文件管理器的 *打开方式* 菜单中，适用于文件夹和文件。在 Nemo、Dolphin、Caja 或 PCManFM 中，还会在右键菜单中添加"
 " *用 PBRenamer 打开* 操作。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Windows: an *Open with PBRenamer* entry in the Explorer context menu of "
+"files, folders and folder backgrounds (under *Show more options* on "
+"Windows 11), and a Start menu shortcut, without administrator rights. The"
+" label is written in the language PBRenamer uses at that time.  Run the "
+"command again after moving or renaming the executable."
+msgstr ""
+"Windows：在文件资源管理器中文件、文件夹和文件夹背景的右键菜单中添加 *用 PBRenamer 打开* 项（在 Windows 11 中位于"
+" *显示更多选项* 之下），并在开始菜单中创建快捷方式，无需管理员权限。菜单文字使用 PBRenamer "
+"当时所用的语言。移动或重命名可执行文件后，请重新运行该命令。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"macOS: nothing to install, the application integrates with the Finder by "
+"itself."
+msgstr "macOS：无需安装，应用程序会自行与访达集成。"
 
 # ==AUTO== Automatically translated
 msgid "Self-update"
