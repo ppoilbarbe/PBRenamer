@@ -139,6 +139,8 @@ a = Analysis(
         "ssl",
         # CA bundle for HTTPS: see platform/auto_update.py:_ssl_context()
         "certifi",
+        # Optional dependency (shell completion), imported lazily
+        "shtab",
     ],
     hookspath=[],
     runtime_hooks=["hooks/pyi_rth_env.py", "hooks/pyi_rth_fonts.py"],

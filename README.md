@@ -129,6 +129,7 @@ pip install "pbrenamer[meta,images]"   # with the metadata fields and image tool
 | --- | --- | --- |
 | `meta` | Pillow, mutagen, pymediainfo | `{im:…}`, `{au:…}` and `{vi:…}` fields |
 | `images` | Pillow, pillow-heif, pyexiv2 | thumbnails (HEIC included), rotation, EXIF orientation, metadata panel |
+| `completion` | shtab | shell completion (`--print-completion`, `--install-bash-completion`) |
 
 Lossless JPEG rotation also uses the external `jpegtran` tool when it is on
 the `PATH`. Actions that need a missing package are disabled. The
@@ -152,6 +153,13 @@ On Windows, the same command (run with the downloaded executable) adds an
 *Open with PBRenamer* entry to the Explorer context menu of files and
 folders (under *Show more options* on Windows 11) and a Start menu shortcut,
 for the current user and without administrator rights.
+
+For Tab completion in bash, run once (completion for zsh and tcsh:
+`pbrenamer --print-completion zsh`, or `tcsh`):
+
+```bash
+pbrenamer --install-bash-completion
+```
 
 ### From source
 

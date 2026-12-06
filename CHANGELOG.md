@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Shell completion of the options, their values and the paths:
+  `--print-completion {bash,zsh,tcsh}` prints the script,
+  `--install-bash-completion` installs it for bash-completion, removed by
+  `--uninstall-bash-completion`. Needs the optional `shtab` package (extra
+  `completion`), included in the executables.
+- Pre-commit: `actionlint` checks the GitHub Actions workflows.
+
 ## [2.6.0] - 2026-12-06
 
 ### Added

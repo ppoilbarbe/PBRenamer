@@ -332,6 +332,42 @@ def _build_parser(*, frozen: bool | None = None) -> argparse.ArgumentParser:
         help="Remove what --install-desktop-entry installed",
     )
 
+    # ── Shell completion ─────────────────────────────────────────────────────
+    completion_group = parser.add_argument_group(
+        "shell completion",
+        "Tab completion of the options and their values in the shell; "
+        "these options exit when done. --print-completion and "
+        "--install-bash-completion need the optional 'shtab' package (pip install "
+        '"pbrenamer[completion]"), included in the executables.',
+    )
+    completion_action = completion_group.add_mutually_exclusive_group()
+    completion_action.add_argument(
+        "--print-completion",
+        metavar="SHELL",
+        choices=["bash", "zsh", "tcsh"],
+        default=None,
+        help=(
+            "Print the completion script for SHELL (bash, zsh or tcsh) "
+            "and exit, e.g. in ~/.bashrc: "
+            'eval "$(pbrenamer --print-completion bash)"'
+        ),
+    )
+    completion_action.add_argument(
+        "--install-bash-completion",
+        action="store_true",
+        default=False,
+        help=(
+            "Install the bash completion for the current user, loaded by "
+            "bash-completion (2 or later) with nothing to add to ~/.bashrc"
+        ),
+    )
+    completion_action.add_argument(
+        "--uninstall-bash-completion",
+        action="store_true",
+        default=False,
+        help="Remove what --install-bash-completion installed",
+    )
+
     # ── Self-update (PyInstaller executables only) ───────────────────────────
     if frozen:
         update_group = parser.add_argument_group(
@@ -909,6 +945,25 @@ def _exit_if_startup_profile_missing() -> None:
         sys.exit(2)
 
 
+def _completion_main(parser: argparse.ArgumentParser, ns: argparse.Namespace):
+    """Run --print-completion / --(un)install-bash-completion and exit."""
+    from pbrenamer.platform import shell_completion as _sc
+
+    if ns.print_completion:
+        try:
+            sys.stdout.write(_sc.script(parser, ns.print_completion))
+        except _sc.ShtabMissingError as exc:
+            print(exc, file=sys.stderr)
+            sys.exit(1)
+        sys.exit(0)
+    if ns.install_bash_completion:
+        ok, message = _sc.install_bash_completion(parser)
+    else:
+        ok, message = _sc.uninstall_bash_completion()
+    print(message, file=sys.stdout if ok else sys.stderr)
+    sys.exit(0 if ok else 1)
+
+
 def main() -> None:
     # Configure logging early so that module-level loggers are usable
     # from the first import. The level is a temporary floor until
@@ -921,6 +976,13 @@ def main() -> None:
 
     parser = _build_parser()
     _ns = parser.parse_args()
+
+    if (
+        _ns.print_completion
+        or _ns.install_bash_completion
+        or _ns.uninstall_bash_completion
+    ):
+        _completion_main(parser, _ns)
 
     if _ns.config_dir is not None:
         from pathlib import Path

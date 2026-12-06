@@ -79,6 +79,14 @@ msgstr ""
 "Drehung, EXIF-Ausrichtung und das Metadatenfeld des Bildbetrachters."
 
 # ==AUTO== Automatically translated
+msgid "``pip install pbrenamer[completion]``"
+msgstr "``pip install pbrenamer[completion]``"
+
+# ==AUTO== Automatically translated
+msgid "shtab: the shell completion (see :ref:`shell-completion`)."
+msgstr "shtab: die Vervollständigung in der Shell (siehe :ref:`shell-completion`)."
+
+# ==AUTO== Automatically translated
 msgid ""
 "Lossless rotation of JPEG files also needs the ``jpegtran`` program (from"
 " libjpeg-turbo) on the ``PATH``."
@@ -4092,6 +4100,58 @@ msgid ""
 msgstr ""
 "macOS: nichts zu installieren, die Anwendung integriert sich selbst in "
 "den Finder."
+
+# ==AUTO== Automatically translated
+msgid "Shell completion"
+msgstr "Vervollständigung in der Shell"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Pressing Tab completes the options, their values (for instance "
+"``--case``) and the paths (*PATH*, ``--dest``).  The completion is "
+"registered for ``pbrenamer`` and for the name of the executable that "
+"generates it.  ``--print-completion`` and ``--install-bash-completion`` "
+"need the optional ``shtab`` package (see :ref:`optional-dependencies`)."
+msgstr ""
+"Die Tab-Taste vervollständigt die Optionen, ihre Werte (zum Beispiel "
+"``--case``) und die Pfade (*PATH*, ``--dest``).  Die Vervollständigung "
+"wird für ``pbrenamer`` und für den Namen der ausführbaren Datei "
+"registriert, die sie erzeugt.  ``--print-completion`` und ``--install-"
+"bash-completion`` benötigen das optionale Paket ``shtab`` (siehe :ref"
+":`optional-dependencies`)."
+
+# ==AUTO== Automatically translated
+msgid "``--print-completion SHELL``"
+msgstr "``--print-completion SHELL``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Print the completion script for *SHELL* (``bash``, ``zsh`` or ``tcsh``) "
+"and exit.  For instance, in ``~/.bashrc``::"
+msgstr ""
+"Gibt das Vervollständigungsskript für *SHELL* (``bash``, ``zsh`` oder "
+"``tcsh``) aus und beendet sich.  Zum Beispiel in ``~/.bashrc``::"
+
+# ==AUTO== Automatically translated
+msgid "``--install-bash-completion`` / ``--uninstall-bash-completion``"
+msgstr "``--install-bash-completion`` / ``--uninstall-bash-completion``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Install (or remove) the bash completion for the current user, then exit: "
+"one file per command name in ``~/.local/share/bash-"
+"completion/completions/``, which bash-completion (version 2 or later) "
+"loads by itself, with nothing to add to ``~/.bashrc``.  It is active in "
+"the shells started afterwards.  The files of a previous version are "
+"replaced.  Not available on Windows."
+msgstr ""
+"Installiert (oder entfernt) die Bash-Vervollständigung für den aktuellen "
+"Benutzer und beendet sich dann: eine Datei pro Befehlsname in "
+"``~/.local/share/bash-completion/completions/``, die bash-completion "
+"(Version 2 oder neuer) selbst lädt, ohne dass etwas zu ``~/.bashrc`` "
+"hinzugefügt werden muss.  Sie ist in den danach gestarteten Shells aktiv."
+"  Die Dateien einer früheren Version werden ersetzt.  Unter Windows nicht"
+" verfügbar."
 
 # ==AUTO== Automatically translated
 msgid "Self-update"

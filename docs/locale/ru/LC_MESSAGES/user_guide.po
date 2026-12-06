@@ -80,6 +80,14 @@ msgstr ""
 " EXIF и панель метаданных просмотрщика изображений."
 
 # ==AUTO== Automatically translated
+msgid "``pip install pbrenamer[completion]``"
+msgstr "``pip install pbrenamer[completion]``"
+
+# ==AUTO== Automatically translated
+msgid "shtab: the shell completion (see :ref:`shell-completion`)."
+msgstr "shtab: автодополнение в оболочке (см. :ref:`shell-completion`)."
+
+# ==AUTO== Automatically translated
 msgid ""
 "Lossless rotation of JPEG files also needs the ``jpegtran`` program (from"
 " libjpeg-turbo) on the ``PATH``."
@@ -4000,6 +4008,56 @@ msgid ""
 "macOS: nothing to install, the application integrates with the Finder by "
 "itself."
 msgstr "macOS: устанавливать нечего, приложение само интегрируется с Finder."
+
+# ==AUTO== Automatically translated
+msgid "Shell completion"
+msgstr "Автодополнение в оболочке"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Pressing Tab completes the options, their values (for instance "
+"``--case``) and the paths (*PATH*, ``--dest``).  The completion is "
+"registered for ``pbrenamer`` and for the name of the executable that "
+"generates it.  ``--print-completion`` and ``--install-bash-completion`` "
+"need the optional ``shtab`` package (see :ref:`optional-dependencies`)."
+msgstr ""
+"Клавиша Tab дополняет параметры, их значения (например, ``--case``) и "
+"пути (*PATH*, ``--dest``).  Автодополнение регистрируется для "
+"``pbrenamer`` и для имени исполняемого файла, который его создаёт.  "
+"``--print-completion`` и ``--install-bash-completion`` требуют "
+"необязательного пакета ``shtab`` (см. :ref:`optional-dependencies`)."
+
+# ==AUTO== Automatically translated
+msgid "``--print-completion SHELL``"
+msgstr "``--print-completion SHELL``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Print the completion script for *SHELL* (``bash``, ``zsh`` or ``tcsh``) "
+"and exit.  For instance, in ``~/.bashrc``::"
+msgstr ""
+"Выводит сценарий автодополнения для *SHELL* (``bash``, ``zsh`` или "
+"``tcsh``) и завершается.  Например, в ``~/.bashrc``::"
+
+# ==AUTO== Automatically translated
+msgid "``--install-bash-completion`` / ``--uninstall-bash-completion``"
+msgstr "``--install-bash-completion`` / ``--uninstall-bash-completion``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Install (or remove) the bash completion for the current user, then exit: "
+"one file per command name in ``~/.local/share/bash-"
+"completion/completions/``, which bash-completion (version 2 or later) "
+"loads by itself, with nothing to add to ``~/.bashrc``.  It is active in "
+"the shells started afterwards.  The files of a previous version are "
+"replaced.  Not available on Windows."
+msgstr ""
+"Устанавливает (или удаляет) автодополнение bash для текущего пользователя"
+" и завершается: по одному файлу на имя команды в ``~/.local/share/bash-"
+"completion/completions/``, которые bash-completion (версии 2 или новее) "
+"загружает сам, ничего не добавляя в ``~/.bashrc``.  Оно действует в "
+"оболочках, запущенных после этого.  Файлы предыдущей версии заменяются.  "
+"Недоступно в Windows."
 
 # ==AUTO== Automatically translated
 msgid "Self-update"

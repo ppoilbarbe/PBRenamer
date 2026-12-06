@@ -29,6 +29,9 @@ The executables include everything.  When PBRenamer is installed with
     pyexiv2, pillow-heif and Pillow: thumbnails of HEIC files, rotation,
     EXIF orientation, and the metadata panel of the image viewer.
 
+``pip install pbrenamer[completion]``
+    shtab: the shell completion (see :ref:`shell-completion`).
+
 Lossless rotation of JPEG files also needs the ``jpegtran`` program (from
 libjpeg-turbo) on the ``PATH``.
 
@@ -1714,6 +1717,31 @@ Advanced
 
     macOS: nothing to install, the application integrates with the Finder
     by itself.
+
+.. _shell-completion:
+
+Shell completion
+~~~~~~~~~~~~~~~~
+
+Pressing Tab completes the options, their values (for instance
+``--case``) and the paths (*PATH*, ``--dest``).  The completion is
+registered for ``pbrenamer`` and for the name of the executable that
+generates it.  ``--print-completion`` and ``--install-bash-completion``
+need the optional ``shtab`` package (see :ref:`optional-dependencies`).
+
+``--print-completion SHELL``
+    Print the completion script for *SHELL* (``bash``, ``zsh`` or
+    ``tcsh``) and exit.  For instance, in ``~/.bashrc``::
+
+        eval "$(pbrenamer --print-completion bash)"
+
+``--install-bash-completion`` / ``--uninstall-bash-completion``
+    Install (or remove) the bash completion for the current user, then
+    exit: one file per command name in
+    ``~/.local/share/bash-completion/completions/``, which bash-completion
+    (version 2 or later) loads by itself, with nothing to add to
+    ``~/.bashrc``.  It is active in the shells started afterwards.  The
+    files of a previous version are replaced.  Not available on Windows.
 
 Self-update
 ~~~~~~~~~~~

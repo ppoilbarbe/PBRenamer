@@ -72,6 +72,14 @@ msgid ""
 msgstr "pyexiv2、pillow-heif 和 Pillow：HEIC 文件的缩略图、旋转、EXIF 方向以及图片查看器的元数据面板。"
 
 # ==AUTO== Automatically translated
+msgid "``pip install pbrenamer[completion]``"
+msgstr "``pip install pbrenamer[completion]``"
+
+# ==AUTO== Automatically translated
+msgid "shtab: the shell completion (see :ref:`shell-completion`)."
+msgstr "shtab：shell 中的自动补全（参见\\ :ref:`shell-completion`\\ ）。"
+
+# ==AUTO== Automatically translated
 msgid ""
 "Lossless rotation of JPEG files also needs the ``jpegtran`` program (from"
 " libjpeg-turbo) on the ``PATH``."
@@ -3528,6 +3536,53 @@ msgid ""
 "macOS: nothing to install, the application integrates with the Finder by "
 "itself."
 msgstr "macOS：无需安装，应用程序会自行与访达集成。"
+
+# ==AUTO== Automatically translated
+msgid "Shell completion"
+msgstr "Shell 自动补全"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Pressing Tab completes the options, their values (for instance "
+"``--case``) and the paths (*PATH*, ``--dest``).  The completion is "
+"registered for ``pbrenamer`` and for the name of the executable that "
+"generates it.  ``--print-completion`` and ``--install-bash-completion`` "
+"need the optional ``shtab`` package (see :ref:`optional-dependencies`)."
+msgstr ""
+"按 Tab 键可补全选项、选项的值（例如\\ ``--case``\\ ）和路径（\\ *PATH*\\ 、\\ ``--dest``\\ "
+"）。补全会注册给\\ ``pbrenamer``\\ 以及生成它的可执行文件的名称。\\ ``--print-completion``\\ 和\\"
+" ``--install-bash-completion``\\ 需要可选的\\ ``shtab``\\ 包（参见\\ :ref"
+":`optional-dependencies`\\ ）。"
+
+# ==AUTO== Automatically translated
+msgid "``--print-completion SHELL``"
+msgstr "``--print-completion SHELL``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Print the completion script for *SHELL* (``bash``, ``zsh`` or ``tcsh``) "
+"and exit.  For instance, in ``~/.bashrc``::"
+msgstr ""
+"输出适用于\\ *SHELL*\\ （\\ ``bash``\\ 、\\ ``zsh``\\ 或\\ ``tcsh``\\ "
+"）的补全脚本，然后退出。例如，在\\ ``~/.bashrc``\\ 中::"
+
+# ==AUTO== Automatically translated
+msgid "``--install-bash-completion`` / ``--uninstall-bash-completion``"
+msgstr "``--install-bash-completion`` / ``--uninstall-bash-completion``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Install (or remove) the bash completion for the current user, then exit: "
+"one file per command name in ``~/.local/share/bash-"
+"completion/completions/``, which bash-completion (version 2 or later) "
+"loads by itself, with nothing to add to ``~/.bashrc``.  It is active in "
+"the shells started afterwards.  The files of a previous version are "
+"replaced.  Not available on Windows."
+msgstr ""
+"为当前用户安装（或删除）bash 补全，然后退出：在\\ ``~/.local/share/bash-"
+"completion/completions/``\\ 中为每个命令名称写入一个文件，由 bash-completion（版本 2 "
+"或更高）自行加载，无需在\\ ``~/.bashrc``\\ 中添加任何内容。补全在之后启动的 shell "
+"中生效。旧版本的文件会被替换。Windows 上不可用。"
 
 # ==AUTO== Automatically translated
 msgid "Self-update"

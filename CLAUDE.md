@@ -21,7 +21,8 @@ src/pbrenamer/
 ├── __main__.py      CLI entry point: parser, headless run, GUI start
 ├── core/            pure logic, no UI (filetools.py: listing, rename engine)
 ├── platform/        all OS-specific code (dirs, fs, desktop integration,
-│                    file_open.py for macOS Finder opens, open_with, trash)
+│                    file_open.py for macOS Finder opens, open_with, trash,
+│                    shell_completion.py: shtab, optional dependency)
 ├── ui/              widgets; *_ui.py are hand-written layouts — edit freely
 ├── locale/          .po catalogues (+ .pot); .mo are build outputs
 ├── resources/       icons
