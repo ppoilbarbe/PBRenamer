@@ -104,7 +104,7 @@ class Ui_MainWindow:
         )
 
         self.actionConversionTables = QAction(
-            QIcon(_resource("list-linear.svg")), _("Conversion Tables…"), window
+            QIcon(_resource("lookup-table2.svg")), _("Conversion Tables…"), window
         )
         self.actionConversionTables.setToolTip(
             _("Edit the conversion tables of the current profile")
