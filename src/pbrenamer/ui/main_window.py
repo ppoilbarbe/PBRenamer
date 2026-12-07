@@ -21,13 +21,14 @@ from PySide6.QtWidgets import (
 
 import pbrenamer.settings as _cfg
 from pbrenamer import i18n, profiles
-from pbrenamer.core import filetools
+from pbrenamer.core import conversion, filetools
 from pbrenamer.core.trash import SessionTrash
 from pbrenamer.core.undo import RenameEntry, UndoError, UndoManager
 from pbrenamer.platform import system_bookmarks
 from pbrenamer.resources import path as _resource
 from pbrenamer.ui.about_dialog import AboutDialog
 from pbrenamer.ui.action_bar import ActionBar
+from pbrenamer.ui.conversion_dialog import ConversionDialog
 from pbrenamer.ui.file_actions import FileActions
 from pbrenamer.ui.file_list import FileListController, PreviewEntry
 from pbrenamer.ui.history_dialog import HistoryDialog
@@ -135,6 +136,7 @@ class MainWindow(QMainWindow):
         if start_file:
             QTimer.singleShot(0, lambda: self._select_start_file(start_file))
         QTimer.singleShot(0, lambda: offer_v1_cleanup(self))
+        QTimer.singleShot(0, self._check_conversion_tables)
 
     # ── Initial setup ─────────────────────────────────────────────────────────
 
@@ -318,6 +320,7 @@ class MainWindow(QMainWindow):
         self._ui.actionHistory.triggered.connect(self._on_history)
         self._ui.actionUndoStack.triggered.connect(self._on_undo_stack)
         self._ui.actionSidecarFiles.triggered.connect(self._on_sidecar_files)
+        self._ui.actionConversionTables.triggered.connect(self._on_conversion_tables)
         self._ui.actionSettings.triggered.connect(self._on_settings)
         self._ui.actionAbout.triggered.connect(self._on_about)
         self._ui.actionKeyboardHelp.triggered.connect(self._on_keyboard_help)
@@ -734,6 +737,54 @@ class MainWindow(QMainWindow):
         # Categories drive the thumbnails, the sidecar column and grouping.
         self._files.apply_display()
 
+    def _check_conversion_tables(self) -> None:
+        """Warn when the conversion tables file of the profile is invalid."""
+        loaded = _cfg.load_conversion_tables()
+        if not loaded.problems:
+            return
+        QMessageBox.warning(
+            self,
+            _("Invalid conversion tables"),
+            conversion.report(str(_cfg.conversion_tables_file()), loaded.problems),
+        )
+
+    def _on_conversion_tables(self) -> None:
+        loaded = _cfg.load_conversion_tables()
+        if loaded.problems:
+            path = _cfg.conversion_tables_file()
+            if loaded.readable:
+                content = _(
+                    "The editor shows what could be read from the file; what"
+                    " it cannot show is dropped when saving."
+                )
+            else:
+                content = _(
+                    "Nothing could be read from the file: the editor opens"
+                    " without any table."
+                )
+            message = "\n\n".join(
+                [
+                    conversion.report(str(path), loaded.problems),
+                    content,
+                    _("On saving, the current file is kept as {name}.").format(
+                        name=path.name + ".bak"
+                    ),
+                    _("Open the editor anyway?"),
+                ]
+            )
+            answer = QMessageBox.warning(
+                self,
+                _("Invalid conversion tables"),
+                message,
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return
+        if ConversionDialog(self._window_state, self, loaded).exec():
+            self._pattern.revalidate()
+            self._actions.request_auto_preview()
+
     def _on_about(self) -> None:
         AboutDialog(self).exec()
 
@@ -914,6 +965,7 @@ class MainWindow(QMainWindow):
         self._presets = PatternPresets()
         self._pattern.set_presets(self._presets)
         self._schema.reload_profile()
+        self._pattern.revalidate()
         self._ui.tabRules.blockSignals(True)
         self._ui.tabRules.setCurrentIndex(_TAB_OF_MODE[profiles.load()["mode"]])
         self._ui.tabRules.blockSignals(False)
@@ -930,6 +982,7 @@ class MainWindow(QMainWindow):
         self._file_actions.apply_profile()
         self._files.apply_display()
         self.statusBar().showMessage(_("Profile “{name}” loaded.").format(name=name))
+        self._check_conversion_tables()
 
     def _on_profile_config(self) -> None:
         values = self._schema.fields()

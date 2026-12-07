@@ -19,6 +19,122 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 # ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{text}”"
+msgstr "“{text}”"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "an object { … }"
+msgstr "một đối tượng { … }"
+
+# ==AUTO== Automatically translated
+msgid "a list [ … ]"
+msgstr "một danh sách [ … ]"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "the text {text}"
+msgstr "văn bản {text}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "the number {number}"
+msgstr "số {number}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Table {name} must be written between braces, as in {{\"lookup_table\": "
+"{{\"January\": \"01\"}}}}, not {found}."
+msgstr ""
+"Bảng {name} phải được viết giữa dấu ngoặc nhọn, như trong "
+"{{\"lookup_table\": {{\"January\": \"01\"}}}} (tìm thấy: {found})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: the key {key} appears more than once."
+msgstr "Bảng {name}: khóa {key} xuất hiện nhiều lần."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: {key} must be true or false, not {found}."
+msgstr "Bảng {name}: {key} phải là true hoặc false (tìm thấy: {found})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: unknown key {key}."
+msgstr "Bảng {name}: khóa {key} không xác định."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Table {name}: {key} must list the entries between braces, as in "
+"{{\"January\": \"01\", \"February\": \"02\"}}, not {found}."
+msgstr ""
+"Bảng {name}: {key} phải liệt kê các mục giữa dấu ngoặc nhọn, như trong "
+"{{\"January\": \"01\", \"February\": \"02\"}} (tìm thấy: {found})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: an entry has an empty text to match."
+msgstr "Bảng {name}: một mục có văn bản cần khớp trống."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Table {name}: the replacement of {match} must be a text between double "
+"quotes, as in \"01\", not {found}."
+msgstr ""
+"Bảng {name}: giá trị thay thế của {match} phải là văn bản trong dấu ngoặc"
+" kép, như \"01\" (tìm thấy: {found})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: {entries} match the same text."
+msgstr "Bảng {name}: {entries} khớp cùng một văn bản."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Invalid JSON: {error} (line {line}, column {column})."
+msgstr "JSON không hợp lệ: {error} (dòng {line}, cột {column})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"The file must hold the tables between braces, as in {{\"months\": "
+"{{\"lookup_table\": {{\"January\": \"01\"}}}}}}, not {found}."
+msgstr ""
+"Tệp phải chứa các bảng giữa dấu ngoặc nhọn, như trong {{\"months\": "
+"{{\"lookup_table\": {{\"January\": \"01\"}}}}}} (tìm thấy: {found})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"{name} is not a valid table name (letters and digits, starting with a "
+"letter)."
+msgstr ""
+"{name} không phải là tên bảng hợp lệ (chữ cái và chữ số, bắt đầu bằng chữ"
+" cái)."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name} is defined more than once."
+msgstr "Bảng {name} được định nghĩa nhiều lần."
+
+# ==AUTO== Automatically translated
+msgid "The conversion tables file is invalid:"
+msgstr "Tệp bảng chuyển đổi không hợp lệ:"
+
+# ==AUTO== Automatically translated
+msgid ""
+"No conversion table can be used until the file is fixed, by hand or with "
+"Profile → Conversion Tables…."
+msgstr ""
+"Không thể dùng bảng chuyển đổi nào cho đến khi tệp được sửa, bằng tay "
+"hoặc qua Hồ sơ → Bảng chuyển đổi…."
+
+# ==AUTO== Automatically translated
 msgid "EXIF"
 msgstr "EXIF"
 
@@ -170,6 +286,11 @@ msgid ""
 msgstr "Hồ sơ “{name}” là hồ sơ hiển thị cuối cùng: không thể xóa hoặc ẩn."
 
 # ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Cannot read the file: {error}"
+msgstr "Không thể đọc tệp: {error}"
+
+# ==AUTO== Automatically translated
 msgid "Not installed"
 msgstr "Chưa cài đặt"
 
@@ -235,6 +356,122 @@ msgstr "Hoàn tác"
 # ==AUTO== Automatically translated
 msgid "Undo last rename batch"
 msgstr "Hoàn tác lô đổi tên cuối cùng"
+
+# ==AUTO== Automatically translated
+msgid "Table name (letters and digits, starting with a letter):"
+msgstr "Tên bảng (chữ cái và chữ số, bắt đầu bằng chữ cái):"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{name}” is not a valid table name."
+msgstr "“{name}” không phải là tên bảng hợp lệ."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "A table named “{name}” already exists."
+msgstr "Đã có một bảng tên “{name}”."
+
+# ==AUTO== Automatically translated
+msgid "New Table"
+msgstr "Bảng mới"
+
+# ==AUTO== Automatically translated
+msgid "Rename Table"
+msgstr "Đổi tên bảng"
+
+# ==AUTO== Automatically translated
+msgid "Delete Table"
+msgstr "Xóa bảng"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Delete the table “{name}”?"
+msgstr "Xóa bảng “{name}”?"
+
+# ==AUTO== Automatically translated
+msgid "Table"
+msgstr "Bảng"
+
+# ==AUTO== Automatically translated
+msgid "Highlighted entries are empty or match the same text."
+msgstr "Các mục được tô sáng bị trống hoặc khớp cùng một văn bản."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Other tables have invalid entries: {names}"
+msgstr "Các bảng khác có mục không hợp lệ: {names}"
+
+# ==AUTO== Automatically translated
+msgid "Conversion Tables"
+msgstr "Bảng chuyển đổi"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"A conversion table replaces a value by another one: with a table named "
+"“months”, the replacement field {1:%months%} turns “January” into “01”. "
+"The tables belong to the current profile."
+msgstr ""
+"Bảng chuyển đổi thay một giá trị bằng giá trị khác: với bảng tên "
+"“months”, trường thay thế {1:%months%} biến “January” thành “01”. Các "
+"bảng thuộc về hồ sơ hiện tại."
+
+# ==AUTO== Automatically translated
+msgid "Tables"
+msgstr "Bảng"
+
+# ==AUTO== Automatically translated
+msgid "Add a table"
+msgstr "Thêm một bảng"
+
+# ==AUTO== Automatically translated
+msgid "Rename the selected table"
+msgstr "Đổi tên bảng đã chọn"
+
+# ==AUTO== Automatically translated
+msgid "Delete the selected table"
+msgstr "Xóa bảng đã chọn"
+
+# ==AUTO== Automatically translated
+msgid "Case sensitive"
+msgstr "Phân biệt hoa thường"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Checked: a value must match an entry exactly.<br>Unchecked: case and "
+"accents are ignored."
+msgstr ""
+"Đã chọn: giá trị phải khớp chính xác với một mục.<br>Không chọn: bỏ qua "
+"chữ hoa/thường và dấu."
+
+# ==AUTO== Automatically translated
+msgid "Error if not found"
+msgstr "Báo lỗi nếu không tìm thấy"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Checked: a value missing from the table is an error, unless the field has"
+" a default value.<br>Unchecked: a value missing from the table is kept "
+"unchanged."
+msgstr ""
+"Đã chọn: giá trị không có trong bảng là lỗi, trừ khi trường có giá trị "
+"mặc định.<br>Không chọn: giá trị không có trong bảng được giữ nguyên."
+
+# ==AUTO== Automatically translated
+msgid "Match"
+msgstr "Văn bản khớp"
+
+# ==AUTO== Automatically translated
+msgid "Replacement"
+msgstr "Giá trị thay thế"
+
+# ==AUTO== Automatically translated
+msgid "Add an entry"
+msgstr "Thêm một mục"
+
+# ==AUTO== Automatically translated
+msgid "Remove the selected entries"
+msgstr "Xóa các mục đã chọn"
 
 # ==AUTO== Automatically translated
 msgid "Open with the last application"
@@ -1061,6 +1298,31 @@ msgid "Undo errors"
 msgstr "Lỗi hoàn tác"
 
 # ==AUTO== Automatically translated
+msgid "Invalid conversion tables"
+msgstr "Bảng chuyển đổi không hợp lệ"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The editor shows what could be read from the file; what it cannot show is"
+" dropped when saving."
+msgstr ""
+"Trình chỉnh sửa hiển thị những gì đọc được từ tệp; những gì nó không hiển"
+" thị được sẽ bị bỏ khi lưu."
+
+# ==AUTO== Automatically translated
+msgid "Nothing could be read from the file: the editor opens without any table."
+msgstr "Không đọc được gì từ tệp: trình chỉnh sửa mở ra không có bảng nào."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "On saving, the current file is kept as {name}."
+msgstr "Khi lưu, tệp hiện tại được giữ lại với tên {name}."
+
+# ==AUTO== Automatically translated
+msgid "Open the editor anyway?"
+msgstr "Vẫn mở trình chỉnh sửa?"
+
+# ==AUTO== Automatically translated
 msgid "Keyboard and mouse shortcuts"
 msgstr "Phím tắt bàn phím và chuột"
 
@@ -1238,6 +1500,18 @@ msgstr "Cấu hình các loại tệp sidecar của hồ sơ hiện tại"
 # ==AUTO== Automatically translated
 msgid "Configure base-file extensions and sidecar suffixes for each category"
 msgstr "Cấu hình phần mở rộng tệp gốc và hậu tố sidecar cho mỗi danh mục"
+
+# ==AUTO== Automatically translated
+msgid "Conversion Tables…"
+msgstr "Bảng chuyển đổi…"
+
+# ==AUTO== Automatically translated
+msgid "Edit the conversion tables of the current profile"
+msgstr "Chỉnh sửa các bảng chuyển đổi của hồ sơ hiện tại"
+
+# ==AUTO== Automatically translated
+msgid "Define the tables used in replacement fields (format %table%)"
+msgstr "Định nghĩa các bảng dùng trong trường thay thế (định dạng %table%)"
 
 # ==AUTO== Automatically translated
 msgid "About this application"
@@ -2281,6 +2555,10 @@ msgid "all options; default used when field is absent"
 msgstr "tất cả tùy chọn; mặc định khi trường vắng mặt"
 
 # ==AUTO== Automatically translated
+msgid "value replaced through a conversion table"
+msgstr "giá trị được thay qua bảng chuyển đổi"
+
+# ==AUTO== Automatically translated
 msgid "literal '{' character"
 msgstr "ký tự '{' theo nghĩa đen"
 
@@ -2294,6 +2572,25 @@ msgstr ""
 "<b>fmt</b>: chiều rộng tối thiểu (chữ số) cho văn bản/số, hoặc định dạng "
 "<code>strftime</code> cho ngày/giờ.<br><b>mặc định</b>: giá trị dự phòng "
 "khi trường vắng mặt; bỏ qua sẽ đánh dấu tệp màu đỏ trong bản xem trước."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"<b>%table%</b>: the value is looked up in the conversion table "
+"<i>table</i> of the profile (<b>Profile → Conversion Tables…</b>) and "
+"replaced by the matching value; a width may follow, as in "
+"<code>{1:&gt;%months%4}</code>. Dates and numbers are looked up in their "
+"default format. When the value is not in the table, it is kept unchanged,"
+" or, if the table requires a match, the default is used; without a "
+"default, the file is flagged in red."
+msgstr ""
+"<b>%table%</b>: giá trị được tra trong bảng chuyển đổi <i>table</i> của "
+"hồ sơ (<b>Hồ sơ → Bảng chuyển đổi…</b>) và được thay bằng giá trị tương "
+"ứng; có thể theo sau một độ rộng, như trong "
+"<code>{1:&gt;%months%4}</code>. Ngày tháng và số được tra theo định dạng "
+"mặc định. Khi giá trị không có trong bảng, nó được giữ nguyên, hoặc nếu "
+"bảng yêu cầu khớp, giá trị mặc định được dùng; không có giá trị mặc định "
+"thì tệp được đánh dấu đỏ."
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -2708,6 +3005,14 @@ msgid "Camera make in lowercase, exact field length"
 msgstr "Nhãn hiệu máy ảnh viết thường, độ dài chính xác của trường"
 
 # ==AUTO== Automatically translated
+msgid ""
+"Group 1 converted by the table “months” (e.g. January → 01); “00” when it"
+" is not in the table"
+msgstr ""
+"Nhóm 1 được chuyển đổi bằng bảng “months” (vd. January → 01); “00” khi "
+"không có trong bảng"
+
+# ==AUTO== Automatically translated
 msgid "Replacement fields"
 msgstr "Trường thay thế"
 
@@ -3049,6 +3354,11 @@ msgstr "⚠ dấu phân cách phần mở rộng đã bị xóa"
 # ==AUTO== Automatically translated
 msgid "⚠ invalid path"
 msgstr "⚠ đường dẫn không hợp lệ"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "⚠ “{value}” not in table {table}"
+msgstr "⚠ “{value}” không có trong bảng {table}"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from PySide6.QtCore import QSettings
 
 from pbrenamer import profiles
-from pbrenamer.core import sidecar
+from pbrenamer.core import conversion, sidecar
 from pbrenamer.platform import AppDirs, pbpicat_config_dir
 
 _log = logging.getLogger(__name__)
@@ -28,6 +28,7 @@ _PREVIEW_DELAY_MAX = 1000
 _SHORTCUTS_FILE = _dirs.config_home / "shortcuts.json"
 _EXTENSION_NORMALIZATION_FILE = _dirs.config_home / "extension_normalization.json"
 _SIDECAR_CONFIG_FILE = "sidecar_config.json"
+_CONVERSION_TABLES_FILE = "conversion_tables.json"
 
 LEVELS: tuple[str, ...] = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 
@@ -206,6 +207,51 @@ def get_sidecar_settings() -> dict:
             s for s in common_suffixes if isinstance(s, str) and s
         ]
     return result
+
+
+def conversion_tables_file() -> Path:
+    """Path of the current profile's conversion tables file."""
+    return profiles.profile_dir() / _CONVERSION_TABLES_FILE
+
+
+def load_conversion_tables() -> conversion.LoadResult:
+    """Read the current profile's conversion tables, with every problem of
+    the file (a missing file is an empty, valid set of tables)."""
+    path = conversion_tables_file()
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return conversion.LoadResult()
+    except (OSError, UnicodeDecodeError) as exc:
+        return conversion.LoadResult(
+            problems=[_("Cannot read the file: {error}").format(error=exc)],
+            readable=False,
+        )
+    return conversion.parse(text)
+
+
+def get_conversion_tables() -> dict[str, conversion.ConversionTable]:
+    """Return the current profile's conversion tables; none at all while the
+    file is invalid (see ``load_conversion_tables``)."""
+    return load_conversion_tables().usable_tables()
+
+
+def set_conversion_tables(
+    tables: dict[str, conversion.ConversionTable], *, backup: bool = False
+) -> None:
+    """Persist *tables* as the current profile's conversion tables.
+
+    With *backup*, an existing file is first renamed with a ``.bak`` suffix
+    (used when it was invalid, so that saving does not lose it).
+    """
+    path = conversion_tables_file()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if backup and path.exists():
+        path.replace(path.with_name(path.name + ".bak"))
+    path.write_text(
+        json.dumps(conversion.to_json(tables), ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
 
 
 def set_sidecar_settings(data: dict) -> None:

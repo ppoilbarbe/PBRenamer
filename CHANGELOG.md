@@ -14,6 +14,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `--uninstall-bash-completion`. Needs the optional `shtab` package (extra
   `completion`), included in the executables.
 - Pre-commit: `actionlint` checks the GitHub Actions workflows.
+- Conversion tables (#21): a replacement field converts its value through a table of the
+  profile with the format `%table%`, optionally followed by a width: `{1:%months%}` turns
+  `January` into `01`. A table ignores case and accents unless it is case sensitive. A value
+  missing from the table is kept unchanged, or, when the table requires a match (the default),
+  replaced by the field's default value, or flagged in red without one. Case and alignment
+  apply to the result; dates and numbers are looked up in their default format. Tables are
+  stored in `conversion_tables.json` in the profile folder and edited with
+  **Profile → Conversion Tables…**; the dialog cannot be validated while a table holds
+  duplicate or empty entries. Headless mode uses the tables of the selected profile.
+  An invalid tables file (malformed JSON, duplicate table or entry, entries that match the same
+  text, wrong types, unknown keys) is reported with the list of its problems: in a dialog at
+  start-up and when switching profiles, and as an error of headless mode; no table is used
+  until it is fixed. Opening the editor on such a file first warns that saving replaces it,
+  the editor shows what could be read (duplicates highlighted), and saving keeps the previous
+  file as `conversion_tables.json.bak`.
+
+### Fixed
+
+- Fields with a history (search, replacement, schema fields, sidecar filter, named save):
+  typing the start of a history entry no longer completes it inline with the rest of that
+  entry (case ignored), which made the preview and the Enter key use the history entry, as if
+  the field had gone back to an earlier value. Matching history entries are offered in a popup
+  instead.
 
 ## [2.6.0] - 2026-12-06
 

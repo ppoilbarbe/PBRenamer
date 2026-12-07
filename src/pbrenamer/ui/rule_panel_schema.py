@@ -30,6 +30,7 @@ from pbrenamer.core import planner, schema
 from pbrenamer.resources import path as _resource
 from pbrenamer.ui.file_list import PreviewEntry
 from pbrenamer.ui.rule_panel_pattern import error_text
+from pbrenamer.ui.widgets import disable_inline_completion
 
 _log = logging.getLogger(__name__)
 _MESSAGE_STYLE = "QLabel { color: #cc0000; }"
@@ -74,6 +75,7 @@ class _SchemaField(QWidget):
 
         self.combo = QComboBox(self)
         self.combo.setEditable(True)
+        disable_inline_completion(self.combo)
         self.combo.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
         self.combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.combo.lineEdit().setValidator(

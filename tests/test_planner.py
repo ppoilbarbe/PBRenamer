@@ -11,7 +11,12 @@ import os
 import pytest
 
 from pbrenamer.core import filetools, planner
-from pbrenamer.core.replacement import NEWNUM_MARKER, FieldResolutionError
+from pbrenamer.core.conversion import ConversionTable
+from pbrenamer.core.replacement import (
+    NEWNUM_MARKER,
+    FieldResolutionError,
+    TableLookupError,
+)
 from pbrenamer.core.sidecar import SidecarConfig
 
 
@@ -532,3 +537,28 @@ class TestExtensionSeparator:
     def test_modify_mode_works_on_full_name(self, tmp_path):
         entry = self._plan(tmp_path, "c..xmp", "..", ".", ext_mode="modify")
         assert entry.new_name == "c.xmp"
+
+
+class TestConversionTables:
+    _TABLES = {"months": ConversionTable(entries={"January": "01"})}
+
+    def test_name_uses_table(self, tmp_path):
+        paths = _touch(tmp_path, "report_January_2024.txt")
+        rule = planner.Rule(
+            search="report_{L}_{#}",
+            replace="{2}-{1:%months%}_report",
+            conversion_tables=self._TABLES,
+        )
+        (entry,) = planner.compute_names(rule, paths)
+        assert entry.new_name == "2024-01_report.txt"
+
+    def test_lookup_error(self, tmp_path):
+        paths = _touch(tmp_path, "report_Summer_2024.txt")
+        rule = planner.Rule(
+            search="report_{L}_{#}",
+            replace="{2}-{1:%months%}_report",
+            conversion_tables=self._TABLES,
+        )
+        (entry,) = planner.compute_names(rule, paths)
+        assert isinstance(entry.error, TableLookupError)
+        assert entry.new_name is None

@@ -19,6 +19,123 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 # ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{text}”"
+msgstr "«{text}»"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "an object { … }"
+msgstr "un oggetto { … }"
+
+# ==AUTO== Automatically translated
+msgid "a list [ … ]"
+msgstr "una lista [ … ]"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "the text {text}"
+msgstr "il testo {text}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "the number {number}"
+msgstr "il numero {number}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Table {name} must be written between braces, as in {{\"lookup_table\": "
+"{{\"January\": \"01\"}}}}, not {found}."
+msgstr ""
+"La tabella {name} deve essere scritta tra parentesi graffe, come in "
+"{{\"lookup_table\": {{\"January\": \"01\"}}}} (trovato: {found})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: the key {key} appears more than once."
+msgstr "Tabella {name}: la chiave {key} compare più volte."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: {key} must be true or false, not {found}."
+msgstr "Tabella {name}: {key} deve essere true o false (trovato: {found})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: unknown key {key}."
+msgstr "Tabella {name}: chiave {key} sconosciuta."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Table {name}: {key} must list the entries between braces, as in "
+"{{\"January\": \"01\", \"February\": \"02\"}}, not {found}."
+msgstr ""
+"Tabella {name}: {key} deve elencare le voci tra parentesi graffe, come in"
+" {{\"January\": \"01\", \"February\": \"02\"}} (trovato: {found})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: an entry has an empty text to match."
+msgstr "Tabella {name}: una voce ha un testo da cercare vuoto."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Table {name}: the replacement of {match} must be a text between double "
+"quotes, as in \"01\", not {found}."
+msgstr ""
+"Tabella {name}: la sostituzione di {match} deve essere un testo tra "
+"virgolette doppie, come \"01\" (trovato: {found})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: {entries} match the same text."
+msgstr "Tabella {name}: {entries} corrispondono allo stesso testo."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Invalid JSON: {error} (line {line}, column {column})."
+msgstr "JSON non valido: {error} (riga {line}, colonna {column})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"The file must hold the tables between braces, as in {{\"months\": "
+"{{\"lookup_table\": {{\"January\": \"01\"}}}}}}, not {found}."
+msgstr ""
+"Il file deve contenere le tabelle tra parentesi graffe, come in "
+"{{\"months\": {{\"lookup_table\": {{\"January\": \"01\"}}}}}} (trovato: "
+"{found})."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"{name} is not a valid table name (letters and digits, starting with a "
+"letter)."
+msgstr ""
+"{name} non è un nome di tabella valido (lettere e cifre, inizia con una "
+"lettera)."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name} is defined more than once."
+msgstr "La tabella {name} è definita più volte."
+
+# ==AUTO== Automatically translated
+msgid "The conversion tables file is invalid:"
+msgstr "Il file delle tabelle di conversione non è valido:"
+
+# ==AUTO== Automatically translated
+msgid ""
+"No conversion table can be used until the file is fixed, by hand or with "
+"Profile → Conversion Tables…."
+msgstr ""
+"Nessuna tabella di conversione può essere usata finché il file non è "
+"corretto, a mano o con Profilo → Tabelle di conversione…."
+
+# ==AUTO== Automatically translated
 msgid "EXIF"
 msgstr "EXIF"
 
@@ -172,6 +289,11 @@ msgstr ""
 " né nascosto."
 
 # ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Cannot read the file: {error}"
+msgstr "Impossibile leggere il file: {error}"
+
+# ==AUTO== Automatically translated
 msgid "Not installed"
 msgstr "Non installato"
 
@@ -237,6 +359,123 @@ msgstr "Annulla"
 # ==AUTO== Automatically translated
 msgid "Undo last rename batch"
 msgstr "Annulla l'ultimo batch di rinominazione"
+
+# ==AUTO== Automatically translated
+msgid "Table name (letters and digits, starting with a letter):"
+msgstr "Nome della tabella (lettere e cifre, inizia con una lettera):"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{name}” is not a valid table name."
+msgstr "«{name}» non è un nome di tabella valido."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "A table named “{name}” already exists."
+msgstr "Esiste già una tabella chiamata «{name}»."
+
+# ==AUTO== Automatically translated
+msgid "New Table"
+msgstr "Nuova tabella"
+
+# ==AUTO== Automatically translated
+msgid "Rename Table"
+msgstr "Rinomina tabella"
+
+# ==AUTO== Automatically translated
+msgid "Delete Table"
+msgstr "Elimina tabella"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Delete the table “{name}”?"
+msgstr "Eliminare la tabella «{name}»?"
+
+# ==AUTO== Automatically translated
+msgid "Table"
+msgstr "Tabella"
+
+# ==AUTO== Automatically translated
+msgid "Highlighted entries are empty or match the same text."
+msgstr "Le voci evidenziate sono vuote o corrispondono allo stesso testo."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Other tables have invalid entries: {names}"
+msgstr "Altre tabelle hanno voci non valide: {names}"
+
+# ==AUTO== Automatically translated
+msgid "Conversion Tables"
+msgstr "Tabelle di conversione"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"A conversion table replaces a value by another one: with a table named "
+"“months”, the replacement field {1:%months%} turns “January” into “01”. "
+"The tables belong to the current profile."
+msgstr ""
+"Una tabella di conversione sostituisce un valore con un altro: con una "
+"tabella chiamata «months», il campo di sostituzione {1:%months%} "
+"trasforma «January» in «01». Le tabelle appartengono al profilo corrente."
+
+# ==AUTO== Automatically translated
+msgid "Tables"
+msgstr "Tabelle"
+
+# ==AUTO== Automatically translated
+msgid "Add a table"
+msgstr "Aggiungi una tabella"
+
+# ==AUTO== Automatically translated
+msgid "Rename the selected table"
+msgstr "Rinomina la tabella selezionata"
+
+# ==AUTO== Automatically translated
+msgid "Delete the selected table"
+msgstr "Elimina la tabella selezionata"
+
+# ==AUTO== Automatically translated
+msgid "Case sensitive"
+msgstr "Distingui maiuscole"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Checked: a value must match an entry exactly.<br>Unchecked: case and "
+"accents are ignored."
+msgstr ""
+"Selezionato: un valore deve corrispondere esattamente a una voce.<br>Non "
+"selezionato: maiuscole e accenti sono ignorati."
+
+# ==AUTO== Automatically translated
+msgid "Error if not found"
+msgstr "Errore se non trovato"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Checked: a value missing from the table is an error, unless the field has"
+" a default value.<br>Unchecked: a value missing from the table is kept "
+"unchanged."
+msgstr ""
+"Selezionato: un valore assente dalla tabella è un errore, a meno che il "
+"campo abbia un valore predefinito.<br>Non selezionato: un valore assente "
+"dalla tabella resta invariato."
+
+# ==AUTO== Automatically translated
+msgid "Match"
+msgstr "Corrispondenza"
+
+# ==AUTO== Automatically translated
+msgid "Replacement"
+msgstr "Sostituzione"
+
+# ==AUTO== Automatically translated
+msgid "Add an entry"
+msgstr "Aggiungi una voce"
+
+# ==AUTO== Automatically translated
+msgid "Remove the selected entries"
+msgstr "Rimuovi le voci selezionate"
 
 # ==AUTO== Automatically translated
 msgid "Open with the last application"
@@ -1063,6 +1302,33 @@ msgid "Undo errors"
 msgstr "Errori di annullamento"
 
 # ==AUTO== Automatically translated
+msgid "Invalid conversion tables"
+msgstr "Tabelle di conversione non valide"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The editor shows what could be read from the file; what it cannot show is"
+" dropped when saving."
+msgstr ""
+"L'editor mostra ciò che è stato possibile leggere dal file; ciò che non "
+"può mostrare va perso al salvataggio."
+
+# ==AUTO== Automatically translated
+msgid "Nothing could be read from the file: the editor opens without any table."
+msgstr ""
+"Non è stato possibile leggere nulla dal file: l'editor si apre senza "
+"alcuna tabella."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "On saving, the current file is kept as {name}."
+msgstr "Al salvataggio, il file attuale viene conservato come {name}."
+
+# ==AUTO== Automatically translated
+msgid "Open the editor anyway?"
+msgstr "Aprire comunque l'editor?"
+
+# ==AUTO== Automatically translated
 msgid "Keyboard and mouse shortcuts"
 msgstr "Scorciatoie da tastiera e mouse"
 
@@ -1242,6 +1508,18 @@ msgid "Configure base-file extensions and sidecar suffixes for each category"
 msgstr ""
 "Configura le estensioni dei file base e i suffissi sidecar per ogni "
 "categoria"
+
+# ==AUTO== Automatically translated
+msgid "Conversion Tables…"
+msgstr "Tabelle di conversione…"
+
+# ==AUTO== Automatically translated
+msgid "Edit the conversion tables of the current profile"
+msgstr "Modifica le tabelle di conversione del profilo corrente"
+
+# ==AUTO== Automatically translated
+msgid "Define the tables used in replacement fields (format %table%)"
+msgstr "Definisci le tabelle usate nei campi di sostituzione (formato %table%)"
 
 # ==AUTO== Automatically translated
 msgid "About this application"
@@ -2315,6 +2593,10 @@ msgid "all options; default used when field is absent"
 msgstr "tutte le opzioni; valore predefinito se il campo è assente"
 
 # ==AUTO== Automatically translated
+msgid "value replaced through a conversion table"
+msgstr "valore sostituito tramite una tabella di conversione"
+
+# ==AUTO== Automatically translated
 msgid "literal '{' character"
 msgstr "carattere '{' letterale"
 
@@ -2329,6 +2611,25 @@ msgstr ""
 "<code>strftime</code> per date/ore.<br><b>default</b>: valore letterale "
 "di riserva quando il campo è assente; ometterlo evidenzia il file in "
 "rosso nell'anteprima."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"<b>%table%</b>: the value is looked up in the conversion table "
+"<i>table</i> of the profile (<b>Profile → Conversion Tables…</b>) and "
+"replaced by the matching value; a width may follow, as in "
+"<code>{1:&gt;%months%4}</code>. Dates and numbers are looked up in their "
+"default format. When the value is not in the table, it is kept unchanged,"
+" or, if the table requires a match, the default is used; without a "
+"default, the file is flagged in red."
+msgstr ""
+"<b>%table%</b>: il valore viene cercato nella tabella di conversione "
+"<i>table</i> del profilo (<b>Profilo → Tabelle di conversione…</b>) e "
+"sostituito dal valore corrispondente; può seguire una larghezza, come in "
+"<code>{1:&gt;%months%4}</code>. Date e numeri sono cercati nel loro "
+"formato predefinito. Se il valore non è nella tabella, resta invariato "
+"oppure, se la tabella richiede una corrispondenza, viene usato il valore "
+"predefinito; senza valore predefinito, il file è segnalato in rosso."
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -2754,6 +3055,14 @@ msgid "Camera make in lowercase, exact field length"
 msgstr "Marca fotocamera in minuscolo, lunghezza esatta del campo"
 
 # ==AUTO== Automatically translated
+msgid ""
+"Group 1 converted by the table “months” (e.g. January → 01); “00” when it"
+" is not in the table"
+msgstr ""
+"Gruppo 1 convertito dalla tabella «months» (ad es. January → 01); «00» se"
+" non è nella tabella"
+
+# ==AUTO== Automatically translated
 msgid "Replacement fields"
 msgstr "Campi di sostituzione"
 
@@ -3103,6 +3412,11 @@ msgstr "⚠ separatore dell'estensione rimosso"
 # ==AUTO== Automatically translated
 msgid "⚠ invalid path"
 msgstr "⚠ percorso non valido"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "⚠ “{value}” not in table {table}"
+msgstr "⚠ «{value}» non presente nella tabella {table}"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

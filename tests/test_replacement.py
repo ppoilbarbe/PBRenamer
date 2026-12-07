@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import pytest
 
+from pbrenamer.core.conversion import ConversionTable
 from pbrenamer.core.replacement import (
     DEST_MARKER,
     NEWNUM_MARKER,
@@ -15,6 +16,7 @@ from pbrenamer.core.replacement import (
     FieldSegment,
     LiteralSegment,
     ReplacementSyntaxError,
+    TableLookupError,
     parse,
     substitute,
     validate,
@@ -659,3 +661,103 @@ class TestNewNumProbe:
 
     def test_value_used_without_probe(self):
         assert _sub("p_{newnum:03}", newnum=7) == "p_007"
+
+
+# ---------------------------------------------------------------------------
+# Conversion tables (%table%)
+# ---------------------------------------------------------------------------
+
+
+class TestConversionTables:
+    _MONTHS = ConversionTable(entries={"January": "01", "Février": "02"})
+    _LAX = ConversionTable(error=False, entries={"January": "01"})
+    _TABLES = {
+        "months": _MONTHS,
+        "lax": _LAX,
+        "dates": ConversionTable(entries={"2024-06-15": "summer", "7": "seven"}),
+    }
+
+    def _tsub(self, template, **kw):
+        return _sub(template, tables=self._TABLES, **kw)
+
+    @pytest.mark.parametrize(
+        ("template", "case", "align", "fmt", "default", "table"),
+        [
+            ("{1:%months%}", "", "", "", None, "months"),
+            ("{1:%months%4}", "", "", "4", None, "months"),
+            ("{1:+>%months%4}", "+", ">", "4", None, "months"),
+            ("{1:%months%:00}", "", "", "", "00", "months"),
+            ("{date:%Y%m%d}", "", "", "%Y%m%d", None, None),
+            ("{im:Make:%m2%x}", "", "", "%m2%x", None, None),
+        ],
+    )
+    def test_parse(self, template, case, align, fmt, default, table):
+        (seg,) = parse(template)
+        assert (seg.case, seg.align, seg.fmt, seg.default, seg.table) == (
+            case,
+            align,
+            fmt,
+            default,
+            table,
+        )
+
+    def test_validate_unknown_table(self):
+        errors = validate(parse("{1:%nope%}"), SEARCH_PATTERN, self._TABLES)
+        assert len(errors) == 1 and "nope" in errors[0]
+
+    def test_validate_known_table(self):
+        assert validate(parse("{1:%months%}"), SEARCH_PATTERN, self._TABLES) == []
+
+    def test_validate_without_tables_ignores_names(self):
+        assert validate(parse("{1:%nope%}"), SEARCH_PATTERN) == []
+
+    def test_unknown_table_at_substitution(self):
+        with pytest.raises(ReplacementSyntaxError, match="nope"):
+            self._tsub("{1:%nope%}", groups=["x"])
+
+    def test_found(self):
+        assert self._tsub("{1:%months%}", groups=["January"]) == "01"
+
+    def test_found_ignoring_case_and_accents(self):
+        assert self._tsub("{1:%months%}", groups=["FEVRIER"]) == "02"
+
+    def test_not_found_kept_when_no_error(self):
+        assert self._tsub("{1:%lax%}", groups=["Summer"]) == "Summer"
+
+    def test_not_found_error(self):
+        with pytest.raises(TableLookupError) as exc:
+            self._tsub("{1:%months%}", groups=["Summer"])
+        assert (exc.value.field, exc.value.table, exc.value.value) == (
+            "1",
+            "months",
+            "Summer",
+        )
+        assert isinstance(exc.value, FieldResolutionError)
+
+    def test_not_found_uses_default(self):
+        assert self._tsub("{1:%months%:00}", groups=["Summer"]) == "00"
+
+    def test_default_formatted(self):
+        assert self._tsub("{1:+>%months%4:ab}", groups=["Summer"]) == "  AB"
+
+    def test_case_and_align_after_lookup(self):
+        assert self._tsub("{1:-%lax%}", groups=["Summer"]) == "summer"
+        assert self._tsub("{1:0%months%4}", groups=["January"]) == "0001"
+        assert self._tsub("{1:<%lax%4}", groups=["ab"]) == "ab  "
+
+    def test_absent_field_uses_default(self):
+        assert self._tsub("{2:%months%:x}", groups=["January"]) == "x"
+
+    def test_absent_field_without_default(self):
+        with pytest.raises(FieldResolutionError):
+            self._tsub("{2:%months%}", groups=["January"])
+
+    def test_date_uses_default_format(self):
+        assert self._tsub("{date:%dates%}") == "summer"
+
+    def test_int_value(self):
+        assert self._tsub("{num:%dates%}", counter=7) == "seven"
+
+    def test_counter_default_is_not_a_fallback(self):
+        with pytest.raises(TableLookupError):
+            self._tsub("{num:%dates%:5}", counter=1)

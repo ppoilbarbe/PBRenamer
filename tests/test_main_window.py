@@ -1822,6 +1822,89 @@ class TestMenuHandlers:
         window._on_settings()
         assert window._ui.tblFiles.topLevelItem(0).text(1) == "world.jpg"
 
+    @staticmethod
+    def _write_tables(text):
+        from pbrenamer import settings
+
+        path = settings.conversion_tables_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def test_invalid_conversion_tables_warned(self, window, monkeypatch):
+        path = self._write_tables("{")
+        shown = []
+        monkeypatch.setattr(QMessageBox, "warning", lambda *a: shown.append(a))
+        window._check_conversion_tables()
+        assert len(shown) == 1
+        assert str(path) in shown[0][2] and "Invalid JSON" in shown[0][2]
+
+    def test_valid_conversion_tables_not_warned(self, window, monkeypatch):
+        self._write_tables("{}")
+        shown = []
+        monkeypatch.setattr(QMessageBox, "warning", lambda *a: shown.append(a))
+        window._check_conversion_tables()
+        assert shown == []
+
+    @pytest.mark.parametrize(
+        ("answer", "opened"),
+        [
+            (QMessageBox.StandardButton.No, False),
+            (QMessageBox.StandardButton.Yes, True),
+        ],
+    )
+    def test_editing_invalid_conversion_tables_asks(
+        self, window, monkeypatch, answer, opened
+    ):
+        from pbrenamer.ui.conversion_dialog import ConversionDialog
+
+        self._write_tables("{")
+        questions = []
+
+        def _warning(*args):
+            questions.append(args[2])
+            return answer
+
+        monkeypatch.setattr(QMessageBox, "warning", _warning)
+        execs = []
+        monkeypatch.setattr(ConversionDialog, "exec", lambda self: execs.append(1))
+        window._on_conversion_tables()
+        assert "conversion_tables.json.bak" in questions[0]
+        assert "Nothing could be read" in questions[0]
+        assert bool(execs) == opened
+
+    def test_editing_partly_readable_tables_explains(self, window, monkeypatch):
+        from pbrenamer.ui.conversion_dialog import ConversionDialog
+
+        self._write_tables('{"t": {"lookup_table": {"a": "1", "A": "2"}}}')
+        questions = []
+
+        def _warning(*args):
+            questions.append(args[2])
+            return QMessageBox.StandardButton.No
+
+        monkeypatch.setattr(QMessageBox, "warning", _warning)
+        monkeypatch.setattr(ConversionDialog, "exec", lambda self: 0)
+        window._on_conversion_tables()
+        assert "what could be read" in questions[0]
+
+    def test_on_conversion_tables_revalidates(self, window, monkeypatch):
+        from pbrenamer import settings
+        from pbrenamer.core.conversion import ConversionTable
+        from pbrenamer.ui.conversion_dialog import ConversionDialog
+
+        window._ui.cmbPatternSearch.setCurrentText("a")
+        window._ui.cmbPatternDest.setCurrentText("{0:%t%}")
+        assert not window._ui.btnReplaceAdd.isEnabled()
+
+        def _define_table(self):
+            settings.set_conversion_tables({"t": ConversionTable()})
+            return 1
+
+        monkeypatch.setattr(ConversionDialog, "exec", _define_table)
+        window._on_conversion_tables()
+        assert window._ui.btnReplaceAdd.isEnabled()
+
     def test_on_sidecar_files(self, window, monkeypatch):
         from pbrenamer.ui.sidecar_dialog import SidecarDialog
 
@@ -3218,3 +3301,25 @@ class TestWindowStateRestore:
         w._ui.cmbPatternDest.lineEdit().clear()
         w._pattern.insert_field("{X}")
         assert "{X}" in w._ui.cmbPatternDest.lineEdit().text()
+
+
+@pytest.mark.parametrize("which", ["schema_field", "sidecar_filter", "named_saves"])
+@pytest.mark.parametrize("typed", ["Par", "PARI"])
+def test_editable_combos_do_not_complete_inline(window, qtbot, which, typed):
+    """Typing the start of a history entry keeps the typed text, even after
+    Enter: no inline completion from the history (case ignored)."""
+    from PySide6.QtCore import Qt
+
+    combo = {
+        "schema_field": lambda: window._schema._fields[0].combo,
+        "sidecar_filter": lambda: window._ui.cmbSidecarFilter,
+        "named_saves": lambda: window._ui.cmbNamedSaves,
+    }[which]()
+    combo.insertItem(0, "Paris")
+    combo.setCurrentIndex(0)
+    line_edit = combo.lineEdit()
+    line_edit.selectAll()
+    qtbot.keyClicks(line_edit, typed)
+    assert combo.currentText() == typed
+    qtbot.keyClick(line_edit, Qt.Key.Key_Return)
+    assert combo.currentText() == typed

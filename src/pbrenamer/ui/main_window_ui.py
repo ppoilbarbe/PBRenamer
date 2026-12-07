@@ -29,6 +29,7 @@ from PySide6.QtWidgets import (
 from pbrenamer.resources import path as _resource
 from pbrenamer.ui.dnd_widgets import DirectoryTreeView, FileListWidget
 from pbrenamer.ui.focus_marker import mark_focus
+from pbrenamer.ui.widgets import disable_inline_completion
 
 # Open the current folder in the file manager.  "Enter" comes first so that
 # menus show "Ctrl+Enter"; "Return" (main keyboard) is the usual key.
@@ -100,6 +101,16 @@ class Ui_MainWindow:
         )
         self.actionSidecarFiles.setStatusTip(
             _("Configure base-file extensions and sidecar suffixes for each category")
+        )
+
+        self.actionConversionTables = QAction(
+            QIcon(_resource("list-linear.svg")), _("Conversion Tables…"), window
+        )
+        self.actionConversionTables.setToolTip(
+            _("Edit the conversion tables of the current profile")
+        )
+        self.actionConversionTables.setStatusTip(
+            _("Define the tables used in replacement fields (format %table%)")
         )
 
         self.actionAbout = QAction(
@@ -493,6 +504,7 @@ class Ui_MainWindow:
 
         self.cmbSidecarFilter = QComboBox(parent)
         self.cmbSidecarFilter.setEditable(True)
+        disable_inline_completion(self.cmbSidecarFilter)
         self.cmbSidecarFilter.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
         self.cmbSidecarFilter.setMinimumWidth(200)
         self.cmbSidecarFilter.lineEdit().setPlaceholderText(_("Sidecar filter…"))
@@ -818,6 +830,7 @@ class Ui_MainWindow:
 
         self.cmbNamedSaves = QComboBox(parent)
         self.cmbNamedSaves.setEditable(True)
+        disable_inline_completion(self.cmbNamedSaves)
         self.cmbNamedSaves.setSizePolicy(sp)
         self.cmbNamedSaves.setToolTip(_("Named save"))
         self.cmbNamedSaves.setStatusTip(
@@ -990,6 +1003,7 @@ class Ui_MainWindow:
         self.menuProfile.addAction(self.actionProfileConfig)
         self.menuProfile.addAction(self.actionSidecarFiles)
         self.menuProfile.addAction(self.actionHistory)
+        self.menuProfile.addAction(self.actionConversionTables)
         self.menuProfile.addSeparator()
 
         # Images menu: the actions on images and videos only

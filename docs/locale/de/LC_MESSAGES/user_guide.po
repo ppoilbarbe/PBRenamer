@@ -1221,6 +1221,10 @@ msgid "the :ref:`sidecar <sidecar-files>` categories and suffixes;"
 msgstr "die :ref:`Sidecar <sidecar-files>`-Kategorien und -Suffixe;"
 
 # ==AUTO== Automatically translated
+msgid "the :ref:`conversion tables <conversion-tables>`;"
+msgstr "die :ref:`Umwandlungstabellen <conversion-tables>`;"
+
+# ==AUTO== Automatically translated
 msgid ""
 "the display options (thumbnails and their size, sidecar column, sidecar "
 "filter, sort by date, history length), the file options (deletion) and "
@@ -1320,6 +1324,18 @@ msgid ""
 msgstr ""
 "Die Verläufe des aktuellen Profils bearbeiten: Suche, Ersetzung, Sidecar-"
 "Filter und Schemafelder."
+
+# ==AUTO== Automatically translated
+msgid "**Conversion Tables…**"
+msgstr "**Umwandlungstabellen…**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Edit the :ref:`conversion tables <conversion-tables>` of the current "
+"profile."
+msgstr ""
+"Die :ref:`Umwandlungstabellen <conversion-tables>` des aktuellen Profils "
+"bearbeiten."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2481,6 +2497,17 @@ msgstr ""
 "(Haupterweiterungen und Sidecar-Suffixe je Kategorie), verwaltet über "
 "**Profil → Sidecar-Dateien…**."
 
+msgid "``conversion_tables.json``"
+msgstr "``conversion_tables.json``"
+
+# ==AUTO== Automatically translated
+msgid ""
+":ref:`Conversion tables <conversion-tables>`, managed from **Profile → "
+"Conversion Tables…**."
+msgstr ""
+":ref:`Umwandlungstabellen <conversion-tables>`, verwaltet über **Profil →"
+" Umwandlungstabellen…**."
+
 msgid "``patterns/search.json`` / ``patterns/replace.json``"
 msgstr "``patterns/search.json`` / ``patterns/replace.json``"
 
@@ -2992,6 +3019,199 @@ msgstr ""
 "**default** wird verwendet, wenn das Feld fehlt.  Ohne diese Angabe ist "
 "das Fehlen des Feldes ein Fehler (die Zeile erscheint in der Vorschau "
 "rot)."
+
+# ==AUTO== Automatically translated
+msgid "Conversion tables"
+msgstr "Umwandlungstabellen"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"A **conversion table** replaces a value by another one, for instance "
+"month names by their number.  In a replacement field, write the name of "
+"the table between two ``%`` in place of *fmt*: with a table ``months`` "
+"that maps ``January`` to ``01``, ``{1:%months%}`` turns ``January`` into "
+"``01``.  A width may follow the closing ``%``, and the case and alignment"
+" characters keep their place before it: ``{1:+>%months%4}``."
+msgstr ""
+"Eine **Umwandlungstabelle** ersetzt einen Wert durch einen anderen, zum "
+"Beispiel Monatsnamen durch ihre Nummer. Schreiben Sie in einem "
+"Ersetzungsfeld den Namen der Tabelle zwischen zwei ``%`` anstelle von "
+"*fmt*: Mit einer Tabelle ``months``, die ``January`` auf ``01`` abbildet,"
+" wandelt ``{1:%months%}`` ``January`` in ``01`` um. Auf das schließende "
+"``%`` kann eine Breite folgen, und die Zeichen für Schreibweise und "
+"Ausrichtung behalten ihren Platz davor: ``{1:+>%months%4}``."
+
+# ==AUTO== Automatically translated
+msgid "The value is looked up in the table, then:"
+msgstr "Der Wert wird in der Tabelle gesucht, dann:"
+
+# ==AUTO== Automatically translated
+msgid "when it is found, the matching value replaces it;"
+msgstr "wird er gefunden, ersetzt ihn der passende Wert;"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"when it is not found and the table requires a match (**Error if not "
+"found**, checked by default), the field's *default* is used, as for an "
+"absent field: ``{1:%months%:00}``; without a default, the row is shown in"
+" red;"
+msgstr ""
+"wird er nicht gefunden und verlangt die Tabelle eine Übereinstimmung "
+"(**Fehler, wenn nicht gefunden**, standardmäßig aktiviert), wird der "
+"*Standardwert* des Feldes verwendet, wie bei einem fehlenden Feld: "
+"``{1:%months%:00}``; ohne Standardwert wird die Zeile rot angezeigt;"
+
+# ==AUTO== Automatically translated
+msgid ""
+"when it is not found and the table does not require a match, the value is"
+" kept unchanged."
+msgstr ""
+"wird er nicht gefunden und verlangt die Tabelle keine Übereinstimmung, "
+"bleibt der Wert unverändert."
+
+# ==AUTO== Automatically translated
+#, python-format
+msgid ""
+"The case and alignment characters, and the width, then apply to the "
+"result. Dates and numbers are looked up as text in their default format "
+"(``%Y-%m-%d`` for a date), so a strftime format cannot be combined with a"
+" table."
+msgstr ""
+"Die Zeichen für Schreibweise und Ausrichtung sowie die Breite gelten dann"
+" für das Ergebnis. Datumsangaben und Zahlen werden als Text in ihrem "
+"Standardformat gesucht (``%Y-%m-%d`` für ein Datum), daher lässt sich ein"
+" strftime-Format nicht mit einer Tabelle kombinieren."
+
+# ==AUTO== Automatically translated
+msgid ""
+"A table ignores case and accents (``FÉVRIER`` and ``fevrier`` both match "
+"``Février``), unless its **Case sensitive** option is checked."
+msgstr ""
+"Eine Tabelle ignoriert Groß-/Kleinschreibung und Akzente (``FÉVRIER`` und"
+" ``fevrier`` entsprechen beide ``Février``), außer ihre Option "
+"**Groß-/Kleinschreibung beachten** ist aktiviert."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"With the table ``months`` (case-insensitive, ``January`` → ``01``…) and "
+"the search pattern ``report_{L}_{#}``:"
+msgstr ""
+"Mit der Tabelle ``months`` (ohne Beachtung der Schreibweise, ``January`` "
+"→ ``01``…) und dem Suchmuster ``report_{L}_{#}``:"
+
+# ==AUTO== Automatically translated
+msgid "File name"
+msgstr "Dateiname"
+
+# ==AUTO== Automatically translated
+msgid "Replacement"
+msgstr "Ersetzung"
+
+# ==AUTO== Automatically translated
+msgid "Error if not found"
+msgstr "Fehler, wenn nicht gefunden"
+
+msgid "``report_January_2024``"
+msgstr "``report_January_2024``"
+
+#, python-brace-format
+msgid "``{2}-{1:%months%}_report``"
+msgstr "``{2}-{1:%months%}_report``"
+
+# ==AUTO== Automatically translated
+msgid "checked"
+msgstr "aktiviert"
+
+msgid "``2024-01_report``"
+msgstr "``2024-01_report``"
+
+msgid "``report_JANUARY_2024``"
+msgstr "``report_JANUARY_2024``"
+
+msgid "``report_Summer_2024``"
+msgstr "``report_Summer_2024``"
+
+# ==AUTO== Automatically translated
+msgid "shown in red"
+msgstr "rot angezeigt"
+
+#, python-brace-format
+msgid "``{2}-{1:%months%:00}_report``"
+msgstr "``{2}-{1:%months%:00}_report``"
+
+msgid "``2024-00_report``"
+msgstr "``2024-00_report``"
+
+#, python-brace-format
+msgid "``{2}-{1:-%months%}_report``"
+msgstr "``{2}-{1:-%months%}_report``"
+
+# ==AUTO== Automatically translated
+msgid "unchecked"
+msgstr "deaktiviert"
+
+msgid "``2024-summer_report``"
+msgstr "``2024-summer_report``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The tables belong to the :ref:`profile <profiles>`.  Edit them with "
+"**Profile → Conversion Tables…**: the list on the left holds the tables "
+"(add, rename, delete; a name is made of letters and digits and starts "
+"with a letter), the right part the options and the entries of the "
+"selected table. The **OK** button stays disabled while a table has an "
+"empty entry or two entries that match the same text; toggling **Case "
+"sensitive** can create or remove such duplicates.  The tables are saved "
+"on **OK**, in ``conversion_tables.json`` in the folder of the profile."
+msgstr ""
+"Die Tabellen gehören zum :ref:`Profil <profiles>`. Bearbeiten Sie sie mit"
+" **Profil → Umwandlungstabellen…**: Die Liste links enthält die Tabellen "
+"(hinzufügen, umbenennen, löschen; ein Name besteht aus Buchstaben und "
+"Ziffern und beginnt mit einem Buchstaben), der rechte Teil die Optionen "
+"und Einträge der ausgewählten Tabelle. Die Schaltfläche **OK** bleibt "
+"deaktiviert, solange eine Tabelle einen leeren Eintrag oder zwei Einträge"
+" enthält, die demselben Text entsprechen; das Umschalten von "
+"**Groß-/Kleinschreibung beachten** kann solche Duplikate erzeugen oder "
+"beseitigen. Die Tabellen werden mit **OK** in ``conversion_tables.json`` "
+"im Ordner des Profils gespeichert."
+
+# ==AUTO== Automatically translated
+msgid ""
+"In :ref:`headless mode <cli-reference>`, the replacement uses the tables "
+"of the profile given by ``--profile`` (or the default one); a field "
+"naming an unknown table stops the run with an error."
+msgstr ""
+"Im :ref:`Modus ohne Oberfläche <cli-reference>` verwendet die Ersetzung "
+"die Tabellen des mit ``--profile`` angegebenen Profils (oder des "
+"Standardprofils); ein Feld, das eine unbekannte Tabelle nennt, bricht den"
+" Lauf mit einem Fehler ab."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The file can also be edited by hand.  When it is invalid (malformed JSON,"
+" a table or an entry given twice, entries that match the same text, a "
+"value of the wrong type, an unknown key), no table is used until it is "
+"fixed, and the problems are listed in a dialog at start-up and when "
+"switching to the profile; in headless mode, a pattern rename stops with "
+"the same message. Opening **Profile → Conversion Tables…** on such a file"
+" first asks for confirmation: the editor shows what could be read, with "
+"conflicting entries highlighted, and saving keeps the previous file as "
+"``conversion_tables.json.bak``."
+msgstr ""
+"Die Datei kann auch von Hand bearbeitet werden. Ist sie ungültig "
+"(fehlerhaftes JSON, eine doppelt angegebene Tabelle oder ein doppelter "
+"Eintrag, Einträge, die demselben Text entsprechen, ein Wert vom falschen "
+"Typ, ein unbekannter Schlüssel), wird keine Tabelle verwendet, bis sie "
+"korrigiert ist, und die Probleme werden beim Start und beim Wechsel zum "
+"Profil in einem Dialog aufgelistet; im Modus ohne Oberfläche bricht eine "
+"Umbenennung nach Muster mit derselben Meldung ab. Wird **Profil → "
+"Umwandlungstabellen…** für eine solche Datei geöffnet, wird zuerst eine "
+"Bestätigung verlangt: Der Editor zeigt, was gelesen werden konnte, mit "
+"hervorgehobenen widersprüchlichen Einträgen, und beim Speichern bleibt "
+"die vorherige Datei als ``conversion_tables.json.bak`` erhalten."
 
 # ==AUTO== Automatically translated
 msgid "Available fields"

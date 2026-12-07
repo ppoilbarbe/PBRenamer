@@ -15,6 +15,116 @@ msgstr ""
 "Generated-By: Babel 2.18.0\n"
 
 # ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{text}”"
+msgstr "“{text}”"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "an object { … }"
+msgstr "对象 { … }"
+
+# ==AUTO== Automatically translated
+msgid "a list [ … ]"
+msgstr "列表 [ … ]"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "the text {text}"
+msgstr "文本 {text}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "the number {number}"
+msgstr "数字 {number}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Table {name} must be written between braces, as in {{\"lookup_table\": "
+"{{\"January\": \"01\"}}}}, not {found}."
+msgstr ""
+"表 {name} 必须写在花括号中，例如 {{\"lookup_table\": {{\"January\": "
+"\"01\"}}}}（实际为：{found}）。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: the key {key} appears more than once."
+msgstr "表 {name}：键 {key} 出现多次。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: {key} must be true or false, not {found}."
+msgstr "表 {name}：{key} 必须为 true 或 false（实际为：{found}）。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: unknown key {key}."
+msgstr "表 {name}：未知的键 {key}。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Table {name}: {key} must list the entries between braces, as in "
+"{{\"January\": \"01\", \"February\": \"02\"}}, not {found}."
+msgstr ""
+"表 {name}：{key} 必须在花括号中列出条目，例如 {{\"January\": \"01\", \"February\": "
+"\"02\"}}（实际为：{found}）。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: an entry has an empty text to match."
+msgstr "表 {name}：某条目的匹配文本为空。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Table {name}: the replacement of {match} must be a text between double "
+"quotes, as in \"01\", not {found}."
+msgstr "表 {name}：{match} 的替换值必须是双引号中的文本，例如 \"01\"（实际为：{found}）。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name}: {entries} match the same text."
+msgstr "表 {name}：{entries} 匹配相同的文本。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Invalid JSON: {error} (line {line}, column {column})."
+msgstr "无效的 JSON：{error}（第 {line} 行，第 {column} 列）。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"The file must hold the tables between braces, as in {{\"months\": "
+"{{\"lookup_table\": {{\"January\": \"01\"}}}}}}, not {found}."
+msgstr ""
+"文件必须在花括号中包含各个表，例如 {{\"months\": {{\"lookup_table\": {{\"January\": "
+"\"01\"}}}}}}（实际为：{found}）。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"{name} is not a valid table name (letters and digits, starting with a "
+"letter)."
+msgstr "{name} 不是有效的表名（字母和数字，以字母开头）。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Table {name} is defined more than once."
+msgstr "表 {name} 被定义了多次。"
+
+# ==AUTO== Automatically translated
+msgid "The conversion tables file is invalid:"
+msgstr "转换表文件无效："
+
+# ==AUTO== Automatically translated
+msgid ""
+"No conversion table can be used until the file is fixed, by hand or with "
+"Profile → Conversion Tables…."
+msgstr "在手动或通过 配置文件 → 转换表… 修复该文件之前，无法使用任何转换表。"
+
+# ==AUTO== Automatically translated
 msgid "EXIF"
 msgstr "EXIF"
 
@@ -161,6 +271,11 @@ msgid ""
 msgstr "配置文件“{name}”是最后一个可见的配置文件：不能删除或隐藏。"
 
 # ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Cannot read the file: {error}"
+msgstr "无法读取文件：{error}"
+
+# ==AUTO== Automatically translated
 msgid "Not installed"
 msgstr "未安装"
 
@@ -226,6 +341,117 @@ msgstr "撤销"
 # ==AUTO== Automatically translated
 msgid "Undo last rename batch"
 msgstr "撤销上一批重命名"
+
+# ==AUTO== Automatically translated
+msgid "Table name (letters and digits, starting with a letter):"
+msgstr "表名（字母和数字，以字母开头）："
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{name}” is not a valid table name."
+msgstr "“{name}”不是有效的表名。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "A table named “{name}” already exists."
+msgstr "名为“{name}”的表已存在。"
+
+# ==AUTO== Automatically translated
+msgid "New Table"
+msgstr "新建表"
+
+# ==AUTO== Automatically translated
+msgid "Rename Table"
+msgstr "重命名表"
+
+# ==AUTO== Automatically translated
+msgid "Delete Table"
+msgstr "删除表"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Delete the table “{name}”?"
+msgstr "删除表“{name}”？"
+
+# ==AUTO== Automatically translated
+msgid "Table"
+msgstr "表"
+
+# ==AUTO== Automatically translated
+msgid "Highlighted entries are empty or match the same text."
+msgstr "高亮的条目为空或匹配相同的文本。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Other tables have invalid entries: {names}"
+msgstr "其他表包含无效条目：{names}"
+
+# ==AUTO== Automatically translated
+msgid "Conversion Tables"
+msgstr "转换表"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"A conversion table replaces a value by another one: with a table named "
+"“months”, the replacement field {1:%months%} turns “January” into “01”. "
+"The tables belong to the current profile."
+msgstr ""
+"转换表将一个值替换为另一个值：对于名为“months”的表，替换字段 {1:%months%} "
+"会将“January”变为“01”。这些表属于当前配置文件。"
+
+# ==AUTO== Automatically translated
+msgid "Tables"
+msgstr "表"
+
+# ==AUTO== Automatically translated
+msgid "Add a table"
+msgstr "添加表"
+
+# ==AUTO== Automatically translated
+msgid "Rename the selected table"
+msgstr "重命名所选表"
+
+# ==AUTO== Automatically translated
+msgid "Delete the selected table"
+msgstr "删除所选表"
+
+# ==AUTO== Automatically translated
+msgid "Case sensitive"
+msgstr "区分大小写"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Checked: a value must match an entry exactly.<br>Unchecked: case and "
+"accents are ignored."
+msgstr "勾选：值必须与条目完全匹配。<br>未勾选：忽略大小写和重音符号。"
+
+# ==AUTO== Automatically translated
+msgid "Error if not found"
+msgstr "未找到时报错"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Checked: a value missing from the table is an error, unless the field has"
+" a default value.<br>Unchecked: a value missing from the table is kept "
+"unchanged."
+msgstr "勾选：表中没有的值视为错误，除非字段有默认值。<br>未勾选：表中没有的值保持不变。"
+
+# ==AUTO== Automatically translated
+msgid "Match"
+msgstr "匹配"
+
+# ==AUTO== Automatically translated
+msgid "Replacement"
+msgstr "替换"
+
+# ==AUTO== Automatically translated
+msgid "Add an entry"
+msgstr "添加条目"
+
+# ==AUTO== Automatically translated
+msgid "Remove the selected entries"
+msgstr "移除所选条目"
 
 # ==AUTO== Automatically translated
 msgid "Open with the last application"
@@ -1044,6 +1270,29 @@ msgid "Undo errors"
 msgstr "撤销错误"
 
 # ==AUTO== Automatically translated
+msgid "Invalid conversion tables"
+msgstr "转换表无效"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The editor shows what could be read from the file; what it cannot show is"
+" dropped when saving."
+msgstr "编辑器显示从文件中能读取的内容；无法显示的内容在保存时会丢失。"
+
+# ==AUTO== Automatically translated
+msgid "Nothing could be read from the file: the editor opens without any table."
+msgstr "无法从文件中读取任何内容：编辑器将不含任何表打开。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "On saving, the current file is kept as {name}."
+msgstr "保存时，当前文件将保留为 {name}。"
+
+# ==AUTO== Automatically translated
+msgid "Open the editor anyway?"
+msgstr "仍要打开编辑器吗？"
+
+# ==AUTO== Automatically translated
 msgid "Keyboard and mouse shortcuts"
 msgstr "键盘和鼠标快捷操作"
 
@@ -1214,6 +1463,18 @@ msgstr "配置当前配置文件的附属文件类别"
 # ==AUTO== Automatically translated
 msgid "Configure base-file extensions and sidecar suffixes for each category"
 msgstr "为每个类别配置基础文件扩展名和附属文件后缀"
+
+# ==AUTO== Automatically translated
+msgid "Conversion Tables…"
+msgstr "转换表…"
+
+# ==AUTO== Automatically translated
+msgid "Edit the conversion tables of the current profile"
+msgstr "编辑当前配置文件的转换表"
+
+# ==AUTO== Automatically translated
+msgid "Define the tables used in replacement fields (format %table%)"
+msgstr "定义替换字段中使用的表（格式 %table%）"
 
 # ==AUTO== Automatically translated
 msgid "About this application"
@@ -2205,6 +2466,10 @@ msgid "all options; default used when field is absent"
 msgstr "所有选项；字段缺失时使用默认值"
 
 # ==AUTO== Automatically translated
+msgid "value replaced through a conversion table"
+msgstr "通过转换表替换的值"
+
+# ==AUTO== Automatically translated
 msgid "literal '{' character"
 msgstr "字面量 '{' 字符"
 
@@ -2217,6 +2482,21 @@ msgid ""
 msgstr ""
 "<b>fmt</b>：文本/数字的最小宽度（数字），或日期/时间的 <code>strftime</code> "
 "格式。<br><b>default</b>：字段缺失时使用的字面备用值；省略此项会在预览中将文件标为红色。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"<b>%table%</b>: the value is looked up in the conversion table "
+"<i>table</i> of the profile (<b>Profile → Conversion Tables…</b>) and "
+"replaced by the matching value; a width may follow, as in "
+"<code>{1:&gt;%months%4}</code>. Dates and numbers are looked up in their "
+"default format. When the value is not in the table, it is kept unchanged,"
+" or, if the table requires a match, the default is used; without a "
+"default, the file is flagged in red."
+msgstr ""
+"<b>%table%</b>：在配置文件的转换表 <i>table</i>（<b>配置文件 → "
+"转换表…</b>）中查找该值，并替换为对应的值；后面可以跟宽度，例如 "
+"<code>{1:&gt;%months%4}</code>。日期和数字按其默认格式查找。值不在表中时保持不变；若该表要求匹配，则使用默认值；没有默认值时，文件标为红色。"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -2609,6 +2889,12 @@ msgid "Camera make in lowercase, exact field length"
 msgstr "相机品牌小写，字段精确长度"
 
 # ==AUTO== Automatically translated
+msgid ""
+"Group 1 converted by the table “months” (e.g. January → 01); “00” when it"
+" is not in the table"
+msgstr "第 1 组经表“months”转换（例如 January → 01）；不在表中时为“00”"
+
+# ==AUTO== Automatically translated
 msgid "Replacement fields"
 msgstr "替换字段"
 
@@ -2939,6 +3225,11 @@ msgstr "⚠ 扩展名分隔符已被删除"
 # ==AUTO== Automatically translated
 msgid "⚠ invalid path"
 msgstr "⚠ 无效路径"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "⚠ “{value}” not in table {table}"
+msgstr "⚠ “{value}”不在表 {table} 中"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

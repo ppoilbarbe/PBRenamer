@@ -490,6 +490,7 @@ A profile holds:
   (number and titles of the fields, destination, video marker and its
   position, fill gaps);
 * the :ref:`sidecar <sidecar-files>` categories and suffixes;
+* the :ref:`conversion tables <conversion-tables>`;
 * the display options (thumbnails and their size, sidecar column, sidecar
   filter, sort by date, history length), the file options (deletion) and
   the image viewer options (zoom, EXIF orientation, metadata panel);
@@ -525,6 +526,10 @@ offers:
 **Histories…**
     Edit the histories of the current profile: search, replacement, sidecar
     filter and schema fields.
+
+**Conversion Tables…**
+    Edit the :ref:`conversion tables <conversion-tables>` of the current
+    profile.
 
 Profile names may contain letters, digits, ``-`` and ``_``.  A profile whose
 name starts with ``-`` is **hidden**: it is not listed in the menu and is
@@ -999,6 +1004,10 @@ One folder per profile, ``profiles/NAME/``:
     extensions / sidecar suffixes per category), managed from
     **Profile → Sidecar Files…**.
 
+``conversion_tables.json``
+    :ref:`Conversion tables <conversion-tables>`, managed from
+    **Profile → Conversion Tables…**.
+
 ``patterns/search.json`` / ``patterns/replace.json``
     Most-recently-used search and replacement patterns.
 
@@ -1204,6 +1213,7 @@ Fields are written ``{name}`` and accept optional formatting options::
     {name:^fmt}              centre
     {name:+}                 upper case  (also - lower, ! capitalise,
                              * Title Case, = unchanged)
+    {name:%table%}           value converted by a conversion table
     {{                       literal '{' character
 
 The case character comes first, before the alignment, e.g. ``{1:+<10}``.
@@ -1212,6 +1222,90 @@ The case character comes first, before the alignment, e.g. ``{1:+<10}``.
   format string for dates and datetimes.
 * **default** is used when the field is absent.  Omitting it makes the field's
   absence an error (the row is shown in red in the preview).
+
+.. _conversion-tables:
+
+Conversion tables
+~~~~~~~~~~~~~~~~~
+
+A **conversion table** replaces a value by another one, for instance month
+names by their number.  In a replacement field, write the name of the table
+between two ``%`` in place of *fmt*: with a table ``months`` that maps
+``January`` to ``01``, ``{1:%months%}`` turns ``January`` into ``01``.  A
+width may follow the closing ``%``, and the case and alignment characters keep
+their place before it: ``{1:+>%months%4}``.
+
+The value is looked up in the table, then:
+
+* when it is found, the matching value replaces it;
+* when it is not found and the table requires a match (**Error if not
+  found**, checked by default), the field's *default* is used, as for an
+  absent field: ``{1:%months%:00}``; without a default, the row is shown in
+  red;
+* when it is not found and the table does not require a match, the value is
+  kept unchanged.
+
+The case and alignment characters, and the width, then apply to the result.
+Dates and numbers are looked up as text in their default format (``%Y-%m-%d``
+for a date), so a strftime format cannot be combined with a table.
+
+A table ignores case and accents (``FÉVRIER`` and ``fevrier`` both match
+``Février``), unless its **Case sensitive** option is checked.
+
+With the table ``months`` (case-insensitive, ``January`` → ``01``…) and the
+search pattern ``report_{L}_{#}``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 30 18 22
+
+   * - File name
+     - Replacement
+     - Error if not found
+     - Result
+   * - ``report_January_2024``
+     - ``{2}-{1:%months%}_report``
+     - checked
+     - ``2024-01_report``
+   * - ``report_JANUARY_2024``
+     - ``{2}-{1:%months%}_report``
+     - checked
+     - ``2024-01_report``
+   * - ``report_Summer_2024``
+     - ``{2}-{1:%months%}_report``
+     - checked
+     - shown in red
+   * - ``report_Summer_2024``
+     - ``{2}-{1:%months%:00}_report``
+     - checked
+     - ``2024-00_report``
+   * - ``report_Summer_2024``
+     - ``{2}-{1:-%months%}_report``
+     - unchecked
+     - ``2024-summer_report``
+
+The tables belong to the :ref:`profile <profiles>`.  Edit them with
+**Profile → Conversion Tables…**: the list on the left holds the tables (add,
+rename, delete; a name is made of letters and digits and starts with a
+letter), the right part the options and the entries of the selected table.
+The **OK** button stays disabled while a table has an empty entry or two
+entries that match the same text; toggling **Case sensitive** can create or
+remove such duplicates.  The tables are saved on **OK**, in
+``conversion_tables.json`` in the folder of the profile.
+
+In :ref:`headless mode <cli-reference>`, the replacement uses the tables of
+the profile given by ``--profile`` (or the default one); a field naming an
+unknown table stops the run with an error.
+
+The file can also be edited by hand.  When it is invalid (malformed JSON, a
+table or an entry given twice, entries that match the same text, a value of
+the wrong type, an unknown key), no table is used until it is fixed, and the
+problems are listed in a dialog at start-up and when switching to the
+profile; in headless mode, a pattern rename stops with the same message.
+Opening **Profile → Conversion Tables…** on such a file first asks for
+confirmation: the editor shows what could be read, with conflicting entries
+highlighted, and saving keeps the previous file as
+``conversion_tables.json.bak``.
 
 Available fields
 ~~~~~~~~~~~~~~~~

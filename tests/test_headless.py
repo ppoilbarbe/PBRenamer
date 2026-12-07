@@ -2065,6 +2065,45 @@ class TestProfileOption:
         assert _main(monkeypatch, *args, "--profile", "p") == 0
         assert "c.note" in capsys.readouterr().out
 
+    def test_conversion_tables_from_profile(self, monkeypatch, capsys, src):
+        from pbrenamer.core.conversion import ConversionTable
+
+        profiles.create("p")
+        profiles.use("p", remember=False)
+        _settings.set_conversion_tables({"t": ConversionTable(entries={"A": "zz"})})
+        profiles.use("default", remember=False)
+        args = (src, "--search", "a", "--replace", "{0:%t%}", "--dry-run")
+        assert _main(monkeypatch, *args, "--profile", "p") == 0
+        assert "zz.jpg" in capsys.readouterr().out
+
+    @pytest.mark.parametrize(
+        ("content", "problem"),
+        [
+            ("{", "Invalid JSON"),
+            ('{"t": {"lookup_table": {"a": "1", "A": "2"}}}', "match the same text"),
+        ],
+    )
+    def test_invalid_conversion_tables(
+        self, monkeypatch, capsys, src, content, problem
+    ):
+        from pbrenamer.core import conversion
+
+        path = _settings.conversion_tables_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        args = (src, "--search", "a", "--replace", "b", "--dry-run")
+        assert _main(monkeypatch, *args) == 1
+        err = capsys.readouterr().err
+        loaded = _settings.load_conversion_tables()
+        expected = conversion.report(str(path), loaded.problems)
+        assert err == f"error: {expected}\n"
+        assert problem in err
+
+    def test_unknown_conversion_table(self, monkeypatch, capsys, src):
+        args = (src, "--search", "a", "--replace", "{0:%t%}", "--dry-run")
+        assert _main(monkeypatch, *args) == 1
+        assert "unknown conversion table 't'" in capsys.readouterr().err
+
     def test_schema_defaults_from_profile(self, monkeypatch, tmp_path, src):
         from pbrenamer import profiles
 

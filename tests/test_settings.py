@@ -258,6 +258,44 @@ class TestLastDir:
         set_last_dir("/b")
         assert get_last_dir() == "/b"
 
+    def test_invalid_file_reported(self):
+        path = settings.conversion_tables_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('{"t": {"lookup_table": {"a": "1", "A": "2"}}}', "utf-8")
+        loaded = settings.load_conversion_tables()
+        assert loaded.problems and loaded.readable
+        assert settings.get_conversion_tables() == {}
+
+    def test_unreadable_file_reported(self):
+        path = settings.conversion_tables_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"\xff\xfe{")
+        loaded = settings.load_conversion_tables()
+        assert not loaded.readable
+        assert loaded.problems[0].startswith("Cannot read the file")
+
+    def test_missing_file_is_valid(self):
+        loaded = settings.load_conversion_tables()
+        assert (loaded.problems, loaded.tables) == ([], {})
+
+    def test_backup_on_save(self):
+        from pbrenamer.core.conversion import ConversionTable
+
+        path = settings.conversion_tables_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("broken", encoding="utf-8")
+        settings.set_conversion_tables({"t": ConversionTable()}, backup=True)
+        assert path.with_name(path.name + ".bak").read_text("utf-8") == "broken"
+        assert settings.load_conversion_tables().problems == []
+
+    def test_no_backup_by_default(self):
+        from pbrenamer.core.conversion import ConversionTable
+
+        settings.set_conversion_tables({"t": ConversionTable()})
+        settings.set_conversion_tables({})
+        path = settings.conversion_tables_file()
+        assert not path.with_name(path.name + ".bak").exists()
+
     def test_per_profile(self):
         set_last_dir("/a")
         profiles.create("other")
@@ -576,3 +614,36 @@ class TestViewerAndOpenWith:
         assert settings.get_open_with_lru() == {"image/png": ["a"], "1": []}
         (config_dir / "open_with.json").write_text("[]")
         assert settings.get_open_with_lru() == {}
+
+
+class TestConversionTables:
+    def test_empty_when_file_absent(self):
+        assert settings.get_conversion_tables() == {}
+
+    @pytest.mark.parametrize("content", ["not json", "[1, 2]"])
+    def test_empty_when_invalid(self, content):
+        path = settings.conversion_tables_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+        assert settings.get_conversion_tables() == {}
+
+    def test_round_trip_in_profile(self):
+        from pbrenamer.core.conversion import ConversionTable
+
+        tables = {"months": ConversionTable(entries={"Février": "02"})}
+        settings.set_conversion_tables(tables)
+        path = profiles.profile_dir() / "conversion_tables.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert data == {
+            "months": {"case": False, "error": True, "lookup_table": {"Février": "02"}}
+        }
+        assert "Février" in path.read_text(encoding="utf-8")
+        assert settings.get_conversion_tables() == tables
+
+    def test_per_profile(self):
+        from pbrenamer.core.conversion import ConversionTable
+
+        settings.set_conversion_tables({"t": ConversionTable()})
+        profiles.create("other")
+        profiles.use("other", remember=False)
+        assert settings.get_conversion_tables() == {}

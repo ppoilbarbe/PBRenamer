@@ -199,6 +199,9 @@ def replace_html() -> str:
         "{name:*^fmt:default}      "
         + _("all options; default used when field is absent")
         + "\n"
+        "{name:%table%}            "
+        + _("value replaced through a conversion table")
+        + "\n"
         "{{                        " + _("literal '{' character") + "\n"
         "</pre>\n"
     )
@@ -207,6 +210,15 @@ def replace_html() -> str:
         "or a <code>strftime</code> format for dates/datetimes.<br>"
         "<b>default</b>: literal fallback used when the field is absent; "
         "omitting it flags the file in red in the preview."
+    )
+    table_note = _(
+        "<b>%table%</b>: the value is looked up in the conversion table "
+        "<i>table</i> of the profile (<b>Profile → Conversion Tables…</b>) and "
+        "replaced by the matching value; a width may follow, as in "
+        "<code>{1:&gt;%months%4}</code>. Dates and numbers are looked up in "
+        "their default format. When the value is not in the table, it is "
+        "kept unchanged, or, if the table requires a match, the default is "
+        "used; without a default, the file is flagged in red."
     )
     multi_meta_note = _(
         "<b>Mixed file types</b> — when the replacement contains fields from "
@@ -491,6 +503,14 @@ def replace_html() -> str:
             _BG1,
         )
         + _row2("{im:Make:-}", _("Camera make in lowercase, exact field length"))
+        + _row2(
+            "{2}-{1:%months%:00}",
+            _(
+                "Group 1 converted by the table “months” (e.g. January → 01);"
+                " “00” when it is not in the table"
+            ),
+            _BG1,
+        )
     )
 
     return (
@@ -499,6 +519,7 @@ def replace_html() -> str:
         + _p(intro)
         + fmt_pre
         + _p(fmt_note)
+        + _p(table_note)
         + _p(multi_meta_note)
         + "<hr/>\n"
         + _h3(_("Available fields"))

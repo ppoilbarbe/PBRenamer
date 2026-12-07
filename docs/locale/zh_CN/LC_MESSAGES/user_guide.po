@@ -1007,6 +1007,10 @@ msgid "the :ref:`sidecar <sidecar-files>` categories and suffixes;"
 msgstr ":ref:`Sidecar <sidecar-files>` 类别和后缀；"
 
 # ==AUTO== Automatically translated
+msgid "the :ref:`conversion tables <conversion-tables>`;"
+msgstr ":ref:`转换表 <conversion-tables>`；"
+
+# ==AUTO== Automatically translated
 msgid ""
 "the display options (thumbnails and their size, sidecar column, sidecar "
 "filter, sort by date, history length), the file options (deletion) and "
@@ -1094,6 +1098,16 @@ msgid ""
 "Edit the histories of the current profile: search, replacement, sidecar "
 "filter and schema fields."
 msgstr "编辑当前配置文件的各项历史记录：搜索、替换、Sidecar 过滤器和模式结构字段。"
+
+# ==AUTO== Automatically translated
+msgid "**Conversion Tables…**"
+msgstr "**转换表…**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Edit the :ref:`conversion tables <conversion-tables>` of the current "
+"profile."
+msgstr "编辑当前配置文件的 :ref:`转换表 <conversion-tables>`。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2052,6 +2066,15 @@ msgstr ""
 ":ref:`Sidecar 文件 <sidecar-files>` 的类别配置（每个类别的主扩展名和 Sidecar 后缀），通过 **配置文件 "
 "→ 附属文件…** 管理。"
 
+msgid "``conversion_tables.json``"
+msgstr "``conversion_tables.json``"
+
+# ==AUTO== Automatically translated
+msgid ""
+":ref:`Conversion tables <conversion-tables>`, managed from **Profile → "
+"Conversion Tables…**."
+msgstr ":ref:`转换表 <conversion-tables>`，通过 **配置文件 → 转换表…** 管理。"
+
 msgid "``patterns/search.json`` / ``patterns/replace.json``"
 msgstr "``patterns/search.json`` / ``patterns/replace.json``"
 
@@ -2517,6 +2540,171 @@ msgid ""
 "**default** is used when the field is absent.  Omitting it makes the "
 "field's absence an error (the row is shown in red in the preview)."
 msgstr "字段缺失时使用 **default**。省略它时，字段缺失即为错误（该行在预览中显示为红色）。"
+
+# ==AUTO== Automatically translated
+msgid "Conversion tables"
+msgstr "转换表"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"A **conversion table** replaces a value by another one, for instance "
+"month names by their number.  In a replacement field, write the name of "
+"the table between two ``%`` in place of *fmt*: with a table ``months`` "
+"that maps ``January`` to ``01``, ``{1:%months%}`` turns ``January`` into "
+"``01``.  A width may follow the closing ``%``, and the case and alignment"
+" characters keep their place before it: ``{1:+>%months%4}``."
+msgstr ""
+"**转换表** 将一个值替换为另一个值，例如将月份名称替换为其编号。在替换字段中，将表名写在两个 ``%`` 之间以代替 *fmt*：对于将 "
+"``January`` 映射为 ``01`` 的表 ``months``，``{1:%months%}`` 会将 ``January`` 变为 "
+"``01``。结尾的 ``%`` 之后可以跟宽度，大小写和对齐字符仍保留在其前面：``{1:+>%months%4}``。"
+
+# ==AUTO== Automatically translated
+msgid "The value is looked up in the table, then:"
+msgstr "在表中查找该值，然后："
+
+# ==AUTO== Automatically translated
+msgid "when it is found, the matching value replaces it;"
+msgstr "如果找到，则用对应的值替换它；"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"when it is not found and the table requires a match (**Error if not "
+"found**, checked by default), the field's *default* is used, as for an "
+"absent field: ``{1:%months%:00}``; without a default, the row is shown in"
+" red;"
+msgstr ""
+"如果未找到且该表要求匹配（**未找到时报错**，默认勾选），则使用字段的 "
+"*默认值*，与字段缺失时相同：``{1:%months%:00}``；没有默认值时，该行显示为红色；"
+
+# ==AUTO== Automatically translated
+msgid ""
+"when it is not found and the table does not require a match, the value is"
+" kept unchanged."
+msgstr "如果未找到且该表不要求匹配，则值保持不变。"
+
+# ==AUTO== Automatically translated
+#, python-format
+msgid ""
+"The case and alignment characters, and the width, then apply to the "
+"result. Dates and numbers are looked up as text in their default format "
+"(``%Y-%m-%d`` for a date), so a strftime format cannot be combined with a"
+" table."
+msgstr ""
+"随后，大小写和对齐字符以及宽度应用于结果。日期和数字按其默认格式作为文本查找（日期为 ``%Y-%m-%d``），因此 strftime "
+"格式不能与表组合使用。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"A table ignores case and accents (``FÉVRIER`` and ``fevrier`` both match "
+"``Février``), unless its **Case sensitive** option is checked."
+msgstr ""
+"表会忽略大小写和重音符号（``FÉVRIER`` 和 ``fevrier`` 都匹配 ``Février``），除非勾选了其 **区分大小写** "
+"选项。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"With the table ``months`` (case-insensitive, ``January`` → ``01``…) and "
+"the search pattern ``report_{L}_{#}``:"
+msgstr "使用表 ``months``（不区分大小写，``January`` → ``01``…）和搜索模式 ``report_{L}_{#}``："
+
+# ==AUTO== Automatically translated
+msgid "File name"
+msgstr "文件名"
+
+# ==AUTO== Automatically translated
+msgid "Replacement"
+msgstr "替换"
+
+# ==AUTO== Automatically translated
+msgid "Error if not found"
+msgstr "未找到时报错"
+
+msgid "``report_January_2024``"
+msgstr "``report_January_2024``"
+
+#, python-brace-format
+msgid "``{2}-{1:%months%}_report``"
+msgstr "``{2}-{1:%months%}_report``"
+
+# ==AUTO== Automatically translated
+msgid "checked"
+msgstr "已勾选"
+
+msgid "``2024-01_report``"
+msgstr "``2024-01_report``"
+
+msgid "``report_JANUARY_2024``"
+msgstr "``report_JANUARY_2024``"
+
+msgid "``report_Summer_2024``"
+msgstr "``report_Summer_2024``"
+
+# ==AUTO== Automatically translated
+msgid "shown in red"
+msgstr "显示为红色"
+
+#, python-brace-format
+msgid "``{2}-{1:%months%:00}_report``"
+msgstr "``{2}-{1:%months%:00}_report``"
+
+msgid "``2024-00_report``"
+msgstr "``2024-00_report``"
+
+#, python-brace-format
+msgid "``{2}-{1:-%months%}_report``"
+msgstr "``{2}-{1:-%months%}_report``"
+
+# ==AUTO== Automatically translated
+msgid "unchecked"
+msgstr "未勾选"
+
+msgid "``2024-summer_report``"
+msgstr "``2024-summer_report``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The tables belong to the :ref:`profile <profiles>`.  Edit them with "
+"**Profile → Conversion Tables…**: the list on the left holds the tables "
+"(add, rename, delete; a name is made of letters and digits and starts "
+"with a letter), the right part the options and the entries of the "
+"selected table. The **OK** button stays disabled while a table has an "
+"empty entry or two entries that match the same text; toggling **Case "
+"sensitive** can create or remove such duplicates.  The tables are saved "
+"on **OK**, in ``conversion_tables.json`` in the folder of the profile."
+msgstr ""
+"这些表属于 :ref:`配置文件 <profiles>`。通过 **配置文件 → 转换表…** "
+"编辑它们：左侧列表列出各个表（添加、重命名、删除；表名由字母和数字组成，并以字母开头），右侧为所选表的选项和条目。只要某个表存在空条目，或有两个条目匹配相同的文本，**OK**"
+" 按钮就保持禁用；切换 **区分大小写** 可能产生或消除此类重复。点击 **OK** 时，这些表保存在配置文件文件夹中的 "
+"``conversion_tables.json`` 中。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"In :ref:`headless mode <cli-reference>`, the replacement uses the tables "
+"of the profile given by ``--profile`` (or the default one); a field "
+"naming an unknown table stops the run with an error."
+msgstr ""
+"在 :ref:`无界面模式 <cli-reference>` 下，替换使用 ``--profile`` "
+"指定的配置文件（或默认配置文件）中的表；字段若引用未知的表，运行将以错误终止。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The file can also be edited by hand.  When it is invalid (malformed JSON,"
+" a table or an entry given twice, entries that match the same text, a "
+"value of the wrong type, an unknown key), no table is used until it is "
+"fixed, and the problems are listed in a dialog at start-up and when "
+"switching to the profile; in headless mode, a pattern rename stops with "
+"the same message. Opening **Profile → Conversion Tables…** on such a file"
+" first asks for confirmation: the editor shows what could be read, with "
+"conflicting entries highlighted, and saving keeps the previous file as "
+"``conversion_tables.json.bak``."
+msgstr ""
+"该文件也可以手动编辑。当文件无效时（JSON "
+"格式错误、表或条目重复给出、条目匹配相同文本、值类型错误、未知的键），在修复之前不会使用任何表，并且会在启动时和切换到该配置文件时在对话框中列出问题；在无界面模式下，按模式重命名会以相同的消息终止。对这样的文件打开"
+" **配置文件 → 转换表…** 时会先要求确认：编辑器显示能读取的内容，冲突的条目会高亮显示，保存时原文件保留为 "
+"``conversion_tables.json.bak``。"
 
 # ==AUTO== Automatically translated
 msgid "Available fields"

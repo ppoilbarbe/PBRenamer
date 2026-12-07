@@ -9,6 +9,8 @@ from PySide6.QtGui import QColor, QFontDatabase, QPainter, QTextLayout
 from PySide6.QtWidgets import (
     QAbstractButton,
     QCheckBox,
+    QComboBox,
+    QCompleter,
     QLineEdit,
     QRadioButton,
     QStyle,
@@ -17,6 +19,20 @@ from PySide6.QtWidgets import (
 )
 
 from pbrenamer import settings
+
+
+def disable_inline_completion(combo: QComboBox) -> None:
+    """Offer the history matches of an editable *combo* in a popup instead of
+    completing inline.
+
+    The default inline completion appends the rest of the first history entry
+    that starts with the typed text (ignoring case): what is shown, and what
+    the Enter key validates, is then that entry instead of the typed text.
+    ``setLineEdit()`` installs a new completer: call this after it.
+    """
+    completer = combo.completer()
+    completer.setCompletionMode(QCompleter.CompletionMode.PopupCompletion)
+    completer.setCaseSensitivity(Qt.CaseSensitivity.CaseSensitive)
 
 
 def toolbar_icon_size(widget: QWidget) -> QSize:

@@ -21,7 +21,11 @@ Syntax::
 
 ``fmt``
     Digit string (minimum width) for integers/strings;
-    ``strftime`` format for date/datetime fields.
+    ``strftime`` format for date/datetime fields;
+    or ``%table%`` optionally followed by a width: the value, as text in the
+    default format of its type, is looked up in the conversion table
+    *table* (see ``core.conversion``); case and alignment then apply to the
+    result.
 
 ``default``
     Literal fallback when the field is absent; omit to make absence
@@ -45,9 +49,11 @@ import datetime
 import logging
 import os
 import re
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
 
 from pbrenamer.core import audio_meta, image_meta, video_meta
+from pbrenamer.core.conversion import ConversionTable
 from pbrenamer.core.sidecar import CATEGORIES
 
 _log = logging.getLogger(__name__)
@@ -75,6 +81,8 @@ _SIMPLE_FIELDS = frozenset(
 )
 _GROUP_RE = re.compile(r"^[1-9][0-9]*$")
 _TOKEN_RE = re.compile(r"\{\{|\{([^{}]*)\}")
+# Format naming a conversion table: %name% followed by an optional width.
+_TABLE_FMT_RE = re.compile(r"^%([A-Za-z][A-Za-z0-9]*)%([0-9]*)$")
 
 # All prefixes that introduce a namespaced field (3 characters including the colon).
 _META_PREFIXES = frozenset({"im:", "au:", "vi:", "re:"})
@@ -120,6 +128,7 @@ class FieldSegment:
     fmt: str  # width digits or strftime string, or ""
     default: str | None  # None = no default → error when field absent
     raw: str  # original "{…}" text for error reporting
+    table: str | None = None  # conversion table name (fmt then holds the width)
 
 
 Segment = LiteralSegment | FieldSegment
@@ -158,6 +167,16 @@ class FieldResolutionError(ValueError):
         else:
             message = f"Field {field!r} not available for this file"
         super().__init__(message)
+
+
+class TableLookupError(FieldResolutionError):
+    """A value is missing from a conversion table that requires a match."""
+
+    def __init__(self, field: str, *, table: str, value: str) -> None:
+        self.table = table
+        self.value = value
+        super().__init__(field)
+        self.args = (f"Value {value!r} of {field!r} not found in table {table!r}",)
 
 
 # ---------------------------------------------------------------------------
@@ -223,8 +242,18 @@ def _parse_field(content: str) -> FieldSegment:
     if not _is_valid_name(name):
         raise ReplacementSyntaxError(f"Unknown field name: {name!r}", raw)
     case, align, fmt, default = _parse_options(options)
+    table = None
+    m = _TABLE_FMT_RE.match(fmt)
+    if m:
+        table, fmt = m.group(1), m.group(2)
     return FieldSegment(
-        name=name, case=case, align=align, fmt=fmt, default=default, raw=raw
+        name=name,
+        case=case,
+        align=align,
+        fmt=fmt,
+        default=default,
+        raw=raw,
+        table=table,
     )
 
 
@@ -269,8 +298,16 @@ def parse(template: str) -> list[Segment]:
 # ---------------------------------------------------------------------------
 
 
-def validate(segments: list[Segment], search_mode: str) -> list[str]:
-    """Return a list of mode-compatibility error messages (empty = OK)."""
+def validate(
+    segments: list[Segment],
+    search_mode: str,
+    tables: Mapping[str, ConversionTable] | None = None,
+) -> list[str]:
+    """Return a list of mode-compatibility error messages (empty = OK).
+
+    When *tables* is given, a field naming an undefined conversion table is
+    an error too.
+    """
     errors: list[str] = []
     for seg in segments:
         if not isinstance(seg, FieldSegment):
@@ -282,6 +319,8 @@ def validate(segments: list[Segment], search_mode: str) -> list[str]:
             )
         elif name.lower().startswith("re:") and search_mode != SEARCH_REGEX:
             errors.append(f"{seg.raw}: named groups require regex search mode")
+        if tables is not None and seg.table is not None and seg.table not in tables:
+            errors.append(f"{seg.raw}: unknown conversion table {seg.table!r}")
     return errors
 
 
@@ -335,6 +374,36 @@ def _format_value(seg: FieldSegment, value: object) -> str:
     return _apply_align(s, seg.align, seg.fmt)
 
 
+def _format_default(seg: FieldSegment) -> str:
+    """Format the default value of *seg* (used when its value is missing)."""
+    default_str = _apply_case(seg.default or "", seg.case)
+    if seg.fmt.isdigit():
+        return _apply_align(default_str, seg.align, seg.fmt)
+    return default_str
+
+
+def _convert(
+    seg: FieldSegment, value: object, tables: Mapping[str, ConversionTable] | None
+) -> str:
+    """Look *value* up in the conversion table of *seg* and format the result."""
+    table = (tables or {}).get(seg.table or "")
+    if table is None:
+        raise ReplacementSyntaxError(
+            f"Unknown conversion table: {seg.table!r}", seg.raw
+        )
+    # The value as text, in the default format of its type.
+    text = _format_value(replace(seg, case="", align="", fmt="", table=None), value)
+    result = table.lookup(text)
+    if result is None:
+        if not table.error:
+            result = text
+        elif seg.default is not None and seg.name not in ("num", "newnum"):
+            return _format_default(seg)
+        else:
+            raise TableLookupError(seg.name, table=seg.table or "", value=text)
+    return _apply_align(_apply_case(result, seg.case), seg.align, seg.fmt)
+
+
 # ---------------------------------------------------------------------------
 # Substitutor
 # ---------------------------------------------------------------------------
@@ -352,6 +421,7 @@ def substitute(
     newnum: int | None = None,
     category: str | None = None,
     newnum_probe: bool = False,
+    tables: Mapping[str, ConversionTable] | None = None,
 ) -> str:
     """Resolve all field segments and return the assembled replacement string.
 
@@ -363,8 +433,10 @@ def substitute(
     *category* is the file category tested by {if:…} fields.
     *newnum_probe* replaces every {newnum} by NEWNUM_MARKER (used to locate
     the counter within the computed name); {dest} always yields DEST_MARKER.
+    *tables* are the conversion tables available to ``%table%`` formats.
 
-    Raises FieldResolutionError if a field is absent and has no default.
+    Raises FieldResolutionError if a field is absent and has no default,
+    TableLookupError if a value is missing from a table that requires a match.
     """
     # Multi-meta mode: when fields from more than one file-type namespace
     # (im:, vi:, au:…) appear in the same template, each namespace is probed
@@ -423,12 +495,7 @@ def substitute(
 
         if value is None:
             if seg.default is not None:
-                default_str = _apply_case(seg.default, seg.case)
-                parts.append(
-                    _apply_align(default_str, seg.align, seg.fmt)
-                    if seg.fmt.isdigit()
-                    else default_str
-                )
+                parts.append(_format_default(seg))
             elif multi_meta and seg.name[:3].lower() in _FILE_META_PREFIXES:
                 if seg.name[:3].lower() in _applicable_ns:
                     raise FieldResolutionError(seg.name)
@@ -443,7 +510,10 @@ def substitute(
                     value = int(value) + int(seg.default) - 1
                 except (ValueError, TypeError):
                     pass
-            parts.append(_format_value(seg, value))
+            if seg.table is not None:
+                parts.append(_convert(seg, value, tables))
+            else:
+                parts.append(_format_value(seg, value))
 
     return "".join(parts)
 

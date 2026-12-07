@@ -8,9 +8,11 @@ import shutil
 import unicodedata
 import uuid
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from pbrenamer.core.conversion import ConversionTable
 from pbrenamer.platform.fs import conflict_key
 
 _log = logging.getLogger(__name__)
@@ -175,6 +177,7 @@ def _apply_replacement(
     newnum: int | None = None,
     category: str | None = None,
     newnum_probe: bool = False,
+    tables: Mapping[str, ConversionTable] | None = None,
 ) -> str | None:
     """Parse and apply *replacement_template*. Returns None on syntax error."""
     from pbrenamer.core import replacement  # local import to avoid circular deps
@@ -192,6 +195,7 @@ def _apply_replacement(
             newnum=newnum,
             category=category,
             newnum_probe=newnum_probe,
+            tables=tables,
         )
     except replacement.ReplacementSyntaxError:
         return None
@@ -210,6 +214,7 @@ def rename_using_patterns(
     case_insensitive: bool = False,
     category: str | None = None,
     newnum_probe: bool = False,
+    tables: Mapping[str, ConversionTable] | None = None,
 ) -> tuple[str | None, str | None]:
     """Apply a search/replacement pattern pair to all matches within *name*.
 
@@ -242,6 +247,7 @@ def rename_using_patterns(
             newnum=newnum,
             category=category,
             newnum_probe=newnum_probe,
+            tables=tables,
         )
         if result is None:
             _syntax_error = True
@@ -264,6 +270,7 @@ def rename_using_plain_text(
     case_insensitive: bool = False,
     category: str | None = None,
     newnum_probe: bool = False,
+    tables: Mapping[str, ConversionTable] | None = None,
 ) -> tuple[str | None, str | None]:
     """Literal string search; unified replacement syntax.
 
@@ -294,6 +301,7 @@ def rename_using_plain_text(
         newnum=newnum,
         category=category,
         newnum_probe=newnum_probe,
+        tables=tables,
     )
     if newname is None:
         return None, None
@@ -314,6 +322,7 @@ def rename_using_regex(
     case_insensitive: bool = False,
     category: str | None = None,
     newnum_probe: bool = False,
+    tables: Mapping[str, ConversionTable] | None = None,
 ) -> tuple[str | None, str | None]:
     """Apply a Python regex substitution to all matches within *name*.
 
@@ -348,6 +357,7 @@ def rename_using_regex(
             newnum=newnum,
             category=category,
             newnum_probe=newnum_probe,
+            tables=tables,
         )
         if result is None:
             _syntax_error = True

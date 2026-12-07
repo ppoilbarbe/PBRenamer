@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 
 from pbrenamer.core import filetools
 from pbrenamer.core import replacement as _repl
+from pbrenamer.core.conversion import ConversionTable
 from pbrenamer.core.sidecar import SidecarConfig
 
 _log = logging.getLogger(__name__)
@@ -44,6 +45,8 @@ class Rule:
     per_category: bool = False
     renumber: bool = False
     sidecar_config: SidecarConfig = field(default_factory=SidecarConfig.defaults)
+    # Conversion tables available to %table% formats in the replacement.
+    conversion_tables: Mapping[str, ConversionTable] = field(default_factory=dict)
 
 
 @dataclass
@@ -86,6 +89,7 @@ def _apply_rule(rule: Rule, stem: str, path: str, counter: int, **fields) -> str
             rule.search,
             rule.replace,
             case_insensitive=rule.case_insensitive,
+            tables=rule.conversion_tables,
             **fields,
         )
     elif rule.mode == _repl.SEARCH_PLAIN:
@@ -95,6 +99,7 @@ def _apply_rule(rule: Rule, stem: str, path: str, counter: int, **fields) -> str
             rule.search,
             rule.replace,
             case_insensitive=rule.case_insensitive,
+            tables=rule.conversion_tables,
             **fields,
         )
     else:
@@ -105,6 +110,7 @@ def _apply_rule(rule: Rule, stem: str, path: str, counter: int, **fields) -> str
             rule.replace,
             counter,
             case_insensitive=rule.case_insensitive,
+            tables=rule.conversion_tables,
             **fields,
         )
     return raw

@@ -102,3 +102,45 @@ def test_error_text_of_target_errors(reason, text):
     from pbrenamer.ui.rule_panel_pattern import error_text
 
     assert text in error_text(filetools.TargetPathError(reason, "x"))
+
+
+def test_unknown_conversion_table_is_invalid(panel):
+    from pbrenamer import settings
+    from pbrenamer.core.conversion import ConversionTable
+
+    pattern, ui, _ = panel
+    ui.cmbPatternSearch.setCurrentText("a")
+    ui.cmbPatternDest.setCurrentText("{0:%t%}")
+    assert pattern.rule() is None
+    settings.set_conversion_tables({"t": ConversionTable(entries={"a": "b"})})
+    pattern.revalidate()
+    rule = pattern.rule()
+    assert rule is not None and "t" in rule.conversion_tables
+
+
+def test_error_text_of_table_lookup():
+    from pbrenamer.core.replacement import TableLookupError
+    from pbrenamer.ui.rule_panel_pattern import error_text
+
+    text = error_text(TableLookupError("1", table="months", value="Summer"))
+    assert "Summer" in text and "months" in text
+
+
+@pytest.mark.parametrize("combo_name", ["cmbPatternSearch", "cmbPatternDest"])
+@pytest.mark.parametrize("typed", ["{1}", "{1}_STARTUP"])
+def test_typed_text_not_completed_from_history(panel, qtbot, combo_name, typed):
+    """Typing the start of a history entry (or the entry with another case)
+    keeps the typed text: no inline completion, even after Enter."""
+    from PySide6.QtCore import Qt
+
+    pattern, ui, presets = panel
+    presets.add_search("pattern", "{1}_startup")
+    presets.add_replace("{1}_startup")
+    pattern.populate_pattern_combos()
+    combo = getattr(ui, combo_name)
+    line_edit = combo.lineEdit()
+    line_edit.selectAll()
+    qtbot.keyClicks(line_edit, typed)
+    assert combo.currentText() == typed
+    qtbot.keyClick(line_edit, Qt.Key.Key_Return)
+    assert combo.currentText() == typed

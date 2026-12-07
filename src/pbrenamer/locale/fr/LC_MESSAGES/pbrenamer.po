@@ -18,6 +18,104 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
+#, python-brace-format
+msgid "“{text}”"
+msgstr "« {text} »"
+
+#, python-brace-format
+msgid "an object { … }"
+msgstr "un objet { … }"
+
+msgid "a list [ … ]"
+msgstr "une liste [ … ]"
+
+#, python-brace-format
+msgid "the text {text}"
+msgstr "le texte {text}"
+
+#, python-brace-format
+msgid "the number {number}"
+msgstr "le nombre {number}"
+
+#, python-brace-format
+msgid ""
+"Table {name} must be written between braces, as in {{\"lookup_table\": "
+"{{\"January\": \"01\"}}}}, not {found}."
+msgstr ""
+"La table {name} doit être écrite entre accolades, comme dans "
+"{{\"lookup_table\": {{\"January\": \"01\"}}}} (trouvé : {found})."
+
+#, python-brace-format
+msgid "Table {name}: the key {key} appears more than once."
+msgstr "Table {name} : la clé {key} apparaît plusieurs fois."
+
+#, python-brace-format
+msgid "Table {name}: {key} must be true or false, not {found}."
+msgstr "Table {name} : {key} doit valoir true ou false (trouvé : {found})."
+
+#, python-brace-format
+msgid "Table {name}: unknown key {key}."
+msgstr "Table {name} : clé {key} inconnue."
+
+#, python-brace-format
+msgid ""
+"Table {name}: {key} must list the entries between braces, as in "
+"{{\"January\": \"01\", \"February\": \"02\"}}, not {found}."
+msgstr ""
+"Table {name} : {key} doit lister les entrées entre accolades, comme dans "
+"{{\"January\": \"01\", \"February\": \"02\"}} (trouvé : {found})."
+
+#, python-brace-format
+msgid "Table {name}: an entry has an empty text to match."
+msgstr "Table {name} : une entrée a un texte à rechercher vide."
+
+#, python-brace-format
+msgid ""
+"Table {name}: the replacement of {match} must be a text between double "
+"quotes, as in \"01\", not {found}."
+msgstr ""
+"Table {name} : le remplacement de {match} doit être un texte entre "
+"guillemets droits, comme \"01\" (trouvé : {found})."
+
+#, python-brace-format
+msgid "Table {name}: {entries} match the same text."
+msgstr "Table {name} : {entries} correspondent au même texte."
+
+#, python-brace-format
+msgid "Invalid JSON: {error} (line {line}, column {column})."
+msgstr "JSON invalide : {error} (ligne {line}, colonne {column})."
+
+#, python-brace-format
+msgid ""
+"The file must hold the tables between braces, as in {{\"months\": "
+"{{\"lookup_table\": {{\"January\": \"01\"}}}}}}, not {found}."
+msgstr ""
+"Le fichier doit contenir les tables entre accolades, comme dans "
+"{{\"months\": {{\"lookup_table\": {{\"January\": \"01\"}}}}}} (trouvé : "
+"{found})."
+
+#, python-brace-format
+msgid ""
+"{name} is not a valid table name (letters and digits, starting with a "
+"letter)."
+msgstr ""
+"{name} n’est pas un nom de table valide (lettres et chiffres, commençant "
+"par une lettre)."
+
+#, python-brace-format
+msgid "Table {name} is defined more than once."
+msgstr "La table {name} est définie plusieurs fois."
+
+msgid "The conversion tables file is invalid:"
+msgstr "Le fichier des tables de conversion est invalide :"
+
+msgid ""
+"No conversion table can be used until the file is fixed, by hand or with "
+"Profile → Conversion Tables…."
+msgstr ""
+"Aucune table de conversion n’est utilisable tant que le fichier n’est pas"
+" corrigé, à la main ou avec Profil → Tables de conversion…."
+
 msgid "EXIF"
 msgstr "EXIF"
 
@@ -144,6 +242,10 @@ msgstr ""
 "Le profil « {name} » est le dernier profil visible : il ne peut être ni "
 "supprimé ni masqué."
 
+#, python-brace-format
+msgid "Cannot read the file: {error}"
+msgstr "Impossible de lire le fichier : {error}"
+
 msgid "Not installed"
 msgstr "Non installé"
 
@@ -194,6 +296,99 @@ msgstr "Annuler"
 
 msgid "Undo last rename batch"
 msgstr "Annuler le dernier lot de renommage"
+
+msgid "Table name (letters and digits, starting with a letter):"
+msgstr "Nom de la table (lettres et chiffres, commençant par une lettre) :"
+
+#, python-brace-format
+msgid "“{name}” is not a valid table name."
+msgstr "« {name} » n’est pas un nom de table valide."
+
+#, python-brace-format
+msgid "A table named “{name}” already exists."
+msgstr "Une table nommée « {name} » existe déjà."
+
+msgid "New Table"
+msgstr "Nouvelle table"
+
+msgid "Rename Table"
+msgstr "Renommer la table"
+
+msgid "Delete Table"
+msgstr "Supprimer la table"
+
+#, python-brace-format
+msgid "Delete the table “{name}”?"
+msgstr "Supprimer la table « {name} » ?"
+
+msgid "Table"
+msgstr "Table"
+
+msgid "Highlighted entries are empty or match the same text."
+msgstr "Les entrées surlignées sont vides ou correspondent au même texte."
+
+#, python-brace-format
+msgid "Other tables have invalid entries: {names}"
+msgstr "D’autres tables ont des entrées invalides : {names}"
+
+msgid "Conversion Tables"
+msgstr "Tables de conversion"
+
+#, python-brace-format
+msgid ""
+"A conversion table replaces a value by another one: with a table named "
+"“months”, the replacement field {1:%months%} turns “January” into “01”. "
+"The tables belong to the current profile."
+msgstr ""
+"Une table de conversion remplace une valeur par une autre : avec une "
+"table nommée « months », le champ de remplacement {1:%months%} transforme"
+" « January » en « 01 ». Les tables appartiennent au profil courant."
+
+msgid "Tables"
+msgstr "Tables"
+
+msgid "Add a table"
+msgstr "Ajouter une table"
+
+msgid "Rename the selected table"
+msgstr "Renommer la table sélectionnée"
+
+msgid "Delete the selected table"
+msgstr "Supprimer la table sélectionnée"
+
+msgid "Case sensitive"
+msgstr "Sensible à la casse"
+
+msgid ""
+"Checked: a value must match an entry exactly.<br>Unchecked: case and "
+"accents are ignored."
+msgstr ""
+"Coché : une valeur doit correspondre exactement à une entrée.<br>Décoché "
+": la casse et les accents sont ignorés."
+
+msgid "Error if not found"
+msgstr "Erreur si absent"
+
+msgid ""
+"Checked: a value missing from the table is an error, unless the field has"
+" a default value.<br>Unchecked: a value missing from the table is kept "
+"unchanged."
+msgstr ""
+"Coché : une valeur absente de la table est une erreur, sauf si le champ a"
+" une valeur par défaut.<br>Décoché : une valeur absente de la table est "
+"conservée telle quelle."
+
+msgid "Match"
+msgstr "Correspondance"
+
+msgid "Replacement"
+msgstr "Remplacement"
+
+msgid "Add an entry"
+msgstr "Ajouter une entrée"
+
+msgid "Remove the selected entries"
+msgstr "Supprimer les entrées sélectionnées"
 
 msgid "Open with the last application"
 msgstr "Ouvrir avec la dernière application"
@@ -830,6 +1025,26 @@ msgstr "Annulation en cours…"
 msgid "Undo errors"
 msgstr "Erreurs d'annulation"
 
+msgid "Invalid conversion tables"
+msgstr "Tables de conversion invalides"
+
+msgid ""
+"The editor shows what could be read from the file; what it cannot show is"
+" dropped when saving."
+msgstr ""
+"L’éditeur affiche ce qui a pu être lu dans le fichier ; ce qu’il ne peut "
+"pas afficher est perdu à l’enregistrement."
+
+msgid "Nothing could be read from the file: the editor opens without any table."
+msgstr "Rien n’a pu être lu dans le fichier : l’éditeur s’ouvre sans aucune table."
+
+#, python-brace-format
+msgid "On saving, the current file is kept as {name}."
+msgstr "À l’enregistrement, le fichier actuel est conservé sous le nom {name}."
+
+msgid "Open the editor anyway?"
+msgstr "Ouvrir quand même l’éditeur ?"
+
 msgid "Keyboard and mouse shortcuts"
 msgstr "Raccourcis clavier et souris"
 
@@ -974,6 +1189,17 @@ msgid "Configure base-file extensions and sidecar suffixes for each category"
 msgstr ""
 "Configurer les extensions de fichiers de base et les suffixes sidecar "
 "pour chaque catégorie"
+
+msgid "Conversion Tables…"
+msgstr "Tables de conversion…"
+
+msgid "Edit the conversion tables of the current profile"
+msgstr "Modifier les tables de conversion du profil courant"
+
+msgid "Define the tables used in replacement fields (format %table%)"
+msgstr ""
+"Définir les tables utilisées dans les champs de remplacement (format "
+"%table%)"
 
 msgid "About this application"
 msgstr "À propos de cette application"
@@ -1830,6 +2056,9 @@ msgstr "alignt : &lt; gauche   &gt; droite   0 zéros à gauche   ^ centré"
 msgid "all options; default used when field is absent"
 msgstr "toutes les options ; défaut utilisé si le champ est absent"
 
+msgid "value replaced through a conversion table"
+msgstr "valeur remplacée par une table de conversion"
+
 msgid "literal '{' character"
 msgstr "caractère '{' littéral"
 
@@ -1843,6 +2072,25 @@ msgstr ""
 " <code>strftime</code> pour les dates.<br><b>défaut</b> : valeur "
 "littérale utilisée si le champ est absent ; son omission signale le "
 "fichier en rouge dans l'aperçu."
+
+#, python-brace-format
+msgid ""
+"<b>%table%</b>: the value is looked up in the conversion table "
+"<i>table</i> of the profile (<b>Profile → Conversion Tables…</b>) and "
+"replaced by the matching value; a width may follow, as in "
+"<code>{1:&gt;%months%4}</code>. Dates and numbers are looked up in their "
+"default format. When the value is not in the table, it is kept unchanged,"
+" or, if the table requires a match, the default is used; without a "
+"default, the file is flagged in red."
+msgstr ""
+"<b>%table%</b> : la valeur est cherchée dans la table de conversion "
+"<i>table</i> du profil (<b>Profil → Tables de conversion…</b>) et "
+"remplacée par la valeur correspondante ; une largeur peut suivre, comme "
+"dans <code>{1:&gt;%months%4}</code>. Les dates et les nombres sont "
+"cherchés dans leur format par défaut. Quand la valeur n’est pas dans la "
+"table, elle est conservée telle quelle ou, si la table exige une "
+"correspondance, la valeur par défaut est utilisée ; sans valeur par "
+"défaut, le fichier est signalé en rouge."
 
 #, python-brace-format
 msgid ""
@@ -2185,6 +2433,13 @@ msgstr ""
 msgid "Camera make in lowercase, exact field length"
 msgstr "Marque de l'appareil en minuscules, longueur exacte du champ"
 
+msgid ""
+"Group 1 converted by the table “months” (e.g. January → 01); “00” when it"
+" is not in the table"
+msgstr ""
+"Groupe 1 converti par la table « months » (par ex. January → 01) ; « 00 »"
+" s’il n’est pas dans la table"
+
 msgid "Replacement fields"
 msgstr "Champs de remplacement"
 
@@ -2459,6 +2714,10 @@ msgstr "⚠ séparateur d'extension supprimé"
 
 msgid "⚠ invalid path"
 msgstr "⚠ chemin invalide"
+
+#, python-brace-format
+msgid "⚠ “{value}” not in table {table}"
+msgstr "⚠ « {value} » absent de la table {table}"
 
 #, python-brace-format
 msgid "⚠ no matching type ({types})"

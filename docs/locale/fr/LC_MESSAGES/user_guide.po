@@ -1057,6 +1057,9 @@ msgstr ""
 msgid "the :ref:`sidecar <sidecar-files>` categories and suffixes;"
 msgstr "les catégories et suffixes :ref:`sidecar <sidecar-files>` ;"
 
+msgid "the :ref:`conversion tables <conversion-tables>`;"
+msgstr "les :ref:`tables de conversion <conversion-tables>` ;"
+
 msgid ""
 "the display options (thumbnails and their size, sidecar column, sidecar "
 "filter, sort by date, history length), the file options (deletion) and "
@@ -1136,6 +1139,16 @@ msgid ""
 msgstr ""
 "Modifier les historiques du profil courant : recherche, remplacement, "
 "filtre sidecar et champs du schéma."
+
+msgid "**Conversion Tables…**"
+msgstr "**Tables de conversion…**"
+
+msgid ""
+"Edit the :ref:`conversion tables <conversion-tables>` of the current "
+"profile."
+msgstr ""
+"Modifier les :ref:`tables de conversion <conversion-tables>` du profil "
+"courant."
 
 msgid ""
 "Profile names may contain letters, digits, ``-`` and ``_``.  A profile "
@@ -2139,6 +2152,16 @@ msgstr ""
 "(extensions principales et suffixes de sidecar par catégorie), gérée "
 "depuis **Profil → Fichiers sidecar…**."
 
+msgid "``conversion_tables.json``"
+msgstr "``conversion_tables.json``"
+
+msgid ""
+":ref:`Conversion tables <conversion-tables>`, managed from **Profile → "
+"Conversion Tables…**."
+msgstr ""
+":ref:`Tables de conversion <conversion-tables>`, gérées depuis **Profil →"
+" Tables de conversion…**."
+
 msgid "``patterns/search.json`` / ``patterns/replace.json``"
 msgstr "``patterns/search.json`` / ``patterns/replace.json``"
 
@@ -2571,6 +2594,178 @@ msgid ""
 msgstr ""
 "**default** est utilisé quand le champ est absent.  Sans lui, l'absence "
 "du champ est une erreur (la ligne apparaît en rouge dans l'aperçu)."
+
+msgid "Conversion tables"
+msgstr "Tables de conversion"
+
+#, python-brace-format
+msgid ""
+"A **conversion table** replaces a value by another one, for instance "
+"month names by their number.  In a replacement field, write the name of "
+"the table between two ``%`` in place of *fmt*: with a table ``months`` "
+"that maps ``January`` to ``01``, ``{1:%months%}`` turns ``January`` into "
+"``01``.  A width may follow the closing ``%``, and the case and alignment"
+" characters keep their place before it: ``{1:+>%months%4}``."
+msgstr ""
+"Une **table de conversion** remplace une valeur par une autre, par "
+"exemple les noms de mois par leur numéro. Dans un champ de remplacement, "
+"écrivez le nom de la table entre deux ``%`` à la place de *fmt* : avec "
+"une table ``months`` qui associe ``01`` à ``January``, ``{1:%months%}`` "
+"transforme ``January`` en ``01``. Une largeur peut suivre le ``%`` "
+"fermant, et les caractères de casse et d'alignement gardent leur place "
+"devant : ``{1:+>%months%4}``."
+
+msgid "The value is looked up in the table, then:"
+msgstr "La valeur est cherchée dans la table, puis :"
+
+msgid "when it is found, the matching value replaces it;"
+msgstr "si elle est trouvée, la valeur correspondante la remplace ;"
+
+#, python-brace-format
+msgid ""
+"when it is not found and the table requires a match (**Error if not "
+"found**, checked by default), the field's *default* is used, as for an "
+"absent field: ``{1:%months%:00}``; without a default, the row is shown in"
+" red;"
+msgstr ""
+"si elle n'est pas trouvée et que la table exige une correspondance "
+"(**Erreur si absent**, coché par défaut), la valeur *par défaut* du champ"
+" est utilisée, comme pour un champ absent : ``{1:%months%:00}`` ; sans "
+"valeur par défaut, la ligne est affichée en rouge ;"
+
+msgid ""
+"when it is not found and the table does not require a match, the value is"
+" kept unchanged."
+msgstr ""
+"si elle n'est pas trouvée et que la table n'exige pas de correspondance, "
+"la valeur est conservée telle quelle."
+
+#, python-format
+msgid ""
+"The case and alignment characters, and the width, then apply to the "
+"result. Dates and numbers are looked up as text in their default format "
+"(``%Y-%m-%d`` for a date), so a strftime format cannot be combined with a"
+" table."
+msgstr ""
+"Les caractères de casse et d'alignement, ainsi que la largeur, "
+"s'appliquent ensuite au résultat. Les dates et les nombres sont cherchés "
+"sous forme de texte dans leur format par défaut (``%Y-%m-%d`` pour une "
+"date), un format strftime ne peut donc pas être combiné avec une table."
+
+msgid ""
+"A table ignores case and accents (``FÉVRIER`` and ``fevrier`` both match "
+"``Février``), unless its **Case sensitive** option is checked."
+msgstr ""
+"Une table ignore la casse et les accents (``FÉVRIER`` et ``fevrier`` "
+"correspondent tous deux à ``Février``), sauf si son option **Sensible à "
+"la casse** est cochée."
+
+#, python-brace-format
+msgid ""
+"With the table ``months`` (case-insensitive, ``January`` → ``01``…) and "
+"the search pattern ``report_{L}_{#}``:"
+msgstr ""
+"Avec la table ``months`` (insensible à la casse, ``January`` → ``01``…) "
+"et le motif de recherche ``report_{L}_{#}`` :"
+
+msgid "File name"
+msgstr "Nom du fichier"
+
+msgid "Replacement"
+msgstr "Remplacement"
+
+msgid "Error if not found"
+msgstr "Erreur si absent"
+
+msgid "``report_January_2024``"
+msgstr "``report_January_2024``"
+
+#, python-brace-format
+msgid "``{2}-{1:%months%}_report``"
+msgstr "``{2}-{1:%months%}_report``"
+
+msgid "checked"
+msgstr "coché"
+
+msgid "``2024-01_report``"
+msgstr "``2024-01_report``"
+
+msgid "``report_JANUARY_2024``"
+msgstr "``report_JANUARY_2024``"
+
+msgid "``report_Summer_2024``"
+msgstr "``report_Summer_2024``"
+
+msgid "shown in red"
+msgstr "affiché en rouge"
+
+#, python-brace-format
+msgid "``{2}-{1:%months%:00}_report``"
+msgstr "``{2}-{1:%months%:00}_report``"
+
+msgid "``2024-00_report``"
+msgstr "``2024-00_report``"
+
+#, python-brace-format
+msgid "``{2}-{1:-%months%}_report``"
+msgstr "``{2}-{1:-%months%}_report``"
+
+msgid "unchecked"
+msgstr "décoché"
+
+msgid "``2024-summer_report``"
+msgstr "``2024-summer_report``"
+
+msgid ""
+"The tables belong to the :ref:`profile <profiles>`.  Edit them with "
+"**Profile → Conversion Tables…**: the list on the left holds the tables "
+"(add, rename, delete; a name is made of letters and digits and starts "
+"with a letter), the right part the options and the entries of the "
+"selected table. The **OK** button stays disabled while a table has an "
+"empty entry or two entries that match the same text; toggling **Case "
+"sensitive** can create or remove such duplicates.  The tables are saved "
+"on **OK**, in ``conversion_tables.json`` in the folder of the profile."
+msgstr ""
+"Les tables appartiennent au :ref:`profil <profiles>`. Modifiez-les avec "
+"**Profil → Tables de conversion…** : la liste de gauche contient les "
+"tables (ajouter, renommer, supprimer ; un nom est composé de lettres et "
+"de chiffres et commence par une lettre), la partie droite les options et "
+"les entrées de la table sélectionnée. Le bouton **OK** reste désactivé "
+"tant qu'une table a une entrée vide ou deux entrées qui correspondent au "
+"même texte ; cocher ou décocher **Sensible à la casse** peut créer ou "
+"supprimer de tels doublons. Les tables sont enregistrées sur **OK**, dans"
+" ``conversion_tables.json`` dans le dossier du profil."
+
+msgid ""
+"In :ref:`headless mode <cli-reference>`, the replacement uses the tables "
+"of the profile given by ``--profile`` (or the default one); a field "
+"naming an unknown table stops the run with an error."
+msgstr ""
+"En :ref:`mode sans interface <cli-reference>`, le remplacement utilise "
+"les tables du profil donné par ``--profile`` (ou du profil par défaut) ; "
+"un champ qui nomme une table inconnue arrête l'exécution avec une erreur."
+
+msgid ""
+"The file can also be edited by hand.  When it is invalid (malformed JSON,"
+" a table or an entry given twice, entries that match the same text, a "
+"value of the wrong type, an unknown key), no table is used until it is "
+"fixed, and the problems are listed in a dialog at start-up and when "
+"switching to the profile; in headless mode, a pattern rename stops with "
+"the same message. Opening **Profile → Conversion Tables…** on such a file"
+" first asks for confirmation: the editor shows what could be read, with "
+"conflicting entries highlighted, and saving keeps the previous file as "
+"``conversion_tables.json.bak``."
+msgstr ""
+"Le fichier peut aussi être modifié à la main. Quand il est invalide (JSON"
+" mal formé, table ou entrée donnée deux fois, entrées qui correspondent "
+"au même texte, valeur d'un mauvais type, clé inconnue), aucune table "
+"n'est utilisée tant qu'il n'est pas corrigé, et les problèmes sont listés"
+" dans une boîte de dialogue au démarrage et au passage sur le profil ; en"
+" mode sans interface, un renommage par motif s'arrête avec le même "
+"message. Ouvrir **Profil → Tables de conversion…** sur un tel fichier "
+"demande d'abord une confirmation : l'éditeur affiche ce qui a pu être lu,"
+" avec les entrées en conflit surlignées, et l'enregistrement conserve "
+"l'ancien fichier sous le nom ``conversion_tables.json.bak``."
 
 msgid "Available fields"
 msgstr "Champs disponibles"

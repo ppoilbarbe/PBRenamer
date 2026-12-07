@@ -17,7 +17,7 @@ from pbrenamer.resources import path as _resource
 from pbrenamer.ui.file_list import FileListController, PreviewEntry
 from pbrenamer.ui.pattern_help import PatternHelpDialog, replace_html, search_html
 from pbrenamer.ui.presets import PatternPresets
-from pbrenamer.ui.widgets import WhitespaceLineEdit
+from pbrenamer.ui.widgets import WhitespaceLineEdit, disable_inline_completion
 from pbrenamer.ui.window_state import WindowState
 
 _log = logging.getLogger(__name__)
@@ -52,6 +52,10 @@ def error_text(error: Exception) -> str:
         if error.reason == filetools.TargetPathError.EXT_SEPARATOR:
             return _("⚠ extension separator removed")
         return _("⚠ invalid path")
+    if isinstance(error, _repl.TableLookupError):
+        return _("⚠ “{value}” not in table {table}").format(
+            value=error.value, table=error.table
+        )
     if error.namespaces:
         types = "/".join(ns.rstrip(":") for ns in sorted(error.namespaces))
         return _("⚠ no matching type ({types})").format(types=types)
@@ -129,8 +133,9 @@ class PatternRulePanel(QObject):
         self._ui.cmbPatternSearch.view().setItemDelegate(
             _SearchModeDelegate(self._ui.cmbPatternSearch)
         )
-        self._ui.cmbPatternSearch.setLineEdit(WhitespaceLineEdit())
-        self._ui.cmbPatternDest.setLineEdit(WhitespaceLineEdit())
+        for combo in (self._ui.cmbPatternSearch, self._ui.cmbPatternDest):
+            combo.setLineEdit(WhitespaceLineEdit())
+            disable_inline_completion(combo)
 
     def populate_pattern_combos(self) -> None:
         self._populate_search_combo()
@@ -264,6 +269,7 @@ class PatternRulePanel(QObject):
             remove_duplicates=self._ui.chkRemoveDuplicates.isChecked(),
             capitalization=caps_idx - 1 if caps_idx > 0 else None,
             sidecar_config=_cfg.get_sidecar_config(),
+            conversion_tables=_cfg.get_conversion_tables(),
         )
 
     # ── Validation ────────────────────────────────────────────────────────────
@@ -304,7 +310,9 @@ class PatternRulePanel(QObject):
         except _repl.ReplacementSyntaxError:
             line_edit.setStyleSheet(_INVALID_STYLE)
             return False
-        errors = _repl.validate(tokens, self._current_search_mode())
+        errors = _repl.validate(
+            tokens, self._current_search_mode(), _cfg.get_conversion_tables()
+        )
         if errors:
             line_edit.setStyleSheet(_INVALID_STYLE)
             return False
@@ -345,6 +353,11 @@ class PatternRulePanel(QObject):
             for i in range(self._ui.cmbPatternSearch.count())
         )
         self._ui.btnSearchAdd.setEnabled(not already)
+
+    def revalidate(self) -> None:
+        """Re-check the replacement field, e.g. after the conversion tables
+        of the profile changed."""
+        self._update_replace_add_button()
 
     def _update_replace_add_button(self) -> None:
         pattern = self._ui.cmbPatternDest.currentText()

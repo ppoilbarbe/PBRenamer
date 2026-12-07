@@ -621,6 +621,7 @@ def _rule(ns: argparse.Namespace):
         fill_gaps=ns.fill_gaps,
         renumber=ns.renumber,
         sidecar_config=_settings.get_sidecar_config(),
+        conversion_tables=_settings.get_conversion_tables(),
     )
 
 
@@ -634,15 +635,38 @@ def _plan(
     *followers* maps base paths to their sidecars (see
     planner.compute_names); those sidecars get no new name.
     """
+    from pbrenamer import settings as _settings
     from pbrenamer.core import planner
     from pbrenamer.core import replacement as _repl
 
     if ns.schema is None:
         try:
-            _repl.parse(ns.replace)
+            segments = _repl.parse(ns.replace)
         except _repl.ReplacementSyntaxError as exc:
             print(f"error: invalid replacement pattern: {exc}", file=sys.stderr)
             sys.exit(1)
+        loaded = _settings.load_conversion_tables()
+        if loaded.problems:
+            from pbrenamer.core import conversion
+
+            message = conversion.report(
+                str(_settings.conversion_tables_file()), loaded.problems
+            )
+            print(f"error: {message}", file=sys.stderr)
+            sys.exit(1)
+        tables = loaded.usable_tables()
+        for seg in segments:
+            if (
+                isinstance(seg, _repl.FieldSegment)
+                and seg.table is not None
+                and seg.table not in tables
+            ):
+                print(
+                    f"error: invalid replacement pattern: {seg.raw}: "
+                    f"unknown conversion table {seg.table!r}",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
 
     rule = _rule(ns)
     paths = [path for _name, path in entries]
