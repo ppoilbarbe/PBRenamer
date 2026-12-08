@@ -2916,11 +2916,94 @@ msgstr "Поля замены"
 #, python-brace-format
 msgid ""
 "The replacement string syntax is the same regardless of the search mode. "
-"Fields are written ``{name}`` and accept optional formatting options::"
+"Fields are written ``{name}`` and accept optional formatting options:"
 msgstr ""
 "Синтаксис строки замены одинаков при любом режиме поиска.  Поля "
 "записываются как ``{name}`` и принимают необязательные параметры "
-"форматирования::"
+"форматирования:"
+
+#, python-brace-format
+msgid "``{name}``"
+msgstr "``{name}``"
+
+# ==AUTO== Automatically translated
+msgid "plain value"
+msgstr "значение как есть"
+
+#, python-brace-format
+msgid "``{name:fmt}``"
+msgstr "``{name:fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "with format"
+msgstr "с форматом"
+
+#, python-brace-format
+msgid "``{name:fmt:default}``"
+msgstr "``{name:fmt:default}``"
+
+# ==AUTO== Automatically translated
+msgid "with format and fallback value"
+msgstr "с форматом и значением по умолчанию"
+
+#, python-brace-format
+msgid "``{name:<fmt}``"
+msgstr "``{name:<fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "left-align (digit fmt = minimum width)"
+msgstr "выравнивание по левому краю (числовой fmt = минимальная ширина)"
+
+#, python-brace-format
+msgid "``{name:>fmt}``"
+msgstr "``{name:>fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "right-align"
+msgstr "выравнивание по правому краю"
+
+#, python-brace-format
+msgid "``{name:0fmt}``"
+msgstr "``{name:0fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "zero-pad right (numbers)"
+msgstr "по правому краю с дополнением нулями (числа)"
+
+#, python-brace-format
+msgid "``{name:^fmt}``"
+msgstr "``{name:^fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "centre"
+msgstr "по центру"
+
+#, python-brace-format
+msgid "``{name:+}``"
+msgstr "``{name:+}``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"upper case (also ``-`` lower, ``!`` capitalise, ``*`` Title Case, ``=`` "
+"unchanged)"
+msgstr ""
+"заглавные буквы (также ``-`` строчные, ``!`` первая буква заглавная, "
+"``*`` Каждое Слово с Заглавной, ``=`` без изменений)"
+
+#, python-brace-format
+msgid "``{name:%table%}``"
+msgstr "``{name:%table%}``"
+
+# ==AUTO== Automatically translated
+msgid "value converted by a conversion table"
+msgstr "значение, преобразованное таблицей преобразования"
+
+msgid "``{{``"
+msgstr "``{{``"
+
+# ==AUTO== Automatically translated
+msgid "literal ``{`` character"
+msgstr "сам символ ``{``"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

@@ -2521,8 +2521,89 @@ msgstr "替换字段"
 #, python-brace-format
 msgid ""
 "The replacement string syntax is the same regardless of the search mode. "
-"Fields are written ``{name}`` and accept optional formatting options::"
-msgstr "无论使用哪种搜索模式，替换字符串的语法都相同。字段写作 ``{name}``，并可带格式选项::"
+"Fields are written ``{name}`` and accept optional formatting options:"
+msgstr "无论使用哪种搜索模式，替换字符串的语法都相同。字段写作 ``{name}``，并可带格式选项："
+
+#, python-brace-format
+msgid "``{name}``"
+msgstr "``{name}``"
+
+# ==AUTO== Automatically translated
+msgid "plain value"
+msgstr "原始值"
+
+#, python-brace-format
+msgid "``{name:fmt}``"
+msgstr "``{name:fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "with format"
+msgstr "带格式"
+
+#, python-brace-format
+msgid "``{name:fmt:default}``"
+msgstr "``{name:fmt:default}``"
+
+# ==AUTO== Automatically translated
+msgid "with format and fallback value"
+msgstr "带格式和默认值"
+
+#, python-brace-format
+msgid "``{name:<fmt}``"
+msgstr "``{name:<fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "left-align (digit fmt = minimum width)"
+msgstr "左对齐（数字 fmt = 最小宽度）"
+
+#, python-brace-format
+msgid "``{name:>fmt}``"
+msgstr "``{name:>fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "right-align"
+msgstr "右对齐"
+
+#, python-brace-format
+msgid "``{name:0fmt}``"
+msgstr "``{name:0fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "zero-pad right (numbers)"
+msgstr "右对齐并补零（数字）"
+
+#, python-brace-format
+msgid "``{name:^fmt}``"
+msgstr "``{name:^fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "centre"
+msgstr "居中"
+
+#, python-brace-format
+msgid "``{name:+}``"
+msgstr "``{name:+}``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"upper case (also ``-`` lower, ``!`` capitalise, ``*`` Title Case, ``=`` "
+"unchanged)"
+msgstr "大写（另有 ``-`` 小写、``!`` 首字母大写、``*`` 标题格式、``=`` 不变）"
+
+#, python-brace-format
+msgid "``{name:%table%}``"
+msgstr "``{name:%table%}``"
+
+# ==AUTO== Automatically translated
+msgid "value converted by a conversion table"
+msgstr "经转换表转换后的值"
+
+msgid "``{{``"
+msgstr "``{{``"
+
+# ==AUTO== Automatically translated
+msgid "literal ``{`` character"
+msgstr "字面字符 ``{``"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

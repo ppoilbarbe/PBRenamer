@@ -2569,11 +2569,84 @@ msgstr "Champs de remplacement"
 #, python-brace-format
 msgid ""
 "The replacement string syntax is the same regardless of the search mode. "
-"Fields are written ``{name}`` and accept optional formatting options::"
+"Fields are written ``{name}`` and accept optional formatting options:"
 msgstr ""
 "La syntaxe de la chaîne de remplacement est la même quel que soit le mode"
 " de recherche.  Les champs s'écrivent ``{name}`` et acceptent des options"
-" de mise en forme : ::"
+" de mise en forme :"
+
+#, python-brace-format
+msgid "``{name}``"
+msgstr "``{name}``"
+
+msgid "plain value"
+msgstr "valeur brute"
+
+#, python-brace-format
+msgid "``{name:fmt}``"
+msgstr "``{name:fmt}``"
+
+msgid "with format"
+msgstr "avec format"
+
+#, python-brace-format
+msgid "``{name:fmt:default}``"
+msgstr "``{name:fmt:default}``"
+
+msgid "with format and fallback value"
+msgstr "avec format et valeur par défaut"
+
+#, python-brace-format
+msgid "``{name:<fmt}``"
+msgstr "``{name:<fmt}``"
+
+msgid "left-align (digit fmt = minimum width)"
+msgstr "alignement à gauche (fmt numérique = largeur minimale)"
+
+#, python-brace-format
+msgid "``{name:>fmt}``"
+msgstr "``{name:>fmt}``"
+
+msgid "right-align"
+msgstr "alignement à droite"
+
+#, python-brace-format
+msgid "``{name:0fmt}``"
+msgstr "``{name:0fmt}``"
+
+msgid "zero-pad right (numbers)"
+msgstr "alignement à droite complété par des zéros (nombres)"
+
+#, python-brace-format
+msgid "``{name:^fmt}``"
+msgstr "``{name:^fmt}``"
+
+msgid "centre"
+msgstr "centré"
+
+#, python-brace-format
+msgid "``{name:+}``"
+msgstr "``{name:+}``"
+
+msgid ""
+"upper case (also ``-`` lower, ``!`` capitalise, ``*`` Title Case, ``=`` "
+"unchanged)"
+msgstr ""
+"majuscules (aussi ``-`` minuscules, ``!`` première lettre en majuscule, "
+"``*`` Chaque Mot en Majuscule, ``=`` inchangé)"
+
+#, python-brace-format
+msgid "``{name:%table%}``"
+msgstr "``{name:%table%}``"
+
+msgid "value converted by a conversion table"
+msgstr "valeur convertie par une table de conversion"
+
+msgid "``{{``"
+msgstr "``{{``"
+
+msgid "literal ``{`` character"
+msgstr "caractère ``{`` littéral"
 
 #, python-brace-format
 msgid "The case character comes first, before the alignment, e.g. ``{1:+<10}``."

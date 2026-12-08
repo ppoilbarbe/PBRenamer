@@ -2949,11 +2949,94 @@ msgstr "Campos de reemplazo"
 #, python-brace-format
 msgid ""
 "The replacement string syntax is the same regardless of the search mode. "
-"Fields are written ``{name}`` and accept optional formatting options::"
+"Fields are written ``{name}`` and accept optional formatting options:"
 msgstr ""
 "La sintaxis de la cadena de reemplazo es la misma sea cual sea el modo de"
 " búsqueda.  Los campos se escriben ``{name}`` y aceptan opciones de "
-"formato::"
+"formato:"
+
+#, python-brace-format
+msgid "``{name}``"
+msgstr "``{name}``"
+
+# ==AUTO== Automatically translated
+msgid "plain value"
+msgstr "valor sin formato"
+
+#, python-brace-format
+msgid "``{name:fmt}``"
+msgstr "``{name:fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "with format"
+msgstr "con formato"
+
+#, python-brace-format
+msgid "``{name:fmt:default}``"
+msgstr "``{name:fmt:default}``"
+
+# ==AUTO== Automatically translated
+msgid "with format and fallback value"
+msgstr "con formato y valor por defecto"
+
+#, python-brace-format
+msgid "``{name:<fmt}``"
+msgstr "``{name:<fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "left-align (digit fmt = minimum width)"
+msgstr "alineación a la izquierda (fmt numérico = anchura mínima)"
+
+#, python-brace-format
+msgid "``{name:>fmt}``"
+msgstr "``{name:>fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "right-align"
+msgstr "alineación a la derecha"
+
+#, python-brace-format
+msgid "``{name:0fmt}``"
+msgstr "``{name:0fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "zero-pad right (numbers)"
+msgstr "alineación a la derecha rellenada con ceros (números)"
+
+#, python-brace-format
+msgid "``{name:^fmt}``"
+msgstr "``{name:^fmt}``"
+
+# ==AUTO== Automatically translated
+msgid "centre"
+msgstr "centrado"
+
+#, python-brace-format
+msgid "``{name:+}``"
+msgstr "``{name:+}``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"upper case (also ``-`` lower, ``!`` capitalise, ``*`` Title Case, ``=`` "
+"unchanged)"
+msgstr ""
+"mayúsculas (también ``-`` minúsculas, ``!`` primera letra en mayúscula, "
+"``*`` Mayúsculas en Título, ``=`` sin cambios)"
+
+#, python-brace-format
+msgid "``{name:%table%}``"
+msgstr "``{name:%table%}``"
+
+# ==AUTO== Automatically translated
+msgid "value converted by a conversion table"
+msgstr "valor convertido por una tabla de conversión"
+
+msgid "``{{``"
+msgstr "``{{``"
+
+# ==AUTO== Automatically translated
+msgid "literal ``{`` character"
+msgstr "carácter ``{`` literal"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

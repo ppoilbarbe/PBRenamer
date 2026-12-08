@@ -63,6 +63,49 @@ jobs:
       - name: Run hooks on all files
         run: pixi run -- pre-commit run --all-files
 
+  # ── Commit messages ──────────────────────────────────────────────────────────
+  # Same check as the local commit-msg hook (tools/check_commit_msg.py), for
+  # the commits it did not see: hook not installed, --no-verify, rebase, and
+  # for the pull request description (GitHub closes the issues it names with
+  # a closing keyword when the pull request is merged).
+  commit-messages:
+    name: Commit messages
+    if: github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # full history, to read the pushed commits
+
+      - name: Check the pushed commits
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = pull_request ]; then
+            range="$PR_BASE..$PR_HEAD"
+          elif git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            range="$BEFORE..$GITHUB_SHA"
+          elif [ "$GITHUB_REF_NAME" != "$DEFAULT_BRANCH" ]; then
+            # New branch (or force push): its commits not on the default branch.
+            range="origin/$DEFAULT_BRANCH..$GITHUB_SHA"
+          else
+            range="$GITHUB_SHA^!"   # no usable base: this commit only
+          fi
+          echo "Commits checked: $range"
+          python3 tools/check_commit_msg.py --range "$range"
+
+      - name: Check the pull request title and description
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n\n%s\n' "$TITLE" "$BODY" | python3 tools/check_commit_msg.py -
+
   # ── Documentation ───────────────────────────────────────────────────────────
   docs:
     name: Build docs
@@ -135,6 +178,63 @@ jobs:
           name: build-${{ runner.os }}
           path: dist/pbrenamer-*
           if-no-files-found: error
+
+  # ── Close the tickets done by the pushed commits ─────────────────────────────
+  # A commit message line "Ticket-done: #12, #15" closes those issues, but
+  # only once the whole CI has passed on main (GitHub's own closing keywords
+  # would close them on push, whatever the CI result).  The commits read are
+  # those since the last successful run on main, so a push whose CI failed or
+  # was cancelled is caught up by the next successful one.
+  close-issues:
+    name: Close done tickets
+    needs: [test, hooks, commit-messages, docs, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read   # find the last successful run
+      contents: read
+      issues: write   # close the tickets
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # full history, to read the commits since that run
+
+      - name: Close the tickets listed in "Ticket-done:" lines
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # Start of the range: the last successful run on main, or else the
+          # commit before this push.
+          base=$(gh run list --workflow "$GITHUB_WORKFLOW" --branch main \
+            --event push --status success --limit 20 --json databaseId,headSha \
+            --jq "map(select(.databaseId != $GITHUB_RUN_ID))[0].headSha // empty")
+          if [ -z "$base" ] || ! git merge-base --is-ancestor "$base" HEAD; then
+            base=$BEFORE
+          fi
+          if git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            range="$base..HEAD"
+          else
+            range="HEAD^!"   # no usable base: this commit only
+          fi
+          echo "Commits read: $range"
+          for sha in $(git rev-list --reverse "$range"); do
+            numbers=$(git log -1 --format=%B "$sha" \
+              | grep -E '^Ticket-done:' | grep -oE '#[0-9]+' | tr -d '#' || true)
+            for n in $numbers; do
+              state=$(gh issue view "$n" --json state --jq .state 2>/dev/null || true)
+              if [ "$state" = "OPEN" ]; then
+                gh issue close "$n" \
+                  --comment "Done in $sha; CI passed: $RUN_URL"
+                echo "Closed #$n ($sha)"
+              else
+                echo "#$n skipped (state: ${state:-not an issue})"
+              fi
+            done
+          done
 
   # ── GitHub release ───────────────────────────────────────────────────────────
   release:

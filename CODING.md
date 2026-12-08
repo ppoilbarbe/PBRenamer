@@ -413,11 +413,12 @@ The pipeline runs on every push and pull request:
 
 ```text
 push / PR
-  ├── test   (ubuntu) ──┐
-  ├── hooks  (ubuntu) ──┤
-  └── docs   (ubuntu, needs: test) ──build ──── release  ← semver tags only
-                              ├── linux
-                              ├── windows
+  ├── test            (ubuntu) ──┐
+  ├── hooks           (ubuntu) ──┤
+  ├── commit-messages (ubuntu)   │   ← not on tags
+  └── docs   (ubuntu, needs: test) ──build ──┬── release       ← semver tags only
+                              ├── linux      └── close-issues  ← push to main only
+                              ├── windows        (needs every other job)
                               └── macos
 ```
 
@@ -434,6 +435,42 @@ downloads all three build artifacts, extracts the corresponding entry from
 release with the three binaries attached. It does **not** publish to
 PyPI — that's a manual step (`make publish-pypi`), not currently wired
 into CI.
+
+### Closing tickets: `Ticket-done:`
+
+Do not use GitHub's closing keywords (`fixes #12`, `closes #12`…) in commit
+messages: GitHub closes the issue as soon as the commit reaches `main`,
+whatever the CI result. Add instead a line starting with `Ticket-done:` to
+the commit message:
+
+```text
+Conversion tables for replacement fields
+
+Ticket-done: #21, #24
+```
+
+The `close-issues` job runs after every other job has passed, on pushes to
+`main` only. It reads the commits since the last successful run on `main`
+(so a push whose CI failed or was cancelled is caught up by the next
+successful one) and closes each open issue listed in their `Ticket-done:`
+lines, with a comment giving the commit and the CI run. A plain `#21`
+anywhere else in the message only links the commit to the issue.
+
+The syntax is checked by `tools/check_commit_msg.py`, which rejects a GitHub
+closing keyword followed by an issue reference (`Fixes #12`, `closed
+owner/repo#12`, `resolves GH-12`, an issue URL; a bare `Fix crash when…` is
+fine) and any `Ticket-done` line not written exactly `Ticket-done: #12` or
+`Ticket-done: #12, #15` at the start of the line. It runs:
+
+- locally, as a pre-commit hook at the `commit-msg` stage
+  (`default_install_hook_types` makes `pre-commit install`, hence
+  `make install`, register it);
+- in CI, in the `commit-messages` job, on the pushed commits (or those of the
+  pull request) and on the pull request title and description, which GitHub
+  also reads for closing keywords on merge. This catches what the local hook
+  did not see: hook not installed, `git commit --no-verify`, rebased commits.
+  A pull request description edited afterwards is only checked on its next
+  push.
 
 ## Releasing
 

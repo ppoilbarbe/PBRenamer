@@ -4,7 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.7.0] - 2026-12-08
+
+Issues are now closed from commit messages by a `Ticket-done: #N` line (several issues:
+`Ticket-done: #N, #M`), and only once the whole CI has passed on `main`. GitHub's closing
+keywords (`fixes #N`, `closes #N`, `resolves #N`…) close the issue as soon as the commit is
+pushed, whatever the CI result: they are now rejected by a pre-commit hook and by the CI. See
+*Closing tickets* in `CODING.md`.
 
 ### Added
 
@@ -14,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `--uninstall-bash-completion`. Needs the optional `shtab` package (extra
   `completion`), included in the executables.
 - Pre-commit: `actionlint` checks the GitHub Actions workflows.
+- CI: a `Ticket-done: #N, #M` line in a commit message closes those issues once the whole CI
+  has passed on `main` (commits read since the last successful run), with a comment naming the
+  commit and the run.
+- Pre-commit: a `commit-msg` hook rejects GitHub's closing keywords (`fixes #12`…), which close
+  the issue on push whatever the CI result, and malformed `Ticket-done:` lines; the CI
+  `commit-messages` job runs the same check on the pushed commits and on the pull request
+  title and description.
 - Conversion tables (#21): a replacement field converts its value through a table of the
   profile with the format `%table%`, optionally followed by a width: `{1:%months%}` turns
   `January` into `01`. A table ignores case and accents unless it is case sensitive. A value
@@ -21,8 +34,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   replaced by the field's default value, or flagged in red without one. Case and alignment
   apply to the result; dates and numbers are looked up in their default format. Tables are
   stored in `conversion_tables.json` in the profile folder and edited with
-  **Profile → Conversion Tables…**; the dialog cannot be validated while a table holds
-  duplicate or empty entries. Headless mode uses the tables of the selected profile.
+  **Profile → Conversion Tables…** (an action with its own icon); the dialog cannot be
+  validated while a table holds duplicate or empty entries. Headless mode uses the tables of
+  the selected profile.
   An invalid tables file (malformed JSON, duplicate table or entry, entries that match the same
   text, wrong types, unknown keys) is reported with the list of its problems: in a dialog at
   start-up and when switching profiles, and as an error of headless mode; no table is used
@@ -37,6 +51,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   entry (case ignored), which made the preview and the Enter key use the history entry, as if
   the field had gone back to an earlier value. Matching history entries are offered in a popup
   instead.
+- User guide: the syntax of the replacement fields is now a table, so its descriptions are
+  translated (the former literal block stayed in English in every language).
 
 ## [2.6.0] - 2026-12-06
 

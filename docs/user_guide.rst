@@ -1202,19 +1202,32 @@ Replacement Fields
 ------------------
 
 The replacement string syntax is the same regardless of the search mode.
-Fields are written ``{name}`` and accept optional formatting options::
+Fields are written ``{name}`` and accept optional formatting options:
 
-    {name}                   plain value
-    {name:fmt}               with format
-    {name:fmt:default}       with format and fallback value
-    {name:<fmt}              left-align  (digit fmt = minimum width)
-    {name:>fmt}              right-align
-    {name:0fmt}              zero-pad right (numbers)
-    {name:^fmt}              centre
-    {name:+}                 upper case  (also - lower, ! capitalise,
-                             * Title Case, = unchanged)
-    {name:%table%}           value converted by a conversion table
-    {{                       literal '{' character
+.. list-table::
+   :widths: 30 70
+
+   * - ``{name}``
+     - plain value
+   * - ``{name:fmt}``
+     - with format
+   * - ``{name:fmt:default}``
+     - with format and fallback value
+   * - ``{name:<fmt}``
+     - left-align (digit fmt = minimum width)
+   * - ``{name:>fmt}``
+     - right-align
+   * - ``{name:0fmt}``
+     - zero-pad right (numbers)
+   * - ``{name:^fmt}``
+     - centre
+   * - ``{name:+}``
+     - upper case (also ``-`` lower, ``!`` capitalise, ``*`` Title Case,
+       ``=`` unchanged)
+   * - ``{name:%table%}``
+     - value converted by a conversion table
+   * - ``{{``
+     - literal ``{`` character
 
 The case character comes first, before the alignment, e.g. ``{1:+<10}``.
 

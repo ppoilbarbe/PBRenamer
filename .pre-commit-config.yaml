@@ -1,3 +1,8 @@
+# commit-msg: `pre-commit install` also installs the commit-msg hook.
+default_install_hook_types: [pre-commit, commit-msg]
+# Hooks with no `stages` run only on file changes, not on the commit message.
+default_stages: [pre-commit, pre-push, manual]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -30,3 +35,13 @@ repos:
     rev: v1.7.12
     hooks:
       - id: actionlint     # GitHub Actions workflows (.github/workflows/)
+
+  - repo: local
+    hooks:
+      # Rejects GitHub closing keywords (fixes #12…) and malformed
+      # "Ticket-done:" lines; the CI "commit-messages" job runs it too.
+      - id: check-commit-msg
+        name: check commit message
+        entry: python tools/check_commit_msg.py
+        language: python
+        stages: [commit-msg]
