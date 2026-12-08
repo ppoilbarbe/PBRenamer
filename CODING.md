@@ -24,72 +24,32 @@ For user-facing information see [README.md](README.md).
 ```text
 PBRenamer/
 ├── src/pbrenamer/
-│   ├── __init__.py              version / author metadata
-│   ├── __main__.py              CLI entry point — GUI mode or headless rename (--search/--saved/--config-dir)
-│   ├── argparse_qt.py           argparse integration for Qt CLI options (add_qt_arguments)
-│   ├── i18n.py                  gettext bootstrap; language from platform.dirs; reads config dir from settings
-│   ├── settings.py              application preferences — log level (QSettings); configure() overrides config dir
-│   ├── xdg.py                   compat re-export → platform.dirs (do not use directly)
-│   ├── core/
-│   │   ├── filetools.py         file listing, text transforms, rename engine
-│   │   ├── audio_meta.py        audio metadata reading via mutagen ({au:} fields)
-│   │   ├── image_meta.py        EXIF/IPTC metadata reading via Pillow ({im:} fields)
-│   │   ├── replacement.py       replacement-string parser, validator, substitutor
-│   │   ├── undo.py              batch undo stack
-│   │   └── video_meta.py        video metadata reading via pymediainfo ({vi:} fields)
-│   ├── platform/                all OS-specific abstractions
-│   │   ├── desktop.py           install/remove a Linux .desktop menu entry (--install-desktop-entry)
-│   │   ├── dirs.py              AppDirs(): XDG / macOS Library / Windows AppData
-│   │   ├── fs.py                filesystem case-sensitivity probe + helpers
-│   │   └── locale.py            cross-platform system language detection
-│   ├── resources/               bundled resource files (SVG icon, …)
-│   └── ui/
-│       ├── about_dialog.py      About dialog
-│       ├── about_dialog_ui.py   UI layout (hand-written) — edit directly
-│       ├── history_dialog.py    history / pattern-preset management dialog
-│       ├── history_dialog_ui.py UI layout (hand-written) — edit directly
-│       ├── main_window.py       main window (logic)
-│       ├── main_window_ui.py    UI layout (hand-written) — edit directly
-│       ├── pattern_help.py      non-modal help dialogs for search / replace fields
-│       ├── presets.py           pattern preset persistence
-│       ├── settings_dialog.py   language settings dialog
-│       ├── settings_dialog_ui.py UI layout (hand-written) — edit directly
-│       ├── widgets.py           custom reusable widgets (WhitespaceLineEdit, …)
-│       └── window_state.py      persistent window geometry and splitter positions
-├── tests/
-│   ├── test_argparse_qt.py      add_qt_arguments — flag accumulation, value/nargs=0 flags, unknown rejection
-│   ├── test_filetools.py        listing, transforms, rename engine, disk I/O, newnum workflow
-│   ├── test_headless.py         CLI argument parser (defaults, flags, unknown-flag rejection), --saved preset loading + CLI overrides, _apply_postproc, _plan (all three modes, keep-ext, postproc, syntax errors), _detect_conflicts, _headless_run integration
-│   ├── test_i18n.py             i18n bootstrap — setup(), language selection, fallback chain
-│   ├── test_main_window.py      full main window: _on_preview, _refresh_conflicts, context menus, undo, conflict detection, drag-and-drop, keyboard shortcuts, settings dialog, file-info window, pattern-help dialog, presets, bookmarks
-│   ├── test_meta_audio.py       audio metadata — field registry, mutagen parsing, real file
-│   ├── test_meta_image.py       EXIF/IPTC metadata (image_meta) — main IFD, sub-IFD, encoding, real file
-│   ├── test_meta_video.py       video metadata — field registry, pymediainfo parsing, real file
-│   ├── test_platform_bookmarks.py  platform.bookmarks — system dirs, GTK bookmarks, user-defined shortcuts
-│   ├── test_platform_dirs.py    cross-platform directory resolution (XDG / macOS / Windows)
-│   ├── test_platform_fs.py      case-sensitivity probe, path comparison, conflict keys
-│   ├── test_platform_locale.py  system language detection — env vars, locale.getlocale fallback
-│   ├── test_presets.py          PatternPresets — CRUD, persistence, migration
-│   ├── test_replacement.py      replacement parser, validator, formatter, substitutor
-│   ├── test_resources.py        bundled resources and xdg re-export shim
-│   ├── test_settings.py         Settings — log level, shortcuts, toolbar-state, preview-delay persistence
-│   ├── test_ui_dialogs.py       AboutDialog, SettingsDialog, HistoryDialog, ShortcutsDialog, FileInfoWindow, PatternHelpDialog, WhitespaceLineEdit
-│   ├── test_undo.py             UndoManager — add_batch, undo (single/multi-file, LIFO), can_undo, clear, __len__
-│   └── test_window_state.py     WindowState — geometry/splitter persistence
-├── docs/                        Sphinx documentation source
-├── tools/
-│   ├── extract_changelog.py     reads CHANGELOG.md entry for a tag (CI release)
-│   ├── bump_version.py          increments or force-sets the version in both source files
-│   └── po_check.py              inspect .po files (stats, untranslated, search) — use instead of grep/msgfmt
-├── .github/
-│   └── workflows/
-│       └── ci.yml               CI pipeline
-├── hatch_build.py               Hatchling build hook: compiles .po → .mo into the wheel (PyPI only)
-├── pbrenamer.spec               PyInstaller build spec
-├── pyproject.toml               project metadata + tool configuration + [tool.pixi.*] env/deps
-├── pixi.lock                    pinned lockfile (committed)
-├── Makefile                     development task runner
-└── .readthedocs.yaml            ReadTheDocs build configuration
+│   ├── __init__.py       version / author metadata
+│   ├── __main__.py       CLI entry point: parser, headless run, GUI start
+│   ├── argparse_qt.py    argparse integration for Qt CLI options
+│   ├── i18n.py           gettext bootstrap and language selection
+│   ├── migration.py      one-time migrations into profiles (1.x settings, …)
+│   ├── profiles.py       profiles: named sets of per-workflow settings
+│   ├── settings.py       application preferences; configure() overrides the config dir
+│   ├── status.py         configuration status printed by --status (YAML)
+│   ├── core/             pure logic, no UI: listing, rename planner and engine,
+│   │                     replacement fields, rename schema, metadata readers,
+│   │                     sidecar grouping, image operations, undo, conversion tables
+│   ├── platform/         all OS-specific code (see Platform abstraction below)
+│   ├── ui/               widgets and dialogs; *_ui.py are hand-written layouts
+│   ├── locale/           .po catalogues (+ .pot); .mo are build outputs
+│   └── resources/        bundled icons and other resources
+├── tests/                pytest suite, one file per module (see Testing below)
+├── docs/                 Sphinx documentation (+ docs/locale/ translations)
+├── tools/                developer scripts (version bump, changelog extraction,
+│                         .po inspection, commit-message check, …)
+├── hooks/                PyInstaller runtime hooks
+├── .github/workflows/    CI pipeline (ci.yml)
+├── pyproject.toml        project metadata, tool configuration, pixi env/deps
+├── pixi.lock             pinned lockfile (committed)
+├── Makefile              development task runner (make help)
+├── pbrenamer.spec        PyInstaller build spec
+└── hatch_build.py        Hatchling hook: compiles .po → .mo into the wheel
 ```
 
 ## Setup
@@ -201,22 +161,20 @@ business-logic files. There is no Qt Designer step.
 
 ## Platform abstraction (`pbrenamer/platform/`)
 
-All OS-specific code must live in this package. The modules are:
+All OS-specific code (system calls, file locations, desktop integration) must
+live in this package. Each module exposes one cross-platform API (directories,
+filesystem case sensitivity, locale, bookmarks, trash, open with, desktop
+integration, shell completion, self-update…) and picks the OS implementation at
+run time; a large per-OS implementation goes into a private module
+(`_open_linux.py`, `_desktop_windows.py`, …) imported only from its public module.
 
-| Module | Responsibility |
-| --- | --- |
-| `desktop.py` | `install_desktop_entry()` / `uninstall_desktop_entry()` — Linux-only `.desktop` menu entry, backing `--install-desktop-entry`/`--uninstall-desktop-entry` |
-| `dirs.py` | `AppDirs(name)` factory → `config_home`, `data_home`, `cache_home` |
-| `fs.py` | `is_case_sensitive(dir)` — probes the filesystem at runtime; `conflict_key()`, `same_file_path()` |
-| `locale.py` | `system_language()` — env vars (Unix) + `locale.getlocale()` (Windows/macOS) |
+Two helpers matter to most of the code:
 
-`AppDirs` dispatches to `XdgDirs` (Linux), `_MacDirs` (macOS), or `_WindowsDirs`
-(Windows) based on `sys.platform`. `is_case_sensitive` creates a temporary
-mixed-case file and checks whether its swapped-case counterpart resolves on
-disk; the result is cached via `@lru_cache`.
-
-`xdg.py` at the package root is a thin re-export shim kept for backwards
-compatibility. All new code must import from `pbrenamer.platform`.
+- `AppDirs(name)` (`dirs.py`) resolves the config/data/cache directories: XDG on
+  Linux, `~/Library` on macOS, `%APPDATA%` on Windows.
+- `conflict_key()` and `same_file_path()` (`fs.py`) compare names the way the
+  filesystem does, case-insensitive ones included (`is_case_sensitive()` probes
+  it once per directory and caches the result).
 
 ## Internationalisation (i18n)
 
@@ -315,29 +273,11 @@ pytest -k test_foo      # run a single test by name
 pytest --no-cov         # skip coverage instrumentation
 ```
 
-Tests live in `tests/`, organised by module:
-
-| Test file | What it covers |
-| --- | --- |
-| `test_argparse_qt.py` | `add_qt_arguments`: flag accumulation into `args.qt_args`, value flags, `nargs=0` flags, rejection of unknown flags |
-| `test_filetools.py` | Text transforms, rename engine (patterns / plain / regex), file listing (recursive and non-recursive), disk rename, conflict handling, `{newnum}` workflow, Unicode coverage for pattern tokens (`{L}`, `{C}`, `{X}`, `{#}`) |
-| `test_headless.py` | CLI argument parser (defaults, flags, unknown-flag rejection, `--config-dir` integration), `--saved` preset loading + CLI overrides, `_apply_postproc`, `_plan` (all three modes, keep-ext, postproc, syntax errors), `_detect_conflicts`, `_headless_run` integration (confirm/abort, filter, recursion, case, dirs, conflicts, cwd fallback) |
-| `test_i18n.py` | `i18n.setup()` — language selection, env-var override, fallback to `en`, builtins injection |
-| `test_main_window.py` | Full main window: `_on_preview`, `_refresh_conflicts`, context menus, undo, conflict detection, drag-and-drop, keyboard shortcuts, settings dialog, file-info window, pattern-help dialog, presets, bookmarks |
-| `test_meta_audio.py` | Audio metadata: field registry, integer/date parsing, `read_field` with and without mutagen, easy-tag and info-tag fields, real MP3 fixture |
-| `test_meta_image.py` | EXIF/IPTC metadata (`image_meta`): main IFD, sub-IFD, encoding, case-insensitive lookup, Pillow-unavailable path, real JPEG fixture |
-| `test_meta_video.py` | Video metadata: field registry, encoded-date parsing, track selection, duration/bitrate/resolution/codec fields, library-unavailable path, real video fixture |
-| `test_platform_bookmarks.py` | `platform.bookmarks`: system directories, GTK bookmark parsing (Linux), user-defined shortcuts CRUD |
-| `test_platform_dirs.py` | `AppDirs` factory — `XdgDirs` (Linux), `_MacDirs`, `_WindowsDirs`; `config_home`, `data_home`, `cache_home` |
-| `test_platform_fs.py` | `is_case_sensitive` probe, `same_file_path` and `conflict_key` on both case-sensitive and case-insensitive filesystems |
-| `test_platform_locale.py` | `system_language()` — env-var chain (LANGUAGE, LC_ALL, LANG), `locale.getlocale()` fallback, normalisation |
-| `test_presets.py` | `PatternPresets` — CRUD (add, rename, delete, reorder), persistence to JSON, migration from legacy format |
-| `test_replacement.py` | Replacement-string parser (fields, defaults, align, case-transform), validator, all built-in fields (`{num}`, `{date}`, `{datetime}`, `{dir}`, `{mdatetime}`, `{im:…}`, `{au:…}`, `{vi:…}`, `{re:…}`), formatting and error paths |
-| `test_resources.py` | Bundled resource loading (`get_resource`), `xdg.py` re-export shim |
-| `test_settings.py` | `Settings` — log level, shortcuts, toolbar-state and preview-delay persistence (QSettings) |
-| `test_ui_dialogs.py` | `AboutDialog`, `SettingsDialog`, `HistoryDialog`, `ShortcutsDialog`, `FileInfoWindow`, `PatternHelpDialog`, `WhitespaceLineEdit` |
-| `test_undo.py` | `UndoManager` — `add_batch`, `undo` (single and multi-file batches, LIFO order), `can_undo`, `clear`, `__len__` |
-| `test_window_state.py` | `WindowState` — geometry and splitter-position persistence (save / restore cycle) |
+Tests live in `tests/`, one `test_<module>.py` file per module or widget
+(`test_platform_<module>.py` for `platform/`). Fixture files (sample media,
+PBRenamer 1.x and PBPicat configurations) are in `tests/data/`. Slow tests are
+marked `perf`, live in `tests/perf/`, and are excluded by default
+(`make perf` runs them).
 
 Use `qtbot` from `pytest-qt` for all widget interactions.
 Never instantiate `QApplication` manually — `pytest-qt` manages it.

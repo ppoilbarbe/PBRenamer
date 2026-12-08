@@ -25,8 +25,7 @@ src/pbrenamer/
 │                    shell_completion.py: shtab, optional dependency)
 ├── ui/              widgets; *_ui.py are hand-written layouts — edit freely
 ├── locale/          .po catalogues (+ .pot); .mo are build outputs
-├── resources/       icons
-└── xdg.py           compat shim → platform.dirs (do not import directly)
+└── resources/       icons
 
 tools/po_check.py    inspect .po files — use instead of grep/msgfmt
 pbrenamer.spec       PyInstaller spec (macOS Info.plist document types)
@@ -34,7 +33,7 @@ pixi.lock            pinned lockfile — commit this
 ```
 
 ## Key conventions
-- All OS-specific code goes in `src/pbrenamer/platform/`. Never import `xdg.py` directly.
+- All OS-specific code goes in `src/pbrenamer/platform/`.
 - A path to open (CLI `PATH`, macOS `QFileOpenEvent`) goes through `core.filetools.split_start_path()`: a folder is shown, a file is selected in its folder (`MainWindow(start_file=…)` / `MainWindow.open_path()`).
 - `*_ui.py` are **committed source files** — hand-written UI layouts; edit directly.
 - Conflict detection in `_refresh_conflicts()` uses `platform.fs.conflict_key()` and `platform.fs.same_file_path()` for case-insensitive filesystem support.

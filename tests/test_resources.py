@@ -1,4 +1,4 @@
-"""Tests for pbrenamer.resources and pbrenamer.xdg."""
+"""Tests for pbrenamer.resources."""
 
 from __future__ import annotations
 
@@ -31,21 +31,3 @@ class TestResourcesPath:
         result = path("icons/app.png")
         # The resources directory itself must exist
         assert Path(result).parent.parent.exists()
-
-
-class TestXdg:
-    def test_import_appdirs_from_xdg(self):
-        from pbrenamer.xdg import AppDirs
-
-        assert AppDirs is not None
-
-    def test_appdirs_is_xdgdirs(self):
-        from pbrenamer.platform.dirs import XdgDirs
-        from pbrenamer.xdg import AppDirs
-
-        assert AppDirs is XdgDirs
-
-    def test_xdg_in_all(self):
-        import pbrenamer.xdg as xdg
-
-        assert "AppDirs" in xdg.__all__

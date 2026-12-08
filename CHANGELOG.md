@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `CODING.md`: the *Project layout*, *Platform abstraction* and *Testing* sections
+  describe directories and conventions instead of listing every file, which had
+  left them out of date.
+
+### Removed
+
+- `pbrenamer.xdg`, a compatibility re-export of `XdgDirs` (the Linux directory
+  resolver) that nothing imported; code uses `pbrenamer.platform.AppDirs`.
+
 ## [2.7.0] - 2026-12-08
 
 Issues are now closed from commit messages by a `Ticket-done: #N` line (several issues:
