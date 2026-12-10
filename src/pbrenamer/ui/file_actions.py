@@ -288,13 +288,13 @@ class FileActions(QObject):
         selected media files.  It shows the current row when selected (the
         file just added), else keeps its file if still selected, else the
         first one.  An empty or media-less selection leaves it unchanged,
-        except with *first_listed* (a folder just opened, nothing selected):
-        the viewer then shows the first media file listed."""
+        except with *first_listed* (a folder just opened): the viewer then
+        shows the first media file listed."""
         viewer = self._viewer
         if viewer is None or not viewer.isVisible():
             return
         media = self._media(self._files.selected_bases())
-        if first_listed and not self._files.selected_paths():
+        if first_listed and not media:
             media = self._media(self._files.listed_bases())[:1]
         if not media:
             return

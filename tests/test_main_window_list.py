@@ -142,3 +142,176 @@ class TestSelectionAfterRename:
             [(str(tmp_path / "a.txt"), str(tmp_path / "b.txt"))], "t"
         )
         assert _current(window) == "a.txt"
+
+
+class TestRememberedSelection:
+    """Selection restored when coming back to a folder (#22)."""
+
+    @pytest.fixture
+    def dirs(self, window, tmp_path, qapp):
+        # Run the start-up navigation now: it would replace the folder below.
+        qapp.processEvents()
+        window._ui.chkSidecarMode.setChecked(False)
+        one, two = tmp_path / "one", tmp_path / "two"
+        for folder in (one, two):
+            folder.mkdir()
+            for name in ("a.jpg", "a.xmp", "b.jpg", "b.xmp", "c.jpg"):
+                (folder / name).write_text(name)
+        window._files.set_directory(str(one))
+        return one, two
+
+    @staticmethod
+    def _select(window, folder, *names):
+        assert window._files.select_paths([str(folder / n) for n in names])
+
+    @staticmethod
+    def _round_trip(window, dirs):
+        one, two = dirs
+        window._files.set_directory(str(two))
+        window._files.set_directory(str(one))
+
+    @staticmethod
+    def _is_default(window):
+        return _selected(window) == [] and _current(window) == "a.jpg"
+
+    def test_selection_and_current_row_restored(self, window, dirs):
+        one, two = dirs
+        self._select(window, one, "b.jpg", "c.jpg")
+        window._files.set_current_path(str(one / "c.jpg"))
+        window._files.set_directory(str(two))
+        assert self._is_default(window)
+        self._select(window, two, "b.xmp")
+        window._files.set_directory(str(one))
+        assert _selected(window) == ["b.jpg", "c.jpg"]
+        assert _current(window) == "c.jpg"
+        assert window._files.file_count_text()[0] == "2/5"
+        window._files.set_directory(str(two))
+        assert _selected(window) == ["b.xmp"]
+
+    def test_same_folder_written_otherwise(self, window, dirs):
+        one, two = dirs
+        self._select(window, one, "b.jpg")
+        window._files.set_directory(str(two))
+        window._files.set_directory(f"{two}/../one")
+        assert _selected(window) == ["b.jpg"]
+
+    @pytest.mark.parametrize("names", [(), ("a.jpg",)])
+    def test_default_state_forgets(self, window, dirs, names):
+        one, _two = dirs
+        self._select(window, one, "b.jpg")
+        self._round_trip(window, dirs)
+        window._ui.tblFiles.clearSelection()
+        if names:
+            self._select(window, one, *names)
+        self._round_trip(window, dirs)
+        assert self._is_default(window)
+        assert window._files._remembered == {}
+
+    def test_first_file_with_others_is_remembered(self, window, dirs):
+        self._select(window, dirs[0], "a.jpg", "c.jpg")
+        self._round_trip(window, dirs)
+        assert _selected(window) == ["a.jpg", "c.jpg"]
+
+    def test_first_sidecar_group_not_remembered(self, window, dirs):
+        one, _two = dirs
+        window._ui.chkSidecarMode.setChecked(True)
+        self._select(window, one, "a.jpg")
+        assert _selected(window) == ["a.jpg", "a.xmp"]
+        self._round_trip(window, dirs)
+        assert self._is_default(window)
+        self._select(window, one, "b.jpg")
+        self._round_trip(window, dirs)
+        assert _selected(window) == ["b.jpg", "b.xmp"]
+
+    def test_missing_files_ignored(self, window, dirs):
+        one, two = dirs
+        self._select(window, one, "b.jpg", "c.jpg")
+        window._files.set_directory(str(two))
+        (one / "b.jpg").unlink()
+        window._files.set_directory(str(one))
+        assert _selected(window) == ["c.jpg"]
+        assert _current(window) == "c.jpg"
+
+    def test_no_file_left(self, window, dirs):
+        one, two = dirs
+        self._select(window, one, "b.jpg")
+        # Current row still listed, but not selected: the default applies.
+        window._files.set_current_path(str(one / "c.jpg"))
+        window._files.set_directory(str(two))
+        (one / "b.jpg").unlink()
+        window._files.set_directory(str(one))
+        assert self._is_default(window)
+
+    def test_filtered_out_files_ignored(self, window, dirs):
+        one, two = dirs
+        self._select(window, one, "b.jpg", "b.xmp")
+        window._files.set_directory(str(two))
+        window._ui.edtFilter.setText("*.jpg")
+        window._files.set_directory(str(one))
+        assert _selected(window) == ["b.jpg"]
+
+    def test_removed_folder_not_remembered(self, window, dirs):
+        one, two = dirs
+        self._select(window, one, "b.jpg")
+        one.rename(one.with_name("gone"))
+        window._files.set_directory(str(two))
+        assert window._files._remembered == {}
+
+    def test_sidecar_checkbox_forgets(self, window, dirs):
+        one, two = dirs
+        self._select(window, one, "b.jpg")
+        window._files.set_directory(str(two))
+        self._select(window, two, "c.jpg")
+        window._ui.chkSidecarMode.setChecked(True)
+        assert _selected(window) == ["c.jpg"]  # folder shown: kept
+        window._files.set_directory(str(one))
+        assert self._is_default(window)
+
+    def test_rule_tab_with_other_sidecar_mode_forgets(self, window, dirs):
+        one, two = dirs
+        self._select(window, one, "b.jpg")
+        window._files.set_directory(str(two))
+        assert window._schema.sidecar_mode()
+        window._ui.tabRules.setCurrentIndex(_SCHEMA_TAB)
+        assert window._files._remembered == {}
+
+    @pytest.mark.parametrize("other_dir", [False, True])
+    def test_profile_switch_forgets(self, window, dirs, other_dir):
+        one, two = dirs
+        self._select(window, one, "b.jpg")
+        window._files.set_directory(str(two))
+        self._select(window, two, "b.jpg")
+        profiles.create("photos")
+        if other_dir:
+            profiles.use("photos", remember=False)
+            data = profiles.load()
+            data["last_dir"] = str(one)
+            profiles.save(data)
+            profiles.use("default", remember=False)
+        window._switch_profile("photos")
+        if other_dir:
+            assert window._files.current_dir == str(one)
+            assert _selected(window) == []
+        assert window._files._remembered == {}
+
+    def test_option_off(self, window, dirs):
+        one, two = dirs
+        self._select(window, one, "b.jpg")
+        window._files.set_directory(str(two))
+        data = profiles.load()
+        data["display"]["remember_selection"] = False
+        profiles.save(data)
+        window._files.apply_display()
+        assert window._files._remembered == {}
+        window._files.set_directory(str(one))
+        assert self._is_default(window)
+        self._select(window, one, "b.jpg")
+        self._round_trip(window, dirs)
+        assert self._is_default(window)
+
+    def test_opened_file_takes_precedence(self, window, dirs):
+        one, two = dirs
+        self._select(window, one, "b.jpg", "c.jpg")
+        window._files.set_directory(str(two))
+        window._open_path_now(str(one), str(one / "b.xmp"))
+        assert _selected(window) == ["b.xmp"]

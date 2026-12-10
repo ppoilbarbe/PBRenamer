@@ -3037,6 +3037,16 @@ msgid ""
 msgstr "列出目录时会删除按 Sidecar 命名的空文件，刚创建的 Sidecar 文件除外"
 
 # ==AUTO== Automatically translated
+msgid "Remember the selection of each folder"
+msgstr "记住每个文件夹的选择"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Select the same files again when coming back to a folder, until PBRenamer"
+" closes"
+msgstr "返回某个文件夹时重新选中相同的文件，直到 PBRenamer 关闭"
+
+# ==AUTO== Automatically translated
 msgid "Maximum number of values kept in each field history"
 msgstr "每个字段历史记录保留的最大值数"
 

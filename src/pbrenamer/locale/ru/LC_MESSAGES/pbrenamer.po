@@ -3183,6 +3183,16 @@ msgstr ""
 "только что созданного sidecar-файла"
 
 # ==AUTO== Automatically translated
+msgid "Remember the selection of each folder"
+msgstr "Запоминать выделение в каждой папке"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Select the same files again when coming back to a folder, until PBRenamer"
+" closes"
+msgstr "Снова выделять те же файлы при возврате в папку, пока PBRenamer не закрыт"
+
+# ==AUTO== Automatically translated
 msgid "Maximum number of values kept in each field history"
 msgstr "Максимальное число значений в истории каждого поля"
 

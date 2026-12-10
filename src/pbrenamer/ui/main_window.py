@@ -959,6 +959,7 @@ class MainWindow(QMainWindow):
         if name == profiles.current():
             return
         self._save_profile_state()
+        self._files.forget_selections()
         profiles.use(name)
         _log.info("Profile: %s", name)
 
@@ -981,6 +982,8 @@ class MainWindow(QMainWindow):
         self._files.clear_preview()
         self._file_actions.apply_profile()
         self._files.apply_display()
+        # Loading the last folder of the profile remembered the one just left.
+        self._files.forget_selections()
         self.statusBar().showMessage(_("Profile “{name}” loaded.").format(name=name))
         self._check_conversion_tables()
 

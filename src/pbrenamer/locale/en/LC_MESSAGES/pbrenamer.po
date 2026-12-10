@@ -2509,6 +2509,16 @@ msgstr ""
 "Empty files named like a sidecar are deleted when the directory is "
 "listed, except a sidecar just created"
 
+msgid "Remember the selection of each folder"
+msgstr "Remember the selection of each folder"
+
+msgid ""
+"Select the same files again when coming back to a folder, until PBRenamer"
+" closes"
+msgstr ""
+"Select the same files again when coming back to a folder, until PBRenamer"
+" closes"
+
 msgid "Maximum number of values kept in each field history"
 msgstr "Maximum number of values kept in each field history"
 

@@ -3161,6 +3161,16 @@ msgstr ""
 "sidecar vừa được tạo"
 
 # ==AUTO== Automatically translated
+msgid "Remember the selection of each folder"
+msgstr "Ghi nhớ vùng chọn của mỗi thư mục"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Select the same files again when coming back to a folder, until PBRenamer"
+" closes"
+msgstr "Chọn lại các tệp đó khi quay lại một thư mục, cho đến khi đóng PBRenamer"
+
+# ==AUTO== Automatically translated
 msgid "Maximum number of values kept in each field history"
 msgstr "Số giá trị tối đa giữ lại trong lịch sử mỗi trường"
 

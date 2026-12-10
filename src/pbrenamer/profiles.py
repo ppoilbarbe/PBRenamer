@@ -75,6 +75,7 @@ DEFAULTS: dict = {
         "sidecar_filter": False,
         "sort_by_date": False,
         "sort_reverse": False,
+        "remember_selection": True,
     },
     "files": {
         "sidecar_new_extension": "xmp",

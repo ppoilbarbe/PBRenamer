@@ -1447,6 +1447,29 @@ class TestViewerFollowsSelection:
         _load(window, other)
         assert viewer.current_path == p["a.png"]
 
+    def test_restored_selection_shown(self, window, tmp_path):
+        viewer, p = self._open(window, tmp_path, "a.png", "b.png", "c.png")
+        other = tmp_path / "other"
+        other.mkdir()
+        first = _png(other / "m.png")
+        window._files.select_paths([p["b.png"], p["c.png"]])
+        _load(window, other)
+        assert viewer.selection_paths == [first]
+        _load(window, tmp_path)
+        assert viewer.selection_paths == [p["b.png"], p["c.png"]]
+
+    def test_restored_selection_without_media(self, window, tmp_path):
+        """The first media is shown, not a file of the folder just left."""
+        viewer, p = self._open(window, tmp_path, "a.png")
+        other = tmp_path / "other"
+        other.mkdir()
+        _png(other / "m.png")
+        window._files.select_paths([str(tmp_path / "t.txt")])
+        _load(window, other)
+        _load(window, tmp_path)
+        assert window._files.selected_paths() == [str(tmp_path / "t.txt")]
+        assert viewer.selection_paths == [p["a.png"]]
+
     def test_unchanged_selection_not_reloaded(self, window, tmp_path, monkeypatch):
         viewer, p = self._open(window, tmp_path, "a.png", "b.png")
         _select(window, "a.png", "b.png")

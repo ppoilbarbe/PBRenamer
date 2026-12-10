@@ -2558,6 +2558,16 @@ msgstr ""
 "Les fichiers vides nommés comme un sidecar sont supprimés au listage du "
 "répertoire, sauf un sidecar qui vient d'être créé"
 
+msgid "Remember the selection of each folder"
+msgstr "Mémoriser la sélection de chaque dossier"
+
+msgid ""
+"Select the same files again when coming back to a folder, until PBRenamer"
+" closes"
+msgstr ""
+"Sélectionner à nouveau les mêmes fichiers au retour dans un dossier, "
+"jusqu'à la fermeture de PBRenamer"
+
 msgid "Maximum number of values kept in each field history"
 msgstr "Nombre maximal de valeurs gardées dans chaque historique de champ"
 

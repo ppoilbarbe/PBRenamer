@@ -107,6 +107,11 @@ class FileListController(QObject):
 
         self.current_dir: str | None = None
         self._loaded_dir: str | None = None
+        # Sidecar mode of the last listing.
+        self._loaded_sidecar_mode: bool | None = None
+        # Folder → selected paths and current row when it was left.
+        self._remembered: dict[str, tuple[set[str], str | None]] = {}
+        self._remember_selection = profiles.DEFAULTS["display"]["remember_selection"]
         # Groups used for grouped renaming (sidecar mode active only) …
         self._sidecar_result: sidecar.SidecarGroupResult | None = None
         # … and for the sidecar column, the sidecar filter and drag and drop.
@@ -207,6 +212,9 @@ class FileListController(QObject):
         self._new_sidecar_ext = files["sidecar_new_extension"]
         self._sort_by_date = display["sort_by_date"]
         self._sort_reverse = display["sort_reverse"]
+        self._remember_selection = display["remember_selection"]
+        if not self._remember_selection:
+            self.forget_selections()
         for box, value in (
             (self._ui.chkSortByDate, self._sort_by_date),
             (self._ui.chkSortReverse, self._sort_reverse),
@@ -332,12 +340,18 @@ class FileListController(QObject):
 
     def reload(self) -> None:
         """List the current directory.  Reloading the same directory keeps
-        the selection and the current row; a new directory starts with the
+        the selection and the current row; another directory gets back the
+        selection it had when it was left or, by default, starts with the
         first row current and nothing selected (Rename then applies to all)."""
         if not self.current_dir or not os.path.isdir(self.current_dir):
             return
         same_dir = self.current_dir == self._loaded_dir
         selected, current = self._capture_state() if same_dir else (set(), None)
+        if self.sidecar_mode_active() != self._loaded_sidecar_mode:
+            self.forget_selections()
+            self._loaded_sidecar_mode = self.sidecar_mode_active()
+        elif not same_dir:
+            self._remember_loaded_dir()
         if not same_dir:
             self._clear_content_filter()
         self._last_internal_reload = time.monotonic()
@@ -363,6 +377,8 @@ class FileListController(QObject):
         self._recompute_sidecar_grouping(entries)
         if self._sidecar_result is not None:
             entries = self._grouped_order(entries)
+        if not same_dir:
+            selected, current = self._recall_selection([p for _name, p in entries])
 
         tree = self._ui.tblFiles
         self._thumbs.stop()
@@ -396,7 +412,7 @@ class FileListController(QObject):
         self.update_file_count()
         self.files_reloaded.emit()
         if not same_dir:
-            # Nothing is selected: the file information window shows the
+            # When nothing is selected, the file information window shows the
             # first row, now current, instead of a file of the old folder.
             if self._file_info is not None and self._file_info.isVisible():
                 self._refresh_file_info(follow_current=True)
@@ -416,6 +432,46 @@ class FileListController(QObject):
         selected = {i.data(0, Qt.ItemDataRole.UserRole) for i in tree.selectedItems()}
         item = tree.currentItem()
         current = item.data(0, Qt.ItemDataRole.UserRole) if item else None
+        return selected, current
+
+    def forget_selections(self) -> None:
+        """Forget the selections remembered for the folders already visited."""
+        self._remembered.clear()
+
+    def _remember_loaded_dir(self) -> None:
+        """Remember the selection of the listed folder, about to be left.
+
+        An empty selection, or the first file alone (with its sidecars in
+        sidecar mode), is not worth an entry: any previous one is dropped."""
+        if self._loaded_dir is None or not self._remember_selection:
+            return
+        key = os.path.normpath(self._loaded_dir)
+        self._remembered.pop(key, None)
+        selected, current = self._capture_state()
+        if not selected or not os.path.isdir(self._loaded_dir):
+            return
+        first = {self._ui.tblFiles.topLevelItem(0).data(0, Qt.ItemDataRole.UserRole)}
+        if self._sidecar_result is not None:
+            first = self._expand_to_groups(first)
+        if selected == first:
+            return
+        # Normalized: the same folder may come with other separators (shortcuts).
+        self._remembered[key] = (
+            {os.path.normpath(p) for p in selected},
+            os.path.normpath(current) if current else None,
+        )
+
+    def _recall_selection(self, listed: list[str]) -> tuple[set[str], str | None]:
+        """Selection and current row remembered for the current folder, limited
+        to the *listed* paths; nothing when no selected file is listed."""
+        remembered = self._remembered.get(os.path.normpath(self.current_dir))
+        if remembered is None:
+            return set(), None
+        paths, current_path = remembered
+        selected = {p for p in listed if os.path.normpath(p) in paths}
+        if not selected:
+            return set(), None
+        current = next((p for p in listed if os.path.normpath(p) == current_path), None)
         return selected, current
 
     def _set_current_item(self, item: QTreeWidgetItem | None) -> None:

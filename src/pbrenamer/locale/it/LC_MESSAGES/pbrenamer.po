@@ -3213,6 +3213,18 @@ msgstr ""
 " la cartella, tranne un sidecar appena creato"
 
 # ==AUTO== Automatically translated
+msgid "Remember the selection of each folder"
+msgstr "Ricorda la selezione di ogni cartella"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Select the same files again when coming back to a folder, until PBRenamer"
+" closes"
+msgstr ""
+"Seleziona di nuovo gli stessi file quando si torna in una cartella, fino "
+"alla chiusura di PBRenamer"
+
+# ==AUTO== Automatically translated
 msgid "Maximum number of values kept in each field history"
 msgstr "Numero massimo di valori conservati in ogni cronologia di campo"
 

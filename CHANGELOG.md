@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The selection of each folder visited is remembered and restored when coming back to it,
+  until PBRenamer closes (#22). Changing the sidecar mode or the profile forgets every
+  remembered selection. New profile option **Remember the selection of each folder**
+  (*Display* tab), on by default.
+
 ### Changed
 
 - `CODING.md`: the *Project layout*, *Platform abstraction* and *Testing* sections

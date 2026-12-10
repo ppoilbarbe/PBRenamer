@@ -3215,6 +3215,18 @@ msgstr ""
 "carpeta, salvo un sidecar recién creado"
 
 # ==AUTO== Automatically translated
+msgid "Remember the selection of each folder"
+msgstr "Recordar la selección de cada carpeta"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Select the same files again when coming back to a folder, until PBRenamer"
+" closes"
+msgstr ""
+"Seleccionar de nuevo los mismos archivos al volver a una carpeta, hasta "
+"que se cierre PBRenamer"
+
+# ==AUTO== Automatically translated
 msgid "Maximum number of values kept in each field history"
 msgstr "Número máximo de valores conservados en cada historial de campo"
 

@@ -106,6 +106,15 @@ and directories*.  The **By date** checkbox sorts the files by modification
 date instead of by name, and **Reversed** reverses the order; folders always
 stay first.  The list follows changes made on disk by other programs.
 
+A folder opens with nothing selected and its first row current.  When you come
+back to a folder already visited, the files that were selected when you left
+it are selected again, so **Rename** applies to them only.  Files that are no
+longer listed are ignored, and a folder left with nothing selected, or only
+its first file, is not remembered.  The remembered selections are forgotten
+when :ref:`sidecar mode <sidecar-files>` is switched on or off, when another
+profile is selected, and when PBRenamer closes.  This can be turned off in
+**Profile configuration…**, *Display* tab.
+
 **File → Open current folder** (**Ctrl+Enter**) shows the folder selected in
 the tree in the file manager.  The context menu of the directory tree offers:
 
@@ -492,7 +501,7 @@ A profile holds:
 * the :ref:`sidecar <sidecar-files>` categories and suffixes;
 * the :ref:`conversion tables <conversion-tables>`;
 * the display options (thumbnails and their size, sidecar column, sidecar
-  filter, sort by date, history length), the file options (deletion) and
+  filter, sort by date, remembered selections, history length), the file options (deletion) and
   the image viewer options (zoom, EXIF orientation, metadata panel);
 * the histories (search, replacement, schema fields, sidecar filter) and the
   named saves;
@@ -566,8 +575,8 @@ Profile configuration
     Thumbnails (shown or not, maximum width and height), the sidecar column
     and the sidecar content filter (shown or not), the extension of the
     sidecar created by a double-click, whether empty sidecar files are
-    deleted when a folder is loaded, and the maximum number of entries kept
-    in each history.
+    deleted when a folder is loaded, whether the selection of each folder is
+    remembered, and the maximum number of entries kept in each history.
 
 **Files**
     Deletion: what happens to the deleted files (see
@@ -859,8 +868,8 @@ The image viewer
 
 **Images → View** opens the image viewer on the selected images and videos
 (a video is shown as a placeholder).  The viewer follows the selection of the
-file list.  When another folder is opened in the directory tree, nothing is
-selected: the viewer shows the first image or video of the new folder (and
+file list.  When another folder is opened in the directory tree with nothing
+selected, the viewer shows the first image or video of the new folder (and
 the file information window its first file).  It offers:
 
 * zoom modes in the toolbar: fit window (**0** or **X**), actual size

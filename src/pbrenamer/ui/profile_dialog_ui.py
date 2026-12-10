@@ -139,6 +139,16 @@ class Ui_ProfileDialog:
         layout.addWidget(sidecars)
 
         form = QFormLayout()
+        self.chkRememberSelection = QCheckBox(
+            _("Remember the selection of each folder"), tab
+        )
+        self.chkRememberSelection.setToolTip(
+            _(
+                "Select the same files again when coming back to a folder,"
+                " until PBRenamer closes"
+            )
+        )
+        form.addRow(self.chkRememberSelection)
         self.spnHistoryMax = QSpinBox(tab)
         self.spnHistoryMax.setRange(1, 200)
         self.spnHistoryMax.setToolTip(

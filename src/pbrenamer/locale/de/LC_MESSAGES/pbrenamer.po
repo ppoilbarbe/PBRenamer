@@ -3220,6 +3220,18 @@ msgstr ""
 "Datei"
 
 # ==AUTO== Automatically translated
+msgid "Remember the selection of each folder"
+msgstr "Auswahl jedes Ordners merken"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Select the same files again when coming back to a folder, until PBRenamer"
+" closes"
+msgstr ""
+"Bei der Rückkehr in einen Ordner dieselben Dateien wieder auswählen, bis "
+"PBRenamer geschlossen wird"
+
+# ==AUTO== Automatically translated
 msgid "Maximum number of values kept in each field history"
 msgstr "Maximale Anzahl gespeicherter Werte in jedem Feldverlauf"
 
