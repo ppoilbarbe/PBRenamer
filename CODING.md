@@ -105,8 +105,8 @@ unaffected by `NOCONDA`.
 | Sync app icon                  | `make update-icons`           |
 | Build standalone binary        | `make dist`                   |
 | Build source archive           | `make srcdist`                |
-| Build docs                     | `make docs`                   |
-| Live-reload docs               | `make docs-live`              |
+| Build docs                     | `make docs [LANG=fr]`         |
+| Live-reload docs               | `make docs-live [LANG=fr]`    |
 | Build PyPI wheel + sdist       | `make pypi-build`             |
 | Publish to TestPyPI            | `make publish-testpypi`       |
 | Publish to PyPI                | `make publish-pypi`           |

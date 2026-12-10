@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `pbrenamer.xdg`, a compatibility re-export of `XdgDirs` (the Linux directory
   resolver) that nothing imported; code uses `pbrenamer.platform.AppDirs`.
 
+### Fixed
+
+- `make docs-live LANG=fr` showed the English guide (#23): `LANG` is now honoured as in
+  `make docs`. It also rebuilt endlessly, triggered by the files the build itself writes.
+
 ## [2.7.0] - 2026-12-08
 
 Issues are now closed from commit messages by a `Ticket-done: #N` line (several issues:

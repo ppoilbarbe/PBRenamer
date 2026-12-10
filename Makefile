@@ -21,7 +21,7 @@ DOC_LOCALES    := fr de es it ru vi zh_CN
 # sphinx-build -b gettext takes individual source files, not a directory.
 DOCS_NARRATIVE := $(DOCS)/index.rst $(DOCS)/user_guide.rst \
                   $(DOCS)/appendices/index.rst
-# `make docs LANG=fr` builds a translated guide.  LANG is only honoured when
+# `make docs LANG=fr` (or docs-live) builds a translated guide.  LANG is only honoured when
 # given on the command line: it is also the standard locale variable (e.g.
 # fr_FR.UTF-8), which make imports, and a plain `make docs` must build the
 # English source whatever the user's locale.  It reaches conf.py as
@@ -160,8 +160,14 @@ docs: ## Build HTML documentation  (usage: make docs [LANG=fr], default en)
 	$(DOC_ENV) READTHEDOCS_LANGUAGE=$(DOC_LANG) $(CONDA_RUN) sphinx-build -b html $(DOCS) $(DOC_HTML)
 	@printf "$(G)Open:$(R) $(DOC_HTML)/index.html\n"
 
-docs-live: ## Build docs and watch for changes (hot reload)
-	$(CONDA_RUN) sphinx-autobuild $(DOCS) $(DOCS)/_build/html
+# Files written by the build itself (conf.py, compiled catalogs): watching
+# them would rebuild endlessly.
+DOC_GENERATED := *.mo $(DOCS)/changelog.rst $(DOCS)/_static/pbrenamer.svg
+docs-live: ## Build docs and watch for changes (hot reload)  (usage: make docs-live [LANG=fr])
+	@$(if $(filter $(DOC_LANG),en $(DOC_LOCALES)),:,\
+	    printf "Unknown docs language '$(DOC_LANG)' (expected: en $(DOC_LOCALES))\n" >&2; exit 1)
+	$(DOC_ENV) READTHEDOCS_LANGUAGE=$(DOC_LANG) $(CONDA_RUN) sphinx-autobuild \
+	    $(foreach f,$(DOC_GENERATED),--ignore "$(f)") $(DOCS) $(DOC_HTML)
 
 docs-translate: ## Extract the user guide strings and update docs/locale/*.po
 	@printf "$(C)Extracting translatable strings from the narrative pages...$(R)\n"
