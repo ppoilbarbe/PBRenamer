@@ -65,15 +65,17 @@ the first start (see
   optional sidecar column opens or creates sidecars, and a filter keeps the
   files whose sidecar content matches a regular expression
 - **File tools** — File menu and context menu, for any file: Open with,
-  delete with sidecars (undoable to a trash), orphan sidecars; Images menu,
-  for images and videos: viewer (zoom, selection strip, metadata panel),
-  lossless rotation (jpegtran or Pillow), apply or reset the EXIF orientation
+  delete with sidecars (undoable to a trash), orphan sidecars, evenly spaced
+  modification dates in the order of the list; Images menu, for images and
+  videos: viewer (zoom, selection strip, metadata panel), lossless rotation
+  (jpegtran or Pillow), apply or reset the EXIF orientation
 - **Drag'n'drop** — copy or move files and directories between the directory
   tree, the file list, and external applications, with a batched
   Overwrite/Skip/Cancel confirmation on collisions; sidecars follow their file
 - **Recursive** directory traversal
-- **Undo** — revert the last batch (rename, move, copy, rotation, EXIF reset)
-  in one click; the button shows the number of batches available for undo
+- **Undo** — revert the last batch (rename, move, copy, rotation, EXIF reset,
+  new dates) in one click; the button shows the number of batches available
+  for undo
 - **Pattern presets** — save and reuse search/replace pairs
 - **History** — LRU drop-down lists for the search, replacement, schema and
   sidecar filter fields; full history browsable and editable via the History

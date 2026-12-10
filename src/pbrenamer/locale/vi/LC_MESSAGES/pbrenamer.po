@@ -501,6 +501,32 @@ msgstr ""
 "Không phần nào của tên tệp khớp với lịch sử của trường."
 
 # ==AUTO== Automatically translated
+msgid "Redate"
+msgstr "Đặt lại ngày"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Files can only be redated within a single folder.\n"
+"Uncheck “Recursive”, then try again."
+msgstr ""
+"Chỉ có thể đặt lại ngày cho các tệp trong cùng một thư mục.\n"
+"Hãy bỏ chọn “Đệ quy” rồi thử lại."
+
+# ==AUTO== Automatically translated
+msgid "The dates of the files cannot be read."
+msgstr "Không thể đọc ngày của các tệp."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) redated."
+msgstr "Đã đặt lại ngày cho {n} tệp."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) could not be redated."
+msgstr "Không thể đặt lại ngày cho {n} tệp."
+
+# ==AUTO== Automatically translated
 msgid "Confirm deletion"
 msgstr "Xác nhận xóa"
 
@@ -666,6 +692,10 @@ msgstr "Hình thu nhỏ"
 # ==AUTO== Automatically translated
 msgid "Sidecar"
 msgstr "Sidecar"
+
+# ==AUTO== Automatically translated
+msgid "Date"
+msgstr "Ngày"
 
 # ==AUTO== Automatically translated
 msgid "Selected files / listed files"
@@ -1686,6 +1716,22 @@ msgid "List, then delete, the sidecar files of the folder without a base file"
 msgstr "Liệt kê rồi xóa các tệp sidecar của thư mục không có tệp gốc"
 
 # ==AUTO== Automatically translated
+msgid "Redate…"
+msgstr "Đặt lại ngày…"
+
+# ==AUTO== Automatically translated
+msgid "Space out the modification dates of the files"
+msgstr "Giãn cách ngày sửa đổi của các tệp"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Set evenly spaced modification dates, in the order of the list, on the "
+"selected files (all listed files if none is selected)"
+msgstr ""
+"Đặt ngày sửa đổi cách đều nhau, theo thứ tự danh sách, cho các tệp được "
+"chọn (tất cả các tệp trong danh sách nếu không chọn tệp nào)"
+
+# ==AUTO== Automatically translated
 msgid "Rotate 90° left"
 msgstr "Xoay trái 90°"
 
@@ -1850,6 +1896,20 @@ msgstr "Hiển thị hình thu nhỏ của ảnh trong danh sách tệp"
 # ==AUTO== Automatically translated
 msgid "Show a thumbnail column; this setting belongs to the current profile"
 msgstr "Hiển thị cột hình thu nhỏ; thiết lập này thuộc về hồ sơ hiện tại"
+
+# ==AUTO== Automatically translated
+msgid "Dates"
+msgstr "Ngày"
+
+# ==AUTO== Automatically translated
+msgid "Show the file dates in the file list"
+msgstr "Hiển thị ngày của tệp trong danh sách tệp"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Show a modification date column; this setting belongs to the current "
+"profile"
+msgstr "Hiển thị cột ngày sửa đổi; thiết lập này thuộc về hồ sơ hiện tại"
 
 # ==AUTO== Automatically translated
 msgid "By date"
@@ -3161,6 +3221,14 @@ msgstr ""
 "sidecar vừa được tạo"
 
 # ==AUTO== Automatically translated
+msgid "Show the date column"
+msgstr "Hiển thị cột ngày"
+
+# ==AUTO== Automatically translated
+msgid "Show the modification date of the files, in local time"
+msgstr "Hiển thị ngày sửa đổi của các tệp, theo giờ địa phương"
+
+# ==AUTO== Automatically translated
 msgid "Remember the selection of each folder"
 msgstr "Ghi nhớ vùng chọn của mỗi thư mục"
 
@@ -3342,6 +3410,120 @@ msgstr "Hủy"
 #, python-brace-format
 msgid "{done} / {total} file(s)"
 msgstr "{done} / {total} tệp"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} d"
+msgstr "{n} ngày"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} h"
+msgstr "{n} giờ"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} phút"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} s"
+msgstr "{n} s"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) to redate."
+msgstr "{n} tệp cần đặt lại ngày."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"{n} file(s) to redate, {step} apart,\n"
+"from {first} to {last}."
+msgstr ""
+"{n} tệp cần đặt lại ngày, cách nhau {step},\n"
+"từ {first} đến {last}."
+
+# ==AUTO== Automatically translated
+msgid "Warning: the last date is in the future."
+msgstr "Cảnh báo: ngày cuối cùng nằm trong tương lai."
+
+# ==AUTO== Automatically translated
+msgid "The start date must be before the end date."
+msgstr "Ngày bắt đầu phải trước ngày kết thúc."
+
+# ==AUTO== Automatically translated
+msgid "The files must be at least one second apart."
+msgstr "Các tệp phải cách nhau ít nhất một giây."
+
+# ==AUTO== Automatically translated
+msgid "The last date is too far in the future."
+msgstr "Ngày cuối cùng quá xa trong tương lai."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The modification dates are set again, evenly spaced, in the order of the "
+"list: the first file gets the start date."
+msgstr ""
+"Ngày sửa đổi được đặt lại, cách đều nhau, theo thứ tự danh sách: tệp đầu "
+"tiên nhận ngày bắt đầu."
+
+# ==AUTO== Automatically translated
+msgid "Start date"
+msgstr "Ngày bắt đầu"
+
+# ==AUTO== Automatically translated
+msgid "Earliest date"
+msgstr "Ngày sớm nhất"
+
+# ==AUTO== Automatically translated
+msgid "Earliest current date of the files"
+msgstr "Ngày hiện tại sớm nhất của các tệp"
+
+# ==AUTO== Automatically translated
+msgid "Date:"
+msgstr "Ngày:"
+
+# ==AUTO== Automatically translated
+msgid "End date"
+msgstr "Ngày kết thúc"
+
+# ==AUTO== Automatically translated
+msgid "Latest date"
+msgstr "Ngày muộn nhất"
+
+# ==AUTO== Automatically translated
+msgid "Latest current date of the files"
+msgstr "Ngày hiện tại muộn nhất của các tệp"
+
+# ==AUTO== Automatically translated
+msgid "Fixed step:"
+msgstr "Bước cố định:"
+
+# ==AUTO== Automatically translated
+msgid "Time between two files; the end date depends on their number"
+msgstr "Thời gian giữa hai tệp; ngày kết thúc phụ thuộc vào số lượng tệp"
+
+# ==AUTO== Automatically translated
+msgid "s"
+msgstr "s"
+
+# ==AUTO== Automatically translated
+msgid "min"
+msgstr "phút"
+
+# ==AUTO== Automatically translated
+msgid "h"
+msgstr "giờ"
+
+# ==AUTO== Automatically translated
+msgid "day"
+msgstr "ngày"
+
+# ==AUTO== Automatically translated
+msgid "Unit of the step: 1.5 day is 1 day 12 hours"
+msgstr "Đơn vị của bước: 1,5 ngày là 1 ngày 12 giờ"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

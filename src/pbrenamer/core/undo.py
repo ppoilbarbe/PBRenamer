@@ -9,7 +9,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from pbrenamer.core import filetools, image_ops
+from pbrenamer.core import filetools, image_ops, redate
 from pbrenamer.platform import trash as system_trash
 
 _log = logging.getLogger(__name__)
@@ -142,6 +142,24 @@ class ExifResetEntry(UndoEntry):
                 break
             path, orientation = self.items.pop()
             image_ops.set_exif_orientation(path, orientation)
+
+
+@dataclass
+class RedateEntry(UndoEntry):
+    """Files redated by redate.apply_dates(): each item is (path, previous
+    modification date in nanoseconds)."""
+
+    items: list[tuple[str, int]]
+
+    def undo(self) -> None:
+        errors: list[str] = []
+        for path, mtime_ns in reversed(self.items):
+            try:
+                redate.set_mtime(path, mtime_ns)
+            except (OSError, OverflowError) as exc:
+                errors.append(f"{os.path.basename(path)}: {exc}")
+        if errors:
+            raise UndoError("\n".join(errors))
 
 
 @dataclass

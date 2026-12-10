@@ -275,6 +275,7 @@ class TestImportPbpicat:
             "sidecar_filter": True,
             "sort_by_date": False,
             "sort_reverse": False,
+            "date_column": False,
             "remember_selection": True,
         }
         assert ia["files"] == {

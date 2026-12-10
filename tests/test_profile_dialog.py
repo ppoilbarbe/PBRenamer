@@ -85,6 +85,7 @@ class TestDisplayTab:
         assert ui.spnThumbHeight.value() == 128
         assert not ui.chkSidecarColumn.isChecked()
         assert not ui.chkSidecarFilter.isChecked()
+        assert not ui.chkDateColumn.isChecked()
         assert ui.chkRememberSelection.isChecked()
         assert ui.edtSidecarExtension.text() == "xmp"
         assert not ui.chkDeleteEmptySidecars.isChecked()
@@ -102,6 +103,7 @@ class TestDisplayTab:
         ui.spnThumbHeight.setValue(64)
         ui.chkSidecarColumn.setChecked(True)
         ui.chkSidecarFilter.setChecked(True)
+        ui.chkDateColumn.setChecked(True)
         ui.chkRememberSelection.setChecked(False)
         ui.edtSidecarExtension.setText(".prompt.txt")
         ui.chkDeleteEmptySidecars.setChecked(True)
@@ -116,6 +118,7 @@ class TestDisplayTab:
             "sidecar_filter": True,
             "sort_by_date": False,
             "sort_reverse": False,
+            "date_column": True,
             "remember_selection": False,
         }
         assert data["files"]["sidecar_new_extension"] == "prompt.txt"

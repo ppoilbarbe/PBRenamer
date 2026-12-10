@@ -327,6 +327,10 @@ msgstr ""
 "với tệp.  Các hàng có màu riêng là thư mục."
 
 # ==AUTO== Automatically translated
+msgid "**Date** — optional, see :ref:`date-column`."
+msgstr "**Ngày**: tùy chọn, xem :ref:`date-column`."
+
+# ==AUTO== Automatically translated
 msgid ""
 "Click **Preview** (**Ctrl+R**) to compute the Preview column, or check "
 "**Auto-preview** to recompute it whenever the pattern or an option "
@@ -1002,15 +1006,16 @@ msgid ""
 "recorded on an undo stack; the button label shows the number of available"
 " batches (e.g. **Undo (3)**) when more than one is queued.  Moves made by"
 " drag and drop, :ref:`rotations and EXIF orientation resets <image-"
-"rotation>` and deletions to a trash (see :ref:`deletion-modes`) are "
-"recorded on the same stack."
+"rotation>`, :ref:`new file dates <redate-files>` and deletions to a trash"
+" (see :ref:`deletion-modes`) are recorded on the same stack."
 msgstr ""
 "Nhấp **Hoàn tác** (**Ctrl+Z**) để hoàn lại lô gần nhất; trong ô nhập văn "
 "bản, **Ctrl+Z** sẽ hoàn tác phần vừa gõ.  Mỗi lô đổi tên được ghi vào "
 "ngăn xếp hoàn tác; nhãn nút hiển thị số lô có sẵn (ví dụ **Hoàn tác "
 "(3)**) khi có nhiều hơn một.  Các thao tác di chuyển bằng kéo và thả, "
-":ref:`xoay ảnh và đặt lại định hướng EXIF <image-rotation>` và việc xóa "
-"vào thùng rác (xem :ref:`deletion-modes`) được ghi vào cùng ngăn xếp."
+":ref:`xoay ảnh và đặt lại định hướng EXIF <image-rotation>`, :ref:`đặt "
+"lại ngày của tệp <redate-files>` và việc xóa vào thùng rác (xem :ref"
+":`deletion-modes`) được ghi vào cùng ngăn xếp."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1189,15 +1194,15 @@ msgstr "các :ref:`bảng chuyển đổi <conversion-tables>`;"
 
 # ==AUTO== Automatically translated
 msgid ""
-"the display options (thumbnails and their size, sidecar column, sidecar "
-"filter, sort by date, remembered selections, history length), the file "
-"options (deletion) and the image viewer options (zoom, EXIF orientation, "
-"metadata panel);"
+"the display options (thumbnails and their size, sidecar column, date "
+"column, sidecar filter, sort by date, remembered selections, history "
+"length), the file options (deletion) and the image viewer options (zoom, "
+"EXIF orientation, metadata panel);"
 msgstr ""
-"các tùy chọn hiển thị (hình thu nhỏ và kích thước, cột sidecar, bộ lọc "
-"sidecar, sắp xếp theo ngày, vùng chọn đã ghi nhớ, độ dài lịch sử), tùy "
-"chọn tệp (xóa) và tùy chọn của trình xem ảnh (thu phóng, định hướng EXIF,"
-" bảng siêu dữ liệu);"
+"các tùy chọn hiển thị (hình thu nhỏ và kích thước, cột sidecar, cột ngày,"
+" bộ lọc sidecar, sắp xếp theo ngày, vùng chọn đã ghi nhớ, độ dài lịch "
+"sử), tùy chọn tệp (xóa) và tùy chọn của trình xem ảnh (thu phóng, định "
+"hướng EXIF, bảng siêu dữ liệu);"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1382,14 +1387,16 @@ msgid ""
 "Thumbnails (shown or not, maximum width and height), the sidecar column "
 "and the sidecar content filter (shown or not), the extension of the "
 "sidecar created by a double-click, whether empty sidecar files are "
-"deleted when a folder is loaded, whether the selection of each folder is "
-"remembered, and the maximum number of entries kept in each history."
+"deleted when a folder is loaded, whether the :ref:`date column <date-"
+"column>` is shown, whether the selection of each folder is remembered, "
+"and the maximum number of entries kept in each history."
 msgstr ""
 "Hình thu nhỏ (hiển thị hay không, chiều rộng và chiều cao tối đa), cột "
 "sidecar và bộ lọc theo nội dung sidecar (hiển thị hay không), phần mở "
 "rộng của sidecar được tạo bằng nhấp đúp, có xóa các tệp sidecar rỗng khi "
-"tải thư mục hay không, có ghi nhớ vùng chọn của mỗi thư mục hay không, và"
-" số mục tối đa giữ trong mỗi lịch sử."
+"tải thư mục hay không, có hiển thị :ref:`cột ngày <date-column>` hay "
+"không, có ghi nhớ vùng chọn của mỗi thư mục hay không, và số mục tối đa "
+"giữ trong mỗi lịch sử."
 
 # ==AUTO== Automatically translated
 msgid "**Files**"
@@ -1818,6 +1825,26 @@ msgstr ""
 "ra."
 
 # ==AUTO== Automatically translated
+msgid "Date column"
+msgstr "Cột ngày"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Dates** checkbox of the option bar adds a **Date** column to the "
+"file list: the modification date of each file, in local time, down to the"
+" millisecond (for instance ``2026-12-10 17:15:02.487``).  It is hidden by"
+" default.  This setting belongs to the current profile; it is also found "
+"in **Profile configuration…**, *Display* tab.  Use it to check the result"
+" of :ref:`Redate… <redate-files>` or the order given by **By date**."
+msgstr ""
+"Ô chọn **Ngày** trên thanh tùy chọn thêm cột **Ngày** vào danh sách tệp: "
+"ngày sửa đổi của từng tệp, theo giờ địa phương, chính xác đến mili giây "
+"(ví dụ ``2026-12-10 17:15:02.487``).  Mặc định cột này bị ẩn.  Thiết lập "
+"này thuộc về hồ sơ hiện tại; nó cũng có trong **Cấu hình hồ sơ…**, thẻ "
+"*Hiển thị*.  Dùng cột này để kiểm tra kết quả của :ref:`Đặt lại ngày… "
+"<redate-files>` hoặc thứ tự theo **Theo ngày**."
+
+# ==AUTO== Automatically translated
 msgid "Sidecar filter"
 msgstr "Bộ lọc sidecar"
 
@@ -1920,6 +1947,18 @@ msgid "Fill the schema from the file name (see :ref:`schema-mode`)."
 msgstr "Điền lược đồ từ tên tệp (xem :ref:`schema-mode`)."
 
 # ==AUTO== Automatically translated
+msgid "**Redate…**"
+msgstr "**Đặt lại ngày…**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Give the files evenly spaced modification dates, in the order of the list"
+" (see :ref:`redate-files`)."
+msgstr ""
+"Đặt cho các tệp ngày sửa đổi cách đều nhau, theo thứ tự danh sách (xem "
+":ref:`redate-files`)."
+
+# ==AUTO== Automatically translated
 msgid "**Delete** (**Del**)"
 msgstr "**Xóa** (**Del**)"
 
@@ -1990,6 +2029,108 @@ msgstr "**Buộc hướng EXIF về 0°** (**F10**)"
 # ==AUTO== Automatically translated
 msgid "Set the EXIF orientation tag to normal without rotating the pixels."
 msgstr "Đặt thẻ định hướng EXIF về bình thường mà không xoay điểm ảnh."
+
+# ==AUTO== Automatically translated
+msgid "Redating files"
+msgstr "Đặt lại ngày của tệp"
+
+# ==AUTO== Automatically translated
+msgid ""
+"**File → Redate…** sets the modification dates of the selected files, or "
+"of every listed file when none is selected, so that they follow the order"
+" of the list.  Use it to make other programs, which sort by date, show "
+"the files in the order you chose here.  It needs at least two files; "
+"folders are ignored. The creation date and the dates stored in the files "
+"(EXIF…) do not change."
+msgstr ""
+"**Tệp → Đặt lại ngày…** đặt ngày sửa đổi của các tệp được chọn, hoặc của "
+"mọi tệp trong danh sách nếu không chọn tệp nào, sao cho chúng theo đúng "
+"thứ tự danh sách.  Hãy dùng thao tác này để các chương trình khác, vốn "
+"sắp xếp theo ngày, hiển thị tệp theo thứ tự bạn đã chọn ở đây.  Cần ít "
+"nhất hai tệp; thư mục được bỏ qua. Ngày tạo và các ngày lưu trong tệp "
+"(EXIF…) không thay đổi."
+
+# ==AUTO== Automatically translated
+msgid "**Start date**"
+msgstr "**Ngày bắt đầu**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The date of the first file: the earliest current date of the files, or a "
+"date you enter."
+msgstr ""
+"Ngày của tệp đầu tiên: ngày hiện tại sớm nhất của các tệp, hoặc một ngày "
+"do bạn nhập."
+
+# ==AUTO== Automatically translated
+msgid "**End date**"
+msgstr "**Ngày kết thúc**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The date of the last file: the latest current date of the files, or a "
+"date you enter.  The other files are spread evenly between the two.  With"
+" **Fixed step**, you enter the time between two files instead, and the "
+"end date depends on the number of files.  The step is a decimal number in"
+" the unit chosen next to it (second, minute, hour or day): 1.5 day means "
+"1 day 12 hours, that is 129600 seconds."
+msgstr ""
+"Ngày của tệp cuối cùng: ngày hiện tại muộn nhất của các tệp, hoặc một "
+"ngày do bạn nhập.  Các tệp còn lại được phân bố đều giữa hai ngày.  Với "
+"**Bước cố định**, bạn nhập thời gian giữa hai tệp, và ngày kết thúc phụ "
+"thuộc vào số lượng tệp.  Bước là một số thập phân theo đơn vị được chọn "
+"bên cạnh (giây, phút, giờ hoặc ngày): 1,5 ngày nghĩa là 1 ngày 12 giờ, "
+"tức 129600 giây."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The start date must be before the end date, and the files at least one "
+"second apart.  A last date in the future is only a warning."
+msgstr ""
+"Ngày bắt đầu phải trước ngày kết thúc, và các tệp phải cách nhau ít nhất "
+"một giây.  Ngày cuối cùng nằm trong tương lai chỉ gây ra một cảnh báo."
+
+# ==AUTO== Automatically translated
+msgid ""
+"In sidecar mode, the sidecars are dated right after their main file, with"
+" the same step; the earliest and latest dates are those of the main files"
+" only."
+msgstr ""
+"Trong chế độ sidecar, các sidecar được đặt ngày ngay sau tệp chính của "
+"chúng, với cùng một bước; ngày sớm nhất và muộn nhất chỉ lấy từ các tệp "
+"chính."
+
+# ==AUTO== Automatically translated
+msgid "Files are redated within a single folder: uncheck **Recursive** first."
+msgstr ""
+"Chỉ đặt lại ngày trong cùng một thư mục: trước tiên hãy bỏ chọn **Đệ "
+"quy**."
+
+# ==AUTO== Automatically translated
+msgid ""
+"When the list is sorted **By date** and **Reversed**, the files are dated"
+" in the order shown, the first one getting the earliest date: the list is"
+" therefore turned over afterwards."
+msgstr ""
+"Khi danh sách được sắp xếp **Theo ngày** và **Đảo ngược**, các tệp được "
+"đặt ngày theo thứ tự hiển thị, tệp đầu tiên nhận ngày sớm nhất: vì vậy "
+"sau đó danh sách sẽ bị đảo lại."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Some file systems store less precise dates (two seconds on FAT, found on "
+"USB keys and memory cards): use a step of at least two seconds there."
+msgstr ""
+"Một số hệ thống tệp lưu ngày kém chính xác hơn (hai giây trên FAT, thường"
+" gặp trên USB và thẻ nhớ): hãy dùng bước ít nhất hai giây trên đó."
+
+# ==AUTO== Automatically translated
+msgid ""
+"**Undo** gives the files their previous dates back.  To see the dates in "
+"the list, show the :ref:`date column <date-column>`."
+msgstr ""
+"**Hoàn tác** trả lại cho các tệp ngày trước đó của chúng.  Để xem ngày "
+"trong danh sách, hãy hiển thị :ref:`cột ngày <date-column>`."
 
 # ==AUTO== Automatically translated
 msgid "Rotation and EXIF orientation"

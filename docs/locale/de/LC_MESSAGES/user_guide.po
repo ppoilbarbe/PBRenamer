@@ -340,6 +340,10 @@ msgstr ""
 "Farbe sind Verzeichnisse."
 
 # ==AUTO== Automatically translated
+msgid "**Date** — optional, see :ref:`date-column`."
+msgstr "**Datum**: optional, siehe :ref:`date-column`."
+
+# ==AUTO== Automatically translated
 msgid ""
 "Click **Preview** (**Ctrl+R**) to compute the Preview column, or check "
 "**Auto-preview** to recompute it whenever the pattern or an option "
@@ -1052,8 +1056,8 @@ msgid ""
 "recorded on an undo stack; the button label shows the number of available"
 " batches (e.g. **Undo (3)**) when more than one is queued.  Moves made by"
 " drag and drop, :ref:`rotations and EXIF orientation resets <image-"
-"rotation>` and deletions to a trash (see :ref:`deletion-modes`) are "
-"recorded on the same stack."
+"rotation>`, :ref:`new file dates <redate-files>` and deletions to a trash"
+" (see :ref:`deletion-modes`) are recorded on the same stack."
 msgstr ""
 "Klicken Sie auf **Rückgängig** (**Ctrl+Z**), um den letzten Stapel "
 "zurückzunehmen; in einem Textfeld macht **Ctrl+Z** stattdessen die "
@@ -1061,9 +1065,9 @@ msgstr ""
 "Stapel gespeichert; die Beschriftung der Schaltfläche zeigt die Anzahl "
 "der verfügbaren Stapel (z. B. **Rückgängig (3)**), wenn es mehr als einen"
 " gibt.  Verschiebungen per Ziehen und Ablegen, :ref:`Drehungen und das "
-"Zurücksetzen der EXIF-Ausrichtung <image-rotation>` sowie Löschvorgänge "
-"in einen Papierkorb (siehe :ref:`deletion-modes`) werden im selben Stapel"
-" gespeichert."
+"Zurücksetzen der EXIF-Ausrichtung <image-rotation>`, :ref:`neue "
+"Dateidaten <redate-files>` sowie Löschvorgänge in einen Papierkorb (siehe"
+" :ref:`deletion-modes`) werden im selben Stapel gespeichert."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1249,14 +1253,14 @@ msgstr "die :ref:`Umwandlungstabellen <conversion-tables>`;"
 
 # ==AUTO== Automatically translated
 msgid ""
-"the display options (thumbnails and their size, sidecar column, sidecar "
-"filter, sort by date, remembered selections, history length), the file "
-"options (deletion) and the image viewer options (zoom, EXIF orientation, "
-"metadata panel);"
+"the display options (thumbnails and their size, sidecar column, date "
+"column, sidecar filter, sort by date, remembered selections, history "
+"length), the file options (deletion) and the image viewer options (zoom, "
+"EXIF orientation, metadata panel);"
 msgstr ""
 "die Anzeigeoptionen (Vorschaubilder und ihre Größe, Sidecar-Spalte, "
-"Sidecar-Filter, Sortierung nach Datum, gemerkte Auswahlen, Länge der "
-"Verläufe), die Dateioptionen (Löschen) und die Optionen des "
+"Datumsspalte, Sidecar-Filter, Sortierung nach Datum, gemerkte Auswahlen, "
+"Länge der Verläufe), die Dateioptionen (Löschen) und die Optionen des "
 "Bildbetrachters (Zoom, EXIF-Ausrichtung, Metadatenfeld);"
 
 # ==AUTO== Automatically translated
@@ -1448,15 +1452,17 @@ msgid ""
 "Thumbnails (shown or not, maximum width and height), the sidecar column "
 "and the sidecar content filter (shown or not), the extension of the "
 "sidecar created by a double-click, whether empty sidecar files are "
-"deleted when a folder is loaded, whether the selection of each folder is "
-"remembered, and the maximum number of entries kept in each history."
+"deleted when a folder is loaded, whether the :ref:`date column <date-"
+"column>` is shown, whether the selection of each folder is remembered, "
+"and the maximum number of entries kept in each history."
 msgstr ""
 "Vorschaubilder (angezeigt oder nicht, maximale Breite und Höhe), die "
 "Sidecar-Spalte und der Filter nach Sidecar-Inhalt (angezeigt oder nicht),"
 " die Erweiterung der per Doppelklick erstellten Sidecar-Datei, ob leere "
-"Sidecar-Dateien beim Laden eines Ordners gelöscht werden, ob die Auswahl "
-"jedes Ordners gemerkt wird, und die maximale Anzahl der Einträge in jedem"
-" Verlauf."
+"Sidecar-Dateien beim Laden eines Ordners gelöscht werden, ob die "
+":ref:`Datumsspalte <date-column>` angezeigt wird, ob die Auswahl jedes "
+"Ordners gemerkt wird, und die maximale Anzahl der Einträge in jedem "
+"Verlauf."
 
 # ==AUTO== Automatically translated
 msgid "**Files**"
@@ -1919,6 +1925,28 @@ msgstr ""
 "erstellt und geöffnet."
 
 # ==AUTO== Automatically translated
+msgid "Date column"
+msgstr "Datumsspalte"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Dates** checkbox of the option bar adds a **Date** column to the "
+"file list: the modification date of each file, in local time, down to the"
+" millisecond (for instance ``2026-12-10 17:15:02.487``).  It is hidden by"
+" default.  This setting belongs to the current profile; it is also found "
+"in **Profile configuration…**, *Display* tab.  Use it to check the result"
+" of :ref:`Redate… <redate-files>` or the order given by **By date**."
+msgstr ""
+"Das Kontrollkästchen **Datumsangaben** der Optionsleiste fügt der "
+"Dateiliste eine Spalte **Datum** hinzu: das Änderungsdatum jeder Datei in"
+" Ortszeit, auf die Millisekunde genau (zum Beispiel ``2026-12-10 "
+"17:15:02.487``).  Standardmäßig ist sie ausgeblendet.  Diese Einstellung "
+"gehört zum aktuellen Profil; sie findet sich auch in "
+"**Profilkonfiguration…**, Registerkarte *Anzeige*.  Damit lässt sich das "
+"Ergebnis von :ref:`Neu datieren… <redate-files>` oder die Reihenfolge von"
+" **Nach Datum** prüfen."
+
+# ==AUTO== Automatically translated
 msgid "Sidecar filter"
 msgstr "Sidecar-Filter"
 
@@ -2025,6 +2053,18 @@ msgid "Fill the schema from the file name (see :ref:`schema-mode`)."
 msgstr "Füllt das Schema aus dem Dateinamen (siehe :ref:`schema-mode`)."
 
 # ==AUTO== Automatically translated
+msgid "**Redate…**"
+msgstr "**Neu datieren…**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Give the files evenly spaced modification dates, in the order of the list"
+" (see :ref:`redate-files`)."
+msgstr ""
+"Gibt den Dateien gleichmäßig verteilte Änderungsdaten in der Reihenfolge "
+"der Liste (siehe :ref:`redate-files`)."
+
+# ==AUTO== Automatically translated
 msgid "**Delete** (**Del**)"
 msgstr "**Löschen** (**Entf**)"
 
@@ -2099,6 +2139,113 @@ msgstr "**EXIF-Ausrichtung auf 0° erzwingen** (**F10**)"
 # ==AUTO== Automatically translated
 msgid "Set the EXIF orientation tag to normal without rotating the pixels."
 msgstr "Setzt das EXIF-Ausrichtungs-Tag auf normal, ohne die Pixel zu drehen."
+
+# ==AUTO== Automatically translated
+msgid "Redating files"
+msgstr "Dateien neu datieren"
+
+# ==AUTO== Automatically translated
+msgid ""
+"**File → Redate…** sets the modification dates of the selected files, or "
+"of every listed file when none is selected, so that they follow the order"
+" of the list.  Use it to make other programs, which sort by date, show "
+"the files in the order you chose here.  It needs at least two files; "
+"folders are ignored. The creation date and the dates stored in the files "
+"(EXIF…) do not change."
+msgstr ""
+"**Datei → Neu datieren…** setzt die Änderungsdaten der ausgewählten "
+"Dateien, oder aller aufgelisteten Dateien, wenn keine ausgewählt ist, "
+"sodass sie der Reihenfolge der Liste folgen.  So zeigen andere Programme,"
+" die nach Datum sortieren, die Dateien in der hier gewählten Reihenfolge "
+"an.  Es sind mindestens zwei Dateien nötig; Ordner werden ignoriert. Das "
+"Erstellungsdatum und die in den Dateien gespeicherten Datumsangaben "
+"(EXIF…) ändern sich nicht."
+
+# ==AUTO== Automatically translated
+msgid "**Start date**"
+msgstr "**Startdatum**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The date of the first file: the earliest current date of the files, or a "
+"date you enter."
+msgstr ""
+"Das Datum der ersten Datei: das früheste aktuelle Datum der Dateien oder "
+"ein von Ihnen eingegebenes Datum."
+
+# ==AUTO== Automatically translated
+msgid "**End date**"
+msgstr "**Enddatum**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The date of the last file: the latest current date of the files, or a "
+"date you enter.  The other files are spread evenly between the two.  With"
+" **Fixed step**, you enter the time between two files instead, and the "
+"end date depends on the number of files.  The step is a decimal number in"
+" the unit chosen next to it (second, minute, hour or day): 1.5 day means "
+"1 day 12 hours, that is 129600 seconds."
+msgstr ""
+"Das Datum der letzten Datei: das späteste aktuelle Datum der Dateien oder"
+" ein von Ihnen eingegebenes Datum.  Die übrigen Dateien werden "
+"gleichmäßig dazwischen verteilt.  Mit **Feste Schrittweite** geben Sie "
+"stattdessen die Zeit zwischen zwei Dateien ein, und das Enddatum hängt "
+"von der Anzahl der Dateien ab.  Die Schrittweite ist eine Dezimalzahl in "
+"der daneben gewählten Einheit (Sekunde, Minute, Stunde oder Tag): 1,5 "
+"Tage bedeuten 1 Tag 12 Stunden, also 129600 Sekunden."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The start date must be before the end date, and the files at least one "
+"second apart.  A last date in the future is only a warning."
+msgstr ""
+"Das Startdatum muss vor dem Enddatum liegen, und die Dateien müssen "
+"mindestens eine Sekunde auseinanderliegen.  Ein letztes Datum in der "
+"Zukunft führt nur zu einer Warnung."
+
+# ==AUTO== Automatically translated
+msgid ""
+"In sidecar mode, the sidecars are dated right after their main file, with"
+" the same step; the earliest and latest dates are those of the main files"
+" only."
+msgstr ""
+"Im Sidecar-Modus werden die Sidecar-Dateien direkt nach ihrer Hauptdatei "
+"datiert, mit derselben Schrittweite; das früheste und das späteste Datum "
+"sind nur die der Hauptdateien."
+
+# ==AUTO== Automatically translated
+msgid "Files are redated within a single folder: uncheck **Recursive** first."
+msgstr ""
+"Dateien werden nur innerhalb eines einzigen Ordners neu datiert: "
+"Deaktivieren Sie zuerst **Rekursiv**."
+
+# ==AUTO== Automatically translated
+msgid ""
+"When the list is sorted **By date** and **Reversed**, the files are dated"
+" in the order shown, the first one getting the earliest date: the list is"
+" therefore turned over afterwards."
+msgstr ""
+"Ist die Liste **Nach Datum** und **Umgekehrt** sortiert, werden die "
+"Dateien in der angezeigten Reihenfolge datiert, wobei die erste das "
+"früheste Datum erhält: Die Liste ist danach also umgedreht."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Some file systems store less precise dates (two seconds on FAT, found on "
+"USB keys and memory cards): use a step of at least two seconds there."
+msgstr ""
+"Manche Dateisysteme speichern Datumsangaben weniger genau (zwei Sekunden "
+"bei FAT, das auf USB-Sticks und Speicherkarten vorkommt): Verwenden Sie "
+"dort eine Schrittweite von mindestens zwei Sekunden."
+
+# ==AUTO== Automatically translated
+msgid ""
+"**Undo** gives the files their previous dates back.  To see the dates in "
+"the list, show the :ref:`date column <date-column>`."
+msgstr ""
+"**Rückgängig** gibt den Dateien ihre vorherigen Datumsangaben zurück.  Um"
+" die Datumsangaben in der Liste zu sehen, blenden Sie die "
+":ref:`Datumsspalte <date-column>` ein."
 
 # ==AUTO== Automatically translated
 msgid "Rotation and EXIF orientation"

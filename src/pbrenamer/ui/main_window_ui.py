@@ -258,6 +258,16 @@ class Ui_MainWindow:
             _("List the sidecars without a base file"),
             _("List, then delete, the sidecar files of the folder without a base file"),
         )
+        self.actionFileRedate = action(
+            "datetime.svg",
+            _("Redate…"),
+            "",
+            _("Space out the modification dates of the files"),
+            _(
+                "Set evenly spaced modification dates, in the order of the list,"
+                " on the selected files (all listed files if none is selected)"
+            ),
+        )
         self.actionRotateLeft = action(
             "object-rotate-left.svg",
             _("Rotate 90° left"),
@@ -437,6 +447,16 @@ class Ui_MainWindow:
         )
         bar.addWidget(self.chkThumbnails)
 
+        self.chkDates = QCheckBox(_("Dates"), parent)
+        self.chkDates.setToolTip(_("Show the file dates in the file list"))
+        self.chkDates.setStatusTip(
+            _(
+                "Show a modification date column;"
+                " this setting belongs to the current profile"
+            )
+        )
+        bar.addWidget(self.chkDates)
+
         self.chkSortByDate = QCheckBox(_("By date"), parent)
         self.chkSortByDate.setToolTip(_("Sort the files by modification date"))
         self.chkSortByDate.setStatusTip(
@@ -535,19 +555,20 @@ class Ui_MainWindow:
         return bar
 
     def _make_file_list(self, parent):
-        """File tree: Original | Preview, plus Thumbnail and Sidecar columns."""
+        """File tree: Original | Preview, plus Thumbnail, Sidecar and Date columns."""
         self.tblFiles = FileListWidget(parent)
         self.tblFiles.setHeaderLabels(
-            [_("Original"), _("Preview"), _("Thumbnail"), _("Sidecar")]
+            [_("Original"), _("Preview"), _("Thumbnail"), _("Sidecar"), _("Date")]
         )
         # Logical columns 0 and 1 keep their meaning; shown order is
-        # Thumbnail | Original | Sidecar | Preview.  Columns 2 and 3 are
-        # shown according to the profile.
+        # Thumbnail | Original | Sidecar | Preview | Date.  Columns 2 to 4
+        # are shown according to the profile.
         header = self.tblFiles.header()
         header.moveSection(2, 0)
         header.moveSection(3, 2)
         self.tblFiles.setColumnHidden(2, True)
         self.tblFiles.setColumnHidden(3, True)
+        self.tblFiles.setColumnHidden(4, True)
         self.tblFiles.setContextMenuPolicy(Qt.CustomContextMenu)
         self.tblFiles.setSelectionMode(QAbstractItemView.ExtendedSelection)
         self.tblFiles.setAlternatingRowColors(True)
@@ -969,6 +990,7 @@ class Ui_MainWindow:
             self.actionFileOpenWithLast,
             self.menuOpenSidecar.menuAction(),
             self.actionFileTemplate,
+            self.actionFileRedate,
             None,
             self.actionFileDelete,
             self.actionFileOrphans,
@@ -1029,6 +1051,7 @@ class Ui_MainWindow:
             self.menuOpenSidecar.menuAction(),
             self.actionImageView,
             self.actionFileTemplate,
+            self.actionFileRedate,
             None,
             self.actionFileDelete,
             self.actionFileOrphans,

@@ -503,6 +503,32 @@ msgstr ""
 "Ни одна часть имени файла не совпадает с историей полей."
 
 # ==AUTO== Automatically translated
+msgid "Redate"
+msgstr "Изменение дат"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Files can only be redated within a single folder.\n"
+"Uncheck “Recursive”, then try again."
+msgstr ""
+"Изменить даты можно только у файлов одной папки.\n"
+"Снимите флажок «Рекурсивно» и повторите попытку."
+
+# ==AUTO== Automatically translated
+msgid "The dates of the files cannot be read."
+msgstr "Не удалось прочитать даты файлов."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) redated."
+msgstr "Изменены даты файлов: {n}."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) could not be redated."
+msgstr "Не удалось изменить даты файлов: {n}."
+
+# ==AUTO== Automatically translated
 msgid "Confirm deletion"
 msgstr "Подтвердить удаление"
 
@@ -668,6 +694,10 @@ msgstr "Миниатюра"
 # ==AUTO== Automatically translated
 msgid "Sidecar"
 msgstr "Sidecar"
+
+# ==AUTO== Automatically translated
+msgid "Date"
+msgstr "Дата"
 
 # ==AUTO== Automatically translated
 msgid "Selected files / listed files"
@@ -1692,6 +1722,22 @@ msgid "List, then delete, the sidecar files of the folder without a base file"
 msgstr "Показать, а затем удалить sidecar-файлы папки без основного файла"
 
 # ==AUTO== Automatically translated
+msgid "Redate…"
+msgstr "Изменить даты…"
+
+# ==AUTO== Automatically translated
+msgid "Space out the modification dates of the files"
+msgstr "Распределить даты изменения файлов"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Set evenly spaced modification dates, in the order of the list, on the "
+"selected files (all listed files if none is selected)"
+msgstr ""
+"Задать выделенным файлам (всем файлам списка, если ничего не выделено) "
+"равномерно распределённые даты изменения в порядке списка"
+
+# ==AUTO== Automatically translated
 msgid "Rotate 90° left"
 msgstr "Повернуть на 90° влево"
 
@@ -1856,6 +1902,22 @@ msgstr "Показывать миниатюры изображений в спи
 # ==AUTO== Automatically translated
 msgid "Show a thumbnail column; this setting belongs to the current profile"
 msgstr "Показывать столбец миниатюр; этот параметр относится к текущему профилю"
+
+# ==AUTO== Automatically translated
+msgid "Dates"
+msgstr "Даты"
+
+# ==AUTO== Automatically translated
+msgid "Show the file dates in the file list"
+msgstr "Показывать даты файлов в списке файлов"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Show a modification date column; this setting belongs to the current "
+"profile"
+msgstr ""
+"Показывать столбец с датой изменения; эта настройка относится к текущему "
+"профилю"
 
 # ==AUTO== Automatically translated
 msgid "By date"
@@ -3183,6 +3245,14 @@ msgstr ""
 "только что созданного sidecar-файла"
 
 # ==AUTO== Automatically translated
+msgid "Show the date column"
+msgstr "Показывать столбец с датами"
+
+# ==AUTO== Automatically translated
+msgid "Show the modification date of the files, in local time"
+msgstr "Показывать дату изменения файлов по местному времени"
+
+# ==AUTO== Automatically translated
 msgid "Remember the selection of each folder"
 msgstr "Запоминать выделение в каждой папке"
 
@@ -3364,6 +3434,120 @@ msgstr "Отмена"
 #, python-brace-format
 msgid "{done} / {total} file(s)"
 msgstr "{done} / {total} файл(ов)"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} d"
+msgstr "{n} д"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} h"
+msgstr "{n} ч"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} мин"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} s"
+msgstr "{n} с"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) to redate."
+msgstr "Файлов для изменения даты: {n}."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"{n} file(s) to redate, {step} apart,\n"
+"from {first} to {last}."
+msgstr ""
+"Файлов для изменения даты: {n}, с шагом {step},\n"
+"от {first} до {last}."
+
+# ==AUTO== Automatically translated
+msgid "Warning: the last date is in the future."
+msgstr "Внимание: последняя дата находится в будущем."
+
+# ==AUTO== Automatically translated
+msgid "The start date must be before the end date."
+msgstr "Начальная дата должна быть раньше конечной."
+
+# ==AUTO== Automatically translated
+msgid "The files must be at least one second apart."
+msgstr "Между файлами должна быть хотя бы одна секунда."
+
+# ==AUTO== Automatically translated
+msgid "The last date is too far in the future."
+msgstr "Последняя дата слишком далеко в будущем."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The modification dates are set again, evenly spaced, in the order of the "
+"list: the first file gets the start date."
+msgstr ""
+"Даты изменения задаются заново, с равным шагом, в порядке списка: первый "
+"файл получает начальную дату."
+
+# ==AUTO== Automatically translated
+msgid "Start date"
+msgstr "Начальная дата"
+
+# ==AUTO== Automatically translated
+msgid "Earliest date"
+msgstr "Самая ранняя дата"
+
+# ==AUTO== Automatically translated
+msgid "Earliest current date of the files"
+msgstr "Самая ранняя из текущих дат файлов"
+
+# ==AUTO== Automatically translated
+msgid "Date:"
+msgstr "Дата:"
+
+# ==AUTO== Automatically translated
+msgid "End date"
+msgstr "Конечная дата"
+
+# ==AUTO== Automatically translated
+msgid "Latest date"
+msgstr "Самая поздняя дата"
+
+# ==AUTO== Automatically translated
+msgid "Latest current date of the files"
+msgstr "Самая поздняя из текущих дат файлов"
+
+# ==AUTO== Automatically translated
+msgid "Fixed step:"
+msgstr "Постоянный шаг:"
+
+# ==AUTO== Automatically translated
+msgid "Time between two files; the end date depends on their number"
+msgstr "Время между двумя файлами; конечная дата зависит от их количества"
+
+# ==AUTO== Automatically translated
+msgid "s"
+msgstr "с"
+
+# ==AUTO== Automatically translated
+msgid "min"
+msgstr "мин"
+
+# ==AUTO== Automatically translated
+msgid "h"
+msgstr "ч"
+
+# ==AUTO== Automatically translated
+msgid "day"
+msgstr "день"
+
+# ==AUTO== Automatically translated
+msgid "Unit of the step: 1.5 day is 1 day 12 hours"
+msgstr "Единица шага: 1,5 дня — это 1 день 12 часов"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

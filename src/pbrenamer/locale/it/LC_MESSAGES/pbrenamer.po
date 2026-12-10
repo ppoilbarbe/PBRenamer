@@ -505,6 +505,32 @@ msgstr ""
 "Nessuna parte del nome del file corrisponde alla cronologia di un campo."
 
 # ==AUTO== Automatically translated
+msgid "Redate"
+msgstr "Ridatare"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Files can only be redated within a single folder.\n"
+"Uncheck “Recursive”, then try again."
+msgstr ""
+"I file possono essere ridatati solo all'interno di una singola cartella.\n"
+"Deselezionare “Ricorsivo”, quindi riprovare."
+
+# ==AUTO== Automatically translated
+msgid "The dates of the files cannot be read."
+msgstr "Impossibile leggere le date dei file."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) redated."
+msgstr "{n} file ridatati."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) could not be redated."
+msgstr "Impossibile ridatare {n} file."
+
+# ==AUTO== Automatically translated
 msgid "Confirm deletion"
 msgstr "Conferma eliminazione"
 
@@ -670,6 +696,10 @@ msgstr "Miniatura"
 # ==AUTO== Automatically translated
 msgid "Sidecar"
 msgstr "Sidecar"
+
+# ==AUTO== Automatically translated
+msgid "Date"
+msgstr "Data"
 
 # ==AUTO== Automatically translated
 msgid "Selected files / listed files"
@@ -1698,6 +1728,22 @@ msgid "List, then delete, the sidecar files of the folder without a base file"
 msgstr "Elenca, poi elimina, i file sidecar della cartella senza file di base"
 
 # ==AUTO== Automatically translated
+msgid "Redate…"
+msgstr "Ridata…"
+
+# ==AUTO== Automatically translated
+msgid "Space out the modification dates of the files"
+msgstr "Distanzia le date di modifica dei file"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Set evenly spaced modification dates, in the order of the list, on the "
+"selected files (all listed files if none is selected)"
+msgstr ""
+"Assegna ai file selezionati (a tutti i file elencati se nessuno è "
+"selezionato) date di modifica equidistanti, nell'ordine dell'elenco"
+
+# ==AUTO== Automatically translated
 msgid "Rotate 90° left"
 msgstr "Ruota di 90° a sinistra"
 
@@ -1866,6 +1912,22 @@ msgid "Show a thumbnail column; this setting belongs to the current profile"
 msgstr ""
 "Mostra una colonna di miniature; questa impostazione appartiene al "
 "profilo corrente"
+
+# ==AUTO== Automatically translated
+msgid "Dates"
+msgstr "Date"
+
+# ==AUTO== Automatically translated
+msgid "Show the file dates in the file list"
+msgstr "Mostra le date dei file nell'elenco dei file"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Show a modification date column; this setting belongs to the current "
+"profile"
+msgstr ""
+"Mostra una colonna con la data di modifica; questa impostazione "
+"appartiene al profilo corrente"
 
 # ==AUTO== Automatically translated
 msgid "By date"
@@ -3213,6 +3275,14 @@ msgstr ""
 " la cartella, tranne un sidecar appena creato"
 
 # ==AUTO== Automatically translated
+msgid "Show the date column"
+msgstr "Mostra la colonna delle date"
+
+# ==AUTO== Automatically translated
+msgid "Show the modification date of the files, in local time"
+msgstr "Mostra la data di modifica dei file, in ora locale"
+
+# ==AUTO== Automatically translated
 msgid "Remember the selection of each folder"
 msgstr "Ricorda la selezione di ogni cartella"
 
@@ -3402,6 +3472,120 @@ msgstr "Annulla"
 #, python-brace-format
 msgid "{done} / {total} file(s)"
 msgstr "{done} / {total} file"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} d"
+msgstr "{n} g"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} h"
+msgstr "{n} h"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} min"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} s"
+msgstr "{n} s"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) to redate."
+msgstr "{n} file da ridatare."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"{n} file(s) to redate, {step} apart,\n"
+"from {first} to {last}."
+msgstr ""
+"{n} file da ridatare, a intervalli di {step},\n"
+"da {first} a {last}."
+
+# ==AUTO== Automatically translated
+msgid "Warning: the last date is in the future."
+msgstr "Attenzione: l'ultima data è nel futuro."
+
+# ==AUTO== Automatically translated
+msgid "The start date must be before the end date."
+msgstr "La data iniziale deve precedere la data finale."
+
+# ==AUTO== Automatically translated
+msgid "The files must be at least one second apart."
+msgstr "I file devono essere distanziati di almeno un secondo."
+
+# ==AUTO== Automatically translated
+msgid "The last date is too far in the future."
+msgstr "L'ultima data è troppo lontana nel futuro."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The modification dates are set again, evenly spaced, in the order of the "
+"list: the first file gets the start date."
+msgstr ""
+"Le date di modifica vengono reimpostate, equidistanti, nell'ordine "
+"dell'elenco: il primo file riceve la data iniziale."
+
+# ==AUTO== Automatically translated
+msgid "Start date"
+msgstr "Data iniziale"
+
+# ==AUTO== Automatically translated
+msgid "Earliest date"
+msgstr "Data più vecchia"
+
+# ==AUTO== Automatically translated
+msgid "Earliest current date of the files"
+msgstr "Data attuale più vecchia dei file"
+
+# ==AUTO== Automatically translated
+msgid "Date:"
+msgstr "Data:"
+
+# ==AUTO== Automatically translated
+msgid "End date"
+msgstr "Data finale"
+
+# ==AUTO== Automatically translated
+msgid "Latest date"
+msgstr "Data più recente"
+
+# ==AUTO== Automatically translated
+msgid "Latest current date of the files"
+msgstr "Data attuale più recente dei file"
+
+# ==AUTO== Automatically translated
+msgid "Fixed step:"
+msgstr "Passo fisso:"
+
+# ==AUTO== Automatically translated
+msgid "Time between two files; the end date depends on their number"
+msgstr "Tempo tra due file; la data finale dipende dal loro numero"
+
+# ==AUTO== Automatically translated
+msgid "s"
+msgstr "s"
+
+# ==AUTO== Automatically translated
+msgid "min"
+msgstr "min"
+
+# ==AUTO== Automatically translated
+msgid "h"
+msgstr "h"
+
+# ==AUTO== Automatically translated
+msgid "day"
+msgstr "giorno"
+
+# ==AUTO== Automatically translated
+msgid "Unit of the step: 1.5 day is 1 day 12 hours"
+msgstr "Unità del passo: 1,5 giorni sono 1 giorno e 12 ore"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

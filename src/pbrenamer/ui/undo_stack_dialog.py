@@ -21,6 +21,7 @@ from pbrenamer.core.undo import (
     DeleteEntry,
     ExifResetEntry,
     MoveEntry,
+    RedateEntry,
     RenameEntry,
     RotationEntry,
     UndoEntry,
@@ -51,6 +52,8 @@ def describe(entry: UndoEntry) -> tuple[str, list[str]]:
         return _("Rotation"), [path for path, _op, _orient in entry.items]
     if isinstance(entry, ExifResetEntry):
         return _("EXIF orientation reset"), [path for path, _orient in entry.items]
+    if isinstance(entry, RedateEntry):
+        return _("Redate"), [path for path, _mtime in entry.items]
     if isinstance(entry, DeleteEntry):
         label = (
             _("Move to the system trash")

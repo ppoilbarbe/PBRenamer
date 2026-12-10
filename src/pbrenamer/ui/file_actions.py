@@ -1,14 +1,16 @@
 """Actions on the listed files (ported from PBPicat): the File menu, the
 Images menu, the file list context menu, and the image viewer.
 
-Any file: Open, Open with, Open or create sidecar, Template, Delete, Orphan sidecars,
-Refresh.  Images and videos only: View (image viewer), lossless rotations
-and EXIF orientation (undoable).  The actions apply to the selected files,
-or to the current row when nothing is selected.
+Any file: Open, Open with, Open or create sidecar, Template, Redate, Delete,
+Orphan sidecars, Refresh.  Images and videos only: View (image viewer),
+lossless rotations and EXIF orientation (undoable).  The actions apply to the
+selected files, or to the current row when nothing is selected (Redate: to
+every listed file).
 """
 
 from __future__ import annotations
 
+import itertools
 import logging
 import os
 
@@ -17,11 +19,12 @@ from PySide6.QtWidgets import QDialog, QMessageBox
 
 import pbrenamer.settings as _cfg
 from pbrenamer import profiles
-from pbrenamer.core import filetools, image_ops, schema, sidecar
+from pbrenamer.core import filetools, image_ops, redate, schema, sidecar
 from pbrenamer.core.trash import CrossDeviceError, SessionTrash
 from pbrenamer.core.undo import (
     DeleteEntry,
     ExifResetEntry,
+    RedateEntry,
     RotationEntry,
     UndoManager,
 )
@@ -31,6 +34,7 @@ from pbrenamer.ui.file_list import FileListController, _open_path
 from pbrenamer.ui.image_viewer import ImageViewer
 from pbrenamer.ui.orphan_sidecars_dialog import OrphanSidecarsDialog
 from pbrenamer.ui.progress import FileProgress
+from pbrenamer.ui.redate_dialog import RedateDialog
 from pbrenamer.ui.rule_panel_schema import field_title
 from pbrenamer.ui.schema_proposal_dialog import SchemaProposalDialog
 
@@ -99,6 +103,7 @@ class FileActions(QObject):
         ui.actionFileOpenWithLast.triggered.connect(self.open_with_last_selected)
         ui.actionImageView.triggered.connect(self.view_selected)
         ui.actionFileTemplate.triggered.connect(self.template_selected)
+        ui.actionFileRedate.triggered.connect(self.redate_selected)
         ui.actionFileDelete.triggered.connect(self.delete_selected)
         ui.actionFileOrphans.triggered.connect(self.show_orphans)
         ui.actionRotateLeft.triggered.connect(lambda: self.rotate_selected(-90))
@@ -163,6 +168,7 @@ class FileActions(QObject):
             act.setEnabled(bool(paths))
         ui.actionImageView.setEnabled(bool(self._media(paths)))
         ui.actionFileTemplate.setEnabled(len(paths) == 1)
+        ui.actionFileRedate.setEnabled(self._can_redate())
         rotatable = self._rotatable(self._images(paths))
         for act in (ui.actionRotateLeft, ui.actionRotate180, ui.actionRotateRight):
             act.setEnabled(bool(rotatable))
@@ -420,6 +426,65 @@ class FileActions(QObject):
         dialog = SchemaProposalDialog(titles, proposed, self._window)
         if _exec_dialog(dialog) == QDialog.DialogCode.Accepted:
             self.template_accepted.emit(proposed)
+
+    # ── Redate ────────────────────────────────────────────────────────────────
+
+    def redate_targets(self) -> list[str]:
+        """Selected files, or every listed file when nothing is selected, in
+        list order (in sidecar mode, sidecars follow their main file)."""
+        paths = self._files.selected_paths() or self._files.listed_paths()
+        return [p for p in paths if p and os.path.isfile(p)]
+
+    def _can_redate(self) -> bool:
+        """True with at least 2 redate targets.  Called at each selection
+        change: stops at the second file, the others are not looked at."""
+        items = self._ui.tblFiles.selectedItems() or self._files.all_items()
+        paths = (item.data(0, Qt.ItemDataRole.UserRole) for item in items)
+        files = (p for p in paths if p and os.path.isfile(p))
+        return len(list(itertools.islice(files, 2))) == 2
+
+    def redate_selected(self) -> None:
+        """Ask for the dates, then set them (undoable); report the failures."""
+        title = _("Redate")
+        if self._ui.chkRecursive.isChecked():
+            _warn(
+                self._window,
+                title,
+                _(
+                    "Files can only be redated within a single folder.\n"
+                    "Uncheck “Recursive”, then try again."
+                ),
+            )
+            return
+        paths = self.redate_targets()
+        if len(paths) < 2:
+            return
+        # The dates of the sidecars would widen the range for no reason.
+        mains = [p for p in paths if self._files.base_of(p) == p]
+        limits = redate.mtimes(mains) or redate.mtimes(paths)
+        if limits is None:
+            _warn(self._window, title, _("The dates of the files cannot be read."))
+            return
+        dialog = RedateDialog(len(paths), *limits, self._window_state, self._window)
+        accepted = _exec_dialog(dialog) == QDialog.DialogCode.Accepted
+        dates = dialog.dates() if accepted else []
+        dialog.deleteLater()
+        if not accepted:
+            return
+        done, errors = redate.apply_dates(paths, dates)
+        if done:
+            self._undo.add(RedateEntry(done))
+            self.undo_stack_changed.emit()
+            self._files.reload()
+            # After the reload, which shows its own message.
+            self.status_message.emit(_("{n} file(s) redated.").format(n=len(done)))
+        if errors:
+            _warn(
+                self._window,
+                title,
+                _("{n} file(s) could not be redated.").format(n=len(errors)),
+                "\n".join(errors),
+            )
 
     # ── Delete ────────────────────────────────────────────────────────────────
 

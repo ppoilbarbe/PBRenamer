@@ -139,6 +139,11 @@ class Ui_ProfileDialog:
         layout.addWidget(sidecars)
 
         form = QFormLayout()
+        self.chkDateColumn = QCheckBox(_("Show the date column"), tab)
+        self.chkDateColumn.setToolTip(
+            _("Show the modification date of the files, in local time")
+        )
+        form.addRow(self.chkDateColumn)
         self.chkRememberSelection = QCheckBox(
             _("Remember the selection of each folder"), tab
         )

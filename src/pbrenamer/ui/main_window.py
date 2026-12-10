@@ -294,6 +294,7 @@ class MainWindow(QMainWindow):
         )
         self._ui.chkSidecarMode.toggled.connect(self._on_toolbar_mode_value_changed)
         self._ui.chkThumbnails.toggled.connect(self._on_thumbnails_toggled)
+        self._ui.chkDates.toggled.connect(self._on_dates_toggled)
         self._pattern.edited.connect(self._actions.schedule_preview)
         self._pattern.changed.connect(self._actions.request_auto_preview)
         self._schema.edited.connect(self._actions.schedule_preview)
@@ -380,8 +381,15 @@ class MainWindow(QMainWindow):
             self._files.reload()
 
     def _on_thumbnails_toggled(self, checked: bool) -> None:
+        self._set_display_option("thumbnails", checked)
+
+    def _on_dates_toggled(self, checked: bool) -> None:
+        self._set_display_option("date_column", checked)
+
+    def _set_display_option(self, key: str, checked: bool) -> None:
+        """Save a display option in the current profile, then apply it."""
         data = profiles.load()
-        data["display"]["thumbnails"] = checked
+        data["display"][key] = checked
         profiles.save(data)
         self._files.apply_display()
 

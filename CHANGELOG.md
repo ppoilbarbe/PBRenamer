@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   until PBRenamer closes (#22). Changing the sidecar mode or the profile forgets every
   remembered selection. New profile option **Remember the selection of each folder**
   (*Display* tab), on by default.
+- **Redate…** (File menu and file list context menu): gives the selected files, or every
+  listed file, evenly spaced modification dates in the order of the list (#24). The start
+  date, and either the end date or a fixed step (in seconds, minutes, hours or days), can
+  be chosen. In sidecar mode, sidecars are dated right after their main file. Undoable;
+  not available in recursive mode.
+- Optional **Date** column in the file list, after the preview: modification date in local
+  time, down to the millisecond (#24). Off by default; shown with the new **Dates** checkbox
+  of the option bar or the **Show the date column** profile option (*Display* tab).
 
 ### Changed
 

@@ -7,6 +7,7 @@ from pbrenamer.core.undo import (
     DeleteEntry,
     ExifResetEntry,
     MoveEntry,
+    RedateEntry,
     RenameEntry,
     RotationEntry,
     UndoManager,
@@ -47,6 +48,7 @@ class TestDescribe:
             ["/a.jpg"],
         )
         assert describe(ExifResetEntry([("/a.jpg", 6)]))[1] == ["/a.jpg"]
+        assert describe(RedateEntry([("/a", 5)])) == ("Redate", ["/a"])
         assert "system" in describe(DeleteEntry([("/a", "/t/a")], system=True))[0]
         assert "session" in describe(DeleteEntry([("/a", "/t/a")], system=False))[0]
 

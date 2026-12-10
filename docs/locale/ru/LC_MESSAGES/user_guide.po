@@ -330,6 +330,10 @@ msgstr ""
 "шаблон не подходит к файлу.  Строки другого цвета — это папки."
 
 # ==AUTO== Automatically translated
+msgid "**Date** — optional, see :ref:`date-column`."
+msgstr "**Дата**: необязательный столбец, см. :ref:`date-column`."
+
+# ==AUTO== Automatically translated
 msgid ""
 "Click **Preview** (**Ctrl+R**) to compute the Preview column, or check "
 "**Auto-preview** to recompute it whenever the pattern or an option "
@@ -1025,16 +1029,17 @@ msgid ""
 "recorded on an undo stack; the button label shows the number of available"
 " batches (e.g. **Undo (3)**) when more than one is queued.  Moves made by"
 " drag and drop, :ref:`rotations and EXIF orientation resets <image-"
-"rotation>` and deletions to a trash (see :ref:`deletion-modes`) are "
-"recorded on the same stack."
+"rotation>`, :ref:`new file dates <redate-files>` and deletions to a trash"
+" (see :ref:`deletion-modes`) are recorded on the same stack."
 msgstr ""
 "Нажмите **Отменить** (**Ctrl+Z**), чтобы откатить последний пакет; в "
 "текстовом поле **Ctrl+Z** вместо этого отменяет ввод.  Каждый пакет "
 "переименований записывается в стек отмены; надпись на кнопке показывает "
 "число доступных пакетов (например, **Отменить (3)**), если их больше "
 "одного.  Перемещения перетаскиванием, :ref:`повороты и сброс ориентации "
-"EXIF <image-rotation>` и удаления в корзину (см. :ref:`deletion-modes`) "
-"записываются в тот же стек."
+"EXIF <image-rotation>`, :ref:`новые даты файлов <redate-files>` и "
+"удаления в корзину (см. :ref:`deletion-modes`) записываются в тот же "
+"стек."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1214,15 +1219,15 @@ msgstr ":ref:`таблицы преобразования <conversion-tables>`;"
 
 # ==AUTO== Automatically translated
 msgid ""
-"the display options (thumbnails and their size, sidecar column, sidecar "
-"filter, sort by date, remembered selections, history length), the file "
-"options (deletion) and the image viewer options (zoom, EXIF orientation, "
-"metadata panel);"
+"the display options (thumbnails and their size, sidecar column, date "
+"column, sidecar filter, sort by date, remembered selections, history "
+"length), the file options (deletion) and the image viewer options (zoom, "
+"EXIF orientation, metadata panel);"
 msgstr ""
-"параметры отображения (миниатюры и их размер, столбец sidecar, фильтр "
-"sidecar, сортировка по дате, запомненные выделения, длина историй), "
-"параметры файлов (удаление) и параметры просмотрщика изображений "
-"(масштаб, ориентация EXIF, панель метаданных);"
+"параметры отображения (миниатюры и их размер, столбец sidecar, столбец с "
+"датами, фильтр sidecar, сортировка по дате, запомненные выделения, длина "
+"историй), параметры файлов (удаление) и параметры просмотрщика "
+"изображений (масштаб, ориентация EXIF, панель метаданных);"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1409,14 +1414,16 @@ msgid ""
 "Thumbnails (shown or not, maximum width and height), the sidecar column "
 "and the sidecar content filter (shown or not), the extension of the "
 "sidecar created by a double-click, whether empty sidecar files are "
-"deleted when a folder is loaded, whether the selection of each folder is "
-"remembered, and the maximum number of entries kept in each history."
+"deleted when a folder is loaded, whether the :ref:`date column <date-"
+"column>` is shown, whether the selection of each folder is remembered, "
+"and the maximum number of entries kept in each history."
 msgstr ""
 "Миниатюры (показывать или нет, максимальные ширина и высота), столбец "
 "sidecar и фильтр по содержимому sidecar-файлов (показывать или нет), "
 "расширение sidecar-файла, создаваемого двойным щелчком, удалять ли пустые"
-" sidecar-файлы при загрузке папки, запоминать ли выделение в каждой "
-"папке, а также максимальное число записей в каждой истории."
+" sidecar-файлы при загрузке папки, показывать ли :ref:`столбец с датами "
+"<date-column>`, запоминать ли выделение в каждой папке, а также "
+"максимальное число записей в каждой истории."
 
 # ==AUTO== Automatically translated
 msgid "**Files**"
@@ -1860,6 +1867,27 @@ msgstr ""
 "профиле (например, ``xmp``), и открывается."
 
 # ==AUTO== Automatically translated
+msgid "Date column"
+msgstr "Столбец с датами"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Dates** checkbox of the option bar adds a **Date** column to the "
+"file list: the modification date of each file, in local time, down to the"
+" millisecond (for instance ``2026-12-10 17:15:02.487``).  It is hidden by"
+" default.  This setting belongs to the current profile; it is also found "
+"in **Profile configuration…**, *Display* tab.  Use it to check the result"
+" of :ref:`Redate… <redate-files>` or the order given by **By date**."
+msgstr ""
+"Флажок **Даты** на панели параметров добавляет в список файлов столбец "
+"**Дата**: дату изменения каждого файла по местному времени с точностью до"
+" миллисекунды (например, ``2026-12-10 17:15:02.487``).  По умолчанию он "
+"скрыт.  Эта настройка относится к текущему профилю; она есть и в "
+"**Настройка профиля…**, вкладка *Отображение*.  С помощью столбца можно "
+"проверить результат действия :ref:`Изменить даты… <redate-files>` или "
+"порядок, заданный флажком **По дате**."
+
+# ==AUTO== Automatically translated
 msgid "Sidecar filter"
 msgstr "Фильтр sidecar"
 
@@ -1965,6 +1993,18 @@ msgid "Fill the schema from the file name (see :ref:`schema-mode`)."
 msgstr "Заполняет схему по имени файла (см. :ref:`schema-mode`)."
 
 # ==AUTO== Automatically translated
+msgid "**Redate…**"
+msgstr "**Изменить даты…**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Give the files evenly spaced modification dates, in the order of the list"
+" (see :ref:`redate-files`)."
+msgstr ""
+"Задаёт файлам равномерно распределённые даты изменения в порядке списка "
+"(см. :ref:`redate-files`)."
+
+# ==AUTO== Automatically translated
 msgid "**Delete** (**Del**)"
 msgstr "**Удалить** (**Del**)"
 
@@ -2039,6 +2079,108 @@ msgid "Set the EXIF orientation tag to normal without rotating the pixels."
 msgstr ""
 "Устанавливает тег ориентации EXIF в нормальное положение, не поворачивая "
 "пиксели."
+
+# ==AUTO== Automatically translated
+msgid "Redating files"
+msgstr "Изменение дат файлов"
+
+# ==AUTO== Automatically translated
+msgid ""
+"**File → Redate…** sets the modification dates of the selected files, or "
+"of every listed file when none is selected, so that they follow the order"
+" of the list.  Use it to make other programs, which sort by date, show "
+"the files in the order you chose here.  It needs at least two files; "
+"folders are ignored. The creation date and the dates stored in the files "
+"(EXIF…) do not change."
+msgstr ""
+"**Файл → Изменить даты…** задаёт даты изменения выделенных файлов, или "
+"всех файлов списка, если ничего не выделено, так, чтобы они следовали "
+"порядку списка.  Это нужно, чтобы другие программы, сортирующие по дате, "
+"показывали файлы в выбранном здесь порядке.  Требуется не менее двух "
+"файлов; папки игнорируются. Дата создания и даты, записанные внутри "
+"файлов (EXIF…), не меняются."
+
+# ==AUTO== Automatically translated
+msgid "**Start date**"
+msgstr "**Начальная дата**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The date of the first file: the earliest current date of the files, or a "
+"date you enter."
+msgstr "Дата первого файла: самая ранняя из текущих дат файлов или введённая дата."
+
+# ==AUTO== Automatically translated
+msgid "**End date**"
+msgstr "**Конечная дата**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The date of the last file: the latest current date of the files, or a "
+"date you enter.  The other files are spread evenly between the two.  With"
+" **Fixed step**, you enter the time between two files instead, and the "
+"end date depends on the number of files.  The step is a decimal number in"
+" the unit chosen next to it (second, minute, hour or day): 1.5 day means "
+"1 day 12 hours, that is 129600 seconds."
+msgstr ""
+"Дата последнего файла: самая поздняя из текущих дат файлов или введённая "
+"дата.  Остальные файлы равномерно распределяются между ними.  При выборе "
+"**Постоянный шаг** вместо этого вводится время между двумя файлами, а "
+"конечная дата зависит от количества файлов.  Шаг — десятичное число в "
+"единицах, выбранных рядом (секунда, минута, час или день): 1,5 дня "
+"означает 1 день 12 часов, то есть 129600 секунд."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The start date must be before the end date, and the files at least one "
+"second apart.  A last date in the future is only a warning."
+msgstr ""
+"Начальная дата должна быть раньше конечной, а между файлами должна быть "
+"хотя бы одна секунда.  Последняя дата в будущем вызывает лишь "
+"предупреждение."
+
+# ==AUTO== Automatically translated
+msgid ""
+"In sidecar mode, the sidecars are dated right after their main file, with"
+" the same step; the earliest and latest dates are those of the main files"
+" only."
+msgstr ""
+"В режиме сопутствующих файлов sidecar-файлы датируются сразу после своего"
+" основного файла, с тем же шагом; самая ранняя и самая поздняя даты "
+"берутся только у основных файлов."
+
+# ==AUTO== Automatically translated
+msgid "Files are redated within a single folder: uncheck **Recursive** first."
+msgstr ""
+"Даты меняются только в пределах одной папки: сначала снимите флажок "
+"**Рекурсивно**."
+
+# ==AUTO== Automatically translated
+msgid ""
+"When the list is sorted **By date** and **Reversed**, the files are dated"
+" in the order shown, the first one getting the earliest date: the list is"
+" therefore turned over afterwards."
+msgstr ""
+"Если список отсортирован **По дате** и включён **Обратный** порядок, "
+"файлы датируются в показанном порядке, и первый получает самую раннюю "
+"дату: после этого список оказывается перевёрнутым."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Some file systems store less precise dates (two seconds on FAT, found on "
+"USB keys and memory cards): use a step of at least two seconds there."
+msgstr ""
+"Некоторые файловые системы хранят даты с меньшей точностью (две секунды в"
+" FAT, встречающейся на USB-накопителях и картах памяти): используйте там "
+"шаг не менее двух секунд."
+
+# ==AUTO== Automatically translated
+msgid ""
+"**Undo** gives the files their previous dates back.  To see the dates in "
+"the list, show the :ref:`date column <date-column>`."
+msgstr ""
+"**Отменить** возвращает файлам их прежние даты.  Чтобы видеть даты в "
+"списке, включите :ref:`столбец с датами <date-column>`."
 
 # ==AUTO== Automatically translated
 msgid "Rotation and EXIF orientation"

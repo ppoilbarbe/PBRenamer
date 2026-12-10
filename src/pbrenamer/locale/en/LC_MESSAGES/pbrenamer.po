@@ -406,6 +406,27 @@ msgstr ""
 "Could not determine a template for “{name}”.\n"
 "No part of the file name matches any field history."
 
+msgid "Redate"
+msgstr "Redate"
+
+msgid ""
+"Files can only be redated within a single folder.\n"
+"Uncheck “Recursive”, then try again."
+msgstr ""
+"Files can only be redated within a single folder.\n"
+"Uncheck “Recursive”, then try again."
+
+msgid "The dates of the files cannot be read."
+msgstr "The dates of the files cannot be read."
+
+#, python-brace-format
+msgid "{n} file(s) redated."
+msgstr "{n} file(s) redated."
+
+#, python-brace-format
+msgid "{n} file(s) could not be redated."
+msgstr "{n} file(s) could not be redated."
+
 msgid "Confirm deletion"
 msgstr "Confirm deletion"
 
@@ -540,6 +561,9 @@ msgstr "Thumbnail"
 
 msgid "Sidecar"
 msgstr "Sidecar"
+
+msgid "Date"
+msgstr "Date"
 
 msgid "Selected files / listed files"
 msgstr "Selected files / listed files"
@@ -1316,6 +1340,19 @@ msgstr "List the sidecars without a base file"
 msgid "List, then delete, the sidecar files of the folder without a base file"
 msgstr "List, then delete, the sidecar files of the folder without a base file"
 
+msgid "Redate…"
+msgstr "Redate…"
+
+msgid "Space out the modification dates of the files"
+msgstr "Space out the modification dates of the files"
+
+msgid ""
+"Set evenly spaced modification dates, in the order of the list, on the "
+"selected files (all listed files if none is selected)"
+msgstr ""
+"Set evenly spaced modification dates, in the order of the list, on the "
+"selected files (all listed files if none is selected)"
+
 msgid "Rotate 90° left"
 msgstr "Rotate 90° left"
 
@@ -1445,6 +1482,19 @@ msgstr "Show image thumbnails in the file list"
 
 msgid "Show a thumbnail column; this setting belongs to the current profile"
 msgstr "Show a thumbnail column; this setting belongs to the current profile"
+
+msgid "Dates"
+msgstr "Dates"
+
+msgid "Show the file dates in the file list"
+msgstr "Show the file dates in the file list"
+
+msgid ""
+"Show a modification date column; this setting belongs to the current "
+"profile"
+msgstr ""
+"Show a modification date column; this setting belongs to the current "
+"profile"
 
 msgid "By date"
 msgstr "By date"
@@ -2509,6 +2559,12 @@ msgstr ""
 "Empty files named like a sidecar are deleted when the directory is "
 "listed, except a sidecar just created"
 
+msgid "Show the date column"
+msgstr "Show the date column"
+
+msgid "Show the modification date of the files, in local time"
+msgstr "Show the modification date of the files, in local time"
+
 msgid "Remember the selection of each folder"
 msgstr "Remember the selection of each folder"
 
@@ -2651,6 +2707,95 @@ msgstr "Cancel"
 #, python-brace-format
 msgid "{done} / {total} file(s)"
 msgstr "{done} / {total} file(s)"
+
+#, python-brace-format
+msgid "{n} d"
+msgstr "{n} d"
+
+#, python-brace-format
+msgid "{n} h"
+msgstr "{n} h"
+
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} min"
+
+#, python-brace-format
+msgid "{n} s"
+msgstr "{n} s"
+
+#, python-brace-format
+msgid "{n} file(s) to redate."
+msgstr "{n} file(s) to redate."
+
+#, python-brace-format
+msgid ""
+"{n} file(s) to redate, {step} apart,\n"
+"from {first} to {last}."
+msgstr ""
+"{n} file(s) to redate, {step} apart,\n"
+"from {first} to {last}."
+
+msgid "Warning: the last date is in the future."
+msgstr "Warning: the last date is in the future."
+
+msgid "The start date must be before the end date."
+msgstr "The start date must be before the end date."
+
+msgid "The files must be at least one second apart."
+msgstr "The files must be at least one second apart."
+
+msgid "The last date is too far in the future."
+msgstr "The last date is too far in the future."
+
+msgid ""
+"The modification dates are set again, evenly spaced, in the order of the "
+"list: the first file gets the start date."
+msgstr ""
+"The modification dates are set again, evenly spaced, in the order of the "
+"list: the first file gets the start date."
+
+msgid "Start date"
+msgstr "Start date"
+
+msgid "Earliest date"
+msgstr "Earliest date"
+
+msgid "Earliest current date of the files"
+msgstr "Earliest current date of the files"
+
+msgid "Date:"
+msgstr "Date:"
+
+msgid "End date"
+msgstr "End date"
+
+msgid "Latest date"
+msgstr "Latest date"
+
+msgid "Latest current date of the files"
+msgstr "Latest current date of the files"
+
+msgid "Fixed step:"
+msgstr "Fixed step:"
+
+msgid "Time between two files; the end date depends on their number"
+msgstr "Time between two files; the end date depends on their number"
+
+msgid "s"
+msgstr "s"
+
+msgid "min"
+msgstr "min"
+
+msgid "h"
+msgstr "h"
+
+msgid "day"
+msgstr "day"
+
+msgid "Unit of the step: 1.5 day is 1 day 12 hours"
+msgstr "Unit of the step: 1.5 day is 1 day 12 hours"
 
 #, python-brace-format
 msgid "⚠ no destination for {dest}"

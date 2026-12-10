@@ -138,6 +138,7 @@ The main table shows:
 * **Preview** — the name after renaming.  The cell is empty when the current
   pattern does not match the file.  Rows shown in a distinct colour are
   directories.
+* **Date** — optional, see :ref:`date-column`.
 
 Click **Preview** (**Ctrl+R**) to compute the Preview column, or check
 **Auto-preview** to recompute it whenever the pattern or an option changes
@@ -422,9 +423,9 @@ Click **Undo** (**Ctrl+Z**) to revert the most recent batch; in a text
 field, **Ctrl+Z** undoes the typing instead.  Each rename batch is
 recorded on an undo stack; the button label shows the number of available
 batches (e.g. **Undo (3)**) when more than one is queued.  Moves made by drag
-and drop, :ref:`rotations and EXIF orientation resets <image-rotation>` and
-deletions to a trash (see :ref:`deletion-modes`) are recorded on the same
-stack.
+and drop, :ref:`rotations and EXIF orientation resets <image-rotation>`,
+:ref:`new file dates <redate-files>` and deletions to a trash (see
+:ref:`deletion-modes`) are recorded on the same stack.
 
 **Tools ‣ Undo stack…** opens a window listing the content of the undo stack,
 the most recent operation at the top: it is the one **Undo** reverts first.
@@ -500,8 +501,8 @@ A profile holds:
   position, fill gaps);
 * the :ref:`sidecar <sidecar-files>` categories and suffixes;
 * the :ref:`conversion tables <conversion-tables>`;
-* the display options (thumbnails and their size, sidecar column, sidecar
-  filter, sort by date, remembered selections, history length), the file options (deletion) and
+* the display options (thumbnails and their size, sidecar column, date
+  column, sidecar filter, sort by date, remembered selections, history length), the file options (deletion) and
   the image viewer options (zoom, EXIF orientation, metadata panel);
 * the histories (search, replacement, schema fields, sidecar filter) and the
   named saves;
@@ -575,7 +576,8 @@ Profile configuration
     Thumbnails (shown or not, maximum width and height), the sidecar column
     and the sidecar content filter (shown or not), the extension of the
     sidecar created by a double-click, whether empty sidecar files are
-    deleted when a folder is loaded, whether the selection of each folder is
+    deleted when a folder is loaded, whether the :ref:`date column
+    <date-column>` is shown, whether the selection of each folder is
     remembered, and the maximum number of entries kept in each history.
 
 **Files**
@@ -777,6 +779,18 @@ an image, video or audio file without any.  Double-clicking it opens the sidecar
 there are several).  On a file without a sidecar, it creates an empty one
 with the extension set in the profile (for instance ``xmp``) and opens it.
 
+.. _date-column:
+
+Date column
+~~~~~~~~~~~
+
+The **Dates** checkbox of the option bar adds a **Date** column to the file
+list: the modification date of each file, in local time, down to the
+millisecond (for instance ``2026-12-10 17:15:02.487``).  It is hidden by
+default.  This setting belongs to the current profile; it is also found in
+**Profile configuration…**, *Display* tab.  Use it to check the result of :ref:`Redate… <redate-files>` or the
+order given by **By date**.
+
 .. _sidecar-filter:
 
 Sidecar filter
@@ -822,6 +836,10 @@ In the **File** menu:
 **Template**
     Fill the schema from the file name (see :ref:`schema-mode`).
 
+**Redate…**
+    Give the files evenly spaced modification dates, in the order of the list
+    (see :ref:`redate-files`).
+
 **Delete** (**Del**)
     Delete the files (with their sidecars in sidecar mode), to a trash or
     permanently, after a confirmation, as set in the profile (see :ref:`deletion-modes`).  The next file of the list
@@ -847,6 +865,47 @@ In the **Images** menu:
 
 **Force EXIF orientation to 0°** (**F10**)
     Set the EXIF orientation tag to normal without rotating the pixels.
+
+.. _redate-files:
+
+Redating files
+~~~~~~~~~~~~~~
+
+**File → Redate…** sets the modification dates of the selected files, or of
+every listed file when none is selected, so that they follow the order of the
+list.  Use it to make other programs, which sort by date, show the files in
+the order you chose here.  It needs at least two files; folders are ignored.
+The creation date and the dates stored in the files (EXIF…) do not change.
+
+**Start date**
+    The date of the first file: the earliest current date of the files, or a
+    date you enter.
+
+**End date**
+    The date of the last file: the latest current date of the files, or a
+    date you enter.  The other files are spread evenly between the two.  With
+    **Fixed step**, you enter the time between two files instead, and the end
+    date depends on the number of files.  The step is a decimal number in the
+    unit chosen next to it (second, minute, hour or day): 1.5 day means 1 day
+    12 hours, that is 129600 seconds.
+
+The start date must be before the end date, and the files at least one second
+apart.  A last date in the future is only a warning.
+
+In sidecar mode, the sidecars are dated right after their main file, with the
+same step; the earliest and latest dates are those of the main files only.
+
+Files are redated within a single folder: uncheck **Recursive** first.
+
+When the list is sorted **By date** and **Reversed**, the files are dated in
+the order shown, the first one getting the earliest date: the list is
+therefore turned over afterwards.
+
+Some file systems store less precise dates (two seconds on FAT, found on USB
+keys and memory cards): use a step of at least two seconds there.
+
+**Undo** gives the files their previous dates back.  To see the dates in the
+list, show the :ref:`date column <date-column>`.
 
 .. _image-rotation:
 

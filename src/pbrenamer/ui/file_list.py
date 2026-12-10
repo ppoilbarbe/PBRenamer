@@ -31,6 +31,7 @@ from pbrenamer import profiles
 from pbrenamer.core import filetools, planner, sidecar
 from pbrenamer.core.undo import CopyEntry, MoveEntry, UndoManager
 from pbrenamer.platform.fs import same_file_path
+from pbrenamer.ui.dates import date_text
 from pbrenamer.ui.file_info_window import FileInfoWindow
 from pbrenamer.ui.thumbnails import THUMB_COLUMN, ThumbnailLoader
 from pbrenamer.ui.window_state import WindowState
@@ -50,6 +51,7 @@ _NO_SIDECAR_COLOR = QColor("#888888")
 _TARGET_ROLE = Qt.ItemDataRole.UserRole + 1
 _SKIPPED_ROLE = Qt.ItemDataRole.UserRole + 2
 _SIDECAR_COLUMN = 3
+_DATE_COLUMN = 4
 _FILTER_DEBOUNCE_MS = 400
 _INVALID_FILTER_STYLE = "QLineEdit { border: 1px solid red; }"
 
@@ -121,6 +123,7 @@ class FileListController(QObject):
         # Sidecars created by a double-click: kept while still empty.
         self._pending_edit: set[str] = set()
         self._sidecar_column = False
+        self._date_column = False
         self._filter_shown = False
         self._delete_empty_sidecars = False
         self._new_sidecar_ext = profiles.DEFAULTS["files"]["sidecar_new_extension"]
@@ -197,6 +200,7 @@ class FileListController(QObject):
         if not self.current_dir or not os.path.isdir(self.current_dir):
             return
         if self._listing_unchanged():
+            self._show_dates()
             return
         self.reload()
 
@@ -207,6 +211,7 @@ class FileListController(QObject):
         data = profiles.load()
         display, files, viewer = data["display"], data["files"], data["viewer"]
         self._sidecar_column = display["sidecar_column"]
+        self._date_column = display["date_column"]
         self._filter_shown = display["sidecar_filter"]
         self._delete_empty_sidecars = files["delete_empty_sidecars"]
         self._new_sidecar_ext = files["sidecar_new_extension"]
@@ -218,6 +223,8 @@ class FileListController(QObject):
         for box, value in (
             (self._ui.chkSortByDate, self._sort_by_date),
             (self._ui.chkSortReverse, self._sort_reverse),
+            (self._ui.chkThumbnails, display["thumbnails"]),
+            (self._ui.chkDates, self._date_column),
         ):
             box.blockSignals(True)
             box.setChecked(value)
@@ -231,10 +238,8 @@ class FileListController(QObject):
             config.base_extensions.get("image", frozenset()),
             config.base_extensions.get("video", frozenset()),
         )
-        self._ui.chkThumbnails.blockSignals(True)
-        self._ui.chkThumbnails.setChecked(display["thumbnails"])
-        self._ui.chkThumbnails.blockSignals(False)
         self._ui.tblFiles.setColumnHidden(_SIDECAR_COLUMN, not self._sidecar_column)
+        self._ui.tblFiles.setColumnHidden(_DATE_COLUMN, not self._date_column)
         self._ui.cmbSidecarFilter.setVisible(self._filter_shown)
         if not self._filter_shown:
             self._clear_content_filter()
@@ -387,7 +392,7 @@ class FileListController(QObject):
         tree.clear()
         tree.blockSignals(False)
         tree.setHeaderLabels(
-            [_("Original"), _("Preview"), _("Thumbnail"), _("Sidecar")]
+            [_("Original"), _("Preview"), _("Thumbnail"), _("Sidecar"), _("Date")]
         )
         for name, path in entries:
             display = os.path.relpath(path, self.current_dir) if recursive else name
@@ -398,6 +403,7 @@ class FileListController(QObject):
             tree.addTopLevelItem(item)
         self._apply_sidecar_coloring()
         self._show_sidecar_indicators()
+        self._show_dates()
         self._thumbs.populate()
         tree.resizeColumnToContents(0)
         self._loaded_dir = self.current_dir
@@ -868,6 +874,20 @@ class FileListController(QObject):
                     )
             item.setTextAlignment(_SIDECAR_COLUMN, Qt.AlignmentFlag.AlignCenter)
         self._ui.tblFiles.resizeColumnToContents(_SIDECAR_COLUMN)
+
+    def _show_dates(self) -> None:
+        """Fill the date column with the modification dates on disk."""
+        if not self._date_column:
+            return
+        for item in self.all_items():
+            try:
+                mtime_ns = os.stat(item.data(0, Qt.ItemDataRole.UserRole)).st_mtime_ns
+            except OSError:
+                text = ""
+            else:
+                text = date_text(mtime_ns)
+            item.setText(_DATE_COLUMN, text)
+        self._ui.tblFiles.resizeColumnToContents(_DATE_COLUMN)
 
     def _open_sidecar(self, item: QTreeWidgetItem) -> None:
         """Open the sidecar of *item* (choosing among several), or create

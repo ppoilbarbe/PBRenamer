@@ -72,6 +72,7 @@ DEFAULTS: dict = {
         "history_max": 20,
         "thumbnails": False,
         "sidecar_column": False,
+        "date_column": False,
         "sidecar_filter": False,
         "sort_by_date": False,
         "sort_reverse": False,

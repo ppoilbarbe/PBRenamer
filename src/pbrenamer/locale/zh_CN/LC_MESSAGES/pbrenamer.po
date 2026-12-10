@@ -481,6 +481,32 @@ msgstr ""
 "文件名的任何部分都不匹配字段历史记录。"
 
 # ==AUTO== Automatically translated
+msgid "Redate"
+msgstr "重设日期"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Files can only be redated within a single folder.\n"
+"Uncheck “Recursive”, then try again."
+msgstr ""
+"只能重设同一文件夹中文件的日期。\n"
+"请取消勾选“递归”，然后重试。"
+
+# ==AUTO== Automatically translated
+msgid "The dates of the files cannot be read."
+msgstr "无法读取文件的日期。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) redated."
+msgstr "已重设 {n} 个文件的日期。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) could not be redated."
+msgstr "{n} 个文件的日期无法重设。"
+
+# ==AUTO== Automatically translated
 msgid "Confirm deletion"
 msgstr "确认删除"
 
@@ -644,6 +670,10 @@ msgstr "缩略图"
 # ==AUTO== Automatically translated
 msgid "Sidecar"
 msgstr "Sidecar"
+
+# ==AUTO== Automatically translated
+msgid "Date"
+msgstr "日期"
 
 # ==AUTO== Automatically translated
 msgid "Selected files / listed files"
@@ -1647,6 +1677,20 @@ msgid "List, then delete, the sidecar files of the folder without a base file"
 msgstr "列出并删除文件夹中没有主文件的 Sidecar 文件"
 
 # ==AUTO== Automatically translated
+msgid "Redate…"
+msgstr "重设日期…"
+
+# ==AUTO== Automatically translated
+msgid "Space out the modification dates of the files"
+msgstr "均匀分布文件的修改日期"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Set evenly spaced modification dates, in the order of the list, on the "
+"selected files (all listed files if none is selected)"
+msgstr "按列表顺序为所选文件（未选择时为列出的所有文件）设置间隔均匀的修改日期"
+
+# ==AUTO== Automatically translated
 msgid "Rotate 90° left"
 msgstr "向左旋转 90°"
 
@@ -1804,6 +1848,20 @@ msgstr "在文件列表中显示图片缩略图"
 # ==AUTO== Automatically translated
 msgid "Show a thumbnail column; this setting belongs to the current profile"
 msgstr "显示缩略图列；此设置属于当前配置文件"
+
+# ==AUTO== Automatically translated
+msgid "Dates"
+msgstr "日期"
+
+# ==AUTO== Automatically translated
+msgid "Show the file dates in the file list"
+msgstr "在文件列表中显示文件日期"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Show a modification date column; this setting belongs to the current "
+"profile"
+msgstr "显示修改日期列；此设置属于当前配置文件"
 
 # ==AUTO== Automatically translated
 msgid "By date"
@@ -3037,6 +3095,14 @@ msgid ""
 msgstr "列出目录时会删除按 Sidecar 命名的空文件，刚创建的 Sidecar 文件除外"
 
 # ==AUTO== Automatically translated
+msgid "Show the date column"
+msgstr "显示日期列"
+
+# ==AUTO== Automatically translated
+msgid "Show the modification date of the files, in local time"
+msgstr "显示文件的修改日期（本地时间）"
+
+# ==AUTO== Automatically translated
 msgid "Remember the selection of each folder"
 msgstr "记住每个文件夹的选择"
 
@@ -3213,6 +3279,118 @@ msgstr "取消"
 #, python-brace-format
 msgid "{done} / {total} file(s)"
 msgstr "{done} / {total} 个文件"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} d"
+msgstr "{n} 天"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} h"
+msgstr "{n} 小时"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} min"
+msgstr "{n} 分"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} s"
+msgstr "{n} 秒"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) to redate."
+msgstr "将重设 {n} 个文件的日期。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"{n} file(s) to redate, {step} apart,\n"
+"from {first} to {last}."
+msgstr ""
+"将重设 {n} 个文件的日期，间隔 {step}，\n"
+"从 {first} 到 {last}。"
+
+# ==AUTO== Automatically translated
+msgid "Warning: the last date is in the future."
+msgstr "警告：最后一个日期在未来。"
+
+# ==AUTO== Automatically translated
+msgid "The start date must be before the end date."
+msgstr "开始日期必须早于结束日期。"
+
+# ==AUTO== Automatically translated
+msgid "The files must be at least one second apart."
+msgstr "文件之间的间隔至少为一秒。"
+
+# ==AUTO== Automatically translated
+msgid "The last date is too far in the future."
+msgstr "最后一个日期过于遥远。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The modification dates are set again, evenly spaced, in the order of the "
+"list: the first file gets the start date."
+msgstr "修改日期将按列表顺序以均匀间隔重新设置：第一个文件使用开始日期。"
+
+# ==AUTO== Automatically translated
+msgid "Start date"
+msgstr "开始日期"
+
+# ==AUTO== Automatically translated
+msgid "Earliest date"
+msgstr "最早日期"
+
+# ==AUTO== Automatically translated
+msgid "Earliest current date of the files"
+msgstr "文件当前的最早日期"
+
+# ==AUTO== Automatically translated
+msgid "Date:"
+msgstr "日期："
+
+# ==AUTO== Automatically translated
+msgid "End date"
+msgstr "结束日期"
+
+# ==AUTO== Automatically translated
+msgid "Latest date"
+msgstr "最晚日期"
+
+# ==AUTO== Automatically translated
+msgid "Latest current date of the files"
+msgstr "文件当前的最晚日期"
+
+# ==AUTO== Automatically translated
+msgid "Fixed step:"
+msgstr "固定间隔："
+
+# ==AUTO== Automatically translated
+msgid "Time between two files; the end date depends on their number"
+msgstr "两个文件之间的时间；结束日期取决于文件数量"
+
+# ==AUTO== Automatically translated
+msgid "s"
+msgstr "秒"
+
+# ==AUTO== Automatically translated
+msgid "min"
+msgstr "分"
+
+# ==AUTO== Automatically translated
+msgid "h"
+msgstr "小时"
+
+# ==AUTO== Automatically translated
+msgid "day"
+msgstr "天"
+
+# ==AUTO== Automatically translated
+msgid "Unit of the step: 1.5 day is 1 day 12 hours"
+msgstr "间隔的单位：1.5 天即 1 天 12 小时"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from datetime import datetime
 
 import pytest
 from PySide6.QtCore import Qt
@@ -140,6 +141,7 @@ class TestApplyDisplay:
         ctrl.apply_display()
         assert ui.tblFiles.isColumnHidden(2)
         assert ui.tblFiles.isColumnHidden(3)
+        assert ui.tblFiles.isColumnHidden(4)
         assert ui.cmbSidecarFilter.isHidden()
         assert not ui.chkThumbnails.isChecked()
 
@@ -154,7 +156,7 @@ class TestApplyDisplay:
     def test_column_order(self, files):
         _ctrl, ui = files
         header = ui.tblFiles.header()
-        assert [header.logicalIndex(v) for v in range(4)] == [2, 0, 3, 1]
+        assert [header.logicalIndex(v) for v in range(5)] == [2, 0, 3, 1, 4]
 
     def test_hiding_filter_clears_it(self, files, tmp_path):
         ctrl, ui = files
@@ -167,6 +169,48 @@ class TestApplyDisplay:
         _display(ctrl, sidecar_filter=False)
         assert ui.cmbSidecarFilter.currentText() == ""
         assert len(_paths(ui)) == 7
+
+
+class TestDateColumn:
+    def _dated(self, path, *when, ms=0):
+        ns = int(datetime(*when).timestamp()) * 10**9 + ms * 10**6
+        path.write_text("x")
+        os.utime(path, ns=(ns, ns))
+
+    def test_local_iso_dates(self, files, tmp_path):
+        ctrl, ui = files
+        self._dated(tmp_path / "a.txt", 2024, 1, 2, 3, 4, 5, ms=60)
+        self._dated(tmp_path / "b.txt", 2024, 7, 14, 23, 59, 59)
+        _display(ctrl, date_column=True)
+        ctrl.set_directory(str(tmp_path))
+        assert not ui.tblFiles.isColumnHidden(4)
+        assert _item(ui, "a.txt").text(4) == "2024-01-02 03:04:05.060"
+        assert _item(ui, "b.txt").text(4) == "2024-07-14 23:59:59.000"
+
+    def test_hidden_column_not_filled(self, files, tmp_path):
+        ctrl, ui = files
+        self._dated(tmp_path / "a.txt", 2024, 1, 2)
+        ctrl.apply_display()
+        ctrl.set_directory(str(tmp_path))
+        assert _item(ui, "a.txt").text(4) == ""
+
+    def test_updated_when_the_listing_is_unchanged(self, files, tmp_path):
+        ctrl, ui = files
+        self._dated(tmp_path / "a.txt", 2024, 1, 2)
+        _display(ctrl, date_column=True)
+        ctrl.set_directory(str(tmp_path))
+        self._dated(tmp_path / "a.txt", 2025, 1, 2)
+        ctrl._on_fs_change()
+        assert _item(ui, "a.txt").text(4) == "2025-01-02 00:00:00.000"
+
+    def test_unreadable_file(self, files, tmp_path):
+        ctrl, ui = files
+        (tmp_path / "a.txt").write_text("x")
+        _display(ctrl, date_column=True)
+        ctrl.set_directory(str(tmp_path))
+        (tmp_path / "a.txt").unlink()
+        ctrl._show_dates()
+        assert _item(ui, "a.txt").text(4) == ""
 
 
 class TestSidecarColumn:

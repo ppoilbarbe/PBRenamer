@@ -44,6 +44,7 @@ class ProfileDialog(GeometryMixin, QDialog):
         self._ui.spnThumbHeight.setValue(display["thumbnail_max_height"])
         self._ui.chkSidecarColumn.setChecked(display["sidecar_column"])
         self._ui.chkSidecarFilter.setChecked(display["sidecar_filter"])
+        self._ui.chkDateColumn.setChecked(display["date_column"])
         self._ui.chkRememberSelection.setChecked(display["remember_selection"])
         self._ui.edtSidecarExtension.setValidator(ForbiddenCharValidator("/\\ ", self))
         self._ui.edtSidecarExtension.setText(files["sidecar_new_extension"])
@@ -119,6 +120,7 @@ class ProfileDialog(GeometryMixin, QDialog):
         display["thumbnail_max_height"] = self._ui.spnThumbHeight.value()
         display["sidecar_column"] = self._ui.chkSidecarColumn.isChecked()
         display["sidecar_filter"] = self._ui.chkSidecarFilter.isChecked()
+        display["date_column"] = self._ui.chkDateColumn.isChecked()
         display["remember_selection"] = self._ui.chkRememberSelection.isChecked()
         files["sidecar_new_extension"] = (
             self._ui.edtSidecarExtension.text().strip().lstrip(".")

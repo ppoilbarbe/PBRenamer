@@ -28,8 +28,19 @@ def _current(window):
     return window._ui.tblFiles.currentItem().text(0)
 
 
-class TestThumbnailsCheckbox:
-    def test_toggle_saves_profile(self, window, tmp_path):
+class TestDisplayCheckboxes:
+    def test_dates_toggle_saves_profile(self, window, tmp_path):
+        (tmp_path / "a.txt").write_text("x")
+        window._files.set_directory(str(tmp_path))
+        window._ui.chkDates.setChecked(True)
+        assert profiles.load()["display"]["date_column"] is True
+        assert not window._ui.tblFiles.isColumnHidden(4)
+        assert window._files.all_items()[0].text(4) != ""
+        window._ui.chkDates.setChecked(False)
+        assert profiles.load()["display"]["date_column"] is False
+        assert window._ui.tblFiles.isColumnHidden(4)
+
+    def test_thumbnails_toggle_saves_profile(self, window, tmp_path):
         window._files.set_directory(str(tmp_path))
         window._ui.chkThumbnails.setChecked(True)
         assert profiles.load()["display"]["thumbnails"] is True
@@ -42,14 +53,16 @@ class TestThumbnailsCheckbox:
         profiles.create("photos")
         profiles.use("photos", remember=False)
         data = profiles.load()
-        data["display"].update(thumbnails=True, sidecar_column=True)
+        data["display"].update(thumbnails=True, sidecar_column=True, date_column=True)
         profiles.save(data)
         profiles.use("default", remember=False)
         window._switch_profile("photos")
         assert window._ui.chkThumbnails.isChecked()
+        assert window._ui.chkDates.isChecked()
         assert not window._ui.tblFiles.isColumnHidden(3)
         window._switch_profile("default")
         assert not window._ui.chkThumbnails.isChecked()
+        assert not window._ui.chkDates.isChecked()
         assert window._ui.tblFiles.isColumnHidden(3)
 
 

@@ -287,6 +287,10 @@ msgid ""
 msgstr "**预览**：重命名后的名称。当前模式与文件不匹配时，单元格为空。以不同颜色显示的行是目录。"
 
 # ==AUTO== Automatically translated
+msgid "**Date** — optional, see :ref:`date-column`."
+msgstr "**日期**：可选，见 :ref:`date-column`。"
+
+# ==AUTO== Automatically translated
 msgid ""
 "Click **Preview** (**Ctrl+R**) to compute the Preview column, or check "
 "**Auto-preview** to recompute it whenever the pattern or an option "
@@ -867,13 +871,13 @@ msgid ""
 "recorded on an undo stack; the button label shows the number of available"
 " batches (e.g. **Undo (3)**) when more than one is queued.  Moves made by"
 " drag and drop, :ref:`rotations and EXIF orientation resets <image-"
-"rotation>` and deletions to a trash (see :ref:`deletion-modes`) are "
-"recorded on the same stack."
+"rotation>`, :ref:`new file dates <redate-files>` and deletions to a trash"
+" (see :ref:`deletion-modes`) are recorded on the same stack."
 msgstr ""
 "点击 **撤销**\\ （**Ctrl+Z**）可撤回最近一批操作；在文本框中，**Ctrl+Z** "
 "则撤销输入的文字。每批重命名都会记录到撤销栈中；当有多批可撤销时，按钮标签会显示数量（例如 **撤销 "
-"(3)**）。拖放产生的移动、:ref:`旋转和 EXIF 方向重置 <image-rotation>` 以及移到回收站的删除（参见 :ref"
-":`deletion-modes`\\ ）也记录在同一个栈中。"
+"(3)**）。拖放产生的移动、:ref:`旋转和 EXIF 方向重置 <image-rotation>`\\ 、:ref:`重设的文件日期 "
+"<redate-files>` 以及移到回收站的删除（参见 :ref:`deletion-modes`\\ ）也记录在同一个栈中。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1029,12 +1033,12 @@ msgstr ":ref:`转换表 <conversion-tables>`；"
 
 # ==AUTO== Automatically translated
 msgid ""
-"the display options (thumbnails and their size, sidecar column, sidecar "
-"filter, sort by date, remembered selections, history length), the file "
-"options (deletion) and the image viewer options (zoom, EXIF orientation, "
-"metadata panel);"
+"the display options (thumbnails and their size, sidecar column, date "
+"column, sidecar filter, sort by date, remembered selections, history "
+"length), the file options (deletion) and the image viewer options (zoom, "
+"EXIF orientation, metadata panel);"
 msgstr ""
-"显示选项（缩略图及其尺寸、Sidecar 列、Sidecar "
+"显示选项（缩略图及其尺寸、Sidecar 列、日期列、Sidecar "
 "过滤器、按日期排序、已记住的选择、历史记录长度）、文件选项（删除）以及图片查看器选项（缩放、EXIF 方向、元数据面板）；"
 
 # ==AUTO== Automatically translated
@@ -1201,11 +1205,13 @@ msgid ""
 "Thumbnails (shown or not, maximum width and height), the sidecar column "
 "and the sidecar content filter (shown or not), the extension of the "
 "sidecar created by a double-click, whether empty sidecar files are "
-"deleted when a folder is loaded, whether the selection of each folder is "
-"remembered, and the maximum number of entries kept in each history."
+"deleted when a folder is loaded, whether the :ref:`date column <date-"
+"column>` is shown, whether the selection of each folder is remembered, "
+"and the maximum number of entries kept in each history."
 msgstr ""
 "缩略图（是否显示、最大宽度和高度）、Sidecar 列和按 Sidecar 内容过滤（是否显示）、双击时创建的 Sidecar "
-"文件的扩展名、加载文件夹时是否删除空的 Sidecar 文件、是否记住每个文件夹的选择，以及每个历史记录保留的最大条目数。"
+"文件的扩展名、加载文件夹时是否删除空的 Sidecar 文件、是否显示\\ :ref:`日期列 <date-column>`\\ "
+"、是否记住每个文件夹的选择，以及每个历史记录保留的最大条目数。"
 
 # ==AUTO== Automatically translated
 msgid "**Files**"
@@ -1574,6 +1580,23 @@ msgstr ""
 "的文件，会用配置文件中设置的扩展名（例如 ``xmp``）创建一个空文件并打开。"
 
 # ==AUTO== Automatically translated
+msgid "Date column"
+msgstr "日期列"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Dates** checkbox of the option bar adds a **Date** column to the "
+"file list: the modification date of each file, in local time, down to the"
+" millisecond (for instance ``2026-12-10 17:15:02.487``).  It is hidden by"
+" default.  This setting belongs to the current profile; it is also found "
+"in **Profile configuration…**, *Display* tab.  Use it to check the result"
+" of :ref:`Redate… <redate-files>` or the order given by **By date**."
+msgstr ""
+"选项栏中的 **日期** 复选框会在文件列表中添加 **日期** 列：每个文件的修改日期（本地时间，精确到毫秒，例如 ``2026-12-10 "
+"17:15:02.487``\\ ）。默认隐藏。此设置属于当前配置文件；也可在 **配置文件设置…** 的 *显示* 选项卡中找到。可用它检查 "
+":ref:`重设日期… <redate-files>` 的结果，或 **按日期** 的排序。"
+
+# ==AUTO== Automatically translated
 msgid "Sidecar filter"
 msgstr "Sidecar 过滤器"
 
@@ -1667,6 +1690,16 @@ msgid "Fill the schema from the file name (see :ref:`schema-mode`)."
 msgstr "根据文件名填写模式结构（见 :ref:`schema-mode`）。"
 
 # ==AUTO== Automatically translated
+msgid "**Redate…**"
+msgstr "**重设日期…**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Give the files evenly spaced modification dates, in the order of the list"
+" (see :ref:`redate-files`)."
+msgstr "按列表顺序为文件设置间隔均匀的修改日期（参见 :ref:`redate-files`\\ ）。"
+
+# ==AUTO== Automatically translated
 msgid "**Delete** (**Del**)"
 msgstr "**删除**\\ （**Del**）"
 
@@ -1733,6 +1766,85 @@ msgstr "**强制将 EXIF 方向设为 0°**\\ （**F10**）"
 # ==AUTO== Automatically translated
 msgid "Set the EXIF orientation tag to normal without rotating the pixels."
 msgstr "将 EXIF 方向标签设为正常，不旋转像素。"
+
+# ==AUTO== Automatically translated
+msgid "Redating files"
+msgstr "重设文件日期"
+
+# ==AUTO== Automatically translated
+msgid ""
+"**File → Redate…** sets the modification dates of the selected files, or "
+"of every listed file when none is selected, so that they follow the order"
+" of the list.  Use it to make other programs, which sort by date, show "
+"the files in the order you chose here.  It needs at least two files; "
+"folders are ignored. The creation date and the dates stored in the files "
+"(EXIF…) do not change."
+msgstr ""
+"**文件 → 重设日期…** "
+"设置所选文件（未选择时为列出的所有文件）的修改日期，使其符合列表顺序。这样，按日期排序的其他程序就会按您在此选择的顺序显示文件。至少需要两个文件；文件夹会被忽略。创建日期和文件内存储的日期（EXIF…）不会改变。"
+
+# ==AUTO== Automatically translated
+msgid "**Start date**"
+msgstr "**开始日期**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The date of the first file: the earliest current date of the files, or a "
+"date you enter."
+msgstr "第一个文件的日期：文件当前的最早日期，或您输入的日期。"
+
+# ==AUTO== Automatically translated
+msgid "**End date**"
+msgstr "**结束日期**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The date of the last file: the latest current date of the files, or a "
+"date you enter.  The other files are spread evenly between the two.  With"
+" **Fixed step**, you enter the time between two files instead, and the "
+"end date depends on the number of files.  The step is a decimal number in"
+" the unit chosen next to it (second, minute, hour or day): 1.5 day means "
+"1 day 12 hours, that is 129600 seconds."
+msgstr ""
+"最后一个文件的日期：文件当前的最晚日期，或您输入的日期。其他文件均匀分布在两者之间。选择 **固定间隔** "
+"时，改为输入两个文件之间的时间，结束日期取决于文件数量。间隔是一个小数，单位在旁边选择（秒、分、小时或天）：1.5 天表示 1 天 12 小时，即"
+" 129600 秒。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The start date must be before the end date, and the files at least one "
+"second apart.  A last date in the future is only a warning."
+msgstr "开始日期必须早于结束日期，文件之间的间隔至少为一秒。最后一个日期在未来时只会给出警告。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"In sidecar mode, the sidecars are dated right after their main file, with"
+" the same step; the earliest and latest dates are those of the main files"
+" only."
+msgstr "在附属文件模式下，Sidecar 文件的日期紧跟在其主文件之后，间隔相同；最早和最晚日期只取自主文件。"
+
+# ==AUTO== Automatically translated
+msgid "Files are redated within a single folder: uncheck **Recursive** first."
+msgstr "只能在同一文件夹内重设日期：请先取消勾选 **递归**。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"When the list is sorted **By date** and **Reversed**, the files are dated"
+" in the order shown, the first one getting the earliest date: the list is"
+" therefore turned over afterwards."
+msgstr "当列表同时勾选 **按日期** 和 **倒序** 时，文件按显示的顺序设置日期，第一个文件得到最早的日期：因此之后列表会颠倒过来。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Some file systems store less precise dates (two seconds on FAT, found on "
+"USB keys and memory cards): use a step of at least two seconds there."
+msgstr "某些文件系统存储的日期精度较低（U 盘和存储卡上常见的 FAT 为两秒）：在这些文件系统上请使用至少两秒的间隔。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"**Undo** gives the files their previous dates back.  To see the dates in "
+"the list, show the :ref:`date column <date-column>`."
+msgstr "**撤销** 会恢复文件之前的日期。要在列表中查看日期，请显示 :ref:`日期列 <date-column>`。"
 
 # ==AUTO== Automatically translated
 msgid "Rotation and EXIF orientation"
