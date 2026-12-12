@@ -31,6 +31,7 @@ from pbrenamer import profiles
 from pbrenamer.core import filetools, planner, sidecar
 from pbrenamer.core.undo import CopyEntry, MoveEntry, UndoManager
 from pbrenamer.platform.fs import same_file_path
+from pbrenamer.ui.column_sizer import ColumnSizer
 from pbrenamer.ui.dates import date_text
 from pbrenamer.ui.file_info_window import FileInfoWindow
 from pbrenamer.ui.thumbnails import THUMB_COLUMN, ThumbnailLoader
@@ -129,7 +130,9 @@ class FileListController(QObject):
         self._new_sidecar_ext = profiles.DEFAULTS["files"]["sidecar_new_extension"]
         self._sort_by_date = False
         self._sort_reverse = False
-        self._thumbs = ThumbnailLoader(self._ui.tblFiles, self)
+        # Column widths: automatic, unless resized by hand in this folder.
+        self._sizer = ColumnSizer(self._ui.tblFiles, self)
+        self._thumbs = ThumbnailLoader(self._ui.tblFiles, self, self._sizer)
         self._linking_selection = False
         self._prev_group_selection: set[str] = set()
         self._file_info: FileInfoWindow | None = None
@@ -359,6 +362,7 @@ class FileListController(QObject):
             self._remember_loaded_dir()
         if not same_dir:
             self._clear_content_filter()
+            self._sizer.reset()
         self._last_internal_reload = time.monotonic()
         self._fs_change_timer.stop()
         watched = self._fs_watcher.directories()
@@ -405,7 +409,7 @@ class FileListController(QObject):
         self._show_sidecar_indicators()
         self._show_dates()
         self._thumbs.populate()
-        tree.resizeColumnToContents(0)
+        self._sizer.fit(0)
         self._loaded_dir = self.current_dir
         self._restore_state(selected, current)
 
@@ -632,7 +636,7 @@ class FileListController(QObject):
                     )
         self._apply_sidecar_coloring()
 
-        self._ui.tblFiles.resizeColumnToContents(1)
+        self._sizer.fit(1)
         self.refresh_conflicts()
 
     @staticmethod
@@ -873,7 +877,7 @@ class FileListController(QObject):
                         _("No sidecar: double-click to create one"),
                     )
             item.setTextAlignment(_SIDECAR_COLUMN, Qt.AlignmentFlag.AlignCenter)
-        self._ui.tblFiles.resizeColumnToContents(_SIDECAR_COLUMN)
+        self._sizer.fit(_SIDECAR_COLUMN)
 
     def _show_dates(self) -> None:
         """Fill the date column with the modification dates on disk."""
@@ -887,7 +891,7 @@ class FileListController(QObject):
             else:
                 text = date_text(mtime_ns)
             item.setText(_DATE_COLUMN, text)
-        self._ui.tblFiles.resizeColumnToContents(_DATE_COLUMN)
+        self._sizer.fit(_DATE_COLUMN)
 
     def _open_sidecar(self, item: QTreeWidgetItem) -> None:
         """Open the sidecar of *item* (choosing among several), or create

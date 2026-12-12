@@ -16,6 +16,7 @@ from PySide6.QtWidgets import QTreeWidget
 
 from pbrenamer.core.image_io import image_size, load_qimage
 from pbrenamer.resources import path as _resource
+from pbrenamer.ui.column_sizer import ColumnSizer
 
 _log = logging.getLogger(__name__)
 
@@ -73,9 +74,12 @@ class ThumbnailLoader(QObject):
     """Fill the thumbnail column of *tree* (top-level items, path in
     ``UserRole`` of column 0) for the visible rows."""
 
-    def __init__(self, tree: QTreeWidget, parent=None) -> None:
+    def __init__(
+        self, tree: QTreeWidget, parent=None, sizer: ColumnSizer | None = None
+    ) -> None:
         super().__init__(parent)
         self._tree = tree
+        self._sizer = sizer if sizer is not None else ColumnSizer(tree, self)
         self.enabled = False
         self._w = self._h = 128
         self._auto_rotate = True
@@ -119,7 +123,7 @@ class ThumbnailLoader(QObject):
         self._tree.setIconSize(QSize(width, height) if enabled else QSize())
         self._tree.setColumnHidden(THUMB_COLUMN, not enabled)
         if enabled:
-            self._tree.setColumnWidth(THUMB_COLUMN, width + 8)
+            self._sizer.set_width(THUMB_COLUMN, width + 8)
 
     def _kind(self, path: str) -> str | None:
         ext = os.path.splitext(path)[1][1:].lower()
@@ -242,8 +246,8 @@ class ThumbnailLoader(QObject):
         return path in self._loaded
 
     def _fit_name_column(self, item) -> None:
-        """Widen the name column for the longer second line, without the
-        cost of resizeColumnToContents() on every thumbnail."""
+        """Widen the name column for the longer second line, without
+        measuring the whole column on every thumbnail."""
         metrics = self._tree.fontMetrics()
         width = max(
             metrics.horizontalAdvance(line)
@@ -256,8 +260,7 @@ class ThumbnailLoader(QObject):
             )
             + 16
         )
-        if width > self._tree.columnWidth(_NAME_COLUMN):
-            self._tree.setColumnWidth(_NAME_COLUMN, width)
+        self._sizer.widen(_NAME_COLUMN, width)
 
     def _on_ready(self, row: int, path: str, image: QImage, size: QSize) -> None:
         """Show a decoded thumbnail, unless the tree was refilled since: a

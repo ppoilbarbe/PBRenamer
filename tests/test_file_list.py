@@ -982,3 +982,52 @@ class TestFileCount:
     def test_right_of_the_status_bar(self, files):
         _ctrl, ui = files
         assert ui.lblFileCount.parent() is ui.statusbar
+
+
+class TestColumnWidths:
+    _LONG = "IMG_20261211_145447_612_a_rather_long_new_name.jpg"
+
+    def _preview_width(self, ui, item):
+        tree = ui.tblFiles
+        return tree.sizeHintForIndex(tree.indexFromItem(item, 1)).width()
+
+    def _resize_by_hand(self, ui, column, width):
+        from PySide6.QtCore import QPoint
+        from PySide6.QtTest import QTest
+
+        viewport = ui.tblFiles.header().viewport()
+        QTest.mousePress(viewport, Qt.MouseButton.LeftButton, pos=QPoint(1, 1))
+        ui.tblFiles.header().resizeSection(column, width)
+        QTest.mouseRelease(viewport, Qt.MouseButton.LeftButton, pos=QPoint(1, 1))
+
+    def test_preview_of_the_last_of_1001_rows(self, files, tmp_path, qtbot):
+        ctrl, ui = files
+        _display(ctrl, date_column=True)  # Preview is no longer stretched
+        ui.tblFiles.window().show()
+        for i in range(1001):
+            (tmp_path / f"f{i:04}.txt").touch()
+        ctrl.set_directory(str(tmp_path))
+        last = ui.tblFiles.topLevelItem(1000)
+        ui.tblFiles.scrollToBottom()
+        ctrl.show_previews([last], [PreviewEntry(self._LONG)])
+        assert ui.tblFiles.columnWidth(1) == self._preview_width(ui, last)
+
+    def test_width_set_by_hand_kept_until_another_folder(self, files, tmp_path):
+        ctrl, ui = files
+        _display(ctrl, date_column=True)  # Preview is no longer stretched
+        ui.tblFiles.window().show()
+        (tmp_path / "one").mkdir()
+        (tmp_path / "two").mkdir()
+        (tmp_path / "one" / "a.txt").touch()
+        (tmp_path / "two" / "b.txt").touch()
+        ctrl.set_directory(str(tmp_path / "one"))
+        self._resize_by_hand(ui, 1, 40)
+        ctrl.show_previews([ui.tblFiles.topLevelItem(0)], [PreviewEntry(self._LONG)])
+        assert ui.tblFiles.columnWidth(1) == 40
+        ctrl.reload()  # same folder
+        ctrl.show_previews([ui.tblFiles.topLevelItem(0)], [PreviewEntry(self._LONG)])
+        assert ui.tblFiles.columnWidth(1) == 40
+        ctrl.set_directory(str(tmp_path / "two"))
+        item = ui.tblFiles.topLevelItem(0)
+        ctrl.show_previews([item], [PreviewEntry(self._LONG)])
+        assert ui.tblFiles.columnWidth(1) == self._preview_width(ui, item)

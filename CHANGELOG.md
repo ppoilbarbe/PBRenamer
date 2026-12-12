@@ -34,6 +34,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- In a folder of more than 1000 files, the preview of the last file alone was cut off
+  ("IMG_…") (#28): Qt's column fitting skipped the last row. The file list now measures
+  its columns itself.
+- A file list column resized by hand keeps its width (it was reset by the next preview
+  or listing) until another folder is shown (#28).
 - `make docs-live LANG=fr` showed the English guide (#23): `LANG` is now honoured as in
   `make docs`. It also rebuilt endlessly, triggered by the files the build itself writes.
 
