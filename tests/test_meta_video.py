@@ -445,10 +445,38 @@ class TestNoVideoTrack:
         # Audio-only file has no Video track; vi: must not match.
         assert _read("audiocodec", audio={"format": "FLAC"}) is None
 
+    def test_width_none_for_image_with_jpeg_video_track(self):
+        # A numbered JPEG read as an image sequence has a "video/JPEG" track,
+        # but the General track still identifies the file as an image.
+        general = {"internet_media_type": "image/jpeg"}
+        video = {"width": 3056, "format": "JPEG"}
+        assert _read("width", general=general, video=video) is None
+
+    def test_can_read_false_for_image_with_jpeg_video_track(self, tmp_path):
+        tracks = [
+            _make_track("General", internet_media_type="image/jpeg"),
+            _make_track("Video", format="JPEG"),
+        ]
+        with patch.object(video_meta, "_MEDIAINFO", True):
+            with patch("pbrenamer.core.video_meta.MediaInfo") as mock_cls:
+                mock_cls.parse.return_value = _make_mediainfo(*tracks)
+                assert video_meta.can_read(str(tmp_path / "photo.jpg")) is False
+
 
 # ---------------------------------------------------------------------------
 # read_field — parse failure
 # ---------------------------------------------------------------------------
+
+
+class TestImageSequence:
+    def test_numbered_images_are_not_a_video(self, tmp_path):
+        # MediaInfo would read photo_0001.jpg… as one image sequence (a video).
+        sample = (Path(__file__).parent / "data" / "sample_exif.jpg").read_bytes()
+        for i in range(1, 41):
+            (tmp_path / f"photo_{i:04}.jpg").write_bytes(sample)
+        first = str(tmp_path / "photo_0001.jpg")
+        assert video_meta.can_read(first) is False
+        assert video_meta.read_field(first, "width") is None
 
 
 class TestParseFailure:

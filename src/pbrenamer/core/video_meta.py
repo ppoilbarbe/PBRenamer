@@ -23,6 +23,16 @@ except ImportError:  # pragma: no cover — required dep; absent only outside pr
     )
 
 
+# MediaInfo reads numbered images (photo_0001.jpg, photo_0002.jpg…) as one
+# image sequence, i.e. a video track: each file must be parsed on its own.
+_PARSE_OPTIONS = {"File_TestContinuousFileNames": "0"}
+
+
+def _parse(path: str):
+    """MediaInfo of *path* alone, never as part of an image sequence."""
+    return MediaInfo.parse(path, mediainfo_options=_PARSE_OPTIONS)
+
+
 FIELD_REGISTRY: dict[str, FieldInfo] = {
     "duration": FieldInfo("Duration in seconds", FieldType.INTEGER),
     "bitrate": FieldInfo("Overall bitrate in kbps", FieldType.INTEGER),
@@ -79,13 +89,24 @@ def _int_attr(track, attr: str) -> int | None:
         return None
 
 
+def _is_video(tracks: list) -> bool:
+    """True if *tracks* describe a video file: a Video track, in a file that is
+    not an image (safeguard: an image read as a sequence of images has a
+    "video/JPEG" track, but its General track still says image/*)."""
+    general = _get_track(tracks, "General")
+    media_type = str(getattr(general, "internet_media_type", None) or "")
+    if media_type.lower().startswith("image/"):
+        return False
+    return any(t.track_type == "Video" for t in tracks)
+
+
 def can_read(path: str) -> bool:
     """Return True if pymediainfo finds a video track in *path*."""
     if not _MEDIAINFO:
         return False
     try:
-        info = MediaInfo.parse(path)
-        return any(t.track_type == "Video" for t in info.tracks)
+        info = _parse(path)
+        return _is_video(info.tracks)
     except Exception:  # noqa: BLE001
         return False
 
@@ -156,7 +177,7 @@ def read_field(path: str, field: str) -> Any | None:
     key = field.lower()
     _log.debug("Reading video field %r from %s", key, path)
     try:
-        info = MediaInfo.parse(path)
+        info = _parse(path)
     except Exception as exc:  # noqa: BLE001
         _log.debug("MediaInfo.parse() failed for %s: %s", path, exc)
         return None
@@ -166,7 +187,7 @@ def read_field(path: str, field: str) -> Any | None:
     # vi: fields apply only to proper video files; image/audio-only files
     # (e.g. JPEG) may expose General-track metadata via MediaInfo but should
     # not match {vi:…} tokens.
-    if not any(t.track_type == "Video" for t in tracks):
+    if not _is_video(tracks):
         _log.debug("No video track in %s — {vi:…} fields return None", path)
         return None
 
