@@ -377,7 +377,7 @@ def test_profile_data_in_profile_menu(window):
     assert actions.index(ui.actionSidecarFiles) == (
         actions.index(ui.actionProfileConfig) + 1
     )
-    window._build_profile_menu()
+    window._profile_menu._build_profile_menu()
     assert ui.actionSidecarFiles in ui.menuProfile.actions()
     assert actions.index(ui.actionHistory) == actions.index(ui.actionSidecarFiles) + 1
     menus = {a.text(): a.menu() for a in window.menuBar().actions()}

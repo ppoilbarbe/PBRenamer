@@ -9,8 +9,6 @@ from PySide6.QtCore import QByteArray, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QApplication,
-    QInputDialog,
-    QLineEdit,
     QMainWindow,
     QMenu,
     QMessageBox,
@@ -35,6 +33,7 @@ from pbrenamer.ui.option_bar import SCHEMA_TAB, TAB_OF_MODE, OptionBar
 from pbrenamer.ui.pattern_help import PatternHelpDialog
 from pbrenamer.ui.presets import PatternPresets
 from pbrenamer.ui.profile_dialog import ProfileDialog
+from pbrenamer.ui.profile_menu import ProfileMenu
 from pbrenamer.ui.rename_actions import RenameActions
 from pbrenamer.ui.rule_panel_pattern import PatternRulePanel
 from pbrenamer.ui.rule_panel_schema import SchemaRulePanel
@@ -107,7 +106,7 @@ class MainWindow(QMainWindow):
         self._file_actions = FileActions(
             self._ui, self._files, self._undo, self._window_state, self, self._trash
         )
-        self._profile_actions: list = []
+        self._profile_menu = ProfileMenu(self._ui, self)
 
         self._ui.tabRules.setCurrentIndex(TAB_OF_MODE[profiles.load()["mode"]])
         self._dirs = DirectoryPanel(self._ui, self._files, self._window_state, self)
@@ -231,12 +230,11 @@ class MainWindow(QMainWindow):
         self._ui.actionAbout.triggered.connect(self._on_about)
         self._ui.actionKeyboardHelp.triggered.connect(self._on_keyboard_help)
         self._ui.actionUserGuide.triggered.connect(self._on_user_guide)
-        self._ui.actionProfileNew.triggered.connect(self._on_profile_new)
-        self._ui.actionProfileDuplicate.triggered.connect(self._on_profile_duplicate)
-        self._ui.actionProfileRename.triggered.connect(self._on_profile_rename)
-        self._ui.actionProfileDelete.triggered.connect(self._on_profile_delete)
         self._ui.actionProfileConfig.triggered.connect(self._on_profile_config)
-        self._ui.menuProfile.aboutToShow.connect(self._build_profile_menu)
+        self._profile_menu.switch_requested.connect(self._switch_profile)
+        self._profile_menu.save_requested.connect(self._save_profile_state)
+        self._profile_menu.renamed.connect(self._on_profile_renamed)
+        self._profile_menu.status_message.connect(self.statusBar().showMessage)
 
     def _on_files_reloaded(self) -> None:
         count = self._ui.tblFiles.topLevelItemCount()
@@ -451,134 +449,11 @@ class MainWindow(QMainWindow):
         else:
             self.setWindowTitle(f"PBRenamer [{name}]")
 
-    def _build_profile_menu(self) -> None:
-        menu = self._ui.menuProfile
-        for action in self._profile_actions:
-            menu.removeAction(action)
-        self._profile_actions.clear()
-        current = profiles.current()
-        names = profiles.list_profiles()
-        if current not in names:
-            names = sorted([*names, current])
-        for name in names:
-            action = menu.addAction(name)
-            action.setCheckable(True)
-            action.setChecked(name == current)
-            action.setStatusTip(_("Switch to the profile “{name}”").format(name=name))
-            action.triggered.connect(lambda _checked, n=name: self._switch_profile(n))
-            self._profile_actions.append(action)
-
-    def _ask_profile_name(self, title: str, label: str, text: str = "") -> str | None:
-        name, ok = QInputDialog.getText(
-            self, title, label, QLineEdit.EchoMode.Normal, text
-        )
-        name = name.strip()
-        return name if ok and name else None
-
-    def _on_profile_new(self) -> None:
-        title = _("New profile")
-        name = self._ask_profile_name(
-            title,
-            _("Profile name (letters, digits, “-” and “_”):"),
-        )
-        if name is None:
-            return
-        try:
-            profiles.validate_new_name(name)
-            profiles.create(name)
-        except profiles.ProfileError as exc:
-            QMessageBox.warning(self, title, str(exc))
-            return
-        self._switch_profile(name)
-
-    def _on_profile_duplicate(self) -> None:
-        title = _("Duplicate profile")
-        source = profiles.current()
-        name = self._ask_profile_name(
-            title, _("New profile name (copy of “{source}”):").format(source=source)
-        )
-        if name is None:
-            return
-        self._save_profile_state()
-        try:
-            profiles.validate_new_name(name)
-            profiles.duplicate(source, name)
-        except profiles.ProfileError as exc:
-            QMessageBox.warning(self, title, str(exc))
-            return
-        self._switch_profile(name)
-
-    def _on_profile_rename(self) -> None:
-        title = _("Rename profile")
-        old = profiles.current()
-        name = self._ask_profile_name(
-            title,
-            _(
-                "New name of the profile “{name}” (letters, digits, “-” and “_”):"
-            ).format(name=old),
-            old,
-        )
-        if name is None or name == old:
-            return
-        self._save_profile_state()
-        try:
-            profiles.validate_new_name(name)
-            profiles.rename(old, name)
-        except profiles.ProfileError as exc:
-            QMessageBox.warning(self, title, str(exc))
-            return
-        _log.info("Profile renamed: %s -> %s", old, name)
+    def _on_profile_renamed(self) -> None:
         # The presets point into the profile directory, which has moved.
         self._presets = PatternPresets()
         self._pattern.set_presets(self._presets)
         self._update_title()
-        self.statusBar().showMessage(
-            _("Profile “{old}” renamed to “{name}”.").format(old=old, name=name)
-        )
-
-    def _on_profile_delete(self) -> None:
-        title = _("Delete profile")
-        # Hidden profiles are never offered: they stay hidden.
-        names = profiles.list_profiles()
-        if len(names) < 2:
-            QMessageBox.information(
-                self,
-                title,
-                _(
-                    "There is no profile to delete:"
-                    " at least one visible profile must remain."
-                ),
-            )
-            return
-        current = profiles.current()
-        index = names.index(current) if current in names else 0
-        name, ok = QInputDialog.getItem(
-            self, title, _("Profile to delete:"), names, index, False
-        )
-        if not ok:
-            return
-        question = _(
-            "Delete the profile “{name}” and all its settings? This cannot be undone."
-        ).format(name=name)
-        if name == profiles.get_default():
-            question += "\n\n" + _(
-                "It is the default profile: at the next start you will be"
-                " asked to choose a profile, and the command line will fail"
-                " without --profile, until another default profile is set"
-                " in the settings."
-            )
-        reply = QMessageBox.question(
-            self,
-            title,
-            question,
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-        if reply != QMessageBox.StandardButton.Yes:
-            return
-        if name == current:
-            self._switch_profile(profiles.fallback([n for n in names if n != name]))
-        profiles.delete(name)
-        self.statusBar().showMessage(_("Profile “{name}” deleted.").format(name=name))
 
     def _switch_profile(self, name: str) -> None:
         """Make *name* the current profile and load its settings.  The undo
