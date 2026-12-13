@@ -1506,6 +1506,18 @@ msgid "Open a window listing the operations that can be undone"
 msgstr "Ein Fenster mit den rückgängig machbaren Vorgängen öffnen"
 
 # ==AUTO== Automatically translated
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+# ==AUTO== Automatically translated
+msgid "Restore the default toolbar layout"
+msgstr "Standardanordnung der Werkzeugleisten wiederherstellen"
+
+# ==AUTO== Automatically translated
+msgid "Put every toolbar back at its default place and show them all"
+msgstr "Alle Werkzeugleisten an ihren Standardplatz zurücksetzen und alle anzeigen"
+
+# ==AUTO== Automatically translated
 msgid "Histories…"
 msgstr "Verläufe…"
 
@@ -1876,6 +1888,22 @@ msgid "Select a directory to list its contents in the panel on the right"
 msgstr "Verzeichnis auswählen, um seinen Inhalt im rechten Bereich aufzulisten"
 
 # ==AUTO== Automatically translated
+msgid "Display"
+msgstr "Anzeige"
+
+# ==AUTO== Automatically translated
+msgid "Sort"
+msgstr "Sortierung"
+
+# ==AUTO== Automatically translated
+msgid "Renaming"
+msgstr "Umbenennung"
+
+# ==AUTO== Automatically translated
+msgid "Filters"
+msgstr "Filter"
+
+# ==AUTO== Automatically translated
 msgid "Show:"
 msgstr "Anzeigen:"
 
@@ -1940,6 +1968,10 @@ msgid ""
 msgstr ""
 "Eine Spalte mit dem Änderungsdatum anzeigen; diese Einstellung gehört zum"
 " aktuellen Profil"
+
+# ==AUTO== Automatically translated
+msgid "Sort:"
+msgstr "Sortieren:"
 
 # ==AUTO== Automatically translated
 msgid "By date"
@@ -2406,6 +2438,10 @@ msgstr "Verknüpfungen"
 # ==AUTO== Automatically translated
 msgid "Tools"
 msgstr "Werkzeuge"
+
+# ==AUTO== Automatically translated
+msgid "Toolbars"
+msgstr "Werkzeugleisten"
 
 # ==AUTO== Automatically translated
 msgid "Help"
@@ -3173,10 +3209,6 @@ msgid "Field {n}:"
 msgstr "Feld {n}:"
 
 # ==AUTO== Automatically translated
-msgid "Display"
-msgstr "Anzeige"
-
-# ==AUTO== Automatically translated
 msgid "Files"
 msgstr "Dateien"
 
@@ -3841,12 +3873,14 @@ msgstr "Werkzeugleistenzustand wiederherstellen"
 
 # ==AUTO== Automatically translated
 msgid ""
-"On startup, restore the toolbar settings from the previous session "
-"(display mode, recursive, extension mode, auto-preview, filter)"
+"On startup, restore the values of the toolbar options from the previous "
+"session (display mode, recursive, extension mode, auto-preview, filter); "
+"the layout of the toolbars is always restored"
 msgstr ""
-"Beim Start die Symbolleisteneinstellungen der vorherigen Sitzung "
-"wiederherstellen (Anzeigemodus, rekursiv, Erweiterungsmodus, Auto-"
-"Vorschau, Filter)"
+"Beim Start die Werte der Werkzeugleistenoptionen der vorherigen Sitzung "
+"wiederherstellen (Anzeigemodus, rekursiv, Erweiterungsmodus, automatische"
+" Vorschau, Filter); die Anordnung der Werkzeugleisten wird immer "
+"wiederhergestellt"
 
 # ==AUTO== Automatically translated
 msgid ""

@@ -1492,6 +1492,18 @@ msgid "Open a window listing the operations that can be undone"
 msgstr "Mở cửa sổ liệt kê các thao tác có thể hoàn tác"
 
 # ==AUTO== Automatically translated
+msgid "Reset"
+msgstr "Đặt lại"
+
+# ==AUTO== Automatically translated
+msgid "Restore the default toolbar layout"
+msgstr "Khôi phục bố cục mặc định của các thanh công cụ"
+
+# ==AUTO== Automatically translated
+msgid "Put every toolbar back at its default place and show them all"
+msgstr "Đưa mọi thanh công cụ về vị trí mặc định và hiển thị tất cả"
+
+# ==AUTO== Automatically translated
 msgid "Histories…"
 msgstr "Các lịch sử…"
 
@@ -1850,6 +1862,22 @@ msgid "Select a directory to list its contents in the panel on the right"
 msgstr "Chọn thư mục để liệt kê nội dung của nó trong bảng điều khiển bên phải"
 
 # ==AUTO== Automatically translated
+msgid "Display"
+msgstr "Hiển thị"
+
+# ==AUTO== Automatically translated
+msgid "Sort"
+msgstr "Sắp xếp"
+
+# ==AUTO== Automatically translated
+msgid "Renaming"
+msgstr "Đổi tên"
+
+# ==AUTO== Automatically translated
+msgid "Filters"
+msgstr "Bộ lọc"
+
+# ==AUTO== Automatically translated
 msgid "Show:"
 msgstr "Hiển thị:"
 
@@ -1910,6 +1938,10 @@ msgid ""
 "Show a modification date column; this setting belongs to the current "
 "profile"
 msgstr "Hiển thị cột ngày sửa đổi; thiết lập này thuộc về hồ sơ hiện tại"
+
+# ==AUTO== Automatically translated
+msgid "Sort:"
+msgstr "Sắp xếp:"
 
 # ==AUTO== Automatically translated
 msgid "By date"
@@ -2363,6 +2395,10 @@ msgstr "Phím tắt"
 # ==AUTO== Automatically translated
 msgid "Tools"
 msgstr "Công cụ"
+
+# ==AUTO== Automatically translated
+msgid "Toolbars"
+msgstr "Thanh công cụ"
 
 # ==AUTO== Automatically translated
 msgid "Help"
@@ -3115,10 +3151,6 @@ msgid "Field {n}:"
 msgstr "Trường {n}:"
 
 # ==AUTO== Automatically translated
-msgid "Display"
-msgstr "Hiển thị"
-
-# ==AUTO== Automatically translated
 msgid "Files"
 msgstr "Tệp"
 
@@ -3767,11 +3799,13 @@ msgstr "Khôi phục trạng thái thanh công cụ"
 
 # ==AUTO== Automatically translated
 msgid ""
-"On startup, restore the toolbar settings from the previous session "
-"(display mode, recursive, extension mode, auto-preview, filter)"
+"On startup, restore the values of the toolbar options from the previous "
+"session (display mode, recursive, extension mode, auto-preview, filter); "
+"the layout of the toolbars is always restored"
 msgstr ""
-"Khi khởi động, khôi phục cài đặt thanh công cụ của phiên trước (chế độ "
-"hiển thị, đệ quy, chế độ phần mở rộng, xem trước tự động, bộ lọc)"
+"Khi khởi động, khôi phục giá trị các tùy chọn trên thanh công cụ từ phiên"
+" trước (chế độ hiển thị, đệ quy, chế độ phần mở rộng, xem trước tự động, "
+"bộ lọc); bố cục các thanh công cụ luôn được khôi phục"
 
 # ==AUTO== Automatically translated
 msgid ""

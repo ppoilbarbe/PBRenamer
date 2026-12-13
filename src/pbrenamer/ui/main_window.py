@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import os
 
-from PySide6.QtCore import QDir, Qt, QTimer, QUrl
+from PySide6.QtCore import QByteArray, QDir, Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QIcon, QKeySequence
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -34,11 +34,12 @@ from pbrenamer.ui.file_list import FileListController, PreviewEntry
 from pbrenamer.ui.history_dialog import HistoryDialog
 from pbrenamer.ui.keyboard_help import keyboard_html
 from pbrenamer.ui.main_window_ui import OPEN_FOLDER_KEYS, Ui_MainWindow
+from pbrenamer.ui.option_bar import SCHEMA_TAB, TAB_OF_MODE, OptionBar
 from pbrenamer.ui.pattern_help import PatternHelpDialog
 from pbrenamer.ui.presets import PatternPresets
 from pbrenamer.ui.profile_dialog import ProfileDialog
 from pbrenamer.ui.progress import FileProgress
-from pbrenamer.ui.rule_panel_pattern import PatternRulePanel, resolve_extension_mode
+from pbrenamer.ui.rule_panel_pattern import PatternRulePanel
 from pbrenamer.ui.rule_panel_schema import SchemaRulePanel
 from pbrenamer.ui.settings_dialog import SettingsDialog
 from pbrenamer.ui.shortcuts_dialog import ShortcutsDialog, ask_shortcut_name
@@ -50,8 +51,10 @@ from pbrenamer.ui.window_state import WindowState
 
 _log = logging.getLogger(__name__)
 
-_PATTERN_TAB, _SCHEMA_TAB = 0, 1
-_TAB_OF_MODE = {"pattern": _PATTERN_TAB, "schema": _SCHEMA_TAB}
+# Version of the toolbar layout given to saveState() and restoreState(): a
+# layout saved with another version is ignored.  Increase it when a toolbar
+# is added or removed.
+_TOOLBARS_VERSION = 1
 
 
 def _nearest_existing_dir(path: str) -> str | None:
@@ -87,6 +90,8 @@ class MainWindow(QMainWindow):
         super().__init__()
         self._ui = Ui_MainWindow()
         self._ui.setupUi(self)
+        # Layout of the toolbars restored by Reset.
+        self._default_toolbars = self.saveState(_TOOLBARS_VERSION)
 
         self._undo = UndoManager()
         self._trash = SessionTrash(_cfg.cache_home() / "trash")
@@ -100,9 +105,6 @@ class MainWindow(QMainWindow):
         self._schema = SchemaRulePanel(self._ui.tabSchema)
         self._ui.tabSchema.layout().addWidget(self._schema)
         self._files = FileListController(self._ui, self._undo, self._window_state, self)
-        # Extension and sidecar modes of the Pattern tab while the toolbar
-        # shows those of the Schema tab; None while it shows its own.
-        self._pattern_values: tuple[str, bool] | None = None
         # Like the Pattern tab, the schema rule reads the extension mode in
         # the toolbar, which shows the values of the active tab.
         self._schema.set_extension_mode_source(self._ui.cmbExtensionMode.currentData)
@@ -110,22 +112,25 @@ class MainWindow(QMainWindow):
             self._ui, self._presets, self._window_state, self._files, self
         )
         self._actions = ActionBar(self._ui, self._undo, self)
+        self._options = OptionBar(
+            self._ui, self._files, self._schema, self._actions, self
+        )
         self._file_actions = FileActions(
             self._ui, self._files, self._undo, self._window_state, self, self._trash
         )
         self._profile_actions: list = []
 
-        self._ui.tabRules.setCurrentIndex(_TAB_OF_MODE[profiles.load()["mode"]])
+        self._ui.tabRules.setCurrentIndex(TAB_OF_MODE[profiles.load()["mode"]])
         self._setup_directory_tree()
         self._connect_signals()
-        self._apply_mode_state()
+        self._options.apply_mode_state()
         self._files.apply_display()
         apply_button_icon_size(self)
         self._update_title()
         self._ui.splitterMain.setSizes([220, 880])
         self._ui.splitterRight.setSizes([380, 200])
         if _cfg.get_restore_toolbar_state():
-            self._restore_toolbar_state()
+            self._options.restore_state()
         if start_dir:
             initial_dir = start_dir
         elif _cfg.get_restore_last_dir():
@@ -288,13 +293,7 @@ class MainWindow(QMainWindow):
         self._actions.rename_requested.connect(self._on_rename)
         self._ui.btnRenumber.clicked.connect(self._on_renumber)
         self._ui.actionRenumber.triggered.connect(self._on_renumber)
-        self._ui.tabRules.currentChanged.connect(self._on_mode_changed)
-        self._ui.cmbExtensionMode.currentIndexChanged.connect(
-            self._on_toolbar_mode_value_changed
-        )
-        self._ui.chkSidecarMode.toggled.connect(self._on_toolbar_mode_value_changed)
-        self._ui.chkThumbnails.toggled.connect(self._on_thumbnails_toggled)
-        self._ui.chkDates.toggled.connect(self._on_dates_toggled)
+        self._options.mode_applied.connect(self._update_renumber_button)
         self._pattern.edited.connect(self._actions.schedule_preview)
         self._pattern.changed.connect(self._actions.request_auto_preview)
         self._schema.edited.connect(self._actions.schedule_preview)
@@ -320,6 +319,7 @@ class MainWindow(QMainWindow):
         self._ui.actionQuit.triggered.connect(self._on_quit)
         self._ui.actionHistory.triggered.connect(self._on_history)
         self._ui.actionUndoStack.triggered.connect(self._on_undo_stack)
+        self._ui.actionToolbarsReset.triggered.connect(self._reset_toolbars)
         self._ui.actionSidecarFiles.triggered.connect(self._on_sidecar_files)
         self._ui.actionConversionTables.triggered.connect(self._on_conversion_tables)
         self._ui.actionSettings.triggered.connect(self._on_settings)
@@ -370,87 +370,7 @@ class MainWindow(QMainWindow):
     # ── Rule mode (Pattern / Schema tabs) ─────────────────────────────────────
 
     def _schema_mode(self) -> bool:
-        return self._ui.tabRules.currentIndex() == _SCHEMA_TAB
-
-    def _on_mode_changed(self, index: int) -> None:
-        data = profiles.load()
-        data["mode"] = "schema" if index == _SCHEMA_TAB else "pattern"
-        profiles.save(data)
-        _log.info("Rule mode: %s", data["mode"])
-        if not self._apply_mode_state() and self._files.current_dir:
-            self._files.reload()
-
-    def _on_thumbnails_toggled(self, checked: bool) -> None:
-        self._set_display_option("thumbnails", checked)
-
-    def _on_dates_toggled(self, checked: bool) -> None:
-        self._set_display_option("date_column", checked)
-
-    def _set_display_option(self, key: str, checked: bool) -> None:
-        """Save a display option in the current profile, then apply it."""
-        data = profiles.load()
-        data["display"][key] = checked
-        profiles.save(data)
-        self._files.apply_display()
-
-    def _apply_mode_state(self) -> bool:
-        """Show the extension and sidecar modes of the active rule mode, and
-        enable its controls.  Return True when the file list was reloaded
-        (the sidecar mode changed)."""
-        schema = self._schema_mode()
-        combo = self._ui.cmbExtensionMode
-        # The schema replaces the whole name: modifying the extension would
-        # lose it.
-        combo.model().item(combo.findData("modify")).setEnabled(not schema)
-        if schema:
-            if self._pattern_values is None:
-                self._pattern_values = self._toolbar_mode_values()
-            reloaded = self._show_mode_values(
-                self._schema.extension_mode(), self._schema.sidecar_mode()
-            )
-        else:
-            reloaded = self._show_pattern_values()
-        self._update_renumber_button()
-        return reloaded
-
-    def _toolbar_mode_values(self) -> tuple[str, bool]:
-        return (
-            self._ui.cmbExtensionMode.currentData(),
-            self._ui.chkSidecarMode.isChecked(),
-        )
-
-    def _show_pattern_values(self) -> bool:
-        """Put the extension and sidecar modes of the Pattern tab back in
-        the toolbar; return True when the file list was reloaded."""
-        if self._pattern_values is None:
-            return False
-        values, self._pattern_values = self._pattern_values, None
-        return self._show_mode_values(*values)
-
-    def _show_mode_values(self, extension_mode: str, sidecar_mode: bool) -> bool:
-        """Show *extension_mode* and *sidecar_mode* in the toolbar, without
-        the side effects of a user change.  Reload the file list when the
-        sidecar mode changes and return True then."""
-        combo, check = self._ui.cmbExtensionMode, self._ui.chkSidecarMode
-        changed = check.isChecked() != sidecar_mode
-        for widget in (combo, check):
-            widget.blockSignals(True)
-        idx = combo.findData(extension_mode)
-        if idx >= 0:
-            combo.setCurrentIndex(idx)
-        check.setChecked(sidecar_mode)
-        for widget in (combo, check):
-            widget.blockSignals(False)
-        if changed and self._files.current_dir:
-            self._files.reload()
-            return True
-        return False
-
-    def _on_toolbar_mode_value_changed(self) -> None:
-        """A change of the extension or sidecar mode while the toolbar shows
-        those of the Schema tab is stored in its profile settings."""
-        if self._pattern_values is not None:
-            self._schema.set_toolbar_values(*self._toolbar_mode_values())
+        return self._options.schema_mode()
 
     def _update_renumber_button(self) -> None:
         """Renumber shows with a schema counter and, like Rename, stays
@@ -626,7 +546,7 @@ class MainWindow(QMainWindow):
         self._files.reload()
         self._ui.tblFiles.setFocus()
 
-    # ── Window state (geometry + splitters) ──────────────────────────────────
+    # ── Window state (geometry, splitters, toolbars) ─────────────────────────
 
     def showEvent(self, event) -> None:  # noqa: N802
         super().showEvent(event)
@@ -644,6 +564,7 @@ class MainWindow(QMainWindow):
         else:
             _log.debug("MainWindow: no saved geometry, using defaults")
         self._restore_splitters(sm, sr)
+        self._restore_toolbars()
 
     def _restore_splitters(self, sm, sr) -> None:
         if sm is not None:
@@ -657,6 +578,29 @@ class MainWindow(QMainWindow):
         else:
             _log.debug("MainWindow: no saved splitter_right")
 
+    def _restore_toolbars(self) -> None:
+        """Restore the saved toolbar layout; the default one when there is
+        none or it is refused (other version, unknown content)."""
+        state = self._window_state.load_toolbars()
+        if state is None or not self.restoreState(QByteArray(state), _TOOLBARS_VERSION):
+            _log.debug("MainWindow: default toolbar layout")
+            self._reset_toolbars()
+        # Filters cannot be hidden, whatever the file says.
+        self._ui.tbrFilters.setVisible(True)
+
+    def _reset_toolbars(self) -> None:
+        """Default toolbar layout, every toolbar shown."""
+        self.restoreState(self._default_toolbars, _TOOLBARS_VERSION)
+        for bar in (*self._ui.hideableToolbars, self._ui.tbrFilters):
+            bar.setVisible(True)
+
+    def createPopupMenu(self) -> QMenu:  # noqa: N802
+        """Right click on a toolbar or on the menu bar: the entries of
+        Tools ‣ Toolbars, without one to hide Filters."""
+        menu = QMenu(self)
+        menu.addActions(self._ui.menuToolbars.actions())
+        return menu
+
     def closeEvent(self, event) -> None:  # noqa: N802
         self._window_state.save(
             self.x(),
@@ -666,6 +610,7 @@ class MainWindow(QMainWindow):
             list(self._ui.splitterMain.sizes()),
             list(self._ui.splitterRight.sizes()),
         )
+        self._window_state.save_toolbars(bytes(self.saveState(_TOOLBARS_VERSION)))
         self._save_profile_state()
         # Its deletions can no longer be undone.
         self._undo.clear()
@@ -676,48 +621,8 @@ class MainWindow(QMainWindow):
         """Store the directory, toolbar state and destination in the profile."""
         if self._files.current_dir:
             _cfg.set_last_dir(self._files.current_dir)
-        if _cfg.get_restore_toolbar_state():
-            _cfg.set_toolbar_state(self._collect_toolbar_state())
+        self._options.save_state()
         self._schema.save_dest()
-
-    def _collect_toolbar_state(self) -> dict:
-        extension_mode, sidecar_mode = (
-            self._pattern_values or self._toolbar_mode_values()
-        )
-        return {
-            "mode": self._ui.cmbMode.currentIndex(),
-            "recursive": self._ui.chkRecursive.isChecked(),
-            "extension_mode": extension_mode,
-            "sidecar_mode": sidecar_mode,
-            "auto_preview": self._actions.auto_preview(),
-            "filter": self._ui.edtFilter.text(),
-        }
-
-    def _restore_toolbar_state(self) -> None:
-        """Restore the toolbar of the last session; its extension and
-        sidecar modes are those of the Pattern tab."""
-        state = _cfg.get_toolbar_state()
-        if not state:
-            return
-        self._show_pattern_values()
-        if "mode" in state:
-            idx = int(state["mode"])
-            if 0 <= idx < self._ui.cmbMode.count():
-                self._ui.cmbMode.setCurrentIndex(idx)
-        if "recursive" in state:
-            self._ui.chkRecursive.setChecked(bool(state["recursive"]))
-        ext_mode = resolve_extension_mode(state)
-        if ext_mode is not None:
-            idx = self._ui.cmbExtensionMode.findData(ext_mode)
-            if idx >= 0:
-                self._ui.cmbExtensionMode.setCurrentIndex(idx)
-        if "sidecar_mode" in state:
-            self._ui.chkSidecarMode.setChecked(bool(state["sidecar_mode"]))
-        if "auto_preview" in state:
-            self._actions.set_auto_preview(bool(state["auto_preview"]))
-        if "filter" in state:
-            self._ui.edtFilter.setText(str(state["filter"]))
-        self._apply_mode_state()
 
     # ── Menu handlers ─────────────────────────────────────────────────────────
 
@@ -976,11 +881,11 @@ class MainWindow(QMainWindow):
         self._schema.reload_profile()
         self._pattern.revalidate()
         self._ui.tabRules.blockSignals(True)
-        self._ui.tabRules.setCurrentIndex(_TAB_OF_MODE[profiles.load()["mode"]])
+        self._ui.tabRules.setCurrentIndex(TAB_OF_MODE[profiles.load()["mode"]])
         self._ui.tabRules.blockSignals(False)
         if _cfg.get_restore_toolbar_state():
-            self._restore_toolbar_state()
-        self._apply_mode_state()
+            self._options.restore_state()
+        self._options.apply_mode_state()
         self._update_title()
 
         last_dir = _cfg.get_last_dir()
@@ -1005,7 +910,7 @@ class MainWindow(QMainWindow):
             return
         self._schema.reload_profile()
         self._schema.set_fields(values)
-        self._apply_mode_state()
+        self._options.apply_mode_state()
         self._file_actions.apply_profile()
         self._files.apply_display()
         self._actions.request_auto_preview()
@@ -1013,7 +918,7 @@ class MainWindow(QMainWindow):
     def _on_template_accepted(self, fields: list[str]) -> None:
         """Template: fill the schema fields and switch to the Schema tab."""
         self._schema.set_fields(fields)
-        self._ui.tabRules.setCurrentIndex(_SCHEMA_TAB)
+        self._ui.tabRules.setCurrentIndex(SCHEMA_TAB)
 
     # ── Shortcuts menu ────────────────────────────────────────────────────────
 

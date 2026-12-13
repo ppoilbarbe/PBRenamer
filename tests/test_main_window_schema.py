@@ -116,7 +116,7 @@ class TestModeTabs:
     def test_toolbar_state_keeps_pattern_values(self, window):
         _set_ext_mode(window, "normalize")
         window._ui.tabRules.setCurrentIndex(_SCHEMA_TAB)
-        state = window._collect_toolbar_state()
+        state = window._options.collect_state()
         assert (state["extension_mode"], state["sidecar_mode"]) == ("normalize", False)
 
     def test_restored_toolbar_state_in_schema_mode(self, qtbot):

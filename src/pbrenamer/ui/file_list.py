@@ -243,7 +243,7 @@ class FileListController(QObject):
         )
         self._ui.tblFiles.setColumnHidden(_SIDECAR_COLUMN, not self._sidecar_column)
         self._ui.tblFiles.setColumnHidden(_DATE_COLUMN, not self._date_column)
-        self._ui.cmbSidecarFilter.setVisible(self._filter_shown)
+        self._ui.actSidecarFilter.setVisible(self._filter_shown)
         if not self._filter_shown:
             self._clear_content_filter()
         self.reload_filter_history()

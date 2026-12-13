@@ -1,7 +1,9 @@
-"""Persistent window geometry and splitter positions."""
+"""Persistent window geometry, splitter positions and toolbar layout."""
 
 from __future__ import annotations
 
+import base64
+import binascii
 import json
 import logging
 from pathlib import Path
@@ -9,6 +11,7 @@ from pathlib import Path
 _log = logging.getLogger(__name__)
 
 _STATE_FILE = "window_state.json"
+_TOOLBARS_KEY = "toolbars"
 
 
 class WindowState:
@@ -122,3 +125,23 @@ class WindowState:
         except (KeyError, TypeError, ValueError):
             _log.debug("load [main] → corrupt data: %r", d)
             return None, None, None
+
+    # ── MainWindow toolbar layout (QMainWindow.saveState) ─────────────────────
+
+    def save_toolbars(self, state: bytes) -> None:
+        raw = self._load_raw()
+        raw[_TOOLBARS_KEY] = base64.b64encode(state).decode("ascii")
+        self._write(raw)
+        _log.debug("save [%s] %d bytes", _TOOLBARS_KEY, len(state))
+
+    def load_toolbars(self) -> bytes | None:
+        """The saved toolbar layout; None when missing or damaged."""
+        value = self._load_raw().get(_TOOLBARS_KEY)
+        if not isinstance(value, str):
+            _log.debug("load [%s] → not found", _TOOLBARS_KEY)
+            return None
+        try:
+            return base64.b64decode(value, validate=True)
+        except (binascii.Error, ValueError):
+            _log.debug("load [%s] → corrupt data: %r", _TOOLBARS_KEY, value)
+            return None

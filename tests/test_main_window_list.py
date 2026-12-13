@@ -76,7 +76,7 @@ class TestDialogsApplyDisplay:
 
         monkeypatch.setattr(_mwmod.ProfileDialog, "exec", accept)
         window._on_profile_config()
-        assert not window._ui.cmbSidecarFilter.isHidden()
+        assert window._ui.actSidecarFilter.isVisible()
 
     def test_sidecar_dialog(self, window, monkeypatch):
         called = []

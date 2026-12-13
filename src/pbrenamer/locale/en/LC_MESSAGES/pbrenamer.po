@@ -1170,6 +1170,15 @@ msgstr "Show the content of the undo stack"
 msgid "Open a window listing the operations that can be undone"
 msgstr "Open a window listing the operations that can be undone"
 
+msgid "Reset"
+msgstr "Reset"
+
+msgid "Restore the default toolbar layout"
+msgstr "Restore the default toolbar layout"
+
+msgid "Put every toolbar back at its default place and show them all"
+msgstr "Put every toolbar back at its default place and show them all"
+
 msgid "Histories…"
 msgstr "Histories…"
 
@@ -1447,6 +1456,18 @@ msgstr "Browse the filesystem"
 msgid "Select a directory to list its contents in the panel on the right"
 msgstr "Select a directory to list its contents in the panel on the right"
 
+msgid "Display"
+msgstr "Display"
+
+msgid "Sort"
+msgstr "Sort"
+
+msgid "Renaming"
+msgstr "Renaming"
+
+msgid "Filters"
+msgstr "Filters"
+
 msgid "Show:"
 msgstr "Show:"
 
@@ -1495,6 +1516,9 @@ msgid ""
 msgstr ""
 "Show a modification date column; this setting belongs to the current "
 "profile"
+
+msgid "Sort:"
+msgstr "Sort:"
 
 msgid "By date"
 msgstr "By date"
@@ -1873,6 +1897,9 @@ msgstr "Shortcuts"
 
 msgid "Tools"
 msgstr "Tools"
+
+msgid "Toolbars"
+msgstr "Toolbars"
 
 msgid "Help"
 msgstr "Help"
@@ -2474,9 +2501,6 @@ msgstr "Field {n}"
 msgid "Field {n}:"
 msgstr "Field {n}:"
 
-msgid "Display"
-msgstr "Display"
-
 msgid "Files"
 msgstr "Files"
 
@@ -2989,11 +3013,13 @@ msgid "Restore toolbar state"
 msgstr "Restore toolbar state"
 
 msgid ""
-"On startup, restore the toolbar settings from the previous session "
-"(display mode, recursive, extension mode, auto-preview, filter)"
+"On startup, restore the values of the toolbar options from the previous "
+"session (display mode, recursive, extension mode, auto-preview, filter); "
+"the layout of the toolbars is always restored"
 msgstr ""
-"On startup, restore the toolbar settings from the previous session "
-"(display mode, recursive, extension mode, auto-preview, filter)"
+"On startup, restore the values of the toolbar options from the previous "
+"session (display mode, recursive, extension mode, auto-preview, filter); "
+"the layout of the toolbars is always restored"
 
 msgid ""
 "Debounce delay before the preview refreshes after a search or replacement"

@@ -1181,6 +1181,17 @@ msgstr "Afficher le contenu de la pile d'annulation"
 msgid "Open a window listing the operations that can be undone"
 msgstr "Ouvrir une fenêtre listant les opérations qui peuvent être annulées"
 
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Restore the default toolbar layout"
+msgstr "Rétablir la disposition par défaut des barres d'outils"
+
+msgid "Put every toolbar back at its default place and show them all"
+msgstr ""
+"Remettre chaque barre d'outils à sa place par défaut et les afficher "
+"toutes"
+
 msgid "Histories…"
 msgstr "Historiques…"
 
@@ -1477,6 +1488,18 @@ msgstr ""
 "Sélectionner un dossier pour afficher son contenu dans le panneau de "
 "droite"
 
+msgid "Display"
+msgstr "Affichage"
+
+msgid "Sort"
+msgstr "Tri"
+
+msgid "Renaming"
+msgstr "Renommage"
+
+msgid "Filters"
+msgstr "Filtres"
+
 msgid "Show:"
 msgstr "Afficher :"
 
@@ -1527,6 +1550,9 @@ msgid ""
 msgstr ""
 "Afficher une colonne des dates de modification ; ce réglage appartient au"
 " profil courant"
+
+msgid "Sort:"
+msgstr "Trier :"
 
 msgid "By date"
 msgstr "Par date"
@@ -1906,6 +1932,9 @@ msgstr "Raccourcis"
 
 msgid "Tools"
 msgstr "Outils"
+
+msgid "Toolbars"
+msgstr "Barres d'outils"
 
 msgid "Help"
 msgstr "Aide"
@@ -2524,9 +2553,6 @@ msgstr "Champ {n}"
 msgid "Field {n}:"
 msgstr "Champ {n} :"
 
-msgid "Display"
-msgstr "Affichage"
-
 msgid "Files"
 msgstr "Fichiers"
 
@@ -3052,12 +3078,14 @@ msgid "Restore toolbar state"
 msgstr "Restaurer l'état de la barre d'outils"
 
 msgid ""
-"On startup, restore the toolbar settings from the previous session "
-"(display mode, recursive, extension mode, auto-preview, filter)"
+"On startup, restore the values of the toolbar options from the previous "
+"session (display mode, recursive, extension mode, auto-preview, filter); "
+"the layout of the toolbars is always restored"
 msgstr ""
-"Au démarrage, restaurer les réglages de la barre d'outils de la session "
-"précédente (mode d'affichage, récursif, mode d'extension, aperçu "
-"automatique, filtre)"
+"Au démarrage, restaurer les valeurs des options des barres d'outils de la"
+" session précédente (mode d'affichage, récursif, mode d'extension, aperçu"
+" automatique, filtre) ; la disposition des barres d'outils est toujours "
+"restaurée"
 
 msgid ""
 "Debounce delay before the preview refreshes after a search or replacement"

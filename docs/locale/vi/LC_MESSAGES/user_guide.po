@@ -214,6 +214,95 @@ msgstr ""
 "sidecar."
 
 # ==AUTO== Automatically translated
+msgid "Toolbars"
+msgstr "Thanh công cụ"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The options above the file list are grouped in four toolbars, on one row "
+"by default:"
+msgstr ""
+"Các tùy chọn phía trên danh sách tệp được nhóm thành bốn thanh công cụ, "
+"mặc định nằm trên một hàng:"
+
+# ==AUTO== Automatically translated
+msgid "**Display**"
+msgstr "**Hiển thị**"
+
+# ==AUTO== Automatically translated
+msgid "**Show**, **Recursive**, **Thumbnails** and **Dates**."
+msgstr "**Hiển thị**, **Đệ quy**, **Hình thu nhỏ** và **Ngày**."
+
+# ==AUTO== Automatically translated
+msgid "**Sort**"
+msgstr "**Sắp xếp**"
+
+# ==AUTO== Automatically translated
+msgid "**By date** and **Reversed**."
+msgstr "**Theo ngày** và **Đảo ngược**."
+
+# ==AUTO== Automatically translated
+msgid "**Renaming**"
+msgstr "**Đổi tên**"
+
+# ==AUTO== Automatically translated
+msgid "The Extension mode, **Sidecar mode** and **Auto-preview**."
+msgstr "Chế độ phần mở rộng, **Chế độ sidecar** và **Xem trước tự động**."
+
+# ==AUTO== Automatically translated
+msgid "**Filters**"
+msgstr "**Bộ lọc**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Filter** field and, when enabled, the :ref:`sidecar filter "
+"<sidecar-filter>`."
+msgstr ""
+"Trường **Bộ lọc** và, khi được bật, :ref:`bộ lọc sidecar <sidecar-"
+"filter>`."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Drag a toolbar by its handle to move it along the row, to another row, or"
+" to the bottom of the window.  Toolbars stay in the top or bottom area: "
+"they cannot float or stand vertically."
+msgstr ""
+"Kéo một thanh công cụ bằng tay nắm của nó để di chuyển dọc theo hàng, "
+"sang hàng khác hoặc xuống cuối cửa sổ.  Các thanh công cụ luôn nằm ở vùng"
+" trên hoặc dưới: chúng không thể nổi tự do hay đứng dọc."
+
+# ==AUTO== Automatically translated
+msgid ""
+"**Tools ‣ Toolbars**, also shown by right-clicking a toolbar or the menu "
+"bar, shows or hides the **Display**, **Sort** and **Renaming** toolbars; "
+"**Filters** always stays shown.  **Reset** puts every toolbar back in its"
+" default place and shows them all."
+msgstr ""
+"**Công cụ ‣ Thanh công cụ**, cũng hiện ra khi nhấp chuột phải vào một "
+"thanh công cụ hoặc thanh menu, hiển thị hoặc ẩn các thanh **Hiển thị**, "
+"**Sắp xếp** và **Đổi tên**; **Bộ lọc** luôn được hiển thị.  **Đặt lại** "
+"đưa mọi thanh công cụ về vị trí mặc định và hiển thị tất cả."
+
+# ==AUTO== Automatically translated
+msgid ""
+"When the window is too narrow for a toolbar, its last options go behind "
+"an arrow button at its end: click it to reach them."
+msgstr ""
+"Khi cửa sổ quá hẹp cho một thanh công cụ, các tùy chọn cuối của nó được "
+"chuyển vào sau một nút mũi tên ở cuối thanh: nhấp vào nút đó để truy cập "
+"chúng."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The layout of the toolbars is saved with the window and is the same for "
+"every profile.  The values of the options belong to the profile: see "
+"**Restore toolbar state** in :ref:`settings`."
+msgstr ""
+"Bố cục các thanh công cụ được lưu cùng cửa sổ và giống nhau cho mọi hồ "
+"sơ.  Giá trị của các tùy chọn thuộc về hồ sơ: xem **Khôi phục trạng thái "
+"thanh công cụ** trong :ref:`settings`."
+
+# ==AUTO== Automatically translated
 msgid "Opening a folder"
 msgstr "Mở một thư mục"
 
@@ -1224,8 +1313,12 @@ msgid "the user-defined :ref:`shortcuts <shortcuts-menu>`;"
 msgstr "các :ref:`phím tắt <shortcuts-menu>` tự tạo;"
 
 # ==AUTO== Automatically translated
-msgid "the last folder and the state of the option bar."
-msgstr "thư mục cuối cùng và trạng thái thanh tùy chọn."
+msgid ""
+"the last folder and the values of the toolbar options (not the layout of "
+"the toolbars, saved with the window)."
+msgstr ""
+"thư mục cuối cùng và giá trị các tùy chọn trên thanh công cụ (không gồm "
+"bố cục các thanh công cụ, được lưu cùng cửa sổ)."
 
 # ==AUTO== Automatically translated
 msgid "Managing profiles"
@@ -1388,10 +1481,6 @@ msgstr ""
 "Số trường của lược đồ, tiêu đề của mỗi trường (hiển thị phía trên trường "
 "trong thẻ Lược đồ), dấu video, và lược đồ có đổi tên cả thư mục hay không"
 " (xem :ref:`schema-mode`)."
-
-# ==AUTO== Automatically translated
-msgid "**Display**"
-msgstr "**Hiển thị**"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1803,17 +1892,18 @@ msgstr "Hình thu nhỏ"
 
 # ==AUTO== Automatically translated
 msgid ""
-"The **Thumbnails** checkbox of the option bar adds a thumbnail column to "
-"the file list.  Thumbnails are loaded in the background, visible rows "
-"first. Their maximum size is set in **Profile configuration…**, *Display*"
-" tab. Double-clicking a thumbnail opens the image in the viewer; double-"
-"clicking a name opens the file with its default application."
+"The **Thumbnails** checkbox of the **Display** toolbar adds a thumbnail "
+"column to the file list.  Thumbnails are loaded in the background, "
+"visible rows first. Their maximum size is set in **Profile "
+"configuration…**, *Display* tab. Double-clicking a thumbnail opens the "
+"image in the viewer; double-clicking a name opens the file with its "
+"default application."
 msgstr ""
-"Hộp kiểm **Hình thu nhỏ** trên thanh tùy chọn thêm một cột hình thu nhỏ "
-"vào danh sách tệp.  Hình thu nhỏ được tải ở nền, các hàng đang hiển thị "
-"trước.  Kích thước tối đa được đặt trong **Cấu hình hồ sơ…**, thẻ *Hiển "
-"thị*.  Nhấp đúp vào hình thu nhỏ mở ảnh trong trình xem; nhấp đúp vào tên"
-" mở tệp bằng ứng dụng mặc định."
+"Hộp kiểm **Hình thu nhỏ** trên thanh công cụ **Hiển thị** thêm một cột "
+"hình thu nhỏ vào danh sách tệp.  Hình thu nhỏ được tải ở nền, các hàng "
+"đang hiển thị trước.  Kích thước tối đa được đặt trong **Cấu hình hồ "
+"sơ…**, thẻ *Hiển thị*.  Nhấp đúp vào hình thu nhỏ mở ảnh trong trình xem;"
+" nhấp đúp vào tên mở tệp bằng ứng dụng mặc định."
 
 # ==AUTO== Automatically translated
 msgid "Sidecar column"
@@ -1841,19 +1931,20 @@ msgstr "Cột ngày"
 
 # ==AUTO== Automatically translated
 msgid ""
-"The **Dates** checkbox of the option bar adds a **Date** column to the "
-"file list: the modification date of each file, in local time, down to the"
-" millisecond (for instance ``2026-12-10 17:15:02.487``).  It is hidden by"
-" default.  This setting belongs to the current profile; it is also found "
-"in **Profile configuration…**, *Display* tab.  Use it to check the result"
-" of :ref:`Redate… <redate-files>` or the order given by **By date**."
+"The **Dates** checkbox of the **Display** toolbar adds a **Date** column "
+"to the file list: the modification date of each file, in local time, down"
+" to the millisecond (for instance ``2026-12-10 17:15:02.487``).  It is "
+"hidden by default.  This setting belongs to the current profile; it is "
+"also found in **Profile configuration…**, *Display* tab.  Use it to check"
+" the result of :ref:`Redate… <redate-files>` or the order given by **By "
+"date**."
 msgstr ""
-"Ô chọn **Ngày** trên thanh tùy chọn thêm cột **Ngày** vào danh sách tệp: "
-"ngày sửa đổi của từng tệp, theo giờ địa phương, chính xác đến mili giây "
-"(ví dụ ``2026-12-10 17:15:02.487``).  Mặc định cột này bị ẩn.  Thiết lập "
-"này thuộc về hồ sơ hiện tại; nó cũng có trong **Cấu hình hồ sơ…**, thẻ "
-"*Hiển thị*.  Dùng cột này để kiểm tra kết quả của :ref:`Đặt lại ngày… "
-"<redate-files>` hoặc thứ tự theo **Theo ngày**."
+"Ô chọn **Ngày** trên thanh công cụ **Hiển thị** thêm cột **Ngày** vào "
+"danh sách tệp: ngày sửa đổi của từng tệp, theo giờ địa phương, chính xác "
+"đến mili giây (ví dụ ``2026-12-10 17:15:02.487``).  Mặc định cột này bị "
+"ẩn.  Thiết lập này thuộc về hồ sơ hiện tại; nó cũng có trong **Cấu hình "
+"hồ sơ…**, thẻ *Hiển thị*.  Dùng cột này để kiểm tra kết quả của :ref:`Đặt"
+" lại ngày… <redate-files>` hoặc thứ tự theo **Theo ngày**."
 
 # ==AUTO== Automatically translated
 msgid "Sidecar filter"
@@ -1862,18 +1953,18 @@ msgstr "Bộ lọc sidecar"
 # ==AUTO== Automatically translated
 msgid ""
 "When enabled in **Profile configuration…**, a **Sidecar filter…** field "
-"appears in the action bar.  Type a regular expression: only the files "
-"having a sidecar whose content matches it remain listed (case-"
+"appears in the **Filters** toolbar.  Type a regular expression: only the "
+"files having a sidecar whose content matches it remain listed (case-"
 "insensitive, across lines), together with their sidecars.  The list is "
 "filtered as you type; **Enter** also adds the expression to the filter's "
 "own history.  Empty the field to list every file again."
 msgstr ""
 "Khi được bật trong **Cấu hình hồ sơ…**, trường **Bộ lọc sidecar…** xuất "
-"hiện trên thanh thao tác.  Nhập một biểu thức chính quy: chỉ những tệp có"
-" sidecar với nội dung khớp mới còn trong danh sách (không phân biệt hoa "
-"thường, khớp qua nhiều dòng), cùng các sidecar của chúng.  Danh sách được"
-" lọc ngay khi gõ; **Enter** còn thêm biểu thức vào lịch sử riêng của bộ "
-"lọc.  Xóa trống trường để liệt kê lại mọi tệp."
+"hiện trên thanh công cụ **Bộ lọc**.  Nhập một biểu thức chính quy: chỉ "
+"những tệp có sidecar với nội dung khớp mới còn trong danh sách (không "
+"phân biệt hoa thường, khớp qua nhiều dòng), cùng các sidecar của chúng.  "
+"Danh sách được lọc ngay khi gõ; **Enter** còn thêm biểu thức vào lịch sử "
+"riêng của bộ lọc.  Xóa trống trường để liệt kê lại mọi tệp."
 
 # ==AUTO== Automatically translated
 msgid "The File and Images menus"
@@ -2371,11 +2462,14 @@ msgstr "**Khôi phục trạng thái thanh công cụ** *(nhóm Hành vi)*"
 
 # ==AUTO== Automatically translated
 msgid ""
-"When enabled, the options of the option bar and of the Pattern tab are "
-"restored as they were left."
+"When enabled, the values of the toolbar options and of the Pattern tab "
+"are restored as they were left.  Only the values: the layout of the "
+":ref:`toolbars <toolbars>` (their place, the hidden ones) is always "
+"restored."
 msgstr ""
-"Khi bật, các tùy chọn của thanh tùy chọn và của thẻ Mẫu được khôi phục "
-"như lúc rời đi."
+"Khi bật, giá trị các tùy chọn trên thanh công cụ và của thẻ Mẫu được khôi"
+" phục như lúc rời đi.  Chỉ các giá trị: bố cục của :ref:`thanh công cụ "
+"<toolbars>` (vị trí, các thanh bị ẩn) luôn được khôi phục."
 
 # ==AUTO== Automatically translated
 msgid "**Auto-preview delay** *(Behaviour group)*"
@@ -2501,8 +2595,10 @@ msgid "``window_state.json``"
 msgstr "``window_state.json``"
 
 # ==AUTO== Automatically translated
-msgid "Main window geometry, position, and splitter ratios."
-msgstr "Kích thước, vị trí và tỉ lệ các thanh chia của cửa sổ chính."
+msgid "Main window geometry, position, splitter ratios and toolbar layout."
+msgstr ""
+"Kích thước, vị trí và tỉ lệ các thanh chia của cửa sổ chính, bố cục các "
+"thanh công cụ."
 
 # ==AUTO== Automatically translated
 msgid "One folder per profile, ``profiles/NAME/``:"
@@ -2514,10 +2610,10 @@ msgstr "``profile.json``"
 # ==AUTO== Automatically translated
 msgid ""
 "Tab shown at start-up, Schema tab settings, display and image options, "
-"last directory, option bar state."
+"last directory, values of the toolbar options."
 msgstr ""
 "Thẻ hiển thị khi khởi động, cài đặt thẻ Lược đồ, tùy chọn hiển thị và "
-"ảnh, thư mục cuối cùng, trạng thái thanh tùy chọn."
+"ảnh, thư mục cuối cùng, giá trị các tùy chọn trên thanh công cụ."
 
 msgid "``history.json``"
 msgstr "``history.json``"

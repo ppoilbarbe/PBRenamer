@@ -1496,6 +1496,18 @@ msgid "Open a window listing the operations that can be undone"
 msgstr "Открыть окно со списком операций, которые можно отменить"
 
 # ==AUTO== Automatically translated
+msgid "Reset"
+msgstr "Сбросить"
+
+# ==AUTO== Automatically translated
+msgid "Restore the default toolbar layout"
+msgstr "Восстановить расположение панелей инструментов по умолчанию"
+
+# ==AUTO== Automatically translated
+msgid "Put every toolbar back at its default place and show them all"
+msgstr "Вернуть каждую панель инструментов на её место по умолчанию и показать все"
+
+# ==AUTO== Automatically translated
 msgid "Histories…"
 msgstr "Истории…"
 
@@ -1856,6 +1868,22 @@ msgid "Select a directory to list its contents in the panel on the right"
 msgstr "Выбрать папку для отображения её содержимого в правой панели"
 
 # ==AUTO== Automatically translated
+msgid "Display"
+msgstr "Отображение"
+
+# ==AUTO== Automatically translated
+msgid "Sort"
+msgstr "Сортировка"
+
+# ==AUTO== Automatically translated
+msgid "Renaming"
+msgstr "Переименование"
+
+# ==AUTO== Automatically translated
+msgid "Filters"
+msgstr "Фильтры"
+
+# ==AUTO== Automatically translated
 msgid "Show:"
 msgstr "Показать:"
 
@@ -1918,6 +1946,10 @@ msgid ""
 msgstr ""
 "Показывать столбец с датой изменения; эта настройка относится к текущему "
 "профилю"
+
+# ==AUTO== Automatically translated
+msgid "Sort:"
+msgstr "Сортировка:"
 
 # ==AUTO== Automatically translated
 msgid "By date"
@@ -2381,6 +2413,10 @@ msgstr "Ярлыки"
 # ==AUTO== Automatically translated
 msgid "Tools"
 msgstr "Инструменты"
+
+# ==AUTO== Automatically translated
+msgid "Toolbars"
+msgstr "Панели инструментов"
 
 # ==AUTO== Automatically translated
 msgid "Help"
@@ -3137,10 +3173,6 @@ msgid "Field {n}:"
 msgstr "Поле {n}:"
 
 # ==AUTO== Automatically translated
-msgid "Display"
-msgstr "Отображение"
-
-# ==AUTO== Automatically translated
 msgid "Files"
 msgstr "Файлы"
 
@@ -3793,12 +3825,14 @@ msgstr "Восстановить состояние панели инструм�
 
 # ==AUTO== Automatically translated
 msgid ""
-"On startup, restore the toolbar settings from the previous session "
-"(display mode, recursive, extension mode, auto-preview, filter)"
+"On startup, restore the values of the toolbar options from the previous "
+"session (display mode, recursive, extension mode, auto-preview, filter); "
+"the layout of the toolbars is always restored"
 msgstr ""
-"При запуске восстанавливать настройки панели инструментов предыдущего "
-"сеанса (режим отображения, рекурсивно, режим расширения, "
-"автопредпросмотр, фильтр)"
+"При запуске восстанавливать значения параметров панелей инструментов из "
+"предыдущего сеанса (режим отображения, рекурсивно, режим расширения, "
+"авто-предпросмотр, фильтр); расположение панелей инструментов "
+"восстанавливается всегда"
 
 # ==AUTO== Automatically translated
 msgid ""

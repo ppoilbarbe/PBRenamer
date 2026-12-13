@@ -105,8 +105,10 @@ class Ui_SettingsDialog:
         self.chkRestoreToolbarState = QCheckBox(_("Restore toolbar state"), grp)
         self.chkRestoreToolbarState.setToolTip(
             _(
-                "On startup, restore the toolbar settings from the previous session"
-                " (display mode, recursive, extension mode, auto-preview, filter)"
+                "On startup, restore the values of the toolbar options from the"
+                " previous session (display mode, recursive, extension mode,"
+                " auto-preview, filter); the layout of the toolbars is always"
+                " restored"
             )
         )
         grp_layout.addWidget(self.chkRestoreToolbarState)

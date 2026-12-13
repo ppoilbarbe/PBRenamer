@@ -142,7 +142,7 @@ class TestApplyDisplay:
         assert ui.tblFiles.isColumnHidden(2)
         assert ui.tblFiles.isColumnHidden(3)
         assert ui.tblFiles.isColumnHidden(4)
-        assert ui.cmbSidecarFilter.isHidden()
+        assert not ui.actSidecarFilter.isVisible()
         assert not ui.chkThumbnails.isChecked()
 
     def test_options_shown(self, files):
@@ -150,7 +150,7 @@ class TestApplyDisplay:
         _display(ctrl, thumbnails=True, sidecar_column=True, sidecar_filter=True)
         assert not ui.tblFiles.isColumnHidden(2)
         assert not ui.tblFiles.isColumnHidden(3)
-        assert not ui.cmbSidecarFilter.isHidden()
+        assert ui.actSidecarFilter.isVisible()
         assert ui.chkThumbnails.isChecked()
 
     def test_column_order(self, files):

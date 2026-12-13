@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
     QSplitter,
     QStatusBar,
     QTabWidget,
+    QToolBar,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -39,12 +40,15 @@ OPEN_FOLDER_KEYS = ("Ctrl+Enter", "Ctrl+Return")
 class Ui_MainWindow:
     def setupUi(self, window):
         window.setMinimumSize(900, 600)
-        window.resize(1100, 720)
+        # Wide enough for the four option toolbars on one row.
+        window.resize(1200, 720)
         window.setWindowTitle("PBRenamer")
 
         self._setup_actions(window)
         self._setup_file_actions(window)
         self._setup_edit_actions(window)
+        # Before the central widget: the options come first in the Tab order.
+        self._setup_toolbars(window)
         self._setup_central_widget(window)
         self._setup_statusbar(window)
         self._setup_menubar(window)
@@ -74,6 +78,12 @@ class Ui_MainWindow:
         self.actionUndoStack.setToolTip(_("Show the content of the undo stack"))
         self.actionUndoStack.setStatusTip(
             _("Open a window listing the operations that can be undone")
+        )
+
+        self.actionToolbarsReset = QAction(_("Reset"), window)
+        self.actionToolbarsReset.setToolTip(_("Restore the default toolbar layout"))
+        self.actionToolbarsReset.setStatusTip(
+            _("Put every toolbar back at its default place and show them all")
         )
 
         self.actionHistory = QAction(
@@ -387,8 +397,6 @@ class Ui_MainWindow:
         central = QWidget(window)
         root = QVBoxLayout(central)
 
-        root.addLayout(self._make_options_bar(central))
-
         # Main horizontal splitter: directory tree | right pane
         self.splitterMain = QSplitter(Qt.Horizontal, central)
 
@@ -412,16 +420,44 @@ class Ui_MainWindow:
         self.filesFocusMarker = mark_focus(self.tblFiles)
 
         root.addWidget(self.splitterMain)
-        root.setStretch(1, 1)  # splitter takes all vertical space
         window.setCentralWidget(central)
 
-    def _make_options_bar(self, parent):
-        """Top toolbar: display mode, flags, and glob filter."""
-        bar = QHBoxLayout()
+    # ── Option toolbars ───────────────────────────────────────────────────────
 
-        bar.addWidget(QLabel(_("Show:"), parent))
+    def _setup_toolbars(self, window):
+        """The options above the file list, in four toolbars on one row.
 
-        self.cmbMode = QComboBox(parent)
+        Movable between the top and bottom areas only: their combos and fields
+        do not fit a vertical bar.  Not floating: a floating toolbar cannot be
+        placed reliably under Wayland."""
+        self.tbrDisplay = self._add_toolbar(window, "tbrDisplay", _("Display"))
+        self._fill_display_toolbar(self.tbrDisplay)
+        self.tbrSort = self._add_toolbar(window, "tbrSort", _("Sort"))
+        self._fill_sort_toolbar(self.tbrSort)
+        self.tbrRenaming = self._add_toolbar(window, "tbrRenaming", _("Renaming"))
+        self._fill_renaming_toolbar(self.tbrRenaming)
+        self.tbrFilters = self._add_toolbar(window, "tbrFilters", _("Filters"))
+        self._fill_filters_toolbar(self.tbrFilters)
+        # The toolbars that can be hidden: Filters always stays shown.
+        self.hideableToolbars = (self.tbrDisplay, self.tbrSort, self.tbrRenaming)
+
+    @staticmethod
+    def _add_toolbar(window, name, title):
+        bar = QToolBar(title, window)
+        # Needed by QMainWindow.saveState() to identify the toolbar.
+        bar.setObjectName(name)
+        bar.setAllowedAreas(
+            Qt.ToolBarArea.TopToolBarArea | Qt.ToolBarArea.BottomToolBarArea
+        )
+        bar.setFloatable(False)
+        window.addToolBar(Qt.ToolBarArea.TopToolBarArea, bar)
+        return bar
+
+    def _fill_display_toolbar(self, bar):
+        """Show, Recursive, Thumbnails, Dates."""
+        bar.addWidget(QLabel(_("Show:"), bar))
+
+        self.cmbMode = QComboBox(bar)
         self.cmbMode.addItems(
             [
                 _("Files only"),
@@ -433,21 +469,21 @@ class Ui_MainWindow:
         self.cmbMode.setStatusTip(_("List files only, directories only, or both"))
         bar.addWidget(self.cmbMode)
 
-        self.chkRecursive = QCheckBox(_("Recursive"), parent)
+        self.chkRecursive = QCheckBox(_("Recursive"), bar)
         self.chkRecursive.setToolTip(_("Include all subdirectories"))
         self.chkRecursive.setStatusTip(
             _("When checked, files from all subdirectories are listed")
         )
         bar.addWidget(self.chkRecursive)
 
-        self.chkThumbnails = QCheckBox(_("Thumbnails"), parent)
+        self.chkThumbnails = QCheckBox(_("Thumbnails"), bar)
         self.chkThumbnails.setToolTip(_("Show image thumbnails in the file list"))
         self.chkThumbnails.setStatusTip(
             _("Show a thumbnail column; this setting belongs to the current profile")
         )
         bar.addWidget(self.chkThumbnails)
 
-        self.chkDates = QCheckBox(_("Dates"), parent)
+        self.chkDates = QCheckBox(_("Dates"), bar)
         self.chkDates.setToolTip(_("Show the file dates in the file list"))
         self.chkDates.setStatusTip(
             _(
@@ -457,21 +493,27 @@ class Ui_MainWindow:
         )
         bar.addWidget(self.chkDates)
 
-        self.chkSortByDate = QCheckBox(_("By date"), parent)
+    def _fill_sort_toolbar(self, bar):
+        """By date, Reversed."""
+        bar.addWidget(QLabel(_("Sort:"), bar))
+
+        self.chkSortByDate = QCheckBox(_("By date"), bar)
         self.chkSortByDate.setToolTip(_("Sort the files by modification date"))
         self.chkSortByDate.setStatusTip(
             _("Sort by modification date instead of by name; folders stay first")
         )
         bar.addWidget(self.chkSortByDate)
 
-        self.chkSortReverse = QCheckBox(_("Reversed"), parent)
+        self.chkSortReverse = QCheckBox(_("Reversed"), bar)
         self.chkSortReverse.setToolTip(_("Reverse the sort order"))
         self.chkSortReverse.setStatusTip(
             _("List the files in reverse order; folders stay first")
         )
         bar.addWidget(self.chkSortReverse)
 
-        self.cmbExtensionMode = QComboBox(parent)
+    def _fill_renaming_toolbar(self, bar):
+        """Extension mode, Sidecar mode, Auto-preview."""
+        self.cmbExtensionMode = QComboBox(bar)
         self.cmbExtensionMode.addItem(_("Keep extension"), userData="keep")
         self.cmbExtensionMode.addItem(_("Extension in lowercase"), userData="lower")
         self.cmbExtensionMode.addItem(_("Extension in uppercase"), userData="upper")
@@ -489,7 +531,7 @@ class Ui_MainWindow:
         )
         bar.addWidget(self.cmbExtensionMode)
 
-        self.chkSidecarMode = QCheckBox(_("Sidecar mode"), parent)
+        self.chkSidecarMode = QCheckBox(_("Sidecar mode"), bar)
         self.chkSidecarMode.setToolTip(
             _("Group sidecar files (e.g. img.xmp) with their base file when renaming")
         )
@@ -504,16 +546,19 @@ class Ui_MainWindow:
         )
         bar.addWidget(self.chkSidecarMode)
 
-        self.chkAutoPreview = QCheckBox(_("Auto-preview"), parent)
+        self.chkAutoPreview = QCheckBox(_("Auto-preview"), bar)
         self.chkAutoPreview.setToolTip(_("Refresh the preview automatically"))
         self.chkAutoPreview.setStatusTip(
             _("Recompute the preview each time the pattern or options change")
         )
         bar.addWidget(self.chkAutoPreview)
 
-        bar.addWidget(QLabel(_("Filter:"), parent))
+    def _fill_filters_toolbar(self, bar):
+        """Glob filter and sidecar content filter."""
+        bar.addWidget(QLabel(_("Filter:"), bar))
 
-        self.edtFilter = QLineEdit(parent)
+        self.edtFilter = QLineEdit(bar)
+        self.edtFilter.setMinimumWidth(100)
         self.edtFilter.setMaximumWidth(160)
         self.edtFilter.setPlaceholderText("*.txt")
         self.edtFilter.setToolTip(_("Glob pattern to filter the file list"))
@@ -522,7 +567,7 @@ class Ui_MainWindow:
         )
         bar.addWidget(self.edtFilter)
 
-        self.cmbSidecarFilter = QComboBox(parent)
+        self.cmbSidecarFilter = QComboBox(bar)
         self.cmbSidecarFilter.setEditable(True)
         disable_inline_completion(self.cmbSidecarFilter)
         self.cmbSidecarFilter.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
@@ -544,15 +589,9 @@ class Ui_MainWindow:
                 " to show all files."
             )
         )
-        self.cmbSidecarFilter.setVisible(False)
-        bar.addWidget(self.cmbSidecarFilter)
-
-        bar.addItem(
-            QSpacerItem(
-                20, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum
-            )
-        )
-        return bar
+        # In a toolbar, only the action of a widget can show or hide it.
+        self.actSidecarFilter = bar.addWidget(self.cmbSidecarFilter)
+        self.actSidecarFilter.setVisible(False)
 
     def _make_file_list(self, parent):
         """File tree: Original | Preview, plus Thumbnail, Sidecar and Date columns."""
@@ -1080,6 +1119,13 @@ class Ui_MainWindow:
         # Tools menu
         self.menuTools = menubar.addMenu(_("Tools"))
         self.menuTools.addAction(self.actionUndoStack)
+        self.menuToolbars = self.menuTools.addMenu(_("Toolbars"))
+        self._add_actions(
+            self.menuToolbars,
+            *(bar.toggleViewAction() for bar in self.hideableToolbars),
+            None,
+            self.actionToolbarsReset,
+        )
 
         # Help menu
         menu_help = menubar.addMenu(_("Help"))

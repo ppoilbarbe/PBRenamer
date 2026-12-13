@@ -29,6 +29,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The options above the file list are grouped in four toolbars, **Display**, **Sort**,
+  **Renaming** and **Filters**, that can be moved to another row or to the bottom of the
+  window (#25). **Tools ‣ Toolbars**, also offered by a right click on a toolbar or on the
+  menu bar, hides or shows the first three and **Reset** restores the default layout. The
+  layout is saved with the window, for every profile; the option values stay in the
+  profile. When the window is too narrow, the last options of a toolbar are reached from
+  the arrow button at its end. The default window width goes from 1100 to 1200 pixels so
+  that the four toolbars fit on one row.
 - The user-defined shortcuts (**Shortcuts** menu) belong to the profile: each profile has
   its own `shortcuts.json`, and `--status` lists them under each profile instead of in the
   application settings. At start-up, while the `shortcuts.json` shared by every profile up

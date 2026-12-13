@@ -1651,7 +1651,7 @@ class TestWindowState:
         assert state.get("mode") == 1
 
     def test_collect_toolbar_state_keys(self, window):
-        state = window._collect_toolbar_state()
+        state = window._options.collect_state()
         for key in (
             "mode",
             "recursive",
@@ -1663,7 +1663,7 @@ class TestWindowState:
             assert key in state
 
     def test_restore_toolbar_state_empty(self, window):
-        window._restore_toolbar_state()  # no crash with empty state
+        window._options.restore_state()  # no crash with empty state
 
     def test_restore_toolbar_state_full(self, window):
         set_toolbar_state(
@@ -1676,7 +1676,7 @@ class TestWindowState:
                 "filter": "*.jpg",
             }
         )
-        window._restore_toolbar_state()
+        window._options.restore_state()
         assert window._ui.cmbMode.currentIndex() == 1
         assert window._ui.chkRecursive.isChecked()
         assert window._ui.cmbExtensionMode.currentData() == "lower"
@@ -1685,7 +1685,7 @@ class TestWindowState:
 
     def test_restore_toolbar_state_migrates_legacy_keep_extension(self, window):
         set_toolbar_state({"keep_extension": False})
-        window._restore_toolbar_state()
+        window._options.restore_state()
         assert window._ui.cmbExtensionMode.currentData() == "modify"
         # restore defaults
         window._ui.cmbMode.setCurrentIndex(0)
@@ -1694,7 +1694,7 @@ class TestWindowState:
 
     def test_restore_toolbar_state_invalid_mode_ignored(self, window):
         set_toolbar_state({"mode": 999})
-        window._restore_toolbar_state()  # out-of-range index → not set
+        window._options.restore_state()  # out-of-range index → not set
 
 
 # ---------------------------------------------------------------------------
@@ -3282,6 +3282,7 @@ class TestWindowStateRestore:
         qtbot.addWidget(w)
         ws = MagicMock()
         ws.load.return_value = (None, None, None)
+        ws.load_toolbars.return_value = None
         w._window_state = ws
         w._restore_window_state()  # covers "no saved geometry" branch
 
@@ -3295,6 +3296,7 @@ class TestWindowStateRestore:
         qtbot.addWidget(w)
         ws = MagicMock()
         ws.load.return_value = ((10, 20, 1000, 700), [200, 800], [300, 400])
+        ws.load_toolbars.return_value = None
         w._window_state = ws
         calls = []
         monkeypatch.setattr(w, "move", lambda x, y: calls.append(("move", x, y)))
@@ -3335,6 +3337,11 @@ class TestWindowStateRestore:
         assert "{X}" in w._ui.cmbPatternDest.lineEdit().text()
 
 
+def _shown_sidecar_filter(window):
+    window._ui.actSidecarFilter.setVisible(True)
+    return window._ui.cmbSidecarFilter
+
+
 @pytest.mark.parametrize("which", ["schema_field", "sidecar_filter", "named_saves"])
 @pytest.mark.parametrize("typed", ["Par", "PARI"])
 def test_editable_combos_do_not_complete_inline(window, qtbot, which, typed):
@@ -3344,7 +3351,7 @@ def test_editable_combos_do_not_complete_inline(window, qtbot, which, typed):
 
     combo = {
         "schema_field": lambda: window._schema._fields[0].combo,
-        "sidecar_filter": lambda: window._ui.cmbSidecarFilter,
+        "sidecar_filter": lambda: _shown_sidecar_filter(window),
         "named_saves": lambda: window._ui.cmbNamedSaves,
     }[which]()
     combo.insertItem(0, "Paris")

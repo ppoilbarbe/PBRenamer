@@ -138,3 +138,29 @@ def test_sizes(tmp_path):
     assert ws.load_sizes("split") == [300, 100]
     (tmp_path / "ws.json").write_text(json.dumps({"split": ["a"]}))
     assert ws.load_sizes("split") is None
+
+
+class TestToolbars:
+    def test_round_trip(self, tmp_path):
+        ws = WindowState(tmp_path / "ws.json")
+        ws.save_toolbars(b"\x00\xffstate")
+        assert ws.load_toolbars() == b"\x00\xffstate"
+
+    def test_missing_key(self, tmp_path):
+        ws = WindowState(tmp_path / "ws.json")
+        assert ws.load_toolbars() is None
+        ws.save(1, 2, 3, 4, [5], [6])
+        assert ws.load_toolbars() is None
+
+    def test_damaged_value(self, tmp_path):
+        path = tmp_path / "ws.json"
+        ws = WindowState(path)
+        for value in ("not base64!", 42, ["a"]):
+            path.write_text(json.dumps({"toolbars": value}), encoding="utf-8")
+            assert ws.load_toolbars() is None
+
+    def test_main_entry_untouched(self, tmp_path):
+        ws = WindowState(tmp_path / "ws.json")
+        ws.save(10, 20, 800, 600, [300, 500], [200, 150])
+        ws.save_toolbars(b"state")
+        assert ws.load() == ((10, 20, 800, 600), [300, 500], [200, 150])

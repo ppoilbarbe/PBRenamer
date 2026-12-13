@@ -93,6 +93,43 @@ selected files out of the listed ones.  In :ref:`sidecar mode
 files only (selected / listed), sidecars left out, and ``SS/TT`` every
 file, sidecars included.
 
+.. _toolbars:
+
+Toolbars
+~~~~~~~~
+
+The options above the file list are grouped in four toolbars, on one row by
+default:
+
+**Display**
+    **Show**, **Recursive**, **Thumbnails** and **Dates**.
+
+**Sort**
+    **By date** and **Reversed**.
+
+**Renaming**
+    The Extension mode, **Sidecar mode** and **Auto-preview**.
+
+**Filters**
+    The **Filter** field and, when enabled, the
+    :ref:`sidecar filter <sidecar-filter>`.
+
+Drag a toolbar by its handle to move it along the row, to another row, or to
+the bottom of the window.  Toolbars stay in the top or bottom area: they
+cannot float or stand vertically.
+
+**Tools ‣ Toolbars**, also shown by right-clicking a toolbar or the menu bar,
+shows or hides the **Display**, **Sort** and **Renaming** toolbars;
+**Filters** always stays shown.  **Reset** puts every toolbar back in its
+default place and shows them all.
+
+When the window is too narrow for a toolbar, its last options go behind an
+arrow button at its end: click it to reach them.
+
+The layout of the toolbars is saved with the window and is the same for every
+profile.  The values of the options belong to the profile: see **Restore
+toolbar state** in :ref:`settings`.
+
 Opening a folder
 ~~~~~~~~~~~~~~~~
 
@@ -510,7 +547,8 @@ A profile holds:
 * the histories (search, replacement, schema fields, sidecar filter) and the
   named saves;
 * the user-defined :ref:`shortcuts <shortcuts-menu>`;
-* the last folder and the state of the option bar.
+* the last folder and the values of the toolbar options (not the layout of
+  the toolbars, saved with the window).
 
 Managing profiles
 ~~~~~~~~~~~~~~~~~
@@ -766,7 +804,7 @@ only.  Some depend on optional libraries (see
 Thumbnails
 ~~~~~~~~~~
 
-The **Thumbnails** checkbox of the option bar adds a thumbnail column to the
+The **Thumbnails** checkbox of the **Display** toolbar adds a thumbnail column to the
 file list.  Thumbnails are loaded in the background, visible rows first.
 Their maximum size is set in **Profile configuration…**, *Display* tab.
 Double-clicking a thumbnail opens the image in the viewer; double-clicking a
@@ -788,7 +826,7 @@ with the extension set in the profile (for instance ``xmp``) and opens it.
 Date column
 ~~~~~~~~~~~
 
-The **Dates** checkbox of the option bar adds a **Date** column to the file
+The **Dates** checkbox of the **Display** toolbar adds a **Date** column to the file
 list: the modification date of each file, in local time, down to the
 millisecond (for instance ``2026-12-10 17:15:02.487``).  It is hidden by
 default.  This setting belongs to the current profile; it is also found in
@@ -801,7 +839,7 @@ Sidecar filter
 ~~~~~~~~~~~~~~
 
 When enabled in **Profile configuration…**, a **Sidecar filter…** field
-appears in the action bar.  Type a regular expression: only the files having
+appears in the **Filters** toolbar.  Type a regular expression: only the files having
 a sidecar whose content matches it remain listed (case-insensitive, across
 lines), together with their sidecars.  The list is filtered as you type;
 **Enter** also adds the expression to the filter's own history.  Empty the
@@ -1003,8 +1041,10 @@ Settings
     working directory is used).
 
 **Restore toolbar state** *(Behaviour group)*
-    When enabled, the options of the option bar and of the Pattern tab are
-    restored as they were left.
+    When enabled, the values of the toolbar options and of the Pattern tab
+    are restored as they were left.  Only the values: the layout of the
+    :ref:`toolbars <toolbars>` (their place, the hidden ones) is always
+    restored.
 
 **Auto-preview delay** *(Behaviour group)*
     Delay, in milliseconds, before the preview is recomputed when
@@ -1057,13 +1097,13 @@ Shared by every profile:
     Applications recently chosen with **Open with…**.
 
 ``window_state.json``
-    Main window geometry, position, and splitter ratios.
+    Main window geometry, position, splitter ratios and toolbar layout.
 
 One folder per profile, ``profiles/NAME/``:
 
 ``profile.json``
     Tab shown at start-up, Schema tab settings, display and image options,
-    last directory, option bar state.
+    last directory, values of the toolbar options.
 
 ``history.json``
     Histories of the schema fields and of the sidecar filter.

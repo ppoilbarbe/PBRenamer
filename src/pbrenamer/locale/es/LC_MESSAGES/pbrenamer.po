@@ -1501,6 +1501,20 @@ msgid "Open a window listing the operations that can be undone"
 msgstr "Abrir una ventana con las operaciones que se pueden deshacer"
 
 # ==AUTO== Automatically translated
+msgid "Reset"
+msgstr "Restablecer"
+
+# ==AUTO== Automatically translated
+msgid "Restore the default toolbar layout"
+msgstr "Restaurar la disposición predeterminada de las barras de herramientas"
+
+# ==AUTO== Automatically translated
+msgid "Put every toolbar back at its default place and show them all"
+msgstr ""
+"Devolver cada barra de herramientas a su lugar predeterminado y "
+"mostrarlas todas"
+
+# ==AUTO== Automatically translated
 msgid "Histories…"
 msgstr "Historiales…"
 
@@ -1870,6 +1884,22 @@ msgstr ""
 "derecha"
 
 # ==AUTO== Automatically translated
+msgid "Display"
+msgstr "Visualización"
+
+# ==AUTO== Automatically translated
+msgid "Sort"
+msgstr "Orden"
+
+# ==AUTO== Automatically translated
+msgid "Renaming"
+msgstr "Renombrado"
+
+# ==AUTO== Automatically translated
+msgid "Filters"
+msgstr "Filtros"
+
+# ==AUTO== Automatically translated
 msgid "Show:"
 msgstr "Mostrar:"
 
@@ -1932,6 +1962,10 @@ msgid ""
 msgstr ""
 "Mostrar una columna con la fecha de modificación; este ajuste pertenece "
 "al perfil actual"
+
+# ==AUTO== Automatically translated
+msgid "Sort:"
+msgstr "Ordenar:"
 
 # ==AUTO== Automatically translated
 msgid "By date"
@@ -2402,6 +2436,10 @@ msgstr "Atajos"
 # ==AUTO== Automatically translated
 msgid "Tools"
 msgstr "Herramientas"
+
+# ==AUTO== Automatically translated
+msgid "Toolbars"
+msgstr "Barras de herramientas"
 
 # ==AUTO== Automatically translated
 msgid "Help"
@@ -3170,10 +3208,6 @@ msgid "Field {n}:"
 msgstr "Campo {n}:"
 
 # ==AUTO== Automatically translated
-msgid "Display"
-msgstr "Visualización"
-
-# ==AUTO== Automatically translated
 msgid "Files"
 msgstr "Archivos"
 
@@ -3838,12 +3872,14 @@ msgstr "Restaurar estado de la barra de herramientas"
 
 # ==AUTO== Automatically translated
 msgid ""
-"On startup, restore the toolbar settings from the previous session "
-"(display mode, recursive, extension mode, auto-preview, filter)"
+"On startup, restore the values of the toolbar options from the previous "
+"session (display mode, recursive, extension mode, auto-preview, filter); "
+"the layout of the toolbars is always restored"
 msgstr ""
-"Al iniciar, restaurar los ajustes de la barra de herramientas de la "
-"sesión anterior (modo de visualización, recursivo, modo de extensión, "
-"vista previa automática, filtro)"
+"Al iniciar, restaurar los valores de las opciones de las barras de "
+"herramientas de la sesión anterior (modo de visualización, recursivo, "
+"modo de extensión, vista previa automática, filtro); la disposición de "
+"las barras de herramientas se restaura siempre"
 
 # ==AUTO== Automatically translated
 msgid ""

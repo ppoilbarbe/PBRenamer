@@ -216,6 +216,98 @@ msgstr ""
 "sidecars, y ``SS/TT`` todos los archivos, sidecars incluidos."
 
 # ==AUTO== Automatically translated
+msgid "Toolbars"
+msgstr "Barras de herramientas"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The options above the file list are grouped in four toolbars, on one row "
+"by default:"
+msgstr ""
+"Las opciones situadas encima de la lista de archivos se agrupan en cuatro"
+" barras de herramientas, en una sola fila de forma predeterminada:"
+
+# ==AUTO== Automatically translated
+msgid "**Display**"
+msgstr "**Visualización**"
+
+# ==AUTO== Automatically translated
+msgid "**Show**, **Recursive**, **Thumbnails** and **Dates**."
+msgstr "**Mostrar**, **Recursivo**, **Miniaturas** y **Fechas**."
+
+# ==AUTO== Automatically translated
+msgid "**Sort**"
+msgstr "**Orden**"
+
+# ==AUTO== Automatically translated
+msgid "**By date** and **Reversed**."
+msgstr "**Por fecha** e **Invertido**."
+
+# ==AUTO== Automatically translated
+msgid "**Renaming**"
+msgstr "**Renombrado**"
+
+# ==AUTO== Automatically translated
+msgid "The Extension mode, **Sidecar mode** and **Auto-preview**."
+msgstr "El modo de extensión, **Modo sidecar** y **Vista previa automática**."
+
+# ==AUTO== Automatically translated
+msgid "**Filters**"
+msgstr "**Filtros**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Filter** field and, when enabled, the :ref:`sidecar filter "
+"<sidecar-filter>`."
+msgstr ""
+"El campo **Filtro** y, si está activado, el :ref:`filtro sidecar "
+"<sidecar-filter>`."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Drag a toolbar by its handle to move it along the row, to another row, or"
+" to the bottom of the window.  Toolbars stay in the top or bottom area: "
+"they cannot float or stand vertically."
+msgstr ""
+"Arrastre una barra de herramientas por su asa para moverla a lo largo de "
+"la fila, a otra fila o a la parte inferior de la ventana.  Las barras de "
+"herramientas permanecen en la zona superior o inferior: no pueden flotar "
+"ni colocarse en vertical."
+
+# ==AUTO== Automatically translated
+msgid ""
+"**Tools ‣ Toolbars**, also shown by right-clicking a toolbar or the menu "
+"bar, shows or hides the **Display**, **Sort** and **Renaming** toolbars; "
+"**Filters** always stays shown.  **Reset** puts every toolbar back in its"
+" default place and shows them all."
+msgstr ""
+"**Herramientas ‣ Barras de herramientas**, también disponible con un clic"
+" derecho en una barra de herramientas o en la barra de menús, muestra u "
+"oculta las barras **Visualización**, **Orden** y **Renombrado**; "
+"**Filtros** siempre permanece visible.  **Restablecer** devuelve cada "
+"barra de herramientas a su lugar predeterminado y las muestra todas."
+
+# ==AUTO== Automatically translated
+msgid ""
+"When the window is too narrow for a toolbar, its last options go behind "
+"an arrow button at its end: click it to reach them."
+msgstr ""
+"Cuando la ventana es demasiado estrecha para una barra de herramientas, "
+"sus últimas opciones pasan detrás de un botón de flecha al final de la "
+"barra: haga clic en él para acceder a ellas."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The layout of the toolbars is saved with the window and is the same for "
+"every profile.  The values of the options belong to the profile: see "
+"**Restore toolbar state** in :ref:`settings`."
+msgstr ""
+"La disposición de las barras de herramientas se guarda con la ventana y "
+"es la misma para todos los perfiles.  Los valores de las opciones "
+"pertenecen al perfil: consulte **Restaurar estado de la barra de "
+"herramientas** en :ref:`settings`."
+
+# ==AUTO== Automatically translated
 msgid "Opening a folder"
 msgstr "Abrir una carpeta"
 
@@ -1264,8 +1356,13 @@ msgid "the user-defined :ref:`shortcuts <shortcuts-menu>`;"
 msgstr "los :ref:`atajos <shortcuts-menu>` personales;"
 
 # ==AUTO== Automatically translated
-msgid "the last folder and the state of the option bar."
-msgstr "la última carpeta y el estado de la barra de opciones."
+msgid ""
+"the last folder and the values of the toolbar options (not the layout of "
+"the toolbars, saved with the window)."
+msgstr ""
+"la última carpeta y los valores de las opciones de las barras de "
+"herramientas (no la disposición de las barras, que se guarda con la "
+"ventana)."
 
 # ==AUTO== Automatically translated
 msgid "Managing profiles"
@@ -1431,10 +1528,6 @@ msgstr ""
 "El número de campos del esquema, el título de cada campo (mostrado encima"
 " de él en la pestaña Esquema), el marcador de vídeo y si el esquema "
 "renombra también los directorios (véase :ref:`schema-mode`)."
-
-# ==AUTO== Automatically translated
-msgid "**Display**"
-msgstr "**Visualización**"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1866,18 +1959,19 @@ msgstr "Miniaturas"
 
 # ==AUTO== Automatically translated
 msgid ""
-"The **Thumbnails** checkbox of the option bar adds a thumbnail column to "
-"the file list.  Thumbnails are loaded in the background, visible rows "
-"first. Their maximum size is set in **Profile configuration…**, *Display*"
-" tab. Double-clicking a thumbnail opens the image in the viewer; double-"
-"clicking a name opens the file with its default application."
+"The **Thumbnails** checkbox of the **Display** toolbar adds a thumbnail "
+"column to the file list.  Thumbnails are loaded in the background, "
+"visible rows first. Their maximum size is set in **Profile "
+"configuration…**, *Display* tab. Double-clicking a thumbnail opens the "
+"image in the viewer; double-clicking a name opens the file with its "
+"default application."
 msgstr ""
-"La casilla **Miniaturas** de la barra de opciones añade una columna de "
-"miniaturas a la lista de archivos.  Las miniaturas se cargan en segundo "
-"plano, primero las filas visibles.  Su tamaño máximo se ajusta en "
-"**Configuración del perfil…**, pestaña *Visualización*.  Un doble clic en"
-" una miniatura abre la imagen en el visor; un doble clic en un nombre "
-"abre el archivo con su aplicación predeterminada."
+"La casilla **Miniaturas** de la barra de herramientas **Visualización** "
+"añade una columna de miniaturas a la lista de archivos.  Las miniaturas "
+"se cargan en segundo plano, primero las filas visibles.  Su tamaño máximo"
+" se ajusta en **Configuración del perfil…**, pestaña *Visualización*.  Un"
+" doble clic en una miniatura abre la imagen en el visor; un doble clic en"
+" un nombre abre el archivo con su aplicación predeterminada."
 
 # ==AUTO== Automatically translated
 msgid "Sidecar column"
@@ -1905,20 +1999,22 @@ msgstr "Columna de fechas"
 
 # ==AUTO== Automatically translated
 msgid ""
-"The **Dates** checkbox of the option bar adds a **Date** column to the "
-"file list: the modification date of each file, in local time, down to the"
-" millisecond (for instance ``2026-12-10 17:15:02.487``).  It is hidden by"
-" default.  This setting belongs to the current profile; it is also found "
-"in **Profile configuration…**, *Display* tab.  Use it to check the result"
-" of :ref:`Redate… <redate-files>` or the order given by **By date**."
+"The **Dates** checkbox of the **Display** toolbar adds a **Date** column "
+"to the file list: the modification date of each file, in local time, down"
+" to the millisecond (for instance ``2026-12-10 17:15:02.487``).  It is "
+"hidden by default.  This setting belongs to the current profile; it is "
+"also found in **Profile configuration…**, *Display* tab.  Use it to check"
+" the result of :ref:`Redate… <redate-files>` or the order given by **By "
+"date**."
 msgstr ""
-"La casilla **Fechas** de la barra de opciones añade una columna **Fecha**"
-" a la lista de archivos: la fecha de modificación de cada archivo, en "
-"hora local, con precisión de milisegundos (por ejemplo ``2026-12-10 "
-"17:15:02.487``).  Está oculta de forma predeterminada.  Este ajuste "
-"pertenece al perfil actual; también se encuentra en **Configuración del "
-"perfil…**, pestaña *Visualización*.  Sirve para comprobar el resultado de"
-" :ref:`Cambiar fechas… <redate-files>` o el orden que da **Por fecha**."
+"La casilla **Fechas** de la barra de herramientas **Visualización** añade"
+" una columna **Fecha** a la lista de archivos: la fecha de modificación "
+"de cada archivo, en hora local, con precisión de milisegundos (por "
+"ejemplo ``2026-12-10 17:15:02.487``).  Está oculta de forma "
+"predeterminada.  Este ajuste pertenece al perfil actual; también se "
+"encuentra en **Configuración del perfil…**, pestaña *Visualización*.  "
+"Sirve para comprobar el resultado de :ref:`Cambiar fechas… <redate-"
+"files>` o el orden que da **Por fecha**."
 
 # ==AUTO== Automatically translated
 msgid "Sidecar filter"
@@ -1927,19 +2023,19 @@ msgstr "Filtro sidecar"
 # ==AUTO== Automatically translated
 msgid ""
 "When enabled in **Profile configuration…**, a **Sidecar filter…** field "
-"appears in the action bar.  Type a regular expression: only the files "
-"having a sidecar whose content matches it remain listed (case-"
+"appears in the **Filters** toolbar.  Type a regular expression: only the "
+"files having a sidecar whose content matches it remain listed (case-"
 "insensitive, across lines), together with their sidecars.  The list is "
 "filtered as you type; **Enter** also adds the expression to the filter's "
 "own history.  Empty the field to list every file again."
 msgstr ""
 "Cuando está activado en **Configuración del perfil…**, aparece un campo "
-"**Filtro sidecar…** en la barra de acciones.  Escriba una expresión "
-"regular: solo siguen listados los archivos que tienen un sidecar cuyo "
-"contenido coincide con ella (sin distinguir mayúsculas, a través de "
-"varias líneas), junto con sus sidecars.  La lista se filtra mientras "
-"escribe; **Intro** añade además la expresión al historial propio del "
-"filtro.  Vacíe el campo para volver a listar todos los archivos."
+"**Filtro sidecar…** en la barra de herramientas **Filtros**.  Escriba una"
+" expresión regular: solo siguen listados los archivos que tienen un "
+"sidecar cuyo contenido coincide con ella (sin distinguir mayúsculas, a "
+"través de varias líneas), junto con sus sidecars.  La lista se filtra "
+"mientras escribe; **Intro** añade además la expresión al historial propio"
+" del filtro.  Vacíe el campo para volver a listar todos los archivos."
 
 # ==AUTO== Automatically translated
 msgid "The File and Images menus"
@@ -2456,11 +2552,15 @@ msgstr "**Restaurar estado de la barra de herramientas** *(grupo Comportamiento)
 
 # ==AUTO== Automatically translated
 msgid ""
-"When enabled, the options of the option bar and of the Pattern tab are "
-"restored as they were left."
+"When enabled, the values of the toolbar options and of the Pattern tab "
+"are restored as they were left.  Only the values: the layout of the "
+":ref:`toolbars <toolbars>` (their place, the hidden ones) is always "
+"restored."
 msgstr ""
-"Si está activado, las opciones de la barra de opciones y de la pestaña "
-"Patrón se restauran tal como se dejaron."
+"Si está activado, los valores de las opciones de las barras de "
+"herramientas y de la pestaña Patrón se restauran tal como se dejaron.  "
+"Solo los valores: la disposición de las :ref:`barras de herramientas "
+"<toolbars>` (su lugar, las ocultas) se restaura siempre."
 
 # ==AUTO== Automatically translated
 msgid "**Auto-preview delay** *(Behaviour group)*"
@@ -2591,8 +2691,10 @@ msgid "``window_state.json``"
 msgstr "``window_state.json``"
 
 # ==AUTO== Automatically translated
-msgid "Main window geometry, position, and splitter ratios."
-msgstr "Tamaño, posición y proporciones de los divisores de la ventana principal."
+msgid "Main window geometry, position, splitter ratios and toolbar layout."
+msgstr ""
+"Tamaño, posición y proporciones de los divisores de la ventana principal,"
+" disposición de las barras de herramientas."
 
 # ==AUTO== Automatically translated
 msgid "One folder per profile, ``profiles/NAME/``:"
@@ -2604,11 +2706,11 @@ msgstr "``profile.json``"
 # ==AUTO== Automatically translated
 msgid ""
 "Tab shown at start-up, Schema tab settings, display and image options, "
-"last directory, option bar state."
+"last directory, values of the toolbar options."
 msgstr ""
 "Pestaña mostrada al inicio, ajustes de la pestaña Esquema, opciones de "
-"visualización y de imagen, último directorio, estado de la barra de "
-"opciones."
+"visualización y de imagen, último directorio, valores de las opciones de "
+"las barras de herramientas."
 
 msgid "``history.json``"
 msgstr "``history.json``"

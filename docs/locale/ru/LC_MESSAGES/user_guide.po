@@ -216,6 +216,97 @@ msgstr ""
 "``SS/TT`` — все файлы, включая sidecar-файлы."
 
 # ==AUTO== Automatically translated
+msgid "Toolbars"
+msgstr "Панели инструментов"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The options above the file list are grouped in four toolbars, on one row "
+"by default:"
+msgstr ""
+"Параметры над списком файлов сгруппированы в четыре панели инструментов, "
+"по умолчанию в один ряд:"
+
+# ==AUTO== Automatically translated
+msgid "**Display**"
+msgstr "**Отображение**"
+
+# ==AUTO== Automatically translated
+msgid "**Show**, **Recursive**, **Thumbnails** and **Dates**."
+msgstr "**Показать**, **Рекурсивно**, **Миниатюры** и **Даты**."
+
+# ==AUTO== Automatically translated
+msgid "**Sort**"
+msgstr "**Сортировка**"
+
+# ==AUTO== Automatically translated
+msgid "**By date** and **Reversed**."
+msgstr "**По дате** и **Обратный**."
+
+# ==AUTO== Automatically translated
+msgid "**Renaming**"
+msgstr "**Переименование**"
+
+# ==AUTO== Automatically translated
+msgid "The Extension mode, **Sidecar mode** and **Auto-preview**."
+msgstr "Режим расширения, **Режим сопутствующих файлов** и **Авто-предпросмотр**."
+
+# ==AUTO== Automatically translated
+msgid "**Filters**"
+msgstr "**Фильтры**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Filter** field and, when enabled, the :ref:`sidecar filter "
+"<sidecar-filter>`."
+msgstr ""
+"Поле **Фильтр** и, если он включён, :ref:`фильтр sidecar <sidecar-"
+"filter>`."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Drag a toolbar by its handle to move it along the row, to another row, or"
+" to the bottom of the window.  Toolbars stay in the top or bottom area: "
+"they cannot float or stand vertically."
+msgstr ""
+"Перетащите панель инструментов за её маркер, чтобы переместить её вдоль "
+"ряда, в другой ряд или в нижнюю часть окна.  Панели инструментов остаются"
+" в верхней или нижней области: они не могут быть плавающими или "
+"вертикальными."
+
+# ==AUTO== Automatically translated
+msgid ""
+"**Tools ‣ Toolbars**, also shown by right-clicking a toolbar or the menu "
+"bar, shows or hides the **Display**, **Sort** and **Renaming** toolbars; "
+"**Filters** always stays shown.  **Reset** puts every toolbar back in its"
+" default place and shows them all."
+msgstr ""
+"**Инструменты ‣ Панели инструментов**, также доступное по щелчку правой "
+"кнопкой на панели инструментов или строке меню, показывает или скрывает "
+"панели **Отображение**, **Сортировка** и **Переименование**; **Фильтры** "
+"всегда остаётся видимой.  **Сбросить** возвращает каждую панель "
+"инструментов на её место по умолчанию и показывает все."
+
+# ==AUTO== Automatically translated
+msgid ""
+"When the window is too narrow for a toolbar, its last options go behind "
+"an arrow button at its end: click it to reach them."
+msgstr ""
+"Если окно слишком узкое для панели инструментов, её последние параметры "
+"прячутся за кнопкой со стрелкой в её конце: щёлкните по ней, чтобы до них"
+" добраться."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The layout of the toolbars is saved with the window and is the same for "
+"every profile.  The values of the options belong to the profile: see "
+"**Restore toolbar state** in :ref:`settings`."
+msgstr ""
+"Расположение панелей инструментов сохраняется вместе с окном и одинаково "
+"для всех профилей.  Значения параметров относятся к профилю: см. "
+"**Восстановить состояние панели инструментов** в :ref:`settings`."
+
+# ==AUTO== Automatically translated
 msgid "Opening a folder"
 msgstr "Открытие папки"
 
@@ -1251,8 +1342,12 @@ msgid "the user-defined :ref:`shortcuts <shortcuts-menu>`;"
 msgstr "собственные :ref:`ярлыки <shortcuts-menu>`;"
 
 # ==AUTO== Automatically translated
-msgid "the last folder and the state of the option bar."
-msgstr "последнюю папку и состояние панели параметров."
+msgid ""
+"the last folder and the values of the toolbar options (not the layout of "
+"the toolbars, saved with the window)."
+msgstr ""
+"последнюю папку и значения параметров панелей инструментов (но не "
+"расположение панелей, которое сохраняется вместе с окном)."
 
 # ==AUTO== Automatically translated
 msgid "Managing profiles"
@@ -1417,10 +1512,6 @@ msgstr ""
 "Число полей схемы, заголовок каждого поля (отображается над ним на "
 "вкладке «Схема»), маркер видео и то, переименовывает ли схема также папки"
 " (см. :ref:`schema-mode`)."
-
-# ==AUTO== Automatically translated
-msgid "**Display**"
-msgstr "**Отображение**"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1846,18 +1937,19 @@ msgstr "Миниатюры"
 
 # ==AUTO== Automatically translated
 msgid ""
-"The **Thumbnails** checkbox of the option bar adds a thumbnail column to "
-"the file list.  Thumbnails are loaded in the background, visible rows "
-"first. Their maximum size is set in **Profile configuration…**, *Display*"
-" tab. Double-clicking a thumbnail opens the image in the viewer; double-"
-"clicking a name opens the file with its default application."
+"The **Thumbnails** checkbox of the **Display** toolbar adds a thumbnail "
+"column to the file list.  Thumbnails are loaded in the background, "
+"visible rows first. Their maximum size is set in **Profile "
+"configuration…**, *Display* tab. Double-clicking a thumbnail opens the "
+"image in the viewer; double-clicking a name opens the file with its "
+"default application."
 msgstr ""
-"Флажок **Миниатюры** на панели параметров добавляет в список файлов "
-"столбец миниатюр.  Миниатюры загружаются в фоне, сначала для видимых "
-"строк.  Их максимальный размер задаётся в **Настройка профиля…**, вкладка"
-" *Отображение*.  Двойной щелчок по миниатюре открывает изображение в "
-"просмотрщике; двойной щелчок по имени открывает файл в приложении по "
-"умолчанию."
+"Флажок **Миниатюры** на панели инструментов **Отображение** добавляет в "
+"список файлов столбец миниатюр.  Миниатюры загружаются в фоне, сначала "
+"для видимых строк.  Их максимальный размер задаётся в **Настройка "
+"профиля…**, вкладка *Отображение*.  Двойной щелчок по миниатюре открывает"
+" изображение в просмотрщике; двойной щелчок по имени открывает файл в "
+"приложении по умолчанию."
 
 # ==AUTO== Automatically translated
 msgid "Sidecar column"
@@ -1885,20 +1977,22 @@ msgstr "Столбец с датами"
 
 # ==AUTO== Automatically translated
 msgid ""
-"The **Dates** checkbox of the option bar adds a **Date** column to the "
-"file list: the modification date of each file, in local time, down to the"
-" millisecond (for instance ``2026-12-10 17:15:02.487``).  It is hidden by"
-" default.  This setting belongs to the current profile; it is also found "
-"in **Profile configuration…**, *Display* tab.  Use it to check the result"
-" of :ref:`Redate… <redate-files>` or the order given by **By date**."
+"The **Dates** checkbox of the **Display** toolbar adds a **Date** column "
+"to the file list: the modification date of each file, in local time, down"
+" to the millisecond (for instance ``2026-12-10 17:15:02.487``).  It is "
+"hidden by default.  This setting belongs to the current profile; it is "
+"also found in **Profile configuration…**, *Display* tab.  Use it to check"
+" the result of :ref:`Redate… <redate-files>` or the order given by **By "
+"date**."
 msgstr ""
-"Флажок **Даты** на панели параметров добавляет в список файлов столбец "
-"**Дата**: дату изменения каждого файла по местному времени с точностью до"
-" миллисекунды (например, ``2026-12-10 17:15:02.487``).  По умолчанию он "
-"скрыт.  Эта настройка относится к текущему профилю; она есть и в "
-"**Настройка профиля…**, вкладка *Отображение*.  С помощью столбца можно "
-"проверить результат действия :ref:`Изменить даты… <redate-files>` или "
-"порядок, заданный флажком **По дате**."
+"Флажок **Даты** на панели инструментов **Отображение** добавляет в список"
+" файлов столбец **Дата**: дату изменения каждого файла по местному "
+"времени с точностью до миллисекунды (например, ``2026-12-10 "
+"17:15:02.487``).  По умолчанию он скрыт.  Эта настройка относится к "
+"текущему профилю; она есть и в **Настройка профиля…**, вкладка "
+"*Отображение*.  С помощью столбца можно проверить результат действия "
+":ref:`Изменить даты… <redate-files>` или порядок, заданный флажком **По "
+"дате**."
 
 # ==AUTO== Automatically translated
 msgid "Sidecar filter"
@@ -1907,19 +2001,19 @@ msgstr "Фильтр sidecar"
 # ==AUTO== Automatically translated
 msgid ""
 "When enabled in **Profile configuration…**, a **Sidecar filter…** field "
-"appears in the action bar.  Type a regular expression: only the files "
-"having a sidecar whose content matches it remain listed (case-"
+"appears in the **Filters** toolbar.  Type a regular expression: only the "
+"files having a sidecar whose content matches it remain listed (case-"
 "insensitive, across lines), together with their sidecars.  The list is "
 "filtered as you type; **Enter** also adds the expression to the filter's "
 "own history.  Empty the field to list every file again."
 msgstr ""
-"Если он включён в **Настройка профиля…**, на панели действий появляется "
-"поле **Фильтр sidecar…**.  Введите регулярное выражение: в списке "
-"остаются только файлы, у которых есть sidecar-файл с подходящим "
-"содержимым (без учёта регистра, с поиском через строки), вместе с их "
-"sidecar-файлами.  Список фильтруется по мере ввода; **Enter** к тому же "
-"добавляет выражение в собственную историю фильтра.  Очистите поле, чтобы "
-"снова показать все файлы."
+"Если он включён в **Настройка профиля…**, на панели инструментов "
+"**Фильтры** появляется поле **Фильтр sidecar…**.  Введите регулярное "
+"выражение: в списке остаются только файлы, у которых есть sidecar-файл с "
+"подходящим содержимым (без учёта регистра, с поиском через строки), "
+"вместе с их sidecar-файлами.  Список фильтруется по мере ввода; **Enter**"
+" к тому же добавляет выражение в собственную историю фильтра.  Очистите "
+"поле, чтобы снова показать все файлы."
 
 # ==AUTO== Automatically translated
 msgid "The File and Images menus"
@@ -2427,11 +2521,15 @@ msgstr "**Восстановить состояние панели инстру�
 
 # ==AUTO== Automatically translated
 msgid ""
-"When enabled, the options of the option bar and of the Pattern tab are "
-"restored as they were left."
+"When enabled, the values of the toolbar options and of the Pattern tab "
+"are restored as they were left.  Only the values: the layout of the "
+":ref:`toolbars <toolbars>` (their place, the hidden ones) is always "
+"restored."
 msgstr ""
-"Если включено, параметры панели параметров и вкладки «Шаблон» "
-"восстанавливаются такими, какими были оставлены."
+"Если включено, значения параметров панелей инструментов и вкладки "
+"«Шаблон» восстанавливаются такими, какими были оставлены.  Только "
+"значения: расположение :ref:`панелей инструментов <toolbars>` (их место, "
+"скрытые панели) восстанавливается всегда."
 
 # ==AUTO== Automatically translated
 msgid "**Auto-preview delay** *(Behaviour group)*"
@@ -2559,8 +2657,10 @@ msgid "``window_state.json``"
 msgstr "``window_state.json``"
 
 # ==AUTO== Automatically translated
-msgid "Main window geometry, position, and splitter ratios."
-msgstr "Размер, положение и пропорции разделителей главного окна."
+msgid "Main window geometry, position, splitter ratios and toolbar layout."
+msgstr ""
+"Размер, положение и пропорции разделителей главного окна, расположение "
+"панелей инструментов."
 
 # ==AUTO== Automatically translated
 msgid "One folder per profile, ``profiles/NAME/``:"
@@ -2572,10 +2672,11 @@ msgstr "``profile.json``"
 # ==AUTO== Automatically translated
 msgid ""
 "Tab shown at start-up, Schema tab settings, display and image options, "
-"last directory, option bar state."
+"last directory, values of the toolbar options."
 msgstr ""
 "Вкладка, показываемая при запуске, настройки вкладки «Схема», параметры "
-"отображения и изображений, последняя папка, состояние панели параметров."
+"отображения и изображений, последняя папка, значения параметров панелей "
+"инструментов."
 
 msgid "``history.json``"
 msgstr "``history.json``"

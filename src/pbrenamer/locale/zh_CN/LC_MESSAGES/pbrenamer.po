@@ -1457,6 +1457,18 @@ msgid "Open a window listing the operations that can be undone"
 msgstr "打开一个窗口，列出可以撤销的操作"
 
 # ==AUTO== Automatically translated
+msgid "Reset"
+msgstr "重置"
+
+# ==AUTO== Automatically translated
+msgid "Restore the default toolbar layout"
+msgstr "恢复默认的工具栏布局"
+
+# ==AUTO== Automatically translated
+msgid "Put every toolbar back at its default place and show them all"
+msgstr "将每个工具栏放回默认位置并全部显示"
+
+# ==AUTO== Automatically translated
 msgid "Histories…"
 msgstr "各项历史记录…"
 
@@ -1802,6 +1814,22 @@ msgid "Select a directory to list its contents in the panel on the right"
 msgstr "选择目录以在右侧面板中列出其内容"
 
 # ==AUTO== Automatically translated
+msgid "Display"
+msgstr "显示"
+
+# ==AUTO== Automatically translated
+msgid "Sort"
+msgstr "排序"
+
+# ==AUTO== Automatically translated
+msgid "Renaming"
+msgstr "重命名"
+
+# ==AUTO== Automatically translated
+msgid "Filters"
+msgstr "过滤器"
+
+# ==AUTO== Automatically translated
 msgid "Show:"
 msgstr "显示："
 
@@ -1862,6 +1890,10 @@ msgid ""
 "Show a modification date column; this setting belongs to the current "
 "profile"
 msgstr "显示修改日期列；此设置属于当前配置文件"
+
+# ==AUTO== Automatically translated
+msgid "Sort:"
+msgstr "排序："
 
 # ==AUTO== Automatically translated
 msgid "By date"
@@ -2283,6 +2315,10 @@ msgstr "快捷方式"
 # ==AUTO== Automatically translated
 msgid "Tools"
 msgstr "工具"
+
+# ==AUTO== Automatically translated
+msgid "Toolbars"
+msgstr "工具栏"
 
 # ==AUTO== Automatically translated
 msgid "Help"
@@ -2995,10 +3031,6 @@ msgid "Field {n}:"
 msgstr "字段 {n}："
 
 # ==AUTO== Automatically translated
-msgid "Display"
-msgstr "显示"
-
-# ==AUTO== Automatically translated
 msgid "Files"
 msgstr "文件"
 
@@ -3621,9 +3653,10 @@ msgstr "恢复工具栏状态"
 
 # ==AUTO== Automatically translated
 msgid ""
-"On startup, restore the toolbar settings from the previous session "
-"(display mode, recursive, extension mode, auto-preview, filter)"
-msgstr "启动时恢复上一次会话的工具栏设置（显示模式、递归、扩展名模式、自动预览、过滤器）"
+"On startup, restore the values of the toolbar options from the previous "
+"session (display mode, recursive, extension mode, auto-preview, filter); "
+"the layout of the toolbars is always restored"
+msgstr "启动时恢复上次会话中工具栏选项的值（显示模式、递归、扩展名模式、自动预览、过滤器）；工具栏的布局总是会恢复"
 
 # ==AUTO== Automatically translated
 msgid ""

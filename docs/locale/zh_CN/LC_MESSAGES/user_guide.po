@@ -187,6 +187,80 @@ msgstr ""
 "文件，``SS/TT`` 统计所有文件，包括 Sidecar 文件。"
 
 # ==AUTO== Automatically translated
+msgid "Toolbars"
+msgstr "工具栏"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The options above the file list are grouped in four toolbars, on one row "
+"by default:"
+msgstr "文件列表上方的选项分为四个工具栏，默认排成一行："
+
+# ==AUTO== Automatically translated
+msgid "**Display**"
+msgstr "**显示**"
+
+# ==AUTO== Automatically translated
+msgid "**Show**, **Recursive**, **Thumbnails** and **Dates**."
+msgstr "**显示**、**递归**、**缩略图** 和 **日期**。"
+
+# ==AUTO== Automatically translated
+msgid "**Sort**"
+msgstr "**排序**"
+
+# ==AUTO== Automatically translated
+msgid "**By date** and **Reversed**."
+msgstr "**按日期** 和 **倒序**。"
+
+# ==AUTO== Automatically translated
+msgid "**Renaming**"
+msgstr "**重命名**"
+
+# ==AUTO== Automatically translated
+msgid "The Extension mode, **Sidecar mode** and **Auto-preview**."
+msgstr "扩展名模式、**附属文件模式** 和 **自动预览**。"
+
+# ==AUTO== Automatically translated
+msgid "**Filters**"
+msgstr "**过滤器**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Filter** field and, when enabled, the :ref:`sidecar filter "
+"<sidecar-filter>`."
+msgstr "**过滤器** 字段，以及启用时的 :ref:`Sidecar 过滤器 <sidecar-filter>`。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Drag a toolbar by its handle to move it along the row, to another row, or"
+" to the bottom of the window.  Toolbars stay in the top or bottom area: "
+"they cannot float or stand vertically."
+msgstr "拖动工具栏的把手，可以将其沿当前行移动、移到另一行或移到窗口底部。工具栏只能停靠在顶部或底部区域：不能浮动，也不能竖直放置。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"**Tools ‣ Toolbars**, also shown by right-clicking a toolbar or the menu "
+"bar, shows or hides the **Display**, **Sort** and **Renaming** toolbars; "
+"**Filters** always stays shown.  **Reset** puts every toolbar back in its"
+" default place and shows them all."
+msgstr ""
+"**工具 ‣ 工具栏**\\ （在工具栏或菜单栏上单击右键也会显示）用于显示或隐藏 **显示**、**排序** 和 **重命名** "
+"工具栏；**过滤器** 始终显示。**重置** 会将每个工具栏放回默认位置并全部显示。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"When the window is too narrow for a toolbar, its last options go behind "
+"an arrow button at its end: click it to reach them."
+msgstr "当窗口太窄而放不下某个工具栏时，其末尾的选项会收进工具栏末端的箭头按钮：单击该按钮即可使用它们。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The layout of the toolbars is saved with the window and is the same for "
+"every profile.  The values of the options belong to the profile: see "
+"**Restore toolbar state** in :ref:`settings`."
+msgstr "工具栏的布局随窗口保存，所有配置文件共用。选项的值属于配置文件：参见 :ref:`settings` 中的 **恢复工具栏状态**。"
+
+# ==AUTO== Automatically translated
 msgid "Opening a folder"
 msgstr "打开文件夹"
 
@@ -1060,8 +1134,10 @@ msgid "the user-defined :ref:`shortcuts <shortcuts-menu>`;"
 msgstr "自定义\\ :ref:`快捷方式 <shortcuts-menu>`\\ ；"
 
 # ==AUTO== Automatically translated
-msgid "the last folder and the state of the option bar."
-msgstr "上次的文件夹和选项栏的状态。"
+msgid ""
+"the last folder and the values of the toolbar options (not the layout of "
+"the toolbars, saved with the window)."
+msgstr "上次的文件夹和工具栏选项的值（不包括工具栏的布局，它随窗口保存）。"
 
 # ==AUTO== Automatically translated
 msgid "Managing profiles"
@@ -1207,10 +1283,6 @@ msgid ""
 msgstr ""
 "模式结构的字段数、每个字段的标题（显示在“模式结构”选项卡中该字段的上方）、视频标记，以及模式结构是否也重命名目录（见 :ref:`schema-"
 "mode`）。"
-
-# ==AUTO== Automatically translated
-msgid "**Display**"
-msgstr "**显示**"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1565,14 +1637,15 @@ msgstr "缩略图"
 
 # ==AUTO== Automatically translated
 msgid ""
-"The **Thumbnails** checkbox of the option bar adds a thumbnail column to "
-"the file list.  Thumbnails are loaded in the background, visible rows "
-"first. Their maximum size is set in **Profile configuration…**, *Display*"
-" tab. Double-clicking a thumbnail opens the image in the viewer; double-"
-"clicking a name opens the file with its default application."
+"The **Thumbnails** checkbox of the **Display** toolbar adds a thumbnail "
+"column to the file list.  Thumbnails are loaded in the background, "
+"visible rows first. Their maximum size is set in **Profile "
+"configuration…**, *Display* tab. Double-clicking a thumbnail opens the "
+"image in the viewer; double-clicking a name opens the file with its "
+"default application."
 msgstr ""
-"选项栏中的 **缩略图** 复选框会在文件列表中添加缩略图列。缩略图在后台加载，可见行优先。其最大尺寸在 **配置文件设置…** 的 *显示* "
-"选项卡中设置。双击缩略图会在查看器中打开图像；双击名称会用默认应用程序打开文件。"
+"**显示** 工具栏中的 **缩略图** 复选框会在文件列表中添加缩略图列。缩略图在后台加载，可见行优先。其最大尺寸在 **配置文件设置…** 的"
+" *显示* 选项卡中设置。双击缩略图会在查看器中打开图像；双击名称会用默认应用程序打开文件。"
 
 # ==AUTO== Automatically translated
 msgid "Sidecar column"
@@ -1597,16 +1670,17 @@ msgstr "日期列"
 
 # ==AUTO== Automatically translated
 msgid ""
-"The **Dates** checkbox of the option bar adds a **Date** column to the "
-"file list: the modification date of each file, in local time, down to the"
-" millisecond (for instance ``2026-12-10 17:15:02.487``).  It is hidden by"
-" default.  This setting belongs to the current profile; it is also found "
-"in **Profile configuration…**, *Display* tab.  Use it to check the result"
-" of :ref:`Redate… <redate-files>` or the order given by **By date**."
+"The **Dates** checkbox of the **Display** toolbar adds a **Date** column "
+"to the file list: the modification date of each file, in local time, down"
+" to the millisecond (for instance ``2026-12-10 17:15:02.487``).  It is "
+"hidden by default.  This setting belongs to the current profile; it is "
+"also found in **Profile configuration…**, *Display* tab.  Use it to check"
+" the result of :ref:`Redate… <redate-files>` or the order given by **By "
+"date**."
 msgstr ""
-"选项栏中的 **日期** 复选框会在文件列表中添加 **日期** 列：每个文件的修改日期（本地时间，精确到毫秒，例如 ``2026-12-10 "
-"17:15:02.487``\\ ）。默认隐藏。此设置属于当前配置文件；也可在 **配置文件设置…** 的 *显示* 选项卡中找到。可用它检查 "
-":ref:`重设日期… <redate-files>` 的结果，或 **按日期** 的排序。"
+"**显示** 工具栏中的 **日期** 复选框会在文件列表中添加 **日期** 列：每个文件的修改日期（本地时间，精确到毫秒，例如 "
+"``2026-12-10 17:15:02.487``\\ ）。默认隐藏。此设置属于当前配置文件；也可在 **配置文件设置…** 的 *显示* "
+"选项卡中找到。可用它检查 :ref:`重设日期… <redate-files>` 的结果，或 **按日期** 的排序。"
 
 # ==AUTO== Automatically translated
 msgid "Sidecar filter"
@@ -1615,15 +1689,15 @@ msgstr "Sidecar 过滤器"
 # ==AUTO== Automatically translated
 msgid ""
 "When enabled in **Profile configuration…**, a **Sidecar filter…** field "
-"appears in the action bar.  Type a regular expression: only the files "
-"having a sidecar whose content matches it remain listed (case-"
+"appears in the **Filters** toolbar.  Type a regular expression: only the "
+"files having a sidecar whose content matches it remain listed (case-"
 "insensitive, across lines), together with their sidecars.  The list is "
 "filtered as you type; **Enter** also adds the expression to the filter's "
 "own history.  Empty the field to list every file again."
 msgstr ""
-"在 **配置文件设置…** 中启用后，操作栏中会出现 **Sidecar 过滤器…** 字段。输入一个正则表达式：只有其 Sidecar "
-"文件内容与之匹配（不区分大小写，可跨行）的文件及其 Sidecar 文件会保留在列表中。列表会随输入即时过滤；按 **Enter** "
-"还会把表达式加入过滤器自己的历史记录。清空该字段即可重新列出所有文件。"
+"在 **配置文件设置…** 中启用后，**过滤器** 工具栏中会出现 **Sidecar 过滤器…** 字段。输入一个正则表达式：只有其 "
+"Sidecar 文件内容与之匹配（不区分大小写，可跨行）的文件及其 Sidecar 文件会保留在列表中。列表会随输入即时过滤；按 "
+"**Enter** 还会把表达式加入过滤器自己的历史记录。清空该字段即可重新列出所有文件。"
 
 # ==AUTO== Automatically translated
 msgid "The File and Images menus"
@@ -2048,9 +2122,13 @@ msgstr "**恢复工具栏状态** *（行为组）*"
 
 # ==AUTO== Automatically translated
 msgid ""
-"When enabled, the options of the option bar and of the Pattern tab are "
-"restored as they were left."
-msgstr "启用后，选项栏和“模式”选项卡的选项会恢复到离开时的状态。"
+"When enabled, the values of the toolbar options and of the Pattern tab "
+"are restored as they were left.  Only the values: the layout of the "
+":ref:`toolbars <toolbars>` (their place, the hidden ones) is always "
+"restored."
+msgstr ""
+"启用后，工具栏选项和“模式”选项卡的值会恢复到离开时的状态。仅恢复值：\\ :ref:`工具栏 <toolbars>` "
+"的布局（位置、隐藏的工具栏）总是会恢复。"
 
 # ==AUTO== Automatically translated
 msgid "**Auto-preview delay** *(Behaviour group)*"
@@ -2166,8 +2244,8 @@ msgid "``window_state.json``"
 msgstr "``window_state.json``"
 
 # ==AUTO== Automatically translated
-msgid "Main window geometry, position, and splitter ratios."
-msgstr "主窗口的尺寸、位置和分隔条比例。"
+msgid "Main window geometry, position, splitter ratios and toolbar layout."
+msgstr "主窗口的尺寸、位置和分隔条比例，以及工具栏布局。"
 
 # ==AUTO== Automatically translated
 msgid "One folder per profile, ``profiles/NAME/``:"
@@ -2179,8 +2257,8 @@ msgstr "``profile.json``"
 # ==AUTO== Automatically translated
 msgid ""
 "Tab shown at start-up, Schema tab settings, display and image options, "
-"last directory, option bar state."
-msgstr "启动时显示的选项卡、“模式结构”选项卡的设置、显示和图像选项、上次的目录、选项栏状态。"
+"last directory, values of the toolbar options."
+msgstr "启动时显示的选项卡、“模式结构”选项卡的设置、显示和图像选项、上次的目录、工具栏选项的值。"
 
 msgid "``history.json``"
 msgstr "``history.json``"
