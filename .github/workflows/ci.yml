@@ -41,6 +41,15 @@ jobs:
           files: coverage.xml
           fail_ci_if_error: true
 
+      - name: Upload coverage for the code metrics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          if-no-files-found: ignore
+          retention-days: 1
+
   # ── Pre-commit hooks ─────────────────────────────────────────────────────────
   hooks:
     name: Pre-commit hooks
@@ -129,6 +138,49 @@ jobs:
           name: docs-html
           path: docs/_build/html/
           if-no-files-found: error
+
+  # ── Code metrics ────────────────────────────────────────────────────────────
+  # Information only: complexity (ruff, radon), maintainability, hotspots
+  # crossed with the git history and the coverage of the test job.  Never
+  # fails the run; the report is the code-metrics artifact (index.html) and
+  # its summary is shown on the run page.
+  metrics:
+    name: Code metrics
+    needs: [test]
+    if: ${{ !cancelled() }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0   # full history, for the commits per file
+
+      - name: Set up pixi environment
+        uses: prefix-dev/setup-pixi@v0.10.0
+        with:
+          pixi-version: latest
+          cache: true
+
+      - name: Get the coverage of the test job
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-xml
+
+      - name: Measure the code
+        run: make metrics
+
+      - name: Show the summary
+        if: ${{ !cancelled() }}
+        run: cat build/metrics/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: code-metrics
+          path: build/metrics/
+          if-no-files-found: warn
 
   # ── Build executables ────────────────────────────────────────────────────────
   build:

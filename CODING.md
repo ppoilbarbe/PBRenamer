@@ -12,6 +12,7 @@ For user-facing information see [README.md](README.md).
 | UI design    | Hand-written `*_ui.py` (no Qt Designer)                                     |
 | Tests        | pytest + pytest-qt                                                          |
 | Linter       | ruff (line-length 88, target py312)                                         |
+| Metrics      | ruff complexity rules + radon + lizard (`make metrics`)                     |
 | Docs         | Sphinx + sphinx-rtd-theme (ReadTheDocs)                                     |
 | Package mgr  | pixi — **conda-forge only**                                                 |
 | Build        | Hatchling (`pyproject.toml`, `hatch_build.py`)                              |
@@ -98,6 +99,7 @@ unaffected by `NOCONDA`.
 | Run the application            | `make run`                    |
 | Run tests                      | `make test`                   |
 | HTML coverage report           | `make coverage`               |
+| Code metrics HTML report       | `make metrics`                |
 | Lint & style check             | `make lint`                   |
 | Auto-format                    | `make format`                 |
 | Run all pre-commit hooks       | `make hooks`                  |
@@ -287,6 +289,50 @@ marked `perf`, live in `tests/perf/`, and are excluded by default
 Use `qtbot` from `pytest-qt` for all widget interactions.
 Never instantiate `QApplication` manually — `pytest-qt` manages it.
 
+### Code metrics
+
+```bash
+make metrics            # report in build/metrics/index.html
+```
+
+`tools/code_metrics.py` measures `src/pbrenamer` with three tools and one
+check of its own:
+
+- **ruff**, complexity rules only: `C901` (cyclomatic complexity over 10),
+  `PLR0911` (returns), `PLR0912` (branches), `PLR0913` (arguments) and
+  `PLR0915` (statements). These rules are not part of `make lint`.
+- **radon**: cyclomatic complexity and its A–F rank for every function (radon
+  also counts boolean operators and comprehensions, so its value can be
+  higher than ruff's), maintainability index and Halstead metrics per module.
+- **lizard**: cognitive complexity (SonarSource: how hard a function is to
+  follow, nesting weighing more than a flat series of cases) and nesting
+  depth per function, and the duplicated blocks (70 tokens or more, names and
+  literals ignored). Caution: a long chain of `if key == …: return …` reads
+  at a glance but scores high, cognitive and cyclomatic alike; the method
+  counts a `match` once, but every `if` of a chain and every nested
+  conditional expression. Write such a dispatch as a table (see
+  `core/video_meta.py`) or a `match`.
+- **Shared keys**: the pairs of modules using at least five of the same string
+  keys (`cfg["separator"]`, `{"case": …}`, `"filter" in cfg`,
+  `cfg.get("mode")`) with no module holding them for both: neither imports the
+  other, and no module they both import has those keys. Each then keeps its
+  own copy of a data format, and a key added on one side is easily forgotten
+  on the other, as with the named saves read in three places until #27. A
+  copy-paste detector misses this, since the code differs. The fix is one
+  module owning the format, used by both. Two known pairs remain, by design:
+  `migration.py` / `settings.py` (migration knows the old keys) and
+  `audio_meta.py` / `video_meta.py` (same field names, separate formats).
+
+The *hotspots* are the functions with a cognitive complexity of 15 or more, of
+rank C or worse (cyclomatic complexity 11 or more) or flagged by ruff, hardest
+to follow first, with the number of commits on their file over
+the last six months and the file's line coverage, read from the
+`coverage.xml` that `make test` writes (run it first). A complex function in a
+file that changes often or is poorly tested is the riskiest. The report is
+information only: the command never fails on what it finds. `index.html` has
+sortable tables; `metrics.json` holds the raw data and `summary.md` a short
+summary.
+
 ### Test isolation
 
 `conftest.py` provides two fixtures:
@@ -361,6 +407,7 @@ push / PR
   ├── test            (ubuntu) ──┐
   ├── hooks           (ubuntu) ──┤
   ├── commit-messages (ubuntu)   │   ← not on tags
+  ├── metrics (ubuntu, needs: test)  │   ← never fails the run
   └── docs   (ubuntu, needs: test) ──build ──┬── release       ← semver tags only
                               ├── linux      └── close-issues  ← push to main only
                               ├── windows        (needs every other job)
@@ -380,6 +427,11 @@ downloads all three build artifacts, extracts the corresponding entry from
 release with the three binaries attached. It does **not** publish to
 PyPI — that's a manual step (`make publish-pypi`), not currently wired
 into CI.
+
+The `metrics` job runs `make metrics` on the full history, with the
+`coverage.xml` of the `test` job (passed as the short-lived `coverage-xml`
+artifact). It is information only (`continue-on-error`): its summary is shown
+on the run page and the HTML report is the `code-metrics` artifact.
 
 ### Closing tickets: `Ticket-done:`
 

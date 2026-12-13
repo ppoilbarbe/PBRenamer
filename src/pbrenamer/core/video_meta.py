@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime
 import logging
+from collections.abc import Callable
 from typing import Any
 
 from pbrenamer.core.meta_common import FieldInfo, FieldType
@@ -89,6 +90,56 @@ def can_read(path: str) -> bool:
         return False
 
 
+def _text(attr: str) -> Callable[[Any], str | None]:
+    """Reader of the text attribute *attr* of a track."""
+    return lambda track: _str_attr(track, attr)
+
+
+def _integer(attr: str) -> Callable[[Any], int | None]:
+    """Reader of the integer attribute *attr* of a track."""
+    return lambda track: _int_attr(track, attr)
+
+
+def _thousandths(attr: str) -> Callable[[Any], int | None]:
+    """Reader of *attr* divided by 1000 and rounded (ms → s, bps → kbps)."""
+
+    def read(track) -> int | None:
+        value = getattr(track, attr, None)
+        if value is None:
+            return None
+        try:
+            return int(round(float(value) / 1000))
+        except (ValueError, TypeError):
+            return None
+
+    return read
+
+
+def _encoded_date(track) -> datetime.datetime | None:
+    raw = getattr(track, "encoded_date", None) or getattr(track, "tagged_date", None)
+    return _parse_encoded_date(str(raw)) if raw is not None else None
+
+
+# Field of FIELD_REGISTRY → (MediaInfo track type, reader of that track).
+_READERS: dict[str, tuple[str, Callable[[Any], Any]]] = {
+    "duration": ("General", _thousandths("duration")),
+    "bitrate": ("General", _thousandths("overall_bit_rate")),
+    "title": ("General", _text("title")),
+    "performer": ("General", _text("performer")),
+    "copyright": ("General", _text("copyright")),
+    "comment": ("General", _text("comment")),
+    "description": ("General", _text("description")),
+    "genre": ("General", _text("genre")),
+    "encodeddate": ("General", _encoded_date),
+    "width": ("Video", _integer("width")),
+    "height": ("Video", _integer("height")),
+    "framerate": ("Video", _text("frame_rate")),
+    "videocodec": ("Video", _text("format")),
+    "audiocodec": ("Audio", _text("format")),
+    "audiochannels": ("Audio", _integer("channel_s")),
+}
+
+
 def read_field(path: str, field: str) -> Any | None:
     """Return the value of a video metadata field for *path*, or None if unavailable.
 
@@ -119,76 +170,8 @@ def read_field(path: str, field: str) -> Any | None:
         _log.debug("No video track in %s — {vi:…} fields return None", path)
         return None
 
-    general = _get_track(tracks, "General")
-
-    if key == "duration":
-        if general is None:
-            return None  # pragma: no cover
-        ms = getattr(general, "duration", None)
-        if ms is None:
-            return None
-        try:
-            return int(round(float(ms) / 1000))
-        except (ValueError, TypeError):  # pragma: no cover
-            return None
-
-    if key == "bitrate":
-        if general is None:
-            return None  # pragma: no cover
-        br = getattr(general, "overall_bit_rate", None)
-        if br is None:
-            return None
-        try:
-            return int(round(float(br) / 1000))
-        except (ValueError, TypeError):  # pragma: no cover
-            return None
-
-    if key == "title":
-        return _str_attr(general, "title") if general is not None else None
-
-    if key == "performer":
-        return _str_attr(general, "performer") if general is not None else None
-
-    if key == "copyright":
-        return _str_attr(general, "copyright") if general is not None else None
-
-    if key == "comment":
-        return _str_attr(general, "comment") if general is not None else None
-
-    if key == "description":
-        return _str_attr(general, "description") if general is not None else None
-
-    if key == "genre":
-        return _str_attr(general, "genre") if general is not None else None
-
-    if key == "encodeddate":
-        if general is None:
-            return None  # pragma: no cover
-        raw = getattr(general, "encoded_date", None) or getattr(
-            general, "tagged_date", None
-        )
-        return _parse_encoded_date(str(raw)) if raw is not None else None
-
-    video = _get_track(tracks, "Video")
-
-    if key == "width":
-        return _int_attr(video, "width") if video is not None else None
-
-    if key == "height":
-        return _int_attr(video, "height") if video is not None else None
-
-    if key == "framerate":
-        return _str_attr(video, "frame_rate") if video is not None else None
-
-    if key == "videocodec":
-        return _str_attr(video, "format") if video is not None else None
-
-    audio = _get_track(tracks, "Audio")
-
-    if key == "audiocodec":
-        return _str_attr(audio, "format") if audio is not None else None
-
-    if key == "audiochannels":
-        return _int_attr(audio, "channel_s") if audio is not None else None
-
-    return None  # pragma: no cover
+    if key not in _READERS:
+        return None
+    track_type, read = _READERS[key]
+    track = _get_track(tracks, track_type)
+    return read(track) if track is not None else None

@@ -74,6 +74,9 @@ class TestFieldRegistry:
     def test_encodeddate_is_datetime(self):
         assert video_meta.FIELD_REGISTRY["encodeddate"].type == FieldType.DATETIME
 
+    def test_every_field_has_a_reader(self):
+        assert set(video_meta._READERS) == set(video_meta.FIELD_REGISTRY)
+
     def test_editorial_fields_are_string(self):
         for key in ("performer", "copyright", "comment", "description", "genre"):
             assert video_meta.FIELD_REGISTRY[key].type == FieldType.STRING
@@ -324,12 +327,15 @@ class TestEncodedDateNoGeneralTrack:
 
 class TestDurationValueError:
     def test_non_numeric_duration_returns_none(self):
-        assert _read("duration", general={"duration": "not-a-number"}) is None
+        assert _read("duration", general={"duration": "not-a-number"}, video={}) is None
 
 
 class TestBitrateValueError:
     def test_non_numeric_bitrate_returns_none(self):
-        assert _read("bitrate", general={"overall_bit_rate": "not-a-number"}) is None
+        assert (
+            _read("bitrate", general={"overall_bit_rate": "not-a-number"}, video={})
+            is None
+        )
 
 
 class TestIntAttr:
@@ -386,7 +392,7 @@ class TestCanRead:
 
 class TestUnknownField:
     def test_unknown_field_returns_none(self):
-        assert _read("nonexistent", general={"duration": 1000}) is None
+        assert _read("nonexistent", general={"duration": 1000}, video={}) is None
 
 
 # ---------------------------------------------------------------------------

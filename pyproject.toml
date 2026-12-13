@@ -47,6 +47,8 @@ dev = [
     "sphinx-intl",
     "build",
     "twine",
+    "radon",
+    "lizard",
 ]
 
 [project.scripts]
@@ -139,6 +141,8 @@ twine                  = ">=7.0.0,<8"
 certifi                = ">=2026.10.23"
 shtab                  = ">=1.14.1,<2"
 pixi-pycharm = ">=0.0.12,<0.0.13"
+radon                  = ">=6.0.1,<7"
+lizard                 = ">=1.26.1,<2"
 
 [tool.pixi.pypi-dependencies]
 pbrenamer = { path = ".", editable = true }

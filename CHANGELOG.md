@@ -23,6 +23,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Shortcuts can be named: **Add as shortcut…** (folder tree context menu) asks for the
   name, the folder name by default, and the *Edit Shortcuts* dialog renames the selected
   shortcut with **Rename…** or a double click.
+- `make metrics`: code metrics report (ruff complexity rules, radon and lizard) in
+  `build/metrics/index.html`: complexity (cyclomatic and cognitive), maintainability,
+  duplicated code, modules each keeping their own copy of a data format (same keys,
+  no common module), and the most complex functions with the commits on their file and
+  its coverage. A CI job publishes it as the `code-metrics` artifact, without ever
+  failing the run.
 - `COMPATIBILITY.md`: the operations PBRenamer performs to read the configuration of
   earlier versions (and of PBPicat) since 2.0, with the version that introduced each one
   and, once removed, the version that removed it.

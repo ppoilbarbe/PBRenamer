@@ -50,7 +50,7 @@ PO_FILES        := $(foreach lang,$(PO_LOCALES),$(LOCALE_DIR)/$(lang)/LC_MESSAGE
 TRANSLATE_STAMP := .translate.stamp
 
 .DEFAULT_GOAL := help
-.PHONY: all help venv venv-update install translate new-lang run test perf coverage \
+.PHONY: all help venv venv-update install translate new-lang run test perf coverage metrics \
         hooks lint format docs docs-live docs-translate docs-stats dist srcdist clean force-translate \
         bump-major bump-minor bump-patch bump-set update-icons \
         pypi-build publish-pypi verify-pypi publish-testpypi verify-testpypi
@@ -142,6 +142,10 @@ perf: ## Run the performance tests (5,000 images; slow, not part of make test)
 coverage: ## Run test suite and open HTML coverage report
 	$(CONDA_RUN) pytest --cov-report=term-missing --cov-report=html
 	@printf "$(G)Report:$(R) $(Y)htmlcov/index.html$(R)\n"
+
+metrics: ## Code metrics (ruff, radon, lizard): complexity, duplication, shared keys → HTML report
+	@test -f coverage.xml || printf "$(Y)No coverage.xml: run make test first to add the coverage.$(R)\n"
+	$(CONDA_RUN) python tools/code_metrics.py
 
 hooks: ## Run all pre-commit hooks on all files
 	$(CONDA_RUN) pre-commit run --all-files

@@ -72,7 +72,7 @@ Only the narrative pages (`docs/index.rst`, `docs/user_guide.rst`, and the `docs
 - PySide6: 6.11.1
 - pytest: 9.1.1 | pytest-qt: 4.5.0 | pytest-cov: 7.1.0
 - Sphinx: 9.1.0 | sphinx-rtd-theme: 3.1.0 | sphinx-autobuild: 2025.8.25
-- ruff: 0.16.1
+- ruff: 0.16.1 | radon: 6.0.1 | lizard: 1.26.1
 - pre-commit: 4.6.1
 - gh (GitHub CLI): 2.97.0
 - pyinstaller: 6.21.0
