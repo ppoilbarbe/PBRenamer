@@ -218,7 +218,7 @@ class TestRememberedSelection:
             self._select(window, one, *names)
         self._round_trip(window, dirs)
         assert self._is_default(window)
-        assert window._files._remembered == {}
+        assert len(window._files._memory) == 0
 
     def test_first_file_with_others_is_remembered(self, window, dirs):
         self._select(window, dirs[0], "a.jpg", "c.jpg")
@@ -268,7 +268,7 @@ class TestRememberedSelection:
         self._select(window, one, "b.jpg")
         one.rename(one.with_name("gone"))
         window._files.set_directory(str(two))
-        assert window._files._remembered == {}
+        assert len(window._files._memory) == 0
 
     def test_sidecar_checkbox_forgets(self, window, dirs):
         one, two = dirs
@@ -286,7 +286,7 @@ class TestRememberedSelection:
         window._files.set_directory(str(two))
         assert window._schema.sidecar_mode()
         window._ui.tabRules.setCurrentIndex(_SCHEMA_TAB)
-        assert window._files._remembered == {}
+        assert len(window._files._memory) == 0
 
     @pytest.mark.parametrize("other_dir", [False, True])
     def test_profile_switch_forgets(self, window, dirs, other_dir):
@@ -305,7 +305,7 @@ class TestRememberedSelection:
         if other_dir:
             assert window._files.current_dir == str(one)
             assert _selected(window) == []
-        assert window._files._remembered == {}
+        assert len(window._files._memory) == 0
 
     def test_option_off(self, window, dirs):
         one, two = dirs
@@ -315,7 +315,7 @@ class TestRememberedSelection:
         data["display"]["remember_selection"] = False
         profiles.save(data)
         window._files.apply_display()
-        assert window._files._remembered == {}
+        assert len(window._files._memory) == 0
         window._files.set_directory(str(one))
         assert self._is_default(window)
         self._select(window, one, "b.jpg")
