@@ -525,6 +525,18 @@ class TestSort:
         ui.chkSortByDate.setChecked(False)
         assert _names(ui) == ["d2", "d1", "c.txt", "b.txt", "a.txt"]
 
+    def test_active_items_follow_new_order_of_kept_selection(self, files, tmp_path):
+        ctrl, ui = files
+        ui.cmbMode.setCurrentIndex(2)
+        ctrl.set_directory(str(self._files(tmp_path)))
+        ui.tblFiles.selectAll()
+        ui.chkSortReverse.setChecked(True)
+        names = [
+            i.data(0, Qt.ItemDataRole.UserRole).rsplit("/", 1)[-1]
+            for i in ctrl.active_items()
+        ]
+        assert names == _names(ui) == ["d2", "d1", "c.txt", "b.txt", "a.txt"]
+
     def test_profile_applied(self, files, tmp_path):
         ctrl, ui = files
         ctrl.current_dir = str(self._files(tmp_path))

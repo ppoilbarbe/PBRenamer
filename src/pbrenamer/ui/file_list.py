@@ -522,12 +522,14 @@ class FileListController(QObject):
     # ── Preview display and conflicts ─────────────────────────────────────────
 
     def active_items(self) -> list[QTreeWidgetItem]:
-        """Return selected top-level items, or all if nothing is selected."""
-        selected = self._ui.tblFiles.selectedItems()
+        """Return selected top-level items, or all if nothing is selected, in
+        list order (selectedItems() follows the order of selection, which a
+        reload restoring the selection does not keep)."""
+        tree = self._ui.tblFiles
+        selected = sorted(tree.selectedItems(), key=tree.indexOfTopLevelItem)
         if selected:
             return selected
-        root = self._ui.tblFiles.invisibleRootItem()
-        return [root.child(i) for i in range(root.childCount())]
+        return self.all_items()
 
     def show_previews(
         self, items: list[QTreeWidgetItem], entries: list[PreviewEntry]

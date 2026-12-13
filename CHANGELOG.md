@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Renaming a selection after changing **By date** or **Reversed** numbered the files in
+  their former order instead of the new list order. More generally, the renaming of a
+  selection now always follows the list order, not the order the rows were selected in
+  (#29).
+
 ## [2.8.0] - 2026-12-13
 
 ### Added
