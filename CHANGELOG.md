@@ -20,9 +20,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Optional **Date** column in the file list, after the preview: modification date in local
   time, down to the millisecond (#24). Off by default; shown with the new **Dates** checkbox
   of the option bar or the **Show the date column** profile option (*Display* tab).
+- Shortcuts can be named: **Add as shortcut…** (folder tree context menu) asks for the
+  name, the folder name by default, and the *Edit Shortcuts* dialog renames the selected
+  shortcut with **Rename…** or a double click.
+- `COMPATIBILITY.md`: the operations PBRenamer performs to read the configuration of
+  earlier versions (and of PBPicat) since 2.0, with the version that introduced each one
+  and, once removed, the version that removed it.
 
 ### Changed
 
+- The user-defined shortcuts (**Shortcuts** menu) belong to the profile: each profile has
+  its own `shortcuts.json`, and `--status` lists them under each profile instead of in the
+  application settings. At start-up, while the `shortcuts.json` shared by every profile up
+  to 2.7 exists at the top of the configuration directory, it is copied into every profile
+  (hidden ones included) that has no shortcuts of its own, then deleted; if a copy fails,
+  it is kept and the copy is tried again at the next start.
 - `CODING.md`: the *Project layout*, *Platform abstraction* and *Testing* sections
   describe directories and conventions instead of listing every file, which had
   left them out of date.
@@ -34,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- German: the title of the *Edit Shortcuts* dialog spoke of keyboard shortcuts
+  (*Tastenkürzel*) instead of folder shortcuts (*Verknüpfungen*), as in the menu.
 - In a folder of more than 1000 files, the preview of the last file alone was cut off
   ("IMG_…") (#28): Qt's column fitting skipped the last row. The file list now measures
   its columns itself.

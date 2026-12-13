@@ -1136,8 +1136,8 @@ msgstr "Créer un dossier…"
 msgid "Create a new folder in this folder"
 msgstr "Créer un nouveau dossier dans ce dossier"
 
-msgid "Add as shortcut"
-msgstr "Ajouter comme raccourci"
+msgid "Add as shortcut…"
+msgstr "Ajouter comme raccourci…"
 
 msgid "Create folder"
 msgstr "Créer un dossier"
@@ -3106,6 +3106,13 @@ msgstr "Supprimer toutes les entrées de normalisation"
 msgid "Delete the entire normalization table"
 msgstr "Supprimer toute la table de normalisation"
 
+msgid "Shortcut name"
+msgstr "Nom du raccourci"
+
+#, python-brace-format
+msgid "Name of the shortcut to {path}:"
+msgstr "Nom du raccourci vers {path} :"
+
 msgid "Edit Shortcuts"
 msgstr "Modifier les raccourcis"
 
@@ -3114,6 +3121,9 @@ msgstr "Monter"
 
 msgid "Move down"
 msgstr "Descendre"
+
+msgid "Rename…"
+msgstr "Renommer…"
 
 msgid "Saved shortcuts:"
 msgstr "Raccourcis enregistrés :"

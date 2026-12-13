@@ -298,13 +298,16 @@ msgstr ""
 "clic destro."
 
 # ==AUTO== Automatically translated
-msgid "**Add as shortcut**"
-msgstr "**Aggiungi come scorciatoia**"
+msgid "**Add as shortcut…**"
+msgstr "**Aggiungi come scorciatoia…**"
 
 # ==AUTO== Automatically translated
-msgid "Add the folder to the **Shortcuts** menu (see :ref:`shortcuts-menu`)."
+msgid ""
+"Add the folder to the **Shortcuts** menu under a name to choose, the "
+"folder name by default (see :ref:`shortcuts-menu`)."
 msgstr ""
-"Aggiungere la cartella al menu **Scorciatoie** (vedere :ref:`shortcuts-"
+"Aggiungere la cartella al menu **Scorciatoie** con un nome a scelta, per "
+"impostazione predefinita il nome della cartella (vedere :ref:`shortcuts-"
 "menu`)."
 
 # ==AUTO== Automatically translated
@@ -1106,12 +1109,17 @@ msgstr "**Scorciatoie personali**"
 # ==AUTO== Automatically translated
 msgid ""
 "Right-click any directory in the left-hand tree and choose **Add as "
-"shortcut**.  The entry is appended to the shortcuts list and persisted "
-"between sessions."
+"shortcut…**, then confirm or change the proposed name (the folder name)."
+"  The entry is appended to the shortcuts list of the current "
+":ref:`profile <profiles>` and persisted between sessions.  A folder that "
+"already has a shortcut is not added again."
 msgstr ""
-"Fare clic destro su una cartella dell'albero a sinistra e scegliere "
-"**Aggiungi come scorciatoia**.  La voce viene aggiunta all'elenco delle "
-"scorciatoie e conservata tra le sessioni."
+"Fare clic destro su una cartella dell'albero a sinistra, scegliere "
+"**Aggiungi come scorciatoia…** e confermare o modificare il nome proposto"
+" (il nome della cartella).  La voce viene aggiunta all'elenco delle "
+"scorciatoie del :ref:`profilo <profiles>` corrente e conservata tra le "
+"sessioni.  Una cartella che ha già una scorciatoia non viene aggiunta di "
+"nuovo."
 
 # ==AUTO== Automatically translated
 msgid "**Editing shortcuts**"
@@ -1120,12 +1128,12 @@ msgstr "**Modificare le scorciatoie**"
 # ==AUTO== Automatically translated
 msgid ""
 "Choose **Shortcuts → Edit shortcuts…** to open the *Edit Shortcuts* "
-"dialog, where shortcuts can be reordered with *Move up* / *Move down* or "
-"removed."
+"dialog, where shortcuts can be renamed with *Rename…* (or a double "
+"click), reordered with *Move up* / *Move down* or removed."
 msgstr ""
 "Scegliere **Scorciatoie → Modifica scorciatoie…** per aprire la finestra "
-"*Modifica scorciatoie*, dove le scorciatoie si possono riordinare con "
-"*Su* / *Giù* o eliminare."
+"*Modifica scorciatoie*, dove le scorciatoie si possono rinominare con "
+"*Rinomina…* (o un doppio clic), riordinare con *Su* / *Giù* o eliminare."
 
 # ==AUTO== Automatically translated
 msgid "File information"
@@ -1254,6 +1262,10 @@ msgid ""
 msgstr ""
 "le cronologie (ricerca, sostituzione, campi dello schema, filtro sidecar)"
 " e i salvataggi con nome;"
+
+# ==AUTO== Automatically translated
+msgid "the user-defined :ref:`shortcuts <shortcuts-menu>`;"
+msgstr "le :ref:`scorciatoie <shortcuts-menu>` personali;"
 
 # ==AUTO== Automatically translated
 msgid "the last folder and the state of the option bar."
@@ -2567,13 +2579,6 @@ msgstr ""
 "comportamento, ritardo dell'anteprima, ultimo profilo, opzioni del "
 "visualizzatore di immagini."
 
-msgid "``shortcuts.json``"
-msgstr "``shortcuts.json``"
-
-# ==AUTO== Automatically translated
-msgid "User-defined directory shortcuts (**Shortcuts** menu)."
-msgstr "Scorciatoie personali alle cartelle (menu **Scorciatoie**)."
-
 msgid "``extension_normalization.json``"
 msgstr "``extension_normalization.json``"
 
@@ -2646,6 +2651,13 @@ msgstr ""
 ":ref:`Tabelle di conversione <conversion-tables>`, gestite da **Profilo →"
 " Tabelle di conversione…**."
 
+msgid "``shortcuts.json``"
+msgstr "``shortcuts.json``"
+
+# ==AUTO== Automatically translated
+msgid "User-defined directory shortcuts (**Shortcuts** menu)."
+msgstr "Scorciatoie personali alle cartelle (menu **Scorciatoie**)."
+
 msgid "``patterns/search.json`` / ``patterns/replace.json``"
 msgstr "``patterns/search.json`` / ``patterns/replace.json``"
 
@@ -2675,6 +2687,19 @@ msgstr ""
 "successivo avvio di PBRenamer.  Eliminare la cartella ``profiles`` ricrea"
 " i profili dalla configurazione 1.x e dai cataloghi di PBPicat, come al "
 "primo avvio della versione 2."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Up to version 2.7, the shortcuts were shared by every profile, in a "
+"``shortcuts.json`` file at the top of the configuration folder.  At the "
+"first start of a newer version, this file is copied into every profile, "
+"hidden ones included, that has no shortcuts of its own, then deleted."
+msgstr ""
+"Fino alla versione 2.7, le scorciatoie erano comuni a tutti i profili, in"
+" un file ``shortcuts.json`` nella radice della cartella di "
+"configurazione.  Al primo avvio di una versione più recente, questo file "
+"viene copiato in ogni profilo che non ha scorciatoie proprie, compresi "
+"quelli nascosti, e poi eliminato."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -4635,25 +4660,25 @@ msgid ""
 "settings, including the selected profile (the one chosen with "
 "``--profile``, else the default profile, see :ref:`profiles`), and, under"
 " ``profiles``, the settings of every visible profile keyed by its name, "
-"including its sidecar configuration and the names of its saves; hidden "
-"profiles are left out.  The output is a YAML document, always in English "
-"whatever the interface language, so that it can be read by a script.  If "
-"the default profile does not exist, the command exits with an error, as "
-"in headless mode. The profile chosen with ``--profile`` does not become "
-"the last profile used."
+"including its sidecar configuration, the names of its saves and its "
+"shortcuts; hidden profiles are left out.  The output is a YAML document, "
+"always in English whatever the interface language, so that it can be read"
+" by a script.  If the default profile does not exist, the command exits "
+"with an error, as in headless mode. The profile chosen with ``--profile``"
+" does not become the last profile used."
 msgstr ""
 "Stampa lo stato della configurazione sull'output standard ed esce, senza "
 "aprire finestre: la versione, la cartella di configurazione, le "
 "impostazioni dell'applicazione, compreso il profilo selezionato (quello "
 "scelto con ``--profile``, altrimenti il profilo predefinito, vedi "
 ":ref:`profiles`), e, sotto ``profiles``, le impostazioni di ogni profilo "
-"visibile indicizzate per nome, compresa la sua configurazione dei sidecar"
-" e i nomi dei suoi salvataggi; i profili nascosti sono esclusi.  L'output"
-" è un documento YAML, sempre in inglese qualunque sia la lingua "
-"dell'interfaccia, in modo che possa essere letto da uno script.  Se il "
-"profilo predefinito non esiste, il comando termina con un errore, come in"
-" modalità senza interfaccia.  Il profilo scelto con ``--profile`` non "
-"diventa l'ultimo profilo usato."
+"visibile indicizzate per nome, compresa la sua configurazione dei "
+"sidecar, i nomi dei suoi salvataggi e le sue scorciatoie; i profili "
+"nascosti sono esclusi.  L'output è un documento YAML, sempre in inglese "
+"qualunque sia la lingua dell'interfaccia, in modo che possa essere letto "
+"da uno script.  Se il profilo predefinito non esiste, il comando termina "
+"con un errore, come in modalità senza interfaccia.  Il profilo scelto con"
+" ``--profile`` non diventa l'ultimo profilo usato."
 
 # ==AUTO== Automatically translated
 msgid "Help export"

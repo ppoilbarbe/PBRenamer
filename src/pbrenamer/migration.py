@@ -5,6 +5,10 @@
   The original files are left in place; at a later start the GUI offers
   to delete them (``v1_leftovers``, ``remove_v1_leftovers``) unless the
   user asked to keep them (``keep_v1_leftovers``).
+- ``spread_global_shortcuts`` copies the directory shortcuts once shared by
+  every profile (``shortcuts.json`` at the top of the configuration
+  directory) into each profile that has none, then deletes the shared file.
+  Run at every start while the shared file exists.
 - ``import_pbpicat`` turns each PBPicat catalogue into a profile.  The
   PBPicat directory is only read, never modified.
 
@@ -166,6 +170,39 @@ def keep_v1_leftovers(config_home: Path) -> None:
         "Delete this file to be offered their deletion again.\n",
         encoding="utf-8",
     )
+
+
+# ── Shared shortcuts ──────────────────────────────────────────────────────────
+
+
+def spread_global_shortcuts(config_home: Path, profiles_root: Path) -> None:
+    """Copy *config_home*'s ``shortcuts.json`` into every profile of
+    *profiles_root* (hidden ones included) that has no shortcuts of its own,
+    then delete it.  The shared file is kept if a copy fails, so that the
+    next start tries again."""
+    src = config_home / profiles.SHORTCUTS_FILE
+    if not src.is_file():
+        return
+    ok = True
+    for profile_dir in sorted(profiles_root.iterdir()):
+        if not (profile_dir.is_dir() and profiles.is_valid_name(profile_dir.name)):
+            continue
+        dest = profile_dir / profiles.SHORTCUTS_FILE
+        if dest.exists():
+            continue
+        try:
+            shutil.copy2(src, dest)
+        except OSError as exc:
+            _log.warning("cannot copy %s to %s: %s", src, dest, exc)
+            ok = False
+    if not ok:
+        return
+    try:
+        src.unlink()
+    except OSError as exc:
+        _log.warning("cannot delete %s: %s", src, exc)
+    else:
+        _log.info("Shortcuts of %s copied into every profile", src)
 
 
 # ── PBPicat ───────────────────────────────────────────────────────────────────

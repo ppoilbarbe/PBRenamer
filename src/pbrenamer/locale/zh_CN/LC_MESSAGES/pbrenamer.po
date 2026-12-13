@@ -1401,8 +1401,8 @@ msgid "Create a new folder in this folder"
 msgstr "在此文件夹中新建文件夹"
 
 # ==AUTO== Automatically translated
-msgid "Add as shortcut"
-msgstr "添加为快捷方式"
+msgid "Add as shortcut…"
+msgstr "添加为快捷方式…"
 
 # ==AUTO== Automatically translated
 msgid "Create folder"
@@ -3678,6 +3678,15 @@ msgid "Delete the entire normalization table"
 msgstr "删除整个标准化表"
 
 # ==AUTO== Automatically translated
+msgid "Shortcut name"
+msgstr "快捷方式名称"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Name of the shortcut to {path}:"
+msgstr "指向 {path} 的快捷方式名称："
+
+# ==AUTO== Automatically translated
 msgid "Edit Shortcuts"
 msgstr "编辑快捷方式"
 
@@ -3688,6 +3697,10 @@ msgstr "上移"
 # ==AUTO== Automatically translated
 msgid "Move down"
 msgstr "下移"
+
+# ==AUTO== Automatically translated
+msgid "Rename…"
+msgstr "重命名…"
 
 # ==AUTO== Automatically translated
 msgid "Saved shortcuts:"

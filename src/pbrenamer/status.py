@@ -27,7 +27,8 @@ def collect() -> dict:
     try:
         by_name = {}
         for name in profiles.list_profiles():
-            # The sidecar settings are read from the current profile.
+            # The sidecar settings and the shortcuts are read from the
+            # current profile.
             profiles.use(name, remember=False)
             by_name[name] = _profile_status(name)
     finally:
@@ -49,10 +50,6 @@ def collect() -> dict:
                 "circular_navigation": settings.get_viewer_circular(),
                 "metadata_panel_visible": settings.get_viewer_metadata_visible(),
             },
-            "shortcuts": [
-                {"name": label, "path": path}
-                for label, path in settings.get_shortcuts()
-            ],
             "extension_normalization": [
                 {"from": src, "to": dst}
                 for src, dst in settings.get_extension_normalization()
@@ -83,6 +80,9 @@ def _profile_status(name: str) -> dict:
             "common_suffixes": sorted(sidecars.common_suffixes),
         },
         "saves": list(PatternPresets().get_saves()),
+        "shortcuts": [
+            {"name": label, "path": path} for label, path in settings.get_shortcuts()
+        ],
     }
 
 

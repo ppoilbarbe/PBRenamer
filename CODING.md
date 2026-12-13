@@ -130,6 +130,11 @@ Run `make` (or `make help`) to see all targets with descriptions.
   code obviously does; no multi-line comment blocks.
 - **No gold-plating**: implement only what the task requires; no speculative
   abstractions or backward-compatibility shims.
+- **Configuration compatibility**: every operation that converts the
+  configuration of an earlier version (in `migration.py`, or when a file is
+  read) gets a paragraph in [COMPATIBILITY.md](COMPATIBILITY.md), under the
+  heading of the version that introduces it (most recent first); add the
+  version that removes it to its heading when it is removed.
 
 ### Replacement engine — multi-meta mode
 

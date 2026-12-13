@@ -6,6 +6,7 @@ Each profile is a directory ``<config>/profiles/<name>/`` holding::
                         viewer options, last directory, toolbar state
     history.json        input histories ({key: [str, ...]}, PBPicat format)
     sidecar_config.json sidecar categories and suffixes (see ``settings``)
+    shortcuts.json      directory shortcuts (``Shortcuts`` menu)
     patterns/           search/replace histories and named saves (``PatternPresets``)
 
 Names starting with ``.`` or ``-`` are hidden: they are not listed by
@@ -45,6 +46,7 @@ DELETION_MODES = ("delete", "system", "session")
 SCHEMA_EXTENSION_MODES = ("keep", "lower", "upper", "normalize")
 PROFILE_FILE = "profile.json"
 HISTORY_FILE = "history.json"
+SHORTCUTS_FILE = "shortcuts.json"
 
 _NAME_RE = re.compile(r"^\.?[\w-]+$")
 # Names typed in the interface: no ".", hidden profiles are not created there.
@@ -199,6 +201,9 @@ def _ensure_init() -> None:
     if not visible:
         (root / DEFAULT).mkdir(parents=True, exist_ok=True)
         visible = [DEFAULT]
+    from pbrenamer import migration
+
+    migration.spread_global_shortcuts(root.parent, root)
     wanted = startup_name()
     if wanted in visible:
         _current = wanted

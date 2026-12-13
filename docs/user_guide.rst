@@ -124,8 +124,9 @@ the tree in the file manager.  The context menu of the directory tree offers:
 **Create folder…**
     Create a new folder inside the folder that was right-clicked.
 
-**Add as shortcut**
-    Add the folder to the **Shortcuts** menu (see :ref:`shortcuts-menu`).
+**Add as shortcut…**
+    Add the folder to the **Shortcuts** menu under a name to choose, the
+    folder name by default (see :ref:`shortcuts-menu`).
 
 The file list
 ~~~~~~~~~~~~~
@@ -448,13 +449,15 @@ The **Shortcuts** menu provides one-click navigation to common directories.
 
 **User-defined shortcuts**
     Right-click any directory in the left-hand tree and choose
-    **Add as shortcut**.  The entry is appended to the shortcuts list and
-    persisted between sessions.
+    **Add as shortcut…**, then confirm or change the proposed name (the
+    folder name).  The entry is appended to the shortcuts list of the
+    current :ref:`profile <profiles>` and persisted between sessions.  A
+    folder that already has a shortcut is not added again.
 
 **Editing shortcuts**
     Choose **Shortcuts → Edit shortcuts…** to open the *Edit Shortcuts*
-    dialog, where shortcuts can be reordered with *Move up* / *Move down* or
-    removed.
+    dialog, where shortcuts can be renamed with *Rename…* (or a double
+    click), reordered with *Move up* / *Move down* or removed.
 
 File information
 ~~~~~~~~~~~~~~~~
@@ -506,6 +509,7 @@ A profile holds:
   the image viewer options (zoom, EXIF orientation, metadata panel);
 * the histories (search, replacement, schema fields, sidecar filter) and the
   named saves;
+* the user-defined :ref:`shortcuts <shortcuts-menu>`;
 * the last folder and the state of the option bar.
 
 Managing profiles
@@ -1046,9 +1050,6 @@ Shared by every profile:
     Qt INI settings: log level, language override, behaviour options,
     preview delay, last profile, image viewer options.
 
-``shortcuts.json``
-    User-defined directory shortcuts (**Shortcuts** menu).
-
 ``extension_normalization.json``
     Per-extension normalization table used by extension mode ``normalize``.
 
@@ -1076,6 +1077,9 @@ One folder per profile, ``profiles/NAME/``:
     :ref:`Conversion tables <conversion-tables>`, managed from
     **Profile → Conversion Tables…**.
 
+``shortcuts.json``
+    User-defined directory shortcuts (**Shortcuts** menu).
+
 ``patterns/search.json`` / ``patterns/replace.json``
     Most-recently-used search and replacement patterns.
 
@@ -1086,6 +1090,11 @@ None of these files are required to exist — deleting any one of them simply
 resets that piece of state to its default the next time PBRenamer starts.
 Deleting the ``profiles`` folder recreates the profiles from the 1.x
 configuration and PBPicat's catalogues, as on the first start of version 2.
+
+Up to version 2.7, the shortcuts were shared by every profile, in a
+``shortcuts.json`` file at the top of the configuration folder.  At the
+first start of a newer version, this file is copied into every profile,
+hidden ones included, that has no shortcuts of its own, then deleted.
 
 The 1.x files (``patterns/`` and ``sidecar_config.json`` at the top of the
 configuration folder) are copied silently on the first start of version 2.
@@ -1941,7 +1950,8 @@ Status
     settings, including the selected profile (the one chosen with
     ``--profile``, else the default profile, see :ref:`profiles`), and,
     under ``profiles``, the settings of every visible profile keyed by its
-    name, including its sidecar configuration and the names of its saves;
+    name, including its sidecar configuration, the names of its saves and
+    its shortcuts;
     hidden profiles are left out.  The output is a YAML document, always in English whatever the interface
     language, so that it can be read by a script.  If the default profile
     does not exist, the command exits with an error, as in headless mode.

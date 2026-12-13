@@ -1440,8 +1440,8 @@ msgid "Create a new folder in this folder"
 msgstr "Создать новую папку в этой папке"
 
 # ==AUTO== Automatically translated
-msgid "Add as shortcut"
-msgstr "Добавить в ярлыки"
+msgid "Add as shortcut…"
+msgstr "Добавить в ярлыки…"
 
 # ==AUTO== Automatically translated
 msgid "Create folder"
@@ -3858,6 +3858,15 @@ msgid "Delete the entire normalization table"
 msgstr "Удалить всю таблицу нормализации"
 
 # ==AUTO== Automatically translated
+msgid "Shortcut name"
+msgstr "Имя ярлыка"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Name of the shortcut to {path}:"
+msgstr "Имя ярлыка для {path}:"
+
+# ==AUTO== Automatically translated
 msgid "Edit Shortcuts"
 msgstr "Редактировать ярлыки"
 
@@ -3868,6 +3877,10 @@ msgstr "Вверх"
 # ==AUTO== Automatically translated
 msgid "Move down"
 msgstr "Вниз"
+
+# ==AUTO== Automatically translated
+msgid "Rename…"
+msgstr "Переименовать…"
 
 # ==AUTO== Automatically translated
 msgid "Saved shortcuts:"

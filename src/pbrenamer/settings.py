@@ -25,7 +25,6 @@ _PREVIEW_DELAY_KEY = "behaviour/preview_delay_ms"
 _PREVIEW_DELAY_DEFAULT = 500
 _PREVIEW_DELAY_MIN = 100
 _PREVIEW_DELAY_MAX = 1000
-_SHORTCUTS_FILE = _dirs.config_home / "shortcuts.json"
 _EXTENSION_NORMALIZATION_FILE = _dirs.config_home / "extension_normalization.json"
 _SIDECAR_CONFIG_FILE = "sidecar_config.json"
 _CONVERSION_TABLES_FILE = "conversion_tables.json"
@@ -55,7 +54,7 @@ def configure(
     *config_dir* nothing is imported unless *pbpicat_dir* is given, so that a
     test or scratch configuration never reads the user's PBPicat settings.
     """
-    global _dirs, _SHORTCUTS_FILE, _EXTENSION_NORMALIZATION_FILE
+    global _dirs, _EXTENSION_NORMALIZATION_FILE
     if config_dir is None:
         _dirs = AppDirs(_DOMAIN)
     else:
@@ -64,7 +63,6 @@ def configure(
             data_home=config_dir,
             cache_home=config_dir,
         )
-    _SHORTCUTS_FILE = _dirs.config_home / "shortcuts.json"
     _EXTENSION_NORMALIZATION_FILE = _dirs.config_home / "extension_normalization.json"
     if pbpicat_dir is None and config_dir is None:
         pbpicat_dir = pbpicat_config_dir()
@@ -99,10 +97,15 @@ def set_log_level(level: str) -> None:
         _settings().setValue(_LOG_LEVEL_KEY, level)
 
 
+def _shortcuts_file() -> Path:
+    return profiles.profile_dir() / profiles.SHORTCUTS_FILE
+
+
 def get_shortcuts() -> list[tuple[str, str]]:
-    """Return user-defined directory shortcuts as (display_name, path) pairs."""
+    """Return the current profile's directory shortcuts as (display_name, path)
+    pairs."""
     try:
-        data = json.loads(_SHORTCUTS_FILE.read_text(encoding="utf-8"))
+        data = json.loads(_shortcuts_file().read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return []
     if not isinstance(data, list):
@@ -119,12 +122,11 @@ def get_shortcuts() -> list[tuple[str, str]]:
 
 
 def set_shortcuts(shortcuts: list[tuple[str, str]]) -> None:
-    """Persist user-defined directory shortcuts to shortcuts.json."""
-    _SHORTCUTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    """Persist the current profile's directory shortcuts."""
+    file = _shortcuts_file()
+    file.parent.mkdir(parents=True, exist_ok=True)
     data = [{"name": name, "path": path} for name, path in shortcuts]
-    _SHORTCUTS_FILE.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    file.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def get_extension_normalization() -> list[tuple[str, str]]:

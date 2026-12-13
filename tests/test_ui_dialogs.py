@@ -920,6 +920,7 @@ class TestShortcutsDialog:
         dlg._on_selection_changed()
         assert not dlg._btn_up.isEnabled()
         assert not dlg._btn_down.isEnabled()
+        assert not dlg._btn_rename.isEnabled()
         assert not dlg._btn_remove.isEnabled()
 
     def test_move_up(self, qtbot: QtBot, window_state):
@@ -965,6 +966,65 @@ class TestShortcutsDialog:
         dlg._list.setCurrentRow(1)
         dlg._on_move_down()
         assert _cfg.get_shortcuts()[1] == ("B", "/b")
+
+    def _answer(self, monkeypatch, text, ok=True):
+        asked = []
+
+        def get_text(parent, title, label, text=""):
+            asked.append(text)
+            return answer, ok
+
+        answer = text
+        monkeypatch.setattr(
+            "pbrenamer.ui.shortcuts_dialog.QInputDialog.getText", get_text
+        )
+        return asked
+
+    def test_rename(self, qtbot: QtBot, window_state, monkeypatch):
+        from pbrenamer.ui.shortcuts_dialog import ShortcutsDialog
+
+        _cfg.set_shortcuts([("A", "/a"), ("B", "/b")])
+        asked = self._answer(monkeypatch, "  New B  ")
+        dlg = ShortcutsDialog(window_state)
+        qtbot.addWidget(dlg)
+        dlg._list.setCurrentRow(1)
+        dlg._on_rename()
+        assert asked == ["B"]
+        assert _cfg.get_shortcuts() == [("A", "/a"), ("New B", "/b")]
+        assert dlg._list.currentRow() == 1
+        assert dlg._list.item(1).text().startswith("New B")
+
+    def test_rename_by_double_click(self, qtbot: QtBot, window_state, monkeypatch):
+        from pbrenamer.ui.shortcuts_dialog import ShortcutsDialog
+
+        _cfg.set_shortcuts([("A", "/a")])
+        self._answer(monkeypatch, "Z")
+        dlg = ShortcutsDialog(window_state)
+        qtbot.addWidget(dlg)
+        dlg._list.setCurrentRow(0)
+        dlg._list.itemDoubleClicked.emit(dlg._list.item(0))
+        assert _cfg.get_shortcuts() == [("Z", "/a")]
+
+    @pytest.mark.parametrize(("text", "ok"), [("X", False), ("   ", True)])
+    def test_rename_cancelled_or_empty(
+        self, qtbot: QtBot, window_state, monkeypatch, text, ok
+    ):
+        from pbrenamer.ui.shortcuts_dialog import ShortcutsDialog
+
+        _cfg.set_shortcuts([("A", "/a")])
+        self._answer(monkeypatch, text, ok)
+        dlg = ShortcutsDialog(window_state)
+        qtbot.addWidget(dlg)
+        dlg._list.setCurrentRow(0)
+        dlg._on_rename()
+        assert _cfg.get_shortcuts() == [("A", "/a")]
+
+    def test_rename_noop_without_selection(self, qtbot: QtBot, window_state):
+        from pbrenamer.ui.shortcuts_dialog import ShortcutsDialog
+
+        dlg = ShortcutsDialog(window_state)
+        qtbot.addWidget(dlg)
+        dlg._on_rename()  # must not raise
 
     def test_remove_item(self, qtbot: QtBot, window_state):
         from pbrenamer.ui.shortcuts_dialog import ShortcutsDialog

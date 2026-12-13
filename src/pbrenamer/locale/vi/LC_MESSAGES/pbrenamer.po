@@ -1436,8 +1436,8 @@ msgid "Create a new folder in this folder"
 msgstr "Tạo một thư mục mới trong thư mục này"
 
 # ==AUTO== Automatically translated
-msgid "Add as shortcut"
-msgstr "Thêm làm phím tắt"
+msgid "Add as shortcut…"
+msgstr "Thêm làm phím tắt…"
 
 # ==AUTO== Automatically translated
 msgid "Create folder"
@@ -3831,6 +3831,15 @@ msgid "Delete the entire normalization table"
 msgstr "Xóa toàn bộ bảng chuẩn hóa"
 
 # ==AUTO== Automatically translated
+msgid "Shortcut name"
+msgstr "Tên phím tắt"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Name of the shortcut to {path}:"
+msgstr "Tên phím tắt tới {path}:"
+
+# ==AUTO== Automatically translated
 msgid "Edit Shortcuts"
 msgstr "Chỉnh sửa phím tắt"
 
@@ -3841,6 +3850,10 @@ msgstr "Di chuyển lên"
 # ==AUTO== Automatically translated
 msgid "Move down"
 msgstr "Di chuyển xuống"
+
+# ==AUTO== Automatically translated
+msgid "Rename…"
+msgstr "Đổi tên…"
 
 # ==AUTO== Automatically translated
 msgid "Saved shortcuts:"

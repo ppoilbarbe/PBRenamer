@@ -114,6 +114,8 @@ class TestMigrateV1:
 
     def test_originals_left_in_place(self, v1_config):
         before = _fingerprint(DATA / "pbrenamer_v1_config")
+        # The shared shortcuts move into the profiles (TestSpreadShortcuts).
+        del before["shortcuts.json"]
         profiles.current()
         after = {
             k: v for k, v in _fingerprint(v1_config).items() if "profiles" not in k
@@ -140,6 +142,70 @@ class TestMigrateV1:
         qs.setValue("behaviour/toolbar_state", "[1]")
         qs.sync()
         assert profiles.load()["toolbar_state"] == {}
+
+
+class TestSpreadShortcuts:
+    """The shortcuts.json shared by every profile is copied into each one."""
+
+    SHARED = [{"name": "Shared", "path": "/shared"}]
+    OWN = [{"name": "Own", "path": "/own"}]
+
+    @pytest.fixture
+    def config(self, config_dir):
+        """Profiles default, other, .hidden; "other" has its own shortcuts;
+        the shared shortcuts.json is added afterwards (2.x configuration)."""
+        profiles.create("other")
+        profiles.create(".hidden")
+        root = config_dir / "profiles"
+        (root / "other" / "shortcuts.json").write_text(json.dumps(self.OWN))
+        (config_dir / "shortcuts.json").write_text(json.dumps(self.SHARED))
+        settings.configure(config_dir)
+        return config_dir
+
+    def _read(self, config_dir, name):
+        path = config_dir / "profiles" / name / "shortcuts.json"
+        return json.loads(path.read_text())
+
+    def test_copied_into_every_profile(self, config):
+        profiles.current()
+        assert self._read(config, "default") == self.SHARED
+        assert self._read(config, ".hidden") == self.SHARED
+
+    def test_own_shortcuts_kept(self, config):
+        profiles.current()
+        assert self._read(config, "other") == self.OWN
+
+    def test_shared_file_deleted(self, config):
+        profiles.current()
+        assert not (config / "shortcuts.json").exists()
+
+    def test_kept_if_a_copy_fails(self, config, monkeypatch):
+        def fail(src, dest):
+            raise OSError("read-only")
+
+        monkeypatch.setattr(migration.shutil, "copy2", fail)
+        profiles.current()
+        assert (config / "shortcuts.json").is_file()
+
+    def test_files_and_invalid_dirs_skipped(self, config):
+        (config / "profiles" / "notes.txt").write_text("")
+        (config / "profiles" / "a b").mkdir()
+        profiles.current()
+        assert not (config / "profiles" / "a b" / "shortcuts.json").exists()
+        assert not (config / "shortcuts.json").exists()
+
+    def test_deletion_failure_logged(self, config, monkeypatch, caplog):
+        def fail(self):
+            raise OSError("busy")
+
+        monkeypatch.setattr(Path, "unlink", fail)
+        profiles.current()
+        assert self._read(config, "default") == self.SHARED
+        assert "cannot delete" in caplog.text
+
+    def test_v1_shortcuts_in_default(self, v1_config):
+        assert settings.get_shortcuts()[0][0]
+        assert not (v1_config / "shortcuts.json").exists()
 
 
 class TestV1Leftovers:

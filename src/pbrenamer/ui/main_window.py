@@ -41,7 +41,7 @@ from pbrenamer.ui.progress import FileProgress
 from pbrenamer.ui.rule_panel_pattern import PatternRulePanel, resolve_extension_mode
 from pbrenamer.ui.rule_panel_schema import SchemaRulePanel
 from pbrenamer.ui.settings_dialog import SettingsDialog
-from pbrenamer.ui.shortcuts_dialog import ShortcutsDialog
+from pbrenamer.ui.shortcuts_dialog import ShortcutsDialog, ask_shortcut_name
 from pbrenamer.ui.sidecar_dialog import SidecarDialog
 from pbrenamer.ui.undo_stack_dialog import UndoStackDialog
 from pbrenamer.ui.v1_cleanup import offer_v1_cleanup
@@ -1067,7 +1067,7 @@ class MainWindow(QMainWindow):
         create_action = menu.addAction(QIcon(_resource("add.svg")), _("Create folder…"))
         create_action.setStatusTip(_("Create a new folder in this folder"))
         menu.addSeparator()
-        add_action = menu.addAction(_("Add as shortcut"))
+        add_action = menu.addAction(_("Add as shortcut…"))
         add_action.setStatusTip(path)
         chosen = menu.exec(self._ui.treeDirectory.viewport().mapToGlobal(pos))
         if chosen is open_action:
@@ -1108,9 +1108,12 @@ class MainWindow(QMainWindow):
         )
 
     def _add_shortcut(self, path: str) -> None:
-        name = os.path.basename(path) or path
+        """Ask for a name, proposing the folder name, and add the shortcut."""
         shortcuts = _cfg.get_shortcuts()
         if any(p == path for _, p in shortcuts):
+            return
+        name = ask_shortcut_name(self, path, os.path.basename(path) or path)
+        if name is None:
             return
         shortcuts.append((name, path))
         _cfg.set_shortcuts(shortcuts)

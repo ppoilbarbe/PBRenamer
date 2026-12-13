@@ -252,12 +252,14 @@ msgid "Create a new folder inside the folder that was right-clicked."
 msgstr "在右键单击的文件夹中新建一个文件夹。"
 
 # ==AUTO== Automatically translated
-msgid "**Add as shortcut**"
-msgstr "**添加为快捷方式**"
+msgid "**Add as shortcut…**"
+msgstr "**添加为快捷方式…**"
 
 # ==AUTO== Automatically translated
-msgid "Add the folder to the **Shortcuts** menu (see :ref:`shortcuts-menu`)."
-msgstr "将该文件夹添加到 **快捷方式** 菜单（见 :ref:`shortcuts-menu`）。"
+msgid ""
+"Add the folder to the **Shortcuts** menu under a name to choose, the "
+"folder name by default (see :ref:`shortcuts-menu`)."
+msgstr "将该文件夹以自选名称（默认为文件夹名称）添加到 **快捷方式** 菜单（见 :ref:`shortcuts-menu`）。"
 
 # ==AUTO== Automatically translated
 msgid "The file list"
@@ -922,9 +924,13 @@ msgstr "**自定义快捷方式**"
 # ==AUTO== Automatically translated
 msgid ""
 "Right-click any directory in the left-hand tree and choose **Add as "
-"shortcut**.  The entry is appended to the shortcuts list and persisted "
-"between sessions."
-msgstr "在左侧目录树中右键单击任一目录，选择 **添加为快捷方式**。该条目会追加到快捷方式列表中，并在会话之间保留。"
+"shortcut…**, then confirm or change the proposed name (the folder name)."
+"  The entry is appended to the shortcuts list of the current "
+":ref:`profile <profiles>` and persisted between sessions.  A folder that "
+"already has a shortcut is not added again."
+msgstr ""
+"在左侧目录树中右键单击任一目录，选择 **添加为快捷方式…**，然后确认或修改建议的名称（文件夹名称）。该条目会追加到当前\\ "
+":ref:`配置文件 <profiles>`\\ 的快捷方式列表中，并在会话之间保留。已有快捷方式的文件夹不会被重复添加。"
 
 # ==AUTO== Automatically translated
 msgid "**Editing shortcuts**"
@@ -933,9 +939,11 @@ msgstr "**编辑快捷方式**"
 # ==AUTO== Automatically translated
 msgid ""
 "Choose **Shortcuts → Edit shortcuts…** to open the *Edit Shortcuts* "
-"dialog, where shortcuts can be reordered with *Move up* / *Move down* or "
-"removed."
-msgstr "选择 **快捷方式 → 编辑快捷方式…** 打开 *编辑快捷方式* 对话框，可在其中用 *上移* / *下移* 调整顺序或删除快捷方式。"
+"dialog, where shortcuts can be renamed with *Rename…* (or a double "
+"click), reordered with *Move up* / *Move down* or removed."
+msgstr ""
+"选择 **快捷方式 → 编辑快捷方式…** 打开 *编辑快捷方式* 对话框，可在其中用 *重命名…*\\ （或双击）重命名快捷方式，用 *上移* "
+"/ *下移* 调整顺序，或删除快捷方式。"
 
 # ==AUTO== Automatically translated
 msgid "File information"
@@ -1046,6 +1054,10 @@ msgid ""
 "the histories (search, replacement, schema fields, sidecar filter) and "
 "the named saves;"
 msgstr "历史记录（搜索、替换、模式结构字段、Sidecar 过滤器）和命名保存项；"
+
+# ==AUTO== Automatically translated
+msgid "the user-defined :ref:`shortcuts <shortcuts-menu>`;"
+msgstr "自定义\\ :ref:`快捷方式 <shortcuts-menu>`\\ ；"
 
 # ==AUTO== Automatically translated
 msgid "the last folder and the state of the option bar."
@@ -2136,13 +2148,6 @@ msgid ""
 " delay, last profile, image viewer options."
 msgstr "Qt INI 设置：日志级别、所选语言、行为选项、预览延迟、上次的配置文件、图片查看器选项。"
 
-msgid "``shortcuts.json``"
-msgstr "``shortcuts.json``"
-
-# ==AUTO== Automatically translated
-msgid "User-defined directory shortcuts (**Shortcuts** menu)."
-msgstr "自定义目录快捷方式（**快捷方式** 菜单）。"
-
 msgid "``extension_normalization.json``"
 msgstr "``extension_normalization.json``"
 
@@ -2205,6 +2210,13 @@ msgid ""
 "Conversion Tables…**."
 msgstr ":ref:`转换表 <conversion-tables>`，通过 **配置文件 → 转换表…** 管理。"
 
+msgid "``shortcuts.json``"
+msgstr "``shortcuts.json``"
+
+# ==AUTO== Automatically translated
+msgid "User-defined directory shortcuts (**Shortcuts** menu)."
+msgstr "自定义目录快捷方式（**快捷方式** 菜单）。"
+
 msgid "``patterns/search.json`` / ``patterns/replace.json``"
 msgstr "``patterns/search.json`` / ``patterns/replace.json``"
 
@@ -2229,6 +2241,16 @@ msgid ""
 msgstr ""
 "这些文件都不是必需的：删除其中任何一个，只会在 PBRenamer 下次启动时将相应状态恢复为默认值。删除 ``profiles`` 文件夹会根据"
 " 1.x 的配置和 PBPicat 的目录重新创建配置文件，就像版本 2 首次启动时那样。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Up to version 2.7, the shortcuts were shared by every profile, in a "
+"``shortcuts.json`` file at the top of the configuration folder.  At the "
+"first start of a newer version, this file is copied into every profile, "
+"hidden ones included, that has no shortcuts of its own, then deleted."
+msgstr ""
+"在 2.7 及更早版本中，快捷方式由所有配置文件共用，保存在配置目录根部的 ``shortcuts.json`` "
+"文件中。较新版本首次启动时，会将该文件复制到每个没有自有快捷方式的配置文件中（包括隐藏的配置文件），然后删除该文件。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -4022,16 +4044,16 @@ msgid ""
 "settings, including the selected profile (the one chosen with "
 "``--profile``, else the default profile, see :ref:`profiles`), and, under"
 " ``profiles``, the settings of every visible profile keyed by its name, "
-"including its sidecar configuration and the names of its saves; hidden "
-"profiles are left out.  The output is a YAML document, always in English "
-"whatever the interface language, so that it can be read by a script.  If "
-"the default profile does not exist, the command exits with an error, as "
-"in headless mode. The profile chosen with ``--profile`` does not become "
-"the last profile used."
+"including its sidecar configuration, the names of its saves and its "
+"shortcuts; hidden profiles are left out.  The output is a YAML document, "
+"always in English whatever the interface language, so that it can be read"
+" by a script.  If the default profile does not exist, the command exits "
+"with an error, as in headless mode. The profile chosen with ``--profile``"
+" does not become the last profile used."
 msgstr ""
 "将配置状态输出到标准输出后退出，不打开任何窗口：版本、配置目录、应用程序设置（包括所选配置文件，即通过 ``--profile`` "
 "选择的配置文件，否则为默认配置文件，参见 :ref:`profiles`\\ ），以及在 ``profiles`` "
-"下按名称列出的每个可见配置文件的设置，包括其 Sidecar 配置及其保存项的名称；隐藏的配置文件不会列出。输出为 YAML "
+"下按名称列出的每个可见配置文件的设置，包括其 Sidecar 配置、其保存项的名称及其快捷方式；隐藏的配置文件不会列出。输出为 YAML "
 "文档，无论界面语言如何始终为英文，以便脚本读取。如果默认配置文件不存在，命令将以错误退出，与无界面模式相同。通过 ``--profile`` "
 "选择的配置文件不会成为上次使用的配置文件。"
 

@@ -87,13 +87,14 @@ class TestCollect:
         assert app["selected_profile"] == "default"
         assert app["default_profile"] == "p"
         assert app["last_used_profile"] == "p"
-        assert app["shortcuts"] == [{"name": "Home", "path": "/home"}]
         assert app["extension_normalization"] == [{"from": "jpeg", "to": "jpg"}]
         # Every visible profile, with its own settings; hidden ones left out.
         assert list(data["profiles"]) == ["default", "p"]
         p, default = data["profiles"]["p"], data["profiles"]["default"]
         assert (p["mode"], default["mode"]) == ("schema", "pattern")
         assert p["saves"] == ["s1"] and default["saves"] == []
+        assert p["shortcuts"] == [{"name": "Home", "path": "/home"}]
+        assert default["shortcuts"] == []
         assert p["sidecars"]["common_suffixes"] == ["txt"]
         assert default["sidecars"]["common_suffixes"] == []
         # The selected profile is current again.

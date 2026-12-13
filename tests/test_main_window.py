@@ -2064,7 +2064,7 @@ class TestShortcutsMenu:
     def test_on_tree_context_menu_chosen(
         self, window, tmp_path, mock_qmenu, monkeypatch, choice, target
     ):
-        """Open, Create folder… and Add as shortcut, in this order."""
+        """Open, Create folder… and Add as shortcut…, in this order."""
         actions = [MagicMock(), MagicMock(), MagicMock()]
         mock_qmenu.addAction.side_effect = actions
         mock_qmenu.exec.return_value = actions[choice]
@@ -2134,19 +2134,51 @@ class TestShortcutsMenu:
         assert len(shown) == 1
         assert not (tmp_path / "missing").exists()
 
-    def test_add_shortcut(self, window, tmp_path):
-        window._add_shortcut(str(tmp_path))
-        assert any(p == str(tmp_path) for _, p in get_shortcuts())
+    @staticmethod
+    def _shortcut_name(monkeypatch, answer, ok=True):
+        """Answer the shortcut name dialog; return the names it proposed."""
+        proposed = []
 
-    def test_add_shortcut_duplicate_noop(self, window, tmp_path):
+        def get_text(parent, title, label, text=""):
+            proposed.append(text)
+            return answer if answer is not None else text, ok
+
+        monkeypatch.setattr(
+            "pbrenamer.ui.shortcuts_dialog.QInputDialog.getText", get_text
+        )
+        return proposed
+
+    def test_add_shortcut_proposes_folder_name(self, window, tmp_path, monkeypatch):
+        proposed = self._shortcut_name(monkeypatch, None)
+        window._add_shortcut(str(tmp_path))
+        assert proposed == [tmp_path.name]
+        assert (tmp_path.name, str(tmp_path)) in get_shortcuts()
+
+    def test_add_shortcut_renamed(self, window, tmp_path, monkeypatch):
+        self._shortcut_name(monkeypatch, "  Photos  ")
+        window._add_shortcut(str(tmp_path))
+        assert ("Photos", str(tmp_path)) in get_shortcuts()
+
+    @pytest.mark.parametrize(("answer", "ok"), [("X", False), ("  ", True)])
+    def test_add_shortcut_cancelled_or_empty(
+        self, window, tmp_path, monkeypatch, answer, ok
+    ):
+        self._shortcut_name(monkeypatch, answer, ok)
+        window._add_shortcut(str(tmp_path))
+        assert get_shortcuts() == []
+
+    def test_add_shortcut_duplicate_not_asked(self, window, tmp_path, monkeypatch):
+        proposed = self._shortcut_name(monkeypatch, None)
         window._add_shortcut(str(tmp_path))
         window._add_shortcut(str(tmp_path))
+        assert len(proposed) == 1
         assert sum(1 for _, p in get_shortcuts() if p == str(tmp_path)) == 1
 
-    def test_add_shortcut_root_uses_path(self, window):
-        # os.path.basename("/") = "" → name falls back to path itself
+    def test_add_shortcut_root_proposes_path(self, window, monkeypatch):
+        # os.path.basename("/") = "" → the path itself is proposed
+        proposed = self._shortcut_name(monkeypatch, None)
         window._add_shortcut("/")
-        assert any(p == "/" for _, p in get_shortcuts())
+        assert proposed == ["/"]
 
     def test_on_edit_shortcuts(self, window, monkeypatch):
         from pbrenamer.ui.shortcuts_dialog import ShortcutsDialog

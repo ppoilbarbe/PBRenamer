@@ -1443,8 +1443,8 @@ msgid "Create a new folder in this folder"
 msgstr "Crear una carpeta nueva en esta carpeta"
 
 # ==AUTO== Automatically translated
-msgid "Add as shortcut"
-msgstr "Añadir como atajo"
+msgid "Add as shortcut…"
+msgstr "Añadir como atajo…"
 
 # ==AUTO== Automatically translated
 msgid "Create folder"
@@ -3903,6 +3903,15 @@ msgid "Delete the entire normalization table"
 msgstr "Eliminar toda la tabla de normalización"
 
 # ==AUTO== Automatically translated
+msgid "Shortcut name"
+msgstr "Nombre del atajo"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Name of the shortcut to {path}:"
+msgstr "Nombre del atajo a {path}:"
+
+# ==AUTO== Automatically translated
 msgid "Edit Shortcuts"
 msgstr "Editar atajos"
 
@@ -3913,6 +3922,10 @@ msgstr "Subir"
 # ==AUTO== Automatically translated
 msgid "Move down"
 msgstr "Bajar"
+
+# ==AUTO== Automatically translated
+msgid "Rename…"
+msgstr "Renombrar…"
 
 # ==AUTO== Automatically translated
 msgid "Saved shortcuts:"

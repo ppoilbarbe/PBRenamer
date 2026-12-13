@@ -1450,8 +1450,8 @@ msgid "Create a new folder in this folder"
 msgstr "Einen neuen Ordner in diesem Ordner erstellen"
 
 # ==AUTO== Automatically translated
-msgid "Add as shortcut"
-msgstr "Als Verknüpfung hinzufügen"
+msgid "Add as shortcut…"
+msgstr "Als Verknüpfung hinzufügen…"
 
 # ==AUTO== Automatically translated
 msgid "Create folder"
@@ -3907,8 +3907,17 @@ msgid "Delete the entire normalization table"
 msgstr "Die gesamte Normalisierungstabelle löschen"
 
 # ==AUTO== Automatically translated
+msgid "Shortcut name"
+msgstr "Name der Verknüpfung"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Name of the shortcut to {path}:"
+msgstr "Name der Verknüpfung zu {path}:"
+
+# ==AUTO== Automatically translated
 msgid "Edit Shortcuts"
-msgstr "Tastenkürzel bearbeiten"
+msgstr "Verknüpfungen bearbeiten"
 
 # ==AUTO== Automatically translated
 msgid "Move up"
@@ -3917,6 +3926,10 @@ msgstr "Nach oben"
 # ==AUTO== Automatically translated
 msgid "Move down"
 msgstr "Nach unten"
+
+# ==AUTO== Automatically translated
+msgid "Rename…"
+msgstr "Umbenennen…"
 
 # ==AUTO== Automatically translated
 msgid "Saved shortcuts:"

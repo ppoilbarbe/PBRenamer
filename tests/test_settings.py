@@ -86,15 +86,19 @@ class TestGetShortcuts:
     def test_returns_empty_when_file_absent(self):
         assert get_shortcuts() == []
 
-    def test_returns_empty_on_invalid_json(self, config_dir):
-        (config_dir / "shortcuts.json").write_text("not json", encoding="utf-8")
+    def test_returns_empty_on_invalid_json(self):
+        (profiles.profile_dir() / "shortcuts.json").write_text(
+            "not json", encoding="utf-8"
+        )
         assert get_shortcuts() == []
 
-    def test_returns_empty_when_not_a_list(self, config_dir):
-        (config_dir / "shortcuts.json").write_text('{"key": "val"}', encoding="utf-8")
+    def test_returns_empty_when_not_a_list(self):
+        (profiles.profile_dir() / "shortcuts.json").write_text(
+            '{"key": "val"}', encoding="utf-8"
+        )
         assert get_shortcuts() == []
 
-    def test_filters_invalid_entries(self, config_dir):
+    def test_filters_invalid_entries(self):
         data = [
             {"name": "Good", "path": "/valid"},
             {"name": "", "path": "/empty_name"},
@@ -102,7 +106,9 @@ class TestGetShortcuts:
             "not a dict",
             {"name": "Empty path", "path": ""},
         ]
-        (config_dir / "shortcuts.json").write_text(json.dumps(data), encoding="utf-8")
+        (profiles.profile_dir() / "shortcuts.json").write_text(
+            json.dumps(data), encoding="utf-8"
+        )
         assert get_shortcuts() == [("Good", "/valid")]
 
 
@@ -117,15 +123,19 @@ class TestSetShortcuts:
         set_shortcuts([])
         assert get_shortcuts() == []
 
-    def test_creates_parent_directory(self, tmp_path, monkeypatch):
-        nested = tmp_path / "a" / "b" / "c"
-        mock_dirs = MagicMock()
-        mock_dirs.config_home = nested
-        monkeypatch.setattr(settings, "_dirs", mock_dirs)
-        sc_file = nested / "shortcuts.json"
-        monkeypatch.setattr(settings, "_SHORTCUTS_FILE", sc_file)
+    def test_stored_in_the_current_profile(self, config_dir):
         set_shortcuts([("Test", "/test")])
-        assert sc_file.exists()
+        assert (profiles.profile_dir() / "shortcuts.json").is_file()
+        assert not (config_dir / "shortcuts.json").exists()
+
+    def test_each_profile_has_its_own(self):
+        set_shortcuts([("A", "/a")])
+        profiles.create("other")
+        profiles.use("other", remember=False)
+        assert get_shortcuts() == []
+        set_shortcuts([("B", "/b")])
+        profiles.use("default", remember=False)
+        assert get_shortcuts() == [("A", "/a")]
 
 
 class TestGetExtensionNormalization:

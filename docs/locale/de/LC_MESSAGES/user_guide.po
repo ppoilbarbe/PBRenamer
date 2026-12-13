@@ -300,14 +300,17 @@ msgstr ""
 "erstellen."
 
 # ==AUTO== Automatically translated
-msgid "**Add as shortcut**"
-msgstr "**Als Verknüpfung hinzufügen**"
+msgid "**Add as shortcut…**"
+msgstr "**Als Verknüpfung hinzufügen…**"
 
 # ==AUTO== Automatically translated
-msgid "Add the folder to the **Shortcuts** menu (see :ref:`shortcuts-menu`)."
+msgid ""
+"Add the folder to the **Shortcuts** menu under a name to choose, the "
+"folder name by default (see :ref:`shortcuts-menu`)."
 msgstr ""
-"Den Ordner zum Menü **Verknüpfungen** hinzufügen (siehe :ref:`shortcuts-"
-"menu`)."
+"Den Ordner unter einem frei wählbaren Namen, standardmäßig dem "
+"Ordnernamen, zum Menü **Verknüpfungen** hinzufügen (siehe :ref"
+":`shortcuts-menu`)."
 
 # ==AUTO== Automatically translated
 msgid "The file list"
@@ -1119,12 +1122,17 @@ msgstr "**Eigene Verknüpfungen**"
 # ==AUTO== Automatically translated
 msgid ""
 "Right-click any directory in the left-hand tree and choose **Add as "
-"shortcut**.  The entry is appended to the shortcuts list and persisted "
-"between sessions."
+"shortcut…**, then confirm or change the proposed name (the folder name)."
+"  The entry is appended to the shortcuts list of the current "
+":ref:`profile <profiles>` and persisted between sessions.  A folder that "
+"already has a shortcut is not added again."
 msgstr ""
-"Klicken Sie mit der rechten Maustaste auf ein Verzeichnis im linken Baum "
-"und wählen Sie **Als Verknüpfung hinzufügen**.  Der Eintrag wird an die "
-"Liste der Verknüpfungen angehängt und über Sitzungen hinweg gespeichert."
+"Klicken Sie mit der rechten Maustaste auf ein Verzeichnis im linken Baum,"
+" wählen Sie **Als Verknüpfung hinzufügen…** und bestätigen oder ändern "
+"Sie dann den vorgeschlagenen Namen (den Ordnernamen).  Der Eintrag wird "
+"an die Liste der Verknüpfungen des aktuellen :ref:`Profils <profiles>` "
+"angehängt und über Sitzungen hinweg gespeichert.  Ein Ordner, der bereits"
+" eine Verknüpfung hat, wird nicht erneut hinzugefügt."
 
 # ==AUTO== Automatically translated
 msgid "**Editing shortcuts**"
@@ -1133,12 +1141,13 @@ msgstr "**Verknüpfungen bearbeiten**"
 # ==AUTO== Automatically translated
 msgid ""
 "Choose **Shortcuts → Edit shortcuts…** to open the *Edit Shortcuts* "
-"dialog, where shortcuts can be reordered with *Move up* / *Move down* or "
-"removed."
+"dialog, where shortcuts can be renamed with *Rename…* (or a double "
+"click), reordered with *Move up* / *Move down* or removed."
 msgstr ""
 "Wählen Sie **Verknüpfungen → Verknüpfungen bearbeiten…**, um den Dialog "
-"*Tastenkürzel bearbeiten* zu öffnen, in dem sich die Verknüpfungen mit "
-"*Nach oben* / *Nach unten* umordnen oder entfernen lassen."
+"*Verknüpfungen bearbeiten* zu öffnen, in dem sich die Verknüpfungen mit "
+"*Umbenennen…* (oder einem Doppelklick) umbenennen, mit *Nach oben* / "
+"*Nach unten* umordnen oder entfernen lassen."
 
 # ==AUTO== Automatically translated
 msgid "File information"
@@ -1270,6 +1279,10 @@ msgid ""
 msgstr ""
 "die Verläufe (Suche, Ersetzung, Schemafelder, Sidecar-Filter) und die "
 "benannten Speicherungen;"
+
+# ==AUTO== Automatically translated
+msgid "the user-defined :ref:`shortcuts <shortcuts-menu>`;"
+msgstr "die eigenen :ref:`Verknüpfungen <shortcuts-menu>`;"
 
 # ==AUTO== Automatically translated
 msgid "the last folder and the state of the option bar."
@@ -2604,13 +2617,6 @@ msgstr ""
 "Verhaltensoptionen, Vorschauverzögerung, letztes Profil, Optionen des "
 "Bildbetrachters."
 
-msgid "``shortcuts.json``"
-msgstr "``shortcuts.json``"
-
-# ==AUTO== Automatically translated
-msgid "User-defined directory shortcuts (**Shortcuts** menu)."
-msgstr "Eigene Verzeichnisverknüpfungen (Menü **Verknüpfungen**)."
-
 msgid "``extension_normalization.json``"
 msgstr "``extension_normalization.json``"
 
@@ -2681,6 +2687,13 @@ msgstr ""
 ":ref:`Umwandlungstabellen <conversion-tables>`, verwaltet über **Profil →"
 " Umwandlungstabellen…**."
 
+msgid "``shortcuts.json``"
+msgstr "``shortcuts.json``"
+
+# ==AUTO== Automatically translated
+msgid "User-defined directory shortcuts (**Shortcuts** menu)."
+msgstr "Eigene Verzeichnisverknüpfungen (Menü **Verknüpfungen**)."
+
 msgid "``patterns/search.json`` / ``patterns/replace.json``"
 msgstr "``patterns/search.json`` / ``patterns/replace.json``"
 
@@ -2708,6 +2721,19 @@ msgstr ""
 "den Standardwert zurück.  Wird der Ordner ``profiles`` gelöscht, "
 "entstehen die Profile neu aus der Konfiguration von 1.x und den Katalogen"
 " von PBPicat, wie beim ersten Start von Version 2."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Up to version 2.7, the shortcuts were shared by every profile, in a "
+"``shortcuts.json`` file at the top of the configuration folder.  At the "
+"first start of a newer version, this file is copied into every profile, "
+"hidden ones included, that has no shortcuts of its own, then deleted."
+msgstr ""
+"Bis Version 2.7 wurden die Verknüpfungen von allen Profilen gemeinsam "
+"genutzt, in einer Datei ``shortcuts.json`` auf oberster Ebene des "
+"Konfigurationsordners.  Beim ersten Start einer neueren Version wird "
+"diese Datei in jedes Profil ohne eigene Verknüpfungen kopiert, versteckte"
+" Profile eingeschlossen, und danach gelöscht."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -4673,12 +4699,12 @@ msgid ""
 "settings, including the selected profile (the one chosen with "
 "``--profile``, else the default profile, see :ref:`profiles`), and, under"
 " ``profiles``, the settings of every visible profile keyed by its name, "
-"including its sidecar configuration and the names of its saves; hidden "
-"profiles are left out.  The output is a YAML document, always in English "
-"whatever the interface language, so that it can be read by a script.  If "
-"the default profile does not exist, the command exits with an error, as "
-"in headless mode. The profile chosen with ``--profile`` does not become "
-"the last profile used."
+"including its sidecar configuration, the names of its saves and its "
+"shortcuts; hidden profiles are left out.  The output is a YAML document, "
+"always in English whatever the interface language, so that it can be read"
+" by a script.  If the default profile does not exist, the command exits "
+"with an error, as in headless mode. The profile chosen with ``--profile``"
+" does not become the last profile used."
 msgstr ""
 "Gibt den Konfigurationsstatus auf der Standardausgabe aus und beendet "
 "sich, ohne ein Fenster zu öffnen: die Version, das "
@@ -4686,13 +4712,13 @@ msgstr ""
 "ausgewählte Profil (das mit ``--profile`` gewählte, sonst das "
 "Standardprofil, siehe :ref:`profiles`), und unter ``profiles`` die "
 "Einstellungen jedes sichtbaren Profils, nach seinem Namen geordnet, "
-"einschließlich seiner Sidecar-Konfiguration und der Namen seiner "
-"Speicherungen; versteckte Profile werden ausgelassen.  Die Ausgabe ist "
-"ein YAML-Dokument, unabhängig von der Sprache der Oberfläche immer auf "
-"Englisch, damit sie von einem Skript gelesen werden kann.  Existiert das "
-"Standardprofil nicht, endet der Befehl mit einem Fehler, wie im Headless-"
-"Modus.  Das mit ``--profile`` gewählte Profil wird nicht zum zuletzt "
-"verwendeten Profil."
+"einschließlich seiner Sidecar-Konfiguration, der Namen seiner "
+"Speicherungen und seiner Verknüpfungen; versteckte Profile werden "
+"ausgelassen.  Die Ausgabe ist ein YAML-Dokument, unabhängig von der "
+"Sprache der Oberfläche immer auf Englisch, damit sie von einem Skript "
+"gelesen werden kann.  Existiert das Standardprofil nicht, endet der "
+"Befehl mit einem Fehler, wie im Headless-Modus.  Das mit ``--profile`` "
+"gewählte Profil wird nicht zum zuletzt verwendeten Profil."
 
 # ==AUTO== Automatically translated
 msgid "Help export"

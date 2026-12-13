@@ -290,12 +290,16 @@ msgid "Create a new folder inside the folder that was right-clicked."
 msgstr "Tạo một thư mục mới bên trong thư mục đã nhấp chuột phải."
 
 # ==AUTO== Automatically translated
-msgid "**Add as shortcut**"
-msgstr "**Thêm làm phím tắt**"
+msgid "**Add as shortcut…**"
+msgstr "**Thêm làm phím tắt…**"
 
 # ==AUTO== Automatically translated
-msgid "Add the folder to the **Shortcuts** menu (see :ref:`shortcuts-menu`)."
-msgstr "Thêm thư mục vào menu **Phím tắt** (xem :ref:`shortcuts-menu`)."
+msgid ""
+"Add the folder to the **Shortcuts** menu under a name to choose, the "
+"folder name by default (see :ref:`shortcuts-menu`)."
+msgstr ""
+"Thêm thư mục vào menu **Phím tắt** với tên tự chọn, mặc định là tên thư "
+"mục (xem :ref:`shortcuts-menu`)."
 
 # ==AUTO== Automatically translated
 msgid "The file list"
@@ -1066,12 +1070,15 @@ msgstr "**Phím tắt tự tạo**"
 # ==AUTO== Automatically translated
 msgid ""
 "Right-click any directory in the left-hand tree and choose **Add as "
-"shortcut**.  The entry is appended to the shortcuts list and persisted "
-"between sessions."
+"shortcut…**, then confirm or change the proposed name (the folder name)."
+"  The entry is appended to the shortcuts list of the current "
+":ref:`profile <profiles>` and persisted between sessions.  A folder that "
+"already has a shortcut is not added again."
 msgstr ""
-"Nhấp chuột phải vào một thư mục trong cây bên trái và chọn **Thêm làm "
-"phím tắt**.  Mục được thêm vào danh sách phím tắt và được giữ giữa các "
-"phiên."
+"Nhấp chuột phải vào một thư mục trong cây bên trái, chọn **Thêm làm phím "
+"tắt…**, rồi xác nhận hoặc đổi tên được đề xuất (tên thư mục).  Mục được "
+"thêm vào danh sách phím tắt của :ref:`hồ sơ <profiles>` hiện tại và được "
+"giữ giữa các phiên.  Thư mục đã có phím tắt sẽ không được thêm lần nữa."
 
 # ==AUTO== Automatically translated
 msgid "**Editing shortcuts**"
@@ -1080,12 +1087,12 @@ msgstr "**Chỉnh sửa phím tắt**"
 # ==AUTO== Automatically translated
 msgid ""
 "Choose **Shortcuts → Edit shortcuts…** to open the *Edit Shortcuts* "
-"dialog, where shortcuts can be reordered with *Move up* / *Move down* or "
-"removed."
+"dialog, where shortcuts can be renamed with *Rename…* (or a double "
+"click), reordered with *Move up* / *Move down* or removed."
 msgstr ""
 "Chọn **Phím tắt → Chỉnh sửa phím tắt…** để mở hộp thoại *Chỉnh sửa phím "
-"tắt*, nơi các phím tắt có thể được sắp xếp lại bằng *Di chuyển lên* / *Di"
-" chuyển xuống* hoặc bị xóa."
+"tắt*, nơi các phím tắt có thể được đổi tên bằng *Đổi tên…* (hoặc nhấp "
+"đúp), sắp xếp lại bằng *Di chuyển lên* / *Di chuyển xuống* hoặc bị xóa."
 
 # ==AUTO== Automatically translated
 msgid "File information"
@@ -1211,6 +1218,10 @@ msgid ""
 msgstr ""
 "các lịch sử (tìm kiếm, thay thế, trường lược đồ, bộ lọc sidecar) và các "
 "bản lưu có tên;"
+
+# ==AUTO== Automatically translated
+msgid "the user-defined :ref:`shortcuts <shortcuts-menu>`;"
+msgstr "các :ref:`phím tắt <shortcuts-menu>` tự tạo;"
 
 # ==AUTO== Automatically translated
 msgid "the last folder and the state of the option bar."
@@ -2472,13 +2483,6 @@ msgstr ""
 "Cài đặt Qt INI: mức nhật ký, ngôn ngữ đã chọn, tùy chọn hành vi, độ trễ "
 "xem trước, hồ sơ cuối cùng, tùy chọn trình xem ảnh."
 
-msgid "``shortcuts.json``"
-msgstr "``shortcuts.json``"
-
-# ==AUTO== Automatically translated
-msgid "User-defined directory shortcuts (**Shortcuts** menu)."
-msgstr "Phím tắt thư mục tự tạo (menu **Phím tắt**)."
-
 msgid "``extension_normalization.json``"
 msgstr "``extension_normalization.json``"
 
@@ -2545,6 +2549,13 @@ msgstr ""
 ":ref:`Bảng chuyển đổi <conversion-tables>`, quản lý từ **Hồ sơ → Bảng "
 "chuyển đổi…**."
 
+msgid "``shortcuts.json``"
+msgstr "``shortcuts.json``"
+
+# ==AUTO== Automatically translated
+msgid "User-defined directory shortcuts (**Shortcuts** menu)."
+msgstr "Phím tắt thư mục tự tạo (menu **Phím tắt**)."
+
 msgid "``patterns/search.json`` / ``patterns/replace.json``"
 msgstr "``patterns/search.json`` / ``patterns/replace.json``"
 
@@ -2573,6 +2584,18 @@ msgstr ""
 "đưa phần trạng thái tương ứng về mặc định ở lần khởi động PBRenamer tiếp "
 "theo.  Xóa thư mục ``profiles`` sẽ tạo lại các hồ sơ từ cấu hình 1.x và "
 "các danh mục của PBPicat, như ở lần khởi động đầu tiên của phiên bản 2."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Up to version 2.7, the shortcuts were shared by every profile, in a "
+"``shortcuts.json`` file at the top of the configuration folder.  At the "
+"first start of a newer version, this file is copied into every profile, "
+"hidden ones included, that has no shortcuts of its own, then deleted."
+msgstr ""
+"Cho đến phiên bản 2.7, các phím tắt được dùng chung cho mọi hồ sơ, trong "
+"tệp ``shortcuts.json`` ở gốc thư mục cấu hình.  Ở lần khởi động đầu tiên "
+"của một phiên bản mới hơn, tệp này được sao chép vào mỗi hồ sơ chưa có "
+"phím tắt riêng, kể cả các hồ sơ ẩn, rồi bị xóa."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -4486,23 +4509,23 @@ msgid ""
 "settings, including the selected profile (the one chosen with "
 "``--profile``, else the default profile, see :ref:`profiles`), and, under"
 " ``profiles``, the settings of every visible profile keyed by its name, "
-"including its sidecar configuration and the names of its saves; hidden "
-"profiles are left out.  The output is a YAML document, always in English "
-"whatever the interface language, so that it can be read by a script.  If "
-"the default profile does not exist, the command exits with an error, as "
-"in headless mode. The profile chosen with ``--profile`` does not become "
-"the last profile used."
+"including its sidecar configuration, the names of its saves and its "
+"shortcuts; hidden profiles are left out.  The output is a YAML document, "
+"always in English whatever the interface language, so that it can be read"
+" by a script.  If the default profile does not exist, the command exits "
+"with an error, as in headless mode. The profile chosen with ``--profile``"
+" does not become the last profile used."
 msgstr ""
 "In trạng thái cấu hình ra đầu ra chuẩn rồi thoát, không mở cửa sổ nào: "
 "phiên bản, thư mục cấu hình, các thiết lập của ứng dụng, gồm cả hồ sơ "
 "được chọn (hồ sơ chỉ định bằng ``--profile``, nếu không thì hồ sơ mặc "
 "định, xem :ref:`profiles`), và trong ``profiles``, các thiết lập của từng"
-" hồ sơ hiển thị theo tên của nó, bao gồm cấu hình sidecar và tên các bản "
-"lưu của nó; các hồ sơ ẩn bị bỏ qua.  Đầu ra là một tài liệu YAML, luôn "
-"bằng tiếng Anh bất kể ngôn ngữ giao diện, để một script có thể đọc được."
-"  Nếu hồ sơ mặc định không tồn tại, lệnh kết thúc với lỗi, như ở chế độ "
-"không giao diện.  Hồ sơ được chọn bằng ``--profile`` không trở thành hồ "
-"sơ được dùng gần nhất."
+" hồ sơ hiển thị theo tên của nó, bao gồm cấu hình sidecar, tên các bản "
+"lưu và các phím tắt của nó; các hồ sơ ẩn bị bỏ qua.  Đầu ra là một tài "
+"liệu YAML, luôn bằng tiếng Anh bất kể ngôn ngữ giao diện, để một script "
+"có thể đọc được.  Nếu hồ sơ mặc định không tồn tại, lệnh kết thúc với "
+"lỗi, như ở chế độ không giao diện.  Hồ sơ được chọn bằng ``--profile`` "
+"không trở thành hồ sơ được dùng gần nhất."
 
 # ==AUTO== Automatically translated
 msgid "Help export"
