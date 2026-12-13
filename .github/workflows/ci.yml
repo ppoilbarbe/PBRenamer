@@ -23,7 +23,7 @@ jobs:
       - name: Set up pixi environment
         uses: prefix-dev/setup-pixi@v0.10.0
         with:
-          pixi-version: latest
+          pixi-version: v0.86.0
           cache: true
 
       - name: Compile translation catalogues
@@ -60,7 +60,7 @@ jobs:
       - name: Set up pixi environment
         uses: prefix-dev/setup-pixi@v0.10.0
         with:
-          pixi-version: latest
+          pixi-version: v0.86.0
           cache: true
 
       - name: Cache pre-commit hook environments
@@ -126,7 +126,7 @@ jobs:
       - name: Set up pixi environment
         uses: prefix-dev/setup-pixi@v0.10.0
         with:
-          pixi-version: latest
+          pixi-version: v0.86.0
           cache: true
 
       - name: Build HTML documentation
@@ -158,7 +158,7 @@ jobs:
       - name: Set up pixi environment
         uses: prefix-dev/setup-pixi@v0.10.0
         with:
-          pixi-version: latest
+          pixi-version: v0.86.0
           cache: true
 
       - name: Get the coverage of the test job
@@ -198,7 +198,7 @@ jobs:
       - name: Set up pixi environment
         uses: prefix-dev/setup-pixi@v0.10.0
         with:
-          pixi-version: latest
+          pixi-version: v0.86.0
           cache: true
 
       - name: Compile translation catalogues

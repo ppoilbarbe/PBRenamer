@@ -67,12 +67,6 @@ Only the narrative pages (`docs/index.rst`, `docs/user_guide.rst`, and the `docs
 
 ## System constraints
 - Platform: linux-64 (also osx-64, osx-arm64, win-64 via the CI build matrix)
-- pixi: 0.76.1 — channel **conda-forge only** (never use `defaults`)
-- Python: 3.12.13
-- PySide6: 6.11.1
-- pytest: 9.1.1 | pytest-qt: 4.5.0 | pytest-cov: 7.1.0
-- Sphinx: 9.1.0 | sphinx-rtd-theme: 3.1.0 | sphinx-autobuild: 2025.8.25
-- ruff: 0.16.1 | radon: 6.0.1 | lizard: 1.26.1
-- pre-commit: 4.6.1
-- gh (GitHub CLI): 2.97.0
-- pyinstaller: 6.21.0
+- Python 3.12 (ruff `target-version = py312`)
+- pixi ≥ 0.86 (the manifest uses `subdir` in `platforms`; older versions reject it); channel **conda-forge only** (never use `defaults`)
+- Exact versions: `pixi.lock` (CI pins pixi in `.github/workflows/ci.yml`); check one with `pixi run <tool> --version`
