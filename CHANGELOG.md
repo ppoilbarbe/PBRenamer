@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.8.0] - 2026-12-13
 
 ### Added
 
@@ -58,6 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   tree and the **Shortcuts** menu, the renaming actions and the **Profile** menu leave
   `ui/main_window.py`; drag and drop, the sidecar groups, the sidecar filter and the
   remembered selections leave `ui/file_list.py`. No change in behaviour.
+- The video metadata reader (`core/video_meta.py`) gets each field from a table of
+  fields and readers instead of a chain of tests. Same values.
 - `CODING.md`: the *Project layout*, *Platform abstraction* and *Testing* sections
   describe directories and conventions instead of listing every file, which had
   left them out of date.
@@ -83,6 +85,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   or listing) until another folder is shown (#28).
 - `make docs-live LANG=fr` showed the English guide (#23): `LANG` is now honoured as in
   `make docs`. It also rebuilt endlessly, triggered by the files the build itself writes.
+- Documentation, *Changelog* page: a word ending with `_` outside inline code (such as
+  `IMG_…`) no longer breaks the build as a reference to an unknown target.
 
 ## [2.7.0] - 2026-12-08
 
