@@ -33,6 +33,7 @@ from pbrenamer.ui.column_sizer import ColumnSizer
 from pbrenamer.ui.dates import date_text
 from pbrenamer.ui.file_info_window import FileInfoWindow
 from pbrenamer.ui.selection_memory import SelectionMemory
+from pbrenamer.ui.sidecar_groups import SidecarGroups
 from pbrenamer.ui.thumbnails import THUMB_COLUMN, ThumbnailLoader
 from pbrenamer.ui.window_state import WindowState
 
@@ -108,10 +109,7 @@ class FileListController(QObject):
         self._loaded_sidecar_mode: bool | None = None
         self._memory = SelectionMemory()
         self._remember_selection = profiles.DEFAULTS["display"]["remember_selection"]
-        # Groups used for grouped renaming (sidecar mode active only) …
-        self._sidecar_result: sidecar.SidecarGroupResult | None = None
-        # … and for the sidecar column, the sidecar filter and drag and drop.
-        self._groups: sidecar.SidecarGroupResult | None = None
+        self._sidecars = SidecarGroups()
         self._content_cache = sidecar.ContentCache()
         self._content_filter: re.Pattern[str] | None = None
         # Sidecars created by a double-click: kept while still empty.
@@ -139,7 +137,7 @@ class FileListController(QObject):
 
         # Drag'n'drop (the drops themselves: FileDrops)
         self._ui.tblFiles.current_dir_getter = lambda: self.current_dir
-        self._ui.tblFiles.is_follower = self._is_follower
+        self._ui.tblFiles.is_follower = self._sidecars.is_follower
 
         # Options that trigger a file list reload
         self._ui.chkSidecarMode.toggled.connect(self.reload)
@@ -297,7 +295,7 @@ class FileListController(QObject):
         """Sidecar mode: put each base file's sidecars right after it, sorted
         by name (hence by suffix); only the other entries keep the sort order
         of the listing."""
-        result = self._sidecar_result
+        result = self._sidecars.grouped
         by_path = {path: (name, path) for name, path in entries}
         ordered: list[tuple[str, str]] = []
         for name, path in entries:
@@ -374,7 +372,7 @@ class FileListController(QObject):
             self._delete_empty_sidecars_now()
         entries = self._list_entries()
         self._recompute_sidecar_grouping(entries)
-        if self._sidecar_result is not None:
+        if self._sidecars.grouped is not None:
             entries = self._grouped_order(entries)
         if not same_dir:
             selected, current = self._memory.recall(
@@ -452,8 +450,8 @@ class FileListController(QObject):
             first = {
                 self._ui.tblFiles.topLevelItem(0).data(0, Qt.ItemDataRole.UserRole)
             }
-            if self._sidecar_result is not None:
-                first = self._expand_to_groups(first)
+            if self._sidecars.grouped is not None:
+                first = self._sidecars.expand(first)
             if selected == first:
                 selected = set()
         else:
@@ -476,9 +474,9 @@ class FileListController(QObject):
         emitting selection_changed (the reload already notifies)."""
         tree = self._ui.tblFiles
         items = self._items_by_path()
-        if self._sidecar_result is not None:
+        if self._sidecars.grouped is not None:
             # Entering sidecar mode: a selected file pulls its whole group.
-            selected = self._expand_to_groups(selected)
+            selected = self._sidecars.expand(selected)
         tree.blockSignals(True)
         for path in selected:
             if path in items:
@@ -585,12 +583,13 @@ class FileListController(QObject):
             item.setData(1, _TARGET_ROLE, entry.target)
             item.setData(1, _SKIPPED_ROLE, entry.skipped or None)
 
-        if self.sidecar_mode_active() and self._sidecar_result:
+        result = self._sidecars.grouped
+        if self.sidecar_mode_active() and result is not None:
             path_to_item = {
                 root.child(i).data(0, Qt.ItemDataRole.UserRole): root.child(i)
                 for i in range(root.childCount())
             }
-            for sidecar_path, base_path in self._sidecar_result.sidecar_of.items():
+            for sidecar_path, base_path in result.sidecar_of.items():
                 sidecar_item = path_to_item[sidecar_path]
                 base_item = path_to_item[base_path]
                 base_new_name = base_item.text(1)
@@ -602,7 +601,7 @@ class FileListController(QObject):
                 base_stem, _stem_path, _ext = filetools.cut_extension(
                     base_new_name, base_path
                 )
-                suffix = self._sidecar_result.sidecar_suffix[sidecar_path]
+                suffix = result.sidecar_suffix[sidecar_path]
                 sidecar_item.setText(1, f"{base_stem}.{suffix}")
                 sidecar_item.setData(1, Qt.ItemDataRole.UserRole, False)
                 base_target = base_item.data(1, _TARGET_ROLE)
@@ -703,9 +702,9 @@ class FileListController(QObject):
     def sidecar_followers(self) -> dict[str, list[tuple[str, str]]]:
         """Map each base path to the (path, suffix) of the sidecars that
         follow its new name; empty when sidecar mode is inactive."""
-        if not self.sidecar_mode_active() or not self._sidecar_result:
+        if not self.sidecar_mode_active():
             return {}
-        return sidecar.followers(self._sidecar_result)
+        return self._sidecars.followers()
 
     def sidecar_mode_active(self) -> bool:
         """True if sidecar grouping should be applied: when the checkbox is
@@ -716,51 +715,30 @@ class FileListController(QObject):
 
     def _recompute_sidecar_grouping(self, entries: list[tuple[str, str]]) -> None:
         self._prev_group_selection = set()
-        if not self._needs_groups():
-            self._groups = self._sidecar_result = None
-            return
-        config = _cfg.get_sidecar_config()
-        self._groups = sidecar.build_sidecar_groups(entries, config)
-        self._sidecar_result = self._groups if self.sidecar_mode_active() else None
-
-    def _is_follower(self, path: str) -> bool:
-        """True when *path* is a sidecar grouped with its base file (sidecar
-        mode active): keyboard navigation skips it."""
-        result = self._sidecar_result
-        return result is not None and path in result.sidecar_of
+        self._sidecars.compute(
+            entries, self._needs_groups(), self.sidecar_mode_active()
+        )
 
     def listed_sidecars(self, path: str) -> list[str] | None:
         """Sidecars of the listed file *path* (empty if none), from the
         listing's groups; None when they are not computed."""
-        if self._groups is None:
-            return None
-        return list(self._groups.groups.get(path, []))
+        return self._sidecars.listed_sidecars(path)
 
     def sidecars_map(self, paths: list[str]) -> dict[str, list[str]]:
         """Sidecars of each file of *paths*: from the listing's groups when
         computed, else read from the disk."""
-        if self._groups is not None:
-            return {p: self.listed_sidecars(p) for p in paths}
-        found = sidecar.sidecars_on_disk(paths, _cfg.get_sidecar_config())
-        return {p: found.get(p, []) for p in paths}
+        return self._sidecars.sidecars_map(paths)
 
     def orphan_sidecars(self) -> list[str]:
         """Sidecar files of the displayed folder that have no base file."""
         if not self.current_dir or not os.path.isdir(self.current_dir):
             return []
-        entries = filetools.get_file_listing(self.current_dir, 0)
-        config = _cfg.get_sidecar_config()
-        groups = sidecar.build_sidecar_groups(entries, config)
-        return sidecar.orphan_sidecars(entries, groups, config)
+        return self._sidecars.orphans_in(self.current_dir)
 
     def listed_orphan_sidecars(self) -> set[str]:
         """Listed files named like a sidecar that sidecar mode attached to
         no base file (empty outside sidecar mode)."""
-        if self._sidecar_result is None:
-            return set()
-        entries = [(os.path.basename(p), p) for p in self.listed_paths()]
-        config = _cfg.get_sidecar_config()
-        return set(sidecar.orphan_sidecars(entries, self._sidecar_result, config))
+        return self._sidecars.listed_orphans(self.listed_paths())
 
     def selected_paths(self) -> list[str]:
         """Paths of the selected rows, in list order."""
@@ -772,7 +750,7 @@ class FileListController(QObject):
         """Selected paths, each sidecar replaced by its base file in sidecar
         mode (a selected group counts as its single main file)."""
         paths = self.selected_paths()
-        if self._sidecar_result is None:
+        if self._sidecars.grouped is None:
             return paths
         return list(dict.fromkeys(self.base_of(p) for p in paths))
 
@@ -794,9 +772,7 @@ class FileListController(QObject):
     def base_of(self, path: str) -> str:
         """Base file of *path* when it is a sidecar in sidecar mode, else
         *path* itself."""
-        if self._sidecar_result is None:
-            return path
-        return self._sidecar_result.sidecar_of.get(path, path)
+        return self._sidecars.base_of(path)
 
     def listed_paths(self) -> list[str]:
         return [i.data(0, Qt.ItemDataRole.UserRole) for i in self.all_items()]
@@ -810,7 +786,7 @@ class FileListController(QObject):
         listed = self.listed_paths()
         selected = self.selected_paths()
         counts = f"{len(selected)}/{len(listed)}"
-        result = self._sidecar_result
+        result = self._sidecars.grouped
         if result is None:
             return counts, _("Selected files / listed files")
         bases = [p for p in listed if p not in result.sidecar_of]
@@ -831,20 +807,21 @@ class FileListController(QObject):
     def _show_sidecar_indicators(self) -> None:
         """Fill the sidecar column: "● suffixes" on base files having
         sidecars, "○" on images, videos and audio files without any."""
-        if not self._sidecar_column or self._groups is None:
+        groups = self._sidecars.listing
+        if not self._sidecar_column or groups is None:
             return
         config = _cfg.get_sidecar_config()
         for item in self.all_items():
             path = item.data(0, Qt.ItemDataRole.UserRole)
-            sidecars = self._groups.groups.get(path)
+            sidecars = groups.groups.get(path)
             if sidecars:
                 suffixes = "  ".join(
-                    self._groups.sidecar_suffix[sc] for sc in sorted(sidecars)
+                    groups.sidecar_suffix[sc] for sc in sorted(sidecars)
                 )
                 item.setText(_SIDECAR_COLUMN, f"● {suffixes}")
                 item.setForeground(_SIDECAR_COLUMN, _INDICATOR_COLOR)
                 item.setToolTip(_SIDECAR_COLUMN, "\n".join(sorted(sidecars)))
-            elif path not in self._groups.sidecar_of and os.path.isfile(path):
+            elif path not in groups.sidecar_of and os.path.isfile(path):
                 ext = os.path.splitext(path)[1][1:]
                 if config.category_of_extension(ext) in sidecar.BASE_CATEGORIES:
                     item.setText(_SIDECAR_COLUMN, "○")
@@ -977,15 +954,16 @@ class FileListController(QObject):
 
     def _apply_sidecar_coloring(self) -> None:
         """Tint sidecar rows (column 0) and surface ambiguity errors for
-        the current self._sidecar_result. No-op when sidecar mode is
-        inactive (self._sidecar_result is None)."""
-        if self._sidecar_result is None:
+        the current sidecar groups. No-op when sidecar mode is inactive
+        (no grouped result)."""
+        result = self._sidecars.grouped
+        if result is None:
             return
         root = self._ui.tblFiles.invisibleRootItem()
         for i in range(root.childCount()):
             item = root.child(i)
             path = item.data(0, Qt.ItemDataRole.UserRole)
-            if path in self._sidecar_result.sidecar_of:
+            if path in result.sidecar_of:
                 item.setForeground(0, _SIDECAR_COLOR)
         self._apply_sidecar_errors()
 
@@ -1004,7 +982,8 @@ class FileListController(QObject):
         show_previews, which clears column 1 for every row before
         recomputing it — errors always win over a computed preview for
         selected rows. Only called from _apply_sidecar_coloring, which
-        already guarantees self._sidecar_result is not None."""
+        already guarantees the grouped result is not None."""
+        result = self._sidecars.grouped
         active_paths = {
             item.data(0, Qt.ItemDataRole.UserRole) for item in self.active_items()
         }
@@ -1012,24 +991,11 @@ class FileListController(QObject):
         for i in range(root.childCount()):
             item = root.child(i)
             path = item.data(0, Qt.ItemDataRole.UserRole)
-            if path in self._sidecar_result.errors:
+            if path in result.errors:
                 item.setForeground(0, _ERROR_COLOR)
                 if path in active_paths:
-                    item.setText(1, self._sidecar_result.errors[path])
+                    item.setText(1, result.errors[path])
                     item.setData(1, Qt.ItemDataRole.UserRole, True)
-
-    def _group_of(self, path: str) -> set[str]:
-        """Return {base, *sidecars} for the group *path* belongs to, or
-        {path} if it belongs to no group."""
-        base = self._sidecar_result.sidecar_of.get(path, path)
-        return {base, *self._sidecar_result.groups.get(base, [])}
-
-    def _expand_to_groups(self, paths) -> set[str]:
-        """*paths* plus every member of the sidecar groups they belong to."""
-        expanded: set[str] = set()
-        for path in paths:
-            expanded |= self._group_of(path)
-        return expanded
 
     def _link_group_selection(self) -> None:
         """Keep whole sidecar groups selected/deselected together.
@@ -1053,7 +1019,7 @@ class FileListController(QObject):
         immediately undone: the remaining selected siblings would still
         resolve to the same group and re-select it whole.
         """
-        if self._sidecar_result is None:
+        if self._sidecars.grouped is None:
             return
         root = self._ui.tblFiles.invisibleRootItem()
         path_to_item = {
@@ -1071,12 +1037,12 @@ class FileListController(QObject):
         if toggling:
             to_select = set(new_selected)
             for path in self._prev_group_selection - new_selected:
-                to_select -= self._group_of(path)
-            to_select |= self._expand_to_groups(
+                to_select -= self._sidecars.group_of(path)
+            to_select |= self._sidecars.expand(
                 new_selected - self._prev_group_selection
             )
         else:
-            to_select = self._expand_to_groups(new_selected)
+            to_select = self._sidecars.expand(new_selected)
 
         if to_select != new_selected:
             self._linking_selection = True

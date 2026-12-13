@@ -2679,7 +2679,7 @@ class TestSidecarGroupingAndColoring:
         base_item = _find_item(window, str(tmp_path / "img.jpg"))
         assert sidecar_item.foreground(0).color() == _flmod._SIDECAR_COLOR
         assert base_item.foreground(0).color() != _flmod._SIDECAR_COLOR
-        assert window._files._sidecar_result.sidecar_of[
+        assert window._files._sidecars.grouped.sidecar_of[
             str(tmp_path / "img.xmp")
         ] == str(tmp_path / "img.jpg")
 
@@ -2756,7 +2756,7 @@ class TestSidecarGroupingAndColoring:
         avi_item = _find_item(window, str(tmp_path / "xxx.avi"))
         assert xml_item.foreground(0).color() == _flmod._SIDECAR_COLOR
         assert avi_item.foreground(0).color() != _flmod._ERROR_COLOR
-        assert window._files._sidecar_result.sidecar_of[
+        assert window._files._sidecars.grouped.sidecar_of[
             str(tmp_path / "xxx.xml")
         ] == str(tmp_path / "xxx.png")
 
@@ -2776,7 +2776,7 @@ class TestSidecarGroupingAndColoring:
         (tmp_path / "img.xmp").write_text("x")
         window._files.current_dir = str(tmp_path)
         window._files.reload()
-        assert window._files._sidecar_result is None
+        assert window._files._sidecars.grouped is None
         item = _find_item(window, str(tmp_path / "img.xmp"))
         assert item.foreground(0).color() != _flmod._SIDECAR_COLOR
 
@@ -3027,7 +3027,7 @@ class TestSidecarSelectionLinking:
 
     def test_active_before_any_reload_is_noop(self, window):
         # Sidecar mode checked but no directory has been loaded yet, so
-        # self._sidecar_result is still None.
+        # the grouped result is still None.
         window._files.current_dir = None
         window._ui.chkSidecarMode.setChecked(True)
         window._files._on_selection_changed()  # no crash, nothing to link

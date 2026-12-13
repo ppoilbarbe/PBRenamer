@@ -234,7 +234,7 @@ class TestSidecarColumn:
         ctrl.apply_display()
         ctrl.set_directory(str(tmp_path))
         assert _item(ui, "a.jpg").text(3) == ""
-        assert ctrl._groups is None
+        assert ctrl._sidecars.listing is None
 
     @pytest.fixture
     def opened(self, monkeypatch):
@@ -628,7 +628,7 @@ class TestAccessors:
         _photos(tmp_path)
         ctrl.set_directory(str(tmp_path))
         a, b = str(tmp_path / "a.jpg"), str(tmp_path / "b.jpg")
-        assert ctrl._groups is None
+        assert ctrl._sidecars.listing is None
         expected = {a: [str(tmp_path / "a.info"), str(tmp_path / "a.xmp")], b: []}
         assert ctrl.sidecars_map([a, b]) == expected
         _display(ctrl, sidecar_column=True)
