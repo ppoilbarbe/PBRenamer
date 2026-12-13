@@ -5,12 +5,10 @@ from __future__ import annotations
 import logging
 import os
 
-from PySide6.QtCore import QByteArray, QDir, Qt, QTimer, QUrl
-from PySide6.QtGui import QDesktopServices, QIcon, QKeySequence
+from PySide6.QtCore import QByteArray, Qt, QTimer, QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
-    QAbstractItemView,
     QApplication,
-    QFileSystemModel,
     QInputDialog,
     QLineEdit,
     QMainWindow,
@@ -24,17 +22,16 @@ from pbrenamer import i18n, profiles
 from pbrenamer.core import conversion, filetools
 from pbrenamer.core.trash import SessionTrash
 from pbrenamer.core.undo import RenameEntry, UndoError, UndoManager
-from pbrenamer.platform import system_bookmarks
-from pbrenamer.resources import path as _resource
 from pbrenamer.ui.about_dialog import AboutDialog
 from pbrenamer.ui.action_bar import ActionBar
 from pbrenamer.ui.conversion_dialog import ConversionDialog
+from pbrenamer.ui.directory_panel import DirectoryPanel, nearest_existing_dir
 from pbrenamer.ui.file_actions import FileActions
 from pbrenamer.ui.file_drops import FileDrops
 from pbrenamer.ui.file_list import FileListController, PreviewEntry
 from pbrenamer.ui.history_dialog import HistoryDialog
 from pbrenamer.ui.keyboard_help import keyboard_html
-from pbrenamer.ui.main_window_ui import OPEN_FOLDER_KEYS, Ui_MainWindow
+from pbrenamer.ui.main_window_ui import Ui_MainWindow
 from pbrenamer.ui.option_bar import SCHEMA_TAB, TAB_OF_MODE, OptionBar
 from pbrenamer.ui.pattern_help import PatternHelpDialog
 from pbrenamer.ui.presets import PatternPresets
@@ -43,7 +40,6 @@ from pbrenamer.ui.progress import FileProgress
 from pbrenamer.ui.rule_panel_pattern import PatternRulePanel
 from pbrenamer.ui.rule_panel_schema import SchemaRulePanel
 from pbrenamer.ui.settings_dialog import SettingsDialog
-from pbrenamer.ui.shortcuts_dialog import ShortcutsDialog, ask_shortcut_name
 from pbrenamer.ui.sidecar_dialog import SidecarDialog
 from pbrenamer.ui.undo_stack_dialog import UndoStackDialog
 from pbrenamer.ui.v1_cleanup import offer_v1_cleanup
@@ -56,24 +52,6 @@ _log = logging.getLogger(__name__)
 # layout saved with another version is ignored.  Increase it when a toolbar
 # is added or removed.
 _TOOLBARS_VERSION = 1
-
-
-def _nearest_existing_dir(path: str) -> str | None:
-    """Return *path* if it is a directory, else its nearest existing parent,
-    up to the root of the disk; None when not even the root exists (a
-    removed drive)."""
-    path = os.path.abspath(path)
-    while not os.path.isdir(path):
-        parent = os.path.dirname(path)
-        if parent == path:
-            return None
-        path = parent
-    return path
-
-
-def _open_folder(path: str) -> None:
-    """Show *path* in the platform's file manager."""
-    QDesktopServices.openUrl(QUrl.fromLocalFile(path))
 
 
 class MainWindow(QMainWindow):
@@ -123,7 +101,7 @@ class MainWindow(QMainWindow):
         self._profile_actions: list = []
 
         self._ui.tabRules.setCurrentIndex(TAB_OF_MODE[profiles.load()["mode"]])
-        self._setup_directory_tree()
+        self._dirs = DirectoryPanel(self._ui, self._files, self._window_state, self)
         self._connect_signals()
         self._options.apply_mode_state()
         self._files.apply_display()
@@ -147,53 +125,22 @@ class MainWindow(QMainWindow):
 
     # ── Initial setup ─────────────────────────────────────────────────────────
 
-    def _setup_directory_tree(self) -> None:
-        self._fs_model = QFileSystemModel(self)
-        root_idx = self._fs_model.setRootPath(QDir.rootPath())
-        self._fs_model.setFilter(QDir.Filter.AllDirs | QDir.Filter.NoDotAndDotDot)
-        self._ui.treeDirectory.setModel(self._fs_model)
-        self._ui.treeDirectory.setRootIndex(root_idx)
-        for col in range(1, self._fs_model.columnCount()):
-            self._ui.treeDirectory.hideColumn(col)
-        # Directory to keep centred while QFileSystemModel is still loading.
-        self._pending_reveal: str | None = None
-        self._reveal_timer = QTimer(self)
-        self._reveal_timer.setSingleShot(True)
-        self._reveal_timer.setInterval(20)
-        self._reveal_timer.timeout.connect(self._reveal_pending)
-        self._fs_model.rowsInserted.connect(
-            lambda parent, *_: self._on_fs_rows_changed([parent])
-        )
-        self._fs_model.layoutChanged.connect(
-            lambda parents=(), *_: self._on_fs_rows_changed(parents)
-        )
-        tree = self._ui.treeDirectory
-        tree.pressed.connect(self._cancel_reveal)
-        tree.verticalScrollBar().actionTriggered.connect(self._cancel_reveal)
-
     def _startup_navigate(self, path: str) -> None:
-        """Navigate to *path* at startup, loading the file list even when the
-        QFileSystemModel hasn't populated the index for *path* yet (deep paths
-        are loaded lazily in background threads; index() returns invalid until
-        each ancestor has been fetched, so selectionChanged never fires and
-        the file list is never reloaded).  Fall back to a direct assignment.
+        """Show and list *path* at startup (see :meth:`DirectoryPanel.show_dir`).
 
         When *path* no longer exists, its nearest existing parent is shown."""
-        existing = _nearest_existing_dir(path)
+        existing = nearest_existing_dir(path)
         if existing is None:
             _log.warning("Start directory not found: %s", path)
             return
         missing = existing != os.path.abspath(path)
         if missing:
             _log.info("Start directory %s not found, showing %s", path, existing)
-        requested, path = path, existing
-        self._navigate_to(path)
-        if os.path.isdir(path) and self._files.current_dir != path:
-            self._files.set_directory(path)
+        self._dirs.show_dir(existing)
         if missing:
             # After the listing, whose item count would replace the message.
             self.statusBar().showMessage(
-                _("“{path}” does not exist.").format(path=requested)
+                _("“{path}” does not exist.").format(path=path)
             )
 
     def open_path(self, path: str) -> None:
@@ -231,63 +178,7 @@ class MainWindow(QMainWindow):
             _("“{name}” is not in the file list.").format(name=os.path.basename(path))
         )
 
-    def _leave_removed_dir(self) -> None:
-        """The folder shown no longer exists (removed because a deletion or a
-        rename or a move left it empty): show its nearest existing parent."""
-        current = self._files.current_dir
-        if not current or os.path.isdir(current):
-            return
-        existing = _nearest_existing_dir(current)
-        if existing is None:
-            return
-        _log.info("Folder %s removed, showing %s", current, existing)
-        self._startup_navigate(existing)
-
-    def _navigate_to(self, path: str) -> None:
-        if not os.path.isdir(path):
-            return
-        idx = self._fs_model.index(path)
-        self._ui.treeDirectory.setCurrentIndex(idx)
-        self._ui.treeDirectory.scrollTo(idx)
-        self._ui.treeDirectory.expand(idx)
-        # Its ancestors are fetched asynchronously: rows inserted (and sorted)
-        # above it afterwards push it out of view.  Keep it centred until the
-        # model settles or the user takes over the tree.
-        self._pending_reveal = self._fs_model.filePath(idx)
-
-    def _on_fs_rows_changed(self, parents) -> None:
-        target = self._pending_reveal
-        if target is None:
-            return
-        if not parents:  # layoutChanged without hint: may affect anything
-            self._reveal_timer.start()
-            return
-        for parent in parents:
-            loaded = self._fs_model.filePath(parent)
-            if target.startswith(loaded.rstrip("/") + "/"):
-                self._reveal_timer.start()
-                return
-
-    def _reveal_pending(self) -> None:
-        if self._pending_reveal is None:
-            return
-        tree = self._ui.treeDirectory
-        idx = self._fs_model.index(self._pending_reveal)
-        if not idx.isValid() or idx != tree.currentIndex():
-            self._pending_reveal = None
-            return
-        tree.scrollTo(idx, QAbstractItemView.ScrollHint.PositionAtCenter)
-
-    def _cancel_reveal(self, *_) -> None:
-        self._pending_reveal = None
-        self._reveal_timer.stop()
-
     def _connect_signals(self) -> None:
-        self._ui.actionOpenCurrentFolder.triggered.connect(self._on_open_current_folder)
-
-        sel_model = self._ui.treeDirectory.selectionModel()
-        sel_model.selectionChanged.connect(lambda *_: self._on_directory_selected())
-
         # Components
         self._actions.preview_requested.connect(self._on_preview)
         self._actions.clear_requested.connect(self._files.clear_preview)
@@ -310,12 +201,13 @@ class MainWindow(QMainWindow):
         self._files.rename_count_changed.connect(self._actions.set_rename_count)
         self._files.rename_count_changed.connect(self._update_renumber_button)
         self._drops.undo_stack_changed.connect(self._actions.refresh_undo)
-        self._drops.current_dir_removed.connect(self._leave_removed_dir)
+        self._drops.current_dir_removed.connect(self._dirs.leave_removed_dir)
         self._files.field_requested.connect(self._pattern.insert_field)
         self._file_actions.undo_stack_changed.connect(self._actions.refresh_undo)
         self._file_actions.status_message.connect(self.statusBar().showMessage)
-        self._file_actions.current_dir_removed.connect(self._leave_removed_dir)
+        self._file_actions.current_dir_removed.connect(self._dirs.leave_removed_dir)
         self._file_actions.template_accepted.connect(self._on_template_accepted)
+        self._dirs.status_message.connect(self.statusBar().showMessage)
 
         # Menu bar
         self._ui.actionQuit.triggered.connect(self._on_quit)
@@ -328,38 +220,12 @@ class MainWindow(QMainWindow):
         self._ui.actionAbout.triggered.connect(self._on_about)
         self._ui.actionKeyboardHelp.triggered.connect(self._on_keyboard_help)
         self._ui.actionUserGuide.triggered.connect(self._on_user_guide)
-        self._ui.actionEditShortcuts.triggered.connect(self._on_edit_shortcuts)
-        self._ui.menuShortcuts.aboutToShow.connect(self._build_shortcuts_menu)
         self._ui.actionProfileNew.triggered.connect(self._on_profile_new)
         self._ui.actionProfileDuplicate.triggered.connect(self._on_profile_duplicate)
         self._ui.actionProfileRename.triggered.connect(self._on_profile_rename)
         self._ui.actionProfileDelete.triggered.connect(self._on_profile_delete)
         self._ui.actionProfileConfig.triggered.connect(self._on_profile_config)
         self._ui.menuProfile.aboutToShow.connect(self._build_profile_menu)
-
-        # Directory tree context menu
-        self._ui.treeDirectory.customContextMenuRequested.connect(
-            self._on_tree_context_menu
-        )
-
-    # ── Directory selection ───────────────────────────────────────────────────
-
-    def _on_open_current_folder(self) -> None:
-        path = self._files.current_dir
-        if path and os.path.isdir(path):
-            _open_folder(path)
-
-    def _on_directory_selected(self) -> None:
-        indexes = self._ui.treeDirectory.selectionModel().selectedIndexes()
-        if not indexes:
-            return
-        path = self._fs_model.filePath(indexes[0])
-        if not os.path.isdir(path):
-            return
-        if path == self._files.current_dir:
-            return
-        _log.info("Directory selected: %s", path)
-        self._files.set_directory(path)
 
     def _on_files_reloaded(self) -> None:
         count = self._ui.tblFiles.topLevelItemCount()
@@ -469,7 +335,7 @@ class MainWindow(QMainWindow):
         # hold them, then compute it once for the final selection.
         with self._actions.auto_preview_held():
             self._files.clear_preview()
-            self._leave_removed_dir()
+            self._dirs.leave_removed_dir()
             self._files.reload()
             self._files.select_after_change(
                 [dst for _src, dst in result.pairs], next_path
@@ -893,7 +759,7 @@ class MainWindow(QMainWindow):
         last_dir = _cfg.get_last_dir()
         if last_dir and os.path.isdir(last_dir) and last_dir != self._files.current_dir:
             self._files.current_dir = last_dir
-            self._navigate_to(last_dir)
+            self._dirs.navigate_to(last_dir)
         self._files.clear_preview()
         self._file_actions.apply_profile()
         self._files.apply_display()
@@ -921,109 +787,3 @@ class MainWindow(QMainWindow):
         """Template: fill the schema fields and switch to the Schema tab."""
         self._schema.set_fields(fields)
         self._ui.tabRules.setCurrentIndex(SCHEMA_TAB)
-
-    # ── Shortcuts menu ────────────────────────────────────────────────────────
-
-    def _build_shortcuts_menu(self) -> None:
-        menu = self._ui.menuShortcuts
-        menu.clear()
-
-        sys_bookmarks = system_bookmarks()
-        for name, path in sys_bookmarks:
-            action = menu.addAction(name)
-            action.setStatusTip(path)
-            action.triggered.connect(lambda _checked, p=path: self._on_shortcut(p))
-
-        menu.addSeparator()
-
-        prog_shortcuts = _cfg.get_shortcuts()
-        for name, path in prog_shortcuts:
-            action = menu.addAction(name)
-            action.setStatusTip(path)
-            action.triggered.connect(lambda _checked, p=path: self._on_shortcut(p))
-
-        menu.addSeparator()
-        menu.addAction(self._ui.actionEditShortcuts)
-
-    def _on_shortcut(self, path: str) -> None:
-        if not os.path.isdir(path):
-            return
-        self._files.current_dir = path
-        self._navigate_to(path)
-        self._files.reload()
-
-    def _on_tree_context_menu(self, pos) -> None:
-        index = self._ui.treeDirectory.indexAt(pos)
-        path = (
-            self._fs_model.filePath(index)
-            if index.isValid()
-            else self._files.current_dir
-        )
-        if not path or not os.path.isdir(path):
-            return
-
-        menu = QMenu(self)
-        # The shortcut is only shown (after a tab): the window action holds it.
-        key = QKeySequence(OPEN_FOLDER_KEYS[0]).toString(
-            QKeySequence.SequenceFormat.NativeText
-        )
-        open_action = menu.addAction(
-            QIcon(_resource("open.svg")), _("Open") + "\t" + key
-        )
-        open_action.setStatusTip(_("Open the folder in the file manager"))
-        create_action = menu.addAction(QIcon(_resource("add.svg")), _("Create folder…"))
-        create_action.setStatusTip(_("Create a new folder in this folder"))
-        menu.addSeparator()
-        add_action = menu.addAction(_("Add as shortcut…"))
-        add_action.setStatusTip(path)
-        chosen = menu.exec(self._ui.treeDirectory.viewport().mapToGlobal(pos))
-        if chosen is open_action:
-            _open_folder(path)
-        elif chosen is create_action:
-            self._create_folder(path)
-        elif chosen is add_action:
-            self._add_shortcut(path)
-
-    def _create_folder(self, parent: str) -> None:
-        """Ask for a name and create that folder in *parent*."""
-        name, ok = QInputDialog.getText(
-            self,
-            _("Create folder"),
-            _("Name of the new folder in {path}:").format(path=parent),
-        )
-        name = name.strip()
-        if not ok or not name:
-            return
-        if name in (".", "..") or "/" in name or os.sep in name:
-            message = _("Invalid folder name: “{name}”.").format(name=name)
-        else:
-            try:
-                os.mkdir(os.path.join(parent, name))
-            except FileExistsError:
-                message = _("“{name}” already exists.").format(name=name)
-            except OSError as exc:
-                message = str(exc)
-            else:
-                _log.info("Created folder %s", os.path.join(parent, name))
-                self._ui.treeDirectory.expand(self._fs_model.index(parent))
-                self.statusBar().showMessage(
-                    _("Folder “{name}” created.").format(name=name)
-                )
-                return
-        QMessageBox.warning(
-            self, _("Create folder"), message, QMessageBox.StandardButton.Ok
-        )
-
-    def _add_shortcut(self, path: str) -> None:
-        """Ask for a name, proposing the folder name, and add the shortcut."""
-        shortcuts = _cfg.get_shortcuts()
-        if any(p == path for _, p in shortcuts):
-            return
-        name = ask_shortcut_name(self, path, os.path.basename(path) or path)
-        if name is None:
-            return
-        shortcuts.append((name, path))
-        _cfg.set_shortcuts(shortcuts)
-
-    def _on_edit_shortcuts(self) -> None:
-        ShortcutsDialog(self._window_state, self).exec()
