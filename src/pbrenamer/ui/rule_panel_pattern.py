@@ -25,20 +25,6 @@ _SAVE_NAME_RE = re.compile(r"^[a-zA-Z0-9_-]+$")
 _INVALID_STYLE = "QLineEdit { background-color: #ffaaaa; }"
 
 
-def resolve_extension_mode(cfg: dict) -> str | None:
-    """Return the extension mode from *cfg*, or None if absent.
-
-    Reads the current ``"extension_mode"`` key if present, else migrates the
-    legacy ``"keep_extension"`` bool (``True`` -> "keep", ``False`` ->
-    "modify") from configs saved before the enum was introduced.
-    """
-    if "extension_mode" in cfg:
-        return str(cfg["extension_mode"])
-    if "keep_extension" in cfg:
-        return "keep" if cfg["keep_extension"] else "modify"
-    return None
-
-
 def error_text(error: Exception) -> str:
     """Return the preview text of a name-computation *error*."""
     if isinstance(error, filetools.TargetPathError):
@@ -501,7 +487,7 @@ class PatternRulePanel(QObject):
         if index < 0:
             return
         name = self._ui.cmbNamedSaves.itemText(index)
-        cfg = self._presets.get_saves().get(name)
+        cfg = self._presets.load_save(name)
         if cfg is None:
             return
         self._apply_save_config(cfg)
@@ -528,6 +514,7 @@ class PatternRulePanel(QObject):
         return cfg
 
     def _apply_save_config(self, cfg: dict) -> None:
+        """Show the save *cfg*, as cleaned by ``PatternPresets.load_save``."""
         if "search_pattern" in cfg:
             self._ui.cmbPatternSearch.setCurrentText(cfg["search_pattern"])
         mode = cfg.get("search_mode", "")
@@ -541,17 +528,16 @@ class PatternRulePanel(QObject):
             self._ui.chkCaseInsensitive.setChecked(bool(cfg["case_insensitive"]))
         if "replace_pattern" in cfg:
             self._ui.cmbPatternDest.setCurrentText(cfg["replace_pattern"])
-        if "separator" in cfg:
-            self._ui.cmbSpaces.setCurrentIndex(int(cfg["separator"]))
+        if 0 <= cfg.get("separator", -1) < self._ui.cmbSpaces.count():
+            self._ui.cmbSpaces.setCurrentIndex(cfg["separator"])
         if "remove_accents" in cfg:
             self._ui.chkRemoveAccents.setChecked(bool(cfg["remove_accents"]))
         if "remove_duplicates" in cfg:
             self._ui.chkRemoveDuplicates.setChecked(bool(cfg["remove_duplicates"]))
-        if "case" in cfg:
-            self._ui.cmbCaps.setCurrentIndex(int(cfg["case"]))
-        ext_mode = resolve_extension_mode(cfg)
-        if ext_mode is not None:
-            idx = self._ui.cmbExtensionMode.findData(ext_mode)
+        if 0 <= cfg.get("case", -1) < self._ui.cmbCaps.count():
+            self._ui.cmbCaps.setCurrentIndex(cfg["case"])
+        if "extension_mode" in cfg:
+            idx = self._ui.cmbExtensionMode.findData(cfg["extension_mode"])
             if idx >= 0:
                 self._ui.cmbExtensionMode.setCurrentIndex(idx)
         if "sidecar_mode" in cfg:

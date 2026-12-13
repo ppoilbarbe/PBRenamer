@@ -996,10 +996,30 @@ class TestNamedSaves:
         assert window._ui.chkSidecarMode.isChecked()
 
     def test_apply_save_config_migrates_legacy_keep_extension(self, window):
-        window._pattern._apply_save_config({"keep_extension": False})
+        from pbrenamer.ui.presets import clean_save_config
+
+        apply = window._pattern._apply_save_config
+        apply(clean_save_config({"keep_extension": False}))
         assert window._ui.cmbExtensionMode.currentData() == "modify"
-        window._pattern._apply_save_config({"keep_extension": True})
+        apply(clean_save_config({"keep_extension": True}))
         assert window._ui.cmbExtensionMode.currentData() == "keep"
+
+    def test_apply_save_config_ignores_out_of_range_index(self, window):
+        window._ui.cmbSpaces.setCurrentIndex(2)
+        window._ui.cmbCaps.setCurrentIndex(1)
+        window._pattern._apply_save_config({"separator": 99, "case": -1})
+        assert window._ui.cmbSpaces.currentIndex() == 2
+        assert window._ui.cmbCaps.currentIndex() == 1
+
+    def test_selecting_damaged_save_keeps_valid_fields(self, window):
+        window._presets.set_save(
+            "damaged",
+            {"search_pattern": "kept", "separator": "x", "case": None},
+        )
+        window._pattern._populate_named_saves()
+        idx = window._ui.cmbNamedSaves.findText("damaged")
+        window._pattern._on_named_save_selected(idx)
+        assert window._ui.cmbPatternSearch.currentText() == "kept"
 
     def test_apply_save_config_filter_triggers_reload(
         self, window, tmp_path, monkeypatch

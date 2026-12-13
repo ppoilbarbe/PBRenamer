@@ -476,6 +476,50 @@ msgid "Remove the selected entries"
 msgstr "Удалить выбранные записи"
 
 # ==AUTO== Automatically translated
+msgid "Open"
+msgstr "Открыть"
+
+# ==AUTO== Automatically translated
+msgid "Open the folder in the file manager"
+msgstr "Открыть папку в файловом менеджере"
+
+# ==AUTO== Automatically translated
+msgid "Create folder…"
+msgstr "Создать папку…"
+
+# ==AUTO== Automatically translated
+msgid "Create a new folder in this folder"
+msgstr "Создать новую папку в этой папке"
+
+# ==AUTO== Automatically translated
+msgid "Add as shortcut…"
+msgstr "Добавить в ярлыки…"
+
+# ==AUTO== Automatically translated
+msgid "Create folder"
+msgstr "Создать папку"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Name of the new folder in {path}:"
+msgstr "Имя новой папки в {path}:"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Invalid folder name: “{name}”."
+msgstr "Недопустимое имя папки: «{name}»."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{name}” already exists."
+msgstr "«{name}» уже существует."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Folder “{name}” created."
+msgstr "Папка «{name}» создана."
+
+# ==AUTO== Automatically translated
 msgid "Open with the last application"
 msgstr "Открыть последним приложением"
 
@@ -635,6 +679,35 @@ msgid "{n} EXIF orientation tag(s) reset."
 msgstr "{n} тег(ов) ориентации EXIF сброшено."
 
 # ==AUTO== Automatically translated
+msgid "cannot move/copy a folder into itself"
+msgstr "нельзя переместить/скопировать папку в саму себя"
+
+# ==AUTO== Automatically translated
+msgid "Confirm overwrite"
+msgstr "Подтвердите перезапись"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} item(s) already exist in {dir} and would be overwritten."
+msgstr "{n} элемент(ов) уже существует в {dir} и будет перезаписано."
+
+# ==AUTO== Automatically translated
+msgid "Overwrite"
+msgstr "Перезаписать"
+
+# ==AUTO== Automatically translated
+msgid "Skip"
+msgstr "Пропустить"
+
+# ==AUTO== Automatically translated
+msgid "Move errors"
+msgstr "Ошибки перемещения"
+
+# ==AUTO== Automatically translated
+msgid "Copy errors"
+msgstr "Ошибки копирования"
+
+# ==AUTO== Automatically translated
 msgid "File information"
 msgstr "Информация о файле"
 
@@ -719,35 +792,6 @@ msgstr "Нет sidecar-файла: дважды щёлкните, чтобы с�
 #, python-brace-format
 msgid "Cannot create {name}: {error}"
 msgstr "Не удалось создать {name}: {error}"
-
-# ==AUTO== Automatically translated
-msgid "cannot move/copy a folder into itself"
-msgstr "нельзя переместить/скопировать папку в саму себя"
-
-# ==AUTO== Automatically translated
-msgid "Move errors"
-msgstr "Ошибки перемещения"
-
-# ==AUTO== Automatically translated
-msgid "Copy errors"
-msgstr "Ошибки копирования"
-
-# ==AUTO== Automatically translated
-msgid "Confirm overwrite"
-msgstr "Подтвердите перезапись"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "{n} item(s) already exist in {dir} and would be overwritten."
-msgstr "{n} элемент(ов) уже существует в {dir} и будет перезаписано."
-
-# ==AUTO== Automatically translated
-msgid "Overwrite"
-msgstr "Перезаписать"
-
-# ==AUTO== Automatically translated
-msgid "Skip"
-msgstr "Пропустить"
 
 # ==AUTO== Automatically translated
 msgid "▲ Move up"
@@ -935,10 +979,6 @@ msgstr "Применить EXIF-ориентацию  F9"
 # ==AUTO== Automatically translated
 msgid "Force EXIF orientation to 0°  F10"
 msgstr "Сбросить EXIF-ориентацию на 0°  F10"
-
-# ==AUTO== Automatically translated
-msgid "Open"
-msgstr "Открыть"
 
 # ==AUTO== Automatically translated
 msgid "Show metadata panel"
@@ -1278,60 +1318,6 @@ msgid "{path} — {n} item(s)"
 msgstr "{path} — {n} элемент(а/ов)"
 
 # ==AUTO== Automatically translated
-msgid "⚠ orphan sidecar, not renamed"
-msgstr "⚠ sidecar-файл без основного файла, не переименован"
-
-# ==AUTO== Automatically translated
-msgid "⚠ directory, not renamed"
-msgstr "⚠ папка, не переименована"
-
-# ==AUTO== Automatically translated
-msgid "Target(s) already taken:"
-msgstr "Цели уже заняты:"
-
-# ==AUTO== Automatically translated
-msgid "Nothing was renamed."
-msgstr "Ничего не переименовано."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "{n} file(s) renamed."
-msgstr "Переименовано файлов: {n}."
-
-# ==AUTO== Automatically translated
-msgid "Rename errors"
-msgstr "Ошибки переименования"
-
-# ==AUTO== Automatically translated
-msgid "Renumber"
-msgstr "Перенумеровать"
-
-# ==AUTO== Automatically translated
-msgid "Files are already correctly numbered."
-msgstr "Файлы уже пронумерованы правильно."
-
-# ==AUTO== Automatically translated
-msgid "Confirm renumber"
-msgstr "Подтвердить перенумерацию"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Renumber {n} file(s) starting from 1?"
-msgstr "Перенумеровать {n} файл(ов) начиная с 1?"
-
-# ==AUTO== Automatically translated
-msgid "Renumber errors"
-msgstr "Ошибки перенумерации"
-
-# ==AUTO== Automatically translated
-msgid "Undoing…"
-msgstr "Отмена изменений…"
-
-# ==AUTO== Automatically translated
-msgid "Undo errors"
-msgstr "Ошибки отмены"
-
-# ==AUTO== Automatically translated
 msgid "Invalid conversion tables"
 msgstr "Недопустимые таблицы преобразования"
 
@@ -1362,110 +1348,8 @@ msgstr "Сочетания клавиш и действия мыши"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
-msgid "Switch to the profile “{name}”"
-msgstr "Переключиться на профиль «{name}»"
-
-# ==AUTO== Automatically translated
-msgid "Profile name (letters, digits, “-” and “_”):"
-msgstr "Имя профиля (буквы, цифры, «-» и «_»):"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "New profile name (copy of “{source}”):"
-msgstr "Имя нового профиля (копия «{source}»):"
-
-# ==AUTO== Automatically translated
-msgid "Rename profile"
-msgstr "Переименовать профиль"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "New name of the profile “{name}” (letters, digits, “-” and “_”):"
-msgstr "Новое имя профиля «{name}» (буквы, цифры, «-» и «_»):"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Profile “{old}” renamed to “{name}”."
-msgstr "Профиль «{old}» переименован в «{name}»."
-
-# ==AUTO== Automatically translated
-msgid "Delete profile"
-msgstr "Удалить профиль"
-
-# ==AUTO== Automatically translated
-msgid "There is no profile to delete: at least one visible profile must remain."
-msgstr "Нет профиля для удаления: должен остаться хотя бы один видимый профиль."
-
-# ==AUTO== Automatically translated
-msgid "Profile to delete:"
-msgstr "Профиль для удаления:"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Delete the profile “{name}” and all its settings? This cannot be undone."
-msgstr ""
-"Удалить профиль «{name}» и все его настройки? Это действие нельзя "
-"отменить."
-
-# ==AUTO== Automatically translated
-msgid ""
-"It is the default profile: at the next start you will be asked to choose "
-"a profile, and the command line will fail without --profile, until "
-"another default profile is set in the settings."
-msgstr ""
-"Это профиль по умолчанию: при следующем запуске вам будет предложено "
-"выбрать профиль, а командная строка без --profile будет завершаться "
-"ошибкой, пока в настройках не будет задан другой профиль по умолчанию."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Profile “{name}” deleted."
-msgstr "Профиль «{name}» удалён."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
 msgid "Profile “{name}” loaded."
 msgstr "Профиль «{name}» загружен."
-
-# ==AUTO== Automatically translated
-msgid "Open the folder in the file manager"
-msgstr "Открыть папку в файловом менеджере"
-
-# ==AUTO== Automatically translated
-msgid "Create folder…"
-msgstr "Создать папку…"
-
-# ==AUTO== Automatically translated
-msgid "Create a new folder in this folder"
-msgstr "Создать новую папку в этой папке"
-
-# ==AUTO== Automatically translated
-msgid "Add as shortcut…"
-msgstr "Добавить в ярлыки…"
-
-# ==AUTO== Automatically translated
-msgid "Create folder"
-msgstr "Создать папку"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Name of the new folder in {path}:"
-msgstr "Имя новой папки в {path}:"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Invalid folder name: “{name}”."
-msgstr "Недопустимое имя папки: «{name}»."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "“{name}” already exists."
-msgstr "«{name}» уже существует."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Folder “{name}” created."
-msgstr "Папка «{name}» создана."
 
 # ==AUTO== Automatically translated
 msgid "Open current folder"
@@ -1832,6 +1716,10 @@ msgstr "Удалить все значения предпросмотра из �
 # ==AUTO== Automatically translated
 msgid "Reverse the last batch of renames performed on disk"
 msgstr "Обратить последний пакет переименований, выполненных на диске"
+
+# ==AUTO== Automatically translated
+msgid "Renumber"
+msgstr "Перенумеровать"
 
 # ==AUTO== Automatically translated
 msgid "Renumber from 1 in place"
@@ -3434,6 +3322,68 @@ msgstr "Затем удалять родительские папки, кото�
 
 # ==AUTO== Automatically translated
 #, python-brace-format
+msgid "Switch to the profile “{name}”"
+msgstr "Переключиться на профиль «{name}»"
+
+# ==AUTO== Automatically translated
+msgid "Profile name (letters, digits, “-” and “_”):"
+msgstr "Имя профиля (буквы, цифры, «-» и «_»):"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "New profile name (copy of “{source}”):"
+msgstr "Имя нового профиля (копия «{source}»):"
+
+# ==AUTO== Automatically translated
+msgid "Rename profile"
+msgstr "Переименовать профиль"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "New name of the profile “{name}” (letters, digits, “-” and “_”):"
+msgstr "Новое имя профиля «{name}» (буквы, цифры, «-» и «_»):"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Profile “{old}” renamed to “{name}”."
+msgstr "Профиль «{old}» переименован в «{name}»."
+
+# ==AUTO== Automatically translated
+msgid "Delete profile"
+msgstr "Удалить профиль"
+
+# ==AUTO== Automatically translated
+msgid "There is no profile to delete: at least one visible profile must remain."
+msgstr "Нет профиля для удаления: должен остаться хотя бы один видимый профиль."
+
+# ==AUTO== Automatically translated
+msgid "Profile to delete:"
+msgstr "Профиль для удаления:"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Delete the profile “{name}” and all its settings? This cannot be undone."
+msgstr ""
+"Удалить профиль «{name}» и все его настройки? Это действие нельзя "
+"отменить."
+
+# ==AUTO== Automatically translated
+msgid ""
+"It is the default profile: at the next start you will be asked to choose "
+"a profile, and the command line will fail without --profile, until "
+"another default profile is set in the settings."
+msgstr ""
+"Это профиль по умолчанию: при следующем запуске вам будет предложено "
+"выбрать профиль, а командная строка без --profile будет завершаться "
+"ошибкой, пока в настройках не будет задан другой профиль по умолчанию."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Profile “{name}” deleted."
+msgstr "Профиль «{name}» удалён."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
 msgid "The default profile “{name}” was not found."
 msgstr "Профиль по умолчанию «{name}» не найден."
 
@@ -3580,6 +3530,56 @@ msgstr "день"
 # ==AUTO== Automatically translated
 msgid "Unit of the step: 1.5 day is 1 day 12 hours"
 msgstr "Единица шага: 1,5 дня — это 1 день 12 часов"
+
+# ==AUTO== Automatically translated
+msgid "⚠ orphan sidecar, not renamed"
+msgstr "⚠ sidecar-файл без основного файла, не переименован"
+
+# ==AUTO== Automatically translated
+msgid "⚠ directory, not renamed"
+msgstr "⚠ папка, не переименована"
+
+# ==AUTO== Automatically translated
+msgid "Target(s) already taken:"
+msgstr "Цели уже заняты:"
+
+# ==AUTO== Automatically translated
+msgid "Nothing was renamed."
+msgstr "Ничего не переименовано."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) renamed."
+msgstr "Переименовано файлов: {n}."
+
+# ==AUTO== Automatically translated
+msgid "Rename errors"
+msgstr "Ошибки переименования"
+
+# ==AUTO== Automatically translated
+msgid "Files are already correctly numbered."
+msgstr "Файлы уже пронумерованы правильно."
+
+# ==AUTO== Automatically translated
+msgid "Confirm renumber"
+msgstr "Подтвердить перенумерацию"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Renumber {n} file(s) starting from 1?"
+msgstr "Перенумеровать {n} файл(ов) начиная с 1?"
+
+# ==AUTO== Automatically translated
+msgid "Renumber errors"
+msgstr "Ошибки перенумерации"
+
+# ==AUTO== Automatically translated
+msgid "Undoing…"
+msgstr "Отмена изменений…"
+
+# ==AUTO== Automatically translated
+msgid "Undo errors"
+msgstr "Ошибки отмены"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

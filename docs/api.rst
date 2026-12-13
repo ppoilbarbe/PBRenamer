@@ -215,10 +215,59 @@ action\_bar
    :members:
    :undoc-members:
 
+directory\_panel
+~~~~~~~~~~~~~~~~
+
+.. automodule:: pbrenamer.ui.directory_panel
+   :members:
+   :undoc-members:
+
+rename\_actions
+~~~~~~~~~~~~~~~
+
+.. automodule:: pbrenamer.ui.rename_actions
+   :members:
+   :undoc-members:
+
+profile\_menu
+~~~~~~~~~~~~~
+
+.. automodule:: pbrenamer.ui.profile_menu
+   :members:
+   :undoc-members:
+
 file\_list
 ~~~~~~~~~~
 
 .. automodule:: pbrenamer.ui.file_list
+   :members:
+   :undoc-members:
+
+file\_drops
+~~~~~~~~~~~
+
+.. automodule:: pbrenamer.ui.file_drops
+   :members:
+   :undoc-members:
+
+sidecar\_groups
+~~~~~~~~~~~~~~~
+
+.. automodule:: pbrenamer.ui.sidecar_groups
+   :members:
+   :undoc-members:
+
+sidecar\_filter
+~~~~~~~~~~~~~~~
+
+.. automodule:: pbrenamer.ui.sidecar_filter
+   :members:
+   :undoc-members:
+
+selection\_memory
+~~~~~~~~~~~~~~~~~
+
+.. automodule:: pbrenamer.ui.selection_memory
    :members:
    :undoc-members:
 

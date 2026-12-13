@@ -7,8 +7,8 @@ from PySide6.QtWidgets import QMainWindow
 
 from pbrenamer.ui.file_list import FileListController, PreviewEntry
 from pbrenamer.ui.main_window_ui import Ui_MainWindow
-from pbrenamer.ui.presets import PatternPresets
-from pbrenamer.ui.rule_panel_pattern import PatternRulePanel, resolve_extension_mode
+from pbrenamer.ui.presets import PatternPresets, resolve_extension_mode
+from pbrenamer.ui.rule_panel_pattern import PatternRulePanel
 from pbrenamer.ui.window_state import WindowState
 
 

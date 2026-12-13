@@ -43,6 +43,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   to 2.7 exists at the top of the configuration directory, it is copied into every profile
   (hidden ones included) that has no shortcuts of its own, then deleted; if a copy fails,
   it is kept and the copy is tried again at the next start.
+- The main window and the file list are split into smaller modules (#27): the directory
+  tree and the **Shortcuts** menu, the renaming actions and the **Profile** menu leave
+  `ui/main_window.py`; drag and drop, the sidecar groups, the sidecar filter and the
+  remembered selections leave `ui/file_list.py`. No change in behaviour.
 - `CODING.md`: the *Project layout*, *Platform abstraction* and *Testing* sections
   describe directories and conventions instead of listing every file, which had
   left them out of date.
@@ -54,6 +58,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Command line, `--saved`: the save's **Case-insensitive** option and file filter are
+  now applied, as in the window (#27).
+- A named save with an invalid value (hand-edited `saves.json`) no longer stops the
+  command line or the window: the invalid value is ignored, with a warning in the log
+  (#27).
 - German: the title of the *Edit Shortcuts* dialog spoke of keyboard shortcuts
   (*Tastenkürzel*) instead of folder shortcuts (*Verknüpfungen*), as in the menu.
 - In a folder of more than 1000 files, the preview of the last file alone was cut off

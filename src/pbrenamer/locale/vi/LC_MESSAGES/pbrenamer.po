@@ -474,6 +474,50 @@ msgid "Remove the selected entries"
 msgstr "Xóa các mục đã chọn"
 
 # ==AUTO== Automatically translated
+msgid "Open"
+msgstr "Mở"
+
+# ==AUTO== Automatically translated
+msgid "Open the folder in the file manager"
+msgstr "Mở thư mục trong trình quản lý tệp"
+
+# ==AUTO== Automatically translated
+msgid "Create folder…"
+msgstr "Tạo thư mục…"
+
+# ==AUTO== Automatically translated
+msgid "Create a new folder in this folder"
+msgstr "Tạo một thư mục mới trong thư mục này"
+
+# ==AUTO== Automatically translated
+msgid "Add as shortcut…"
+msgstr "Thêm làm phím tắt…"
+
+# ==AUTO== Automatically translated
+msgid "Create folder"
+msgstr "Tạo thư mục"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Name of the new folder in {path}:"
+msgstr "Tên của thư mục mới trong {path}:"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Invalid folder name: “{name}”."
+msgstr "Tên thư mục không hợp lệ: “{name}”."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{name}” already exists."
+msgstr "“{name}” đã tồn tại."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Folder “{name}” created."
+msgstr "Đã tạo thư mục “{name}”."
+
+# ==AUTO== Automatically translated
 msgid "Open with the last application"
 msgstr "Mở bằng ứng dụng gần nhất"
 
@@ -633,6 +677,35 @@ msgid "{n} EXIF orientation tag(s) reset."
 msgstr "{n} thẻ hướng EXIF đã được đặt lại."
 
 # ==AUTO== Automatically translated
+msgid "cannot move/copy a folder into itself"
+msgstr "không thể di chuyển/sao chép một thư mục vào chính nó"
+
+# ==AUTO== Automatically translated
+msgid "Confirm overwrite"
+msgstr "Xác nhận ghi đè"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} item(s) already exist in {dir} and would be overwritten."
+msgstr "{n} mục đã tồn tại trong {dir} và sẽ bị ghi đè."
+
+# ==AUTO== Automatically translated
+msgid "Overwrite"
+msgstr "Ghi đè"
+
+# ==AUTO== Automatically translated
+msgid "Skip"
+msgstr "Bỏ qua"
+
+# ==AUTO== Automatically translated
+msgid "Move errors"
+msgstr "Lỗi di chuyển"
+
+# ==AUTO== Automatically translated
+msgid "Copy errors"
+msgstr "Lỗi sao chép"
+
+# ==AUTO== Automatically translated
 msgid "File information"
 msgstr "Thông tin tệp"
 
@@ -717,35 +790,6 @@ msgstr "Không có sidecar: nhấp đúp để tạo"
 #, python-brace-format
 msgid "Cannot create {name}: {error}"
 msgstr "Không thể tạo {name}: {error}"
-
-# ==AUTO== Automatically translated
-msgid "cannot move/copy a folder into itself"
-msgstr "không thể di chuyển/sao chép một thư mục vào chính nó"
-
-# ==AUTO== Automatically translated
-msgid "Move errors"
-msgstr "Lỗi di chuyển"
-
-# ==AUTO== Automatically translated
-msgid "Copy errors"
-msgstr "Lỗi sao chép"
-
-# ==AUTO== Automatically translated
-msgid "Confirm overwrite"
-msgstr "Xác nhận ghi đè"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "{n} item(s) already exist in {dir} and would be overwritten."
-msgstr "{n} mục đã tồn tại trong {dir} và sẽ bị ghi đè."
-
-# ==AUTO== Automatically translated
-msgid "Overwrite"
-msgstr "Ghi đè"
-
-# ==AUTO== Automatically translated
-msgid "Skip"
-msgstr "Bỏ qua"
 
 # ==AUTO== Automatically translated
 msgid "▲ Move up"
@@ -933,10 +977,6 @@ msgstr "Áp dụng hướng EXIF  F9"
 # ==AUTO== Automatically translated
 msgid "Force EXIF orientation to 0°  F10"
 msgstr "Đặt hướng EXIF về 0°  F10"
-
-# ==AUTO== Automatically translated
-msgid "Open"
-msgstr "Mở"
 
 # ==AUTO== Automatically translated
 msgid "Show metadata panel"
@@ -1274,60 +1314,6 @@ msgid "{path} — {n} item(s)"
 msgstr "{path} — {n} mục"
 
 # ==AUTO== Automatically translated
-msgid "⚠ orphan sidecar, not renamed"
-msgstr "⚠ sidecar mồ côi, không được đổi tên"
-
-# ==AUTO== Automatically translated
-msgid "⚠ directory, not renamed"
-msgstr "⚠ thư mục, không được đổi tên"
-
-# ==AUTO== Automatically translated
-msgid "Target(s) already taken:"
-msgstr "Đích đã bị chiếm:"
-
-# ==AUTO== Automatically translated
-msgid "Nothing was renamed."
-msgstr "Không có gì được đổi tên."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "{n} file(s) renamed."
-msgstr "Đã đổi tên {n} tệp."
-
-# ==AUTO== Automatically translated
-msgid "Rename errors"
-msgstr "Lỗi đổi tên"
-
-# ==AUTO== Automatically translated
-msgid "Renumber"
-msgstr "Đánh số lại"
-
-# ==AUTO== Automatically translated
-msgid "Files are already correctly numbered."
-msgstr "Các tệp đã được đánh số đúng."
-
-# ==AUTO== Automatically translated
-msgid "Confirm renumber"
-msgstr "Xác nhận đánh số lại"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Renumber {n} file(s) starting from 1?"
-msgstr "Đánh số lại {n} tệp bắt đầu từ 1?"
-
-# ==AUTO== Automatically translated
-msgid "Renumber errors"
-msgstr "Lỗi đánh số lại"
-
-# ==AUTO== Automatically translated
-msgid "Undoing…"
-msgstr "Đang hoàn tác…"
-
-# ==AUTO== Automatically translated
-msgid "Undo errors"
-msgstr "Lỗi hoàn tác"
-
-# ==AUTO== Automatically translated
 msgid "Invalid conversion tables"
 msgstr "Bảng chuyển đổi không hợp lệ"
 
@@ -1358,110 +1344,8 @@ msgstr "Phím tắt bàn phím và chuột"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
-msgid "Switch to the profile “{name}”"
-msgstr "Chuyển sang hồ sơ “{name}”"
-
-# ==AUTO== Automatically translated
-msgid "Profile name (letters, digits, “-” and “_”):"
-msgstr "Tên hồ sơ (chữ cái, chữ số, “-” và “_”):"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "New profile name (copy of “{source}”):"
-msgstr "Tên hồ sơ mới (bản sao của “{source}”):"
-
-# ==AUTO== Automatically translated
-msgid "Rename profile"
-msgstr "Đổi tên hồ sơ"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "New name of the profile “{name}” (letters, digits, “-” and “_”):"
-msgstr "Tên mới của hồ sơ “{name}” (chữ cái, chữ số, “-” và “_”):"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Profile “{old}” renamed to “{name}”."
-msgstr "Đã đổi tên hồ sơ “{old}” thành “{name}”."
-
-# ==AUTO== Automatically translated
-msgid "Delete profile"
-msgstr "Xóa hồ sơ"
-
-# ==AUTO== Automatically translated
-msgid "There is no profile to delete: at least one visible profile must remain."
-msgstr "Không có hồ sơ nào để xóa: phải còn ít nhất một hồ sơ hiển thị."
-
-# ==AUTO== Automatically translated
-msgid "Profile to delete:"
-msgstr "Hồ sơ cần xóa:"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Delete the profile “{name}” and all its settings? This cannot be undone."
-msgstr ""
-"Xóa hồ sơ “{name}” và mọi thiết lập của nó? Không thể hoàn tác thao tác "
-"này."
-
-# ==AUTO== Automatically translated
-msgid ""
-"It is the default profile: at the next start you will be asked to choose "
-"a profile, and the command line will fail without --profile, until "
-"another default profile is set in the settings."
-msgstr ""
-"Đây là hồ sơ mặc định: ở lần khởi động tới, bạn sẽ được yêu cầu chọn một "
-"hồ sơ, và dòng lệnh sẽ thất bại nếu không có --profile, cho đến khi một "
-"hồ sơ mặc định khác được đặt trong phần cài đặt."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Profile “{name}” deleted."
-msgstr "Đã xóa hồ sơ “{name}”."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
 msgid "Profile “{name}” loaded."
 msgstr "Đã tải hồ sơ “{name}”."
-
-# ==AUTO== Automatically translated
-msgid "Open the folder in the file manager"
-msgstr "Mở thư mục trong trình quản lý tệp"
-
-# ==AUTO== Automatically translated
-msgid "Create folder…"
-msgstr "Tạo thư mục…"
-
-# ==AUTO== Automatically translated
-msgid "Create a new folder in this folder"
-msgstr "Tạo một thư mục mới trong thư mục này"
-
-# ==AUTO== Automatically translated
-msgid "Add as shortcut…"
-msgstr "Thêm làm phím tắt…"
-
-# ==AUTO== Automatically translated
-msgid "Create folder"
-msgstr "Tạo thư mục"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Name of the new folder in {path}:"
-msgstr "Tên của thư mục mới trong {path}:"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Invalid folder name: “{name}”."
-msgstr "Tên thư mục không hợp lệ: “{name}”."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "“{name}” already exists."
-msgstr "“{name}” đã tồn tại."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Folder “{name}” created."
-msgstr "Đã tạo thư mục “{name}”."
 
 # ==AUTO== Automatically translated
 msgid "Open current folder"
@@ -1826,6 +1710,10 @@ msgstr "Xóa tất cả giá trị xem trước khỏi cột Xem trước"
 # ==AUTO== Automatically translated
 msgid "Reverse the last batch of renames performed on disk"
 msgstr "Đảo ngược lô đổi tên cuối cùng được thực hiện trên đĩa"
+
+# ==AUTO== Automatically translated
+msgid "Renumber"
+msgstr "Đánh số lại"
 
 # ==AUTO== Automatically translated
 msgid "Renumber from 1 in place"
@@ -3410,6 +3298,68 @@ msgstr "Sau đó xóa các thư mục cha lần lượt trở nên trống"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
+msgid "Switch to the profile “{name}”"
+msgstr "Chuyển sang hồ sơ “{name}”"
+
+# ==AUTO== Automatically translated
+msgid "Profile name (letters, digits, “-” and “_”):"
+msgstr "Tên hồ sơ (chữ cái, chữ số, “-” và “_”):"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "New profile name (copy of “{source}”):"
+msgstr "Tên hồ sơ mới (bản sao của “{source}”):"
+
+# ==AUTO== Automatically translated
+msgid "Rename profile"
+msgstr "Đổi tên hồ sơ"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "New name of the profile “{name}” (letters, digits, “-” and “_”):"
+msgstr "Tên mới của hồ sơ “{name}” (chữ cái, chữ số, “-” và “_”):"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Profile “{old}” renamed to “{name}”."
+msgstr "Đã đổi tên hồ sơ “{old}” thành “{name}”."
+
+# ==AUTO== Automatically translated
+msgid "Delete profile"
+msgstr "Xóa hồ sơ"
+
+# ==AUTO== Automatically translated
+msgid "There is no profile to delete: at least one visible profile must remain."
+msgstr "Không có hồ sơ nào để xóa: phải còn ít nhất một hồ sơ hiển thị."
+
+# ==AUTO== Automatically translated
+msgid "Profile to delete:"
+msgstr "Hồ sơ cần xóa:"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Delete the profile “{name}” and all its settings? This cannot be undone."
+msgstr ""
+"Xóa hồ sơ “{name}” và mọi thiết lập của nó? Không thể hoàn tác thao tác "
+"này."
+
+# ==AUTO== Automatically translated
+msgid ""
+"It is the default profile: at the next start you will be asked to choose "
+"a profile, and the command line will fail without --profile, until "
+"another default profile is set in the settings."
+msgstr ""
+"Đây là hồ sơ mặc định: ở lần khởi động tới, bạn sẽ được yêu cầu chọn một "
+"hồ sơ, và dòng lệnh sẽ thất bại nếu không có --profile, cho đến khi một "
+"hồ sơ mặc định khác được đặt trong phần cài đặt."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Profile “{name}” deleted."
+msgstr "Đã xóa hồ sơ “{name}”."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
 msgid "The default profile “{name}” was not found."
 msgstr "Không tìm thấy hồ sơ mặc định “{name}”."
 
@@ -3556,6 +3506,56 @@ msgstr "ngày"
 # ==AUTO== Automatically translated
 msgid "Unit of the step: 1.5 day is 1 day 12 hours"
 msgstr "Đơn vị của bước: 1,5 ngày là 1 ngày 12 giờ"
+
+# ==AUTO== Automatically translated
+msgid "⚠ orphan sidecar, not renamed"
+msgstr "⚠ sidecar mồ côi, không được đổi tên"
+
+# ==AUTO== Automatically translated
+msgid "⚠ directory, not renamed"
+msgstr "⚠ thư mục, không được đổi tên"
+
+# ==AUTO== Automatically translated
+msgid "Target(s) already taken:"
+msgstr "Đích đã bị chiếm:"
+
+# ==AUTO== Automatically translated
+msgid "Nothing was renamed."
+msgstr "Không có gì được đổi tên."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) renamed."
+msgstr "Đã đổi tên {n} tệp."
+
+# ==AUTO== Automatically translated
+msgid "Rename errors"
+msgstr "Lỗi đổi tên"
+
+# ==AUTO== Automatically translated
+msgid "Files are already correctly numbered."
+msgstr "Các tệp đã được đánh số đúng."
+
+# ==AUTO== Automatically translated
+msgid "Confirm renumber"
+msgstr "Xác nhận đánh số lại"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Renumber {n} file(s) starting from 1?"
+msgstr "Đánh số lại {n} tệp bắt đầu từ 1?"
+
+# ==AUTO== Automatically translated
+msgid "Renumber errors"
+msgstr "Lỗi đánh số lại"
+
+# ==AUTO== Automatically translated
+msgid "Undoing…"
+msgstr "Đang hoàn tác…"
+
+# ==AUTO== Automatically translated
+msgid "Undo errors"
+msgstr "Lỗi hoàn tác"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

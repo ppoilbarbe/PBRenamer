@@ -390,6 +390,40 @@ msgstr "Ajouter une entrée"
 msgid "Remove the selected entries"
 msgstr "Supprimer les entrées sélectionnées"
 
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Open the folder in the file manager"
+msgstr "Ouvrir le dossier dans le gestionnaire de fichiers"
+
+msgid "Create folder…"
+msgstr "Créer un dossier…"
+
+msgid "Create a new folder in this folder"
+msgstr "Créer un nouveau dossier dans ce dossier"
+
+msgid "Add as shortcut…"
+msgstr "Ajouter comme raccourci…"
+
+msgid "Create folder"
+msgstr "Créer un dossier"
+
+#, python-brace-format
+msgid "Name of the new folder in {path}:"
+msgstr "Nom du nouveau dossier dans {path} :"
+
+#, python-brace-format
+msgid "Invalid folder name: “{name}”."
+msgstr "Nom de dossier invalide : « {name} »."
+
+#, python-brace-format
+msgid "“{name}” already exists."
+msgstr "« {name} » existe déjà."
+
+#, python-brace-format
+msgid "Folder “{name}” created."
+msgstr "Dossier « {name} » créé."
+
 msgid "Open with the last application"
 msgstr "Ouvrir avec la dernière application"
 
@@ -522,6 +556,28 @@ msgstr "Réinitialisation des orientations EXIF…"
 msgid "{n} EXIF orientation tag(s) reset."
 msgstr "{n} tag(s) d'orientation EXIF réinitialisé(s)."
 
+msgid "cannot move/copy a folder into itself"
+msgstr "impossible de déplacer/copier un dossier dans lui-même"
+
+msgid "Confirm overwrite"
+msgstr "Confirmer l'écrasement"
+
+#, python-brace-format
+msgid "{n} item(s) already exist in {dir} and would be overwritten."
+msgstr "{n} élément(s) existent déjà dans {dir} et seraient écrasés."
+
+msgid "Overwrite"
+msgstr "Écraser"
+
+msgid "Skip"
+msgstr "Ignorer"
+
+msgid "Move errors"
+msgstr "Erreurs de déplacement"
+
+msgid "Copy errors"
+msgstr "Erreurs de copie"
+
 msgid "File information"
 msgstr "Informations sur le fichier"
 
@@ -587,28 +643,6 @@ msgstr "Aucun sidecar : double-cliquez pour en créer un"
 #, python-brace-format
 msgid "Cannot create {name}: {error}"
 msgstr "Impossible de créer {name} : {error}"
-
-msgid "cannot move/copy a folder into itself"
-msgstr "impossible de déplacer/copier un dossier dans lui-même"
-
-msgid "Move errors"
-msgstr "Erreurs de déplacement"
-
-msgid "Copy errors"
-msgstr "Erreurs de copie"
-
-msgid "Confirm overwrite"
-msgstr "Confirmer l'écrasement"
-
-#, python-brace-format
-msgid "{n} item(s) already exist in {dir} and would be overwritten."
-msgstr "{n} élément(s) existent déjà dans {dir} et seraient écrasés."
-
-msgid "Overwrite"
-msgstr "Écraser"
-
-msgid "Skip"
-msgstr "Ignorer"
 
 msgid "▲ Move up"
 msgstr "▲ Monter"
@@ -750,9 +784,6 @@ msgstr "Appliquer l'orientation EXIF  F9"
 
 msgid "Force EXIF orientation to 0°  F10"
 msgstr "Forcer l'orientation EXIF à 0°  F10"
-
-msgid "Open"
-msgstr "Ouvrir"
 
 msgid "Show metadata panel"
 msgstr "Afficher le panneau des métadonnées"
@@ -1008,47 +1039,6 @@ msgstr "« {name} » n'est pas dans la liste des fichiers."
 msgid "{path} — {n} item(s)"
 msgstr "{path} : {n} élément(s)"
 
-msgid "⚠ orphan sidecar, not renamed"
-msgstr "⚠ sidecar orphelin, non renommé"
-
-msgid "⚠ directory, not renamed"
-msgstr "⚠ dossier, non renommé"
-
-msgid "Target(s) already taken:"
-msgstr "Cible(s) déjà prise(s) :"
-
-msgid "Nothing was renamed."
-msgstr "Aucun fichier n'a été renommé."
-
-#, python-brace-format
-msgid "{n} file(s) renamed."
-msgstr "{n} fichier(s) renommé(s)."
-
-msgid "Rename errors"
-msgstr "Erreurs de renommage"
-
-msgid "Renumber"
-msgstr "Renuméroter"
-
-msgid "Files are already correctly numbered."
-msgstr "Les fichiers sont déjà correctement numérotés."
-
-msgid "Confirm renumber"
-msgstr "Confirmer la renumérotation"
-
-#, python-brace-format
-msgid "Renumber {n} file(s) starting from 1?"
-msgstr "Renuméroter {n} fichier(s) à partir de 1 ?"
-
-msgid "Renumber errors"
-msgstr "Erreurs de renumérotation"
-
-msgid "Undoing…"
-msgstr "Annulation en cours…"
-
-msgid "Undo errors"
-msgstr "Erreurs d'annulation"
-
 msgid "Invalid conversion tables"
 msgstr "Tables de conversion invalides"
 
@@ -1073,90 +1063,8 @@ msgid "Keyboard and mouse shortcuts"
 msgstr "Raccourcis clavier et souris"
 
 #, python-brace-format
-msgid "Switch to the profile “{name}”"
-msgstr "Passer au profil « {name} »"
-
-msgid "Profile name (letters, digits, “-” and “_”):"
-msgstr "Nom du profil (lettres, chiffres, « - » et « _ ») :"
-
-#, python-brace-format
-msgid "New profile name (copy of “{source}”):"
-msgstr "Nom du nouveau profil (copie de « {source} ») :"
-
-msgid "Rename profile"
-msgstr "Renommer le profil"
-
-#, python-brace-format
-msgid "New name of the profile “{name}” (letters, digits, “-” and “_”):"
-msgstr "Nouveau nom du profil « {name} » (lettres, chiffres, « - » et « _ ») :"
-
-#, python-brace-format
-msgid "Profile “{old}” renamed to “{name}”."
-msgstr "Profil « {old} » renommé en « {name} »."
-
-msgid "Delete profile"
-msgstr "Supprimer le profil"
-
-msgid "There is no profile to delete: at least one visible profile must remain."
-msgstr "Aucun profil à supprimer : au moins un profil visible doit rester."
-
-msgid "Profile to delete:"
-msgstr "Profil à supprimer :"
-
-#, python-brace-format
-msgid "Delete the profile “{name}” and all its settings? This cannot be undone."
-msgstr ""
-"Supprimer le profil « {name} » et tous ses réglages ? Cette action est "
-"irréversible."
-
-msgid ""
-"It is the default profile: at the next start you will be asked to choose "
-"a profile, and the command line will fail without --profile, until "
-"another default profile is set in the settings."
-msgstr ""
-"C'est le profil par défaut : au prochain démarrage, il vous sera demandé "
-"de choisir un profil, et la ligne de commande échouera sans --profile, "
-"tant qu'un autre profil par défaut n'aura pas été défini dans les "
-"préférences."
-
-#, python-brace-format
-msgid "Profile “{name}” deleted."
-msgstr "Profil « {name} » supprimé."
-
-#, python-brace-format
 msgid "Profile “{name}” loaded."
 msgstr "Profil « {name} » chargé."
-
-msgid "Open the folder in the file manager"
-msgstr "Ouvrir le dossier dans le gestionnaire de fichiers"
-
-msgid "Create folder…"
-msgstr "Créer un dossier…"
-
-msgid "Create a new folder in this folder"
-msgstr "Créer un nouveau dossier dans ce dossier"
-
-msgid "Add as shortcut…"
-msgstr "Ajouter comme raccourci…"
-
-msgid "Create folder"
-msgstr "Créer un dossier"
-
-#, python-brace-format
-msgid "Name of the new folder in {path}:"
-msgstr "Nom du nouveau dossier dans {path} :"
-
-#, python-brace-format
-msgid "Invalid folder name: “{name}”."
-msgstr "Nom de dossier invalide : « {name} »."
-
-#, python-brace-format
-msgid "“{name}” already exists."
-msgstr "« {name} » existe déjà."
-
-#, python-brace-format
-msgid "Folder “{name}” created."
-msgstr "Dossier « {name} » créé."
 
 msgid "Open current folder"
 msgstr "Ouvrir le dossier courant"
@@ -1457,6 +1365,9 @@ msgstr "Supprimer toutes les valeurs d'aperçu de la colonne Aperçu"
 
 msgid "Reverse the last batch of renames performed on disk"
 msgstr "Inverser le dernier lot de renommages effectués sur le disque"
+
+msgid "Renumber"
+msgstr "Renuméroter"
 
 msgid "Renumber from 1 in place"
 msgstr "Renuméroter à partir de 1 sur place"
@@ -2765,6 +2676,57 @@ msgid "Then remove the parent folders that become empty in turn"
 msgstr "Supprimer ensuite les dossiers parents qui deviennent vides à leur tour"
 
 #, python-brace-format
+msgid "Switch to the profile “{name}”"
+msgstr "Passer au profil « {name} »"
+
+msgid "Profile name (letters, digits, “-” and “_”):"
+msgstr "Nom du profil (lettres, chiffres, « - » et « _ ») :"
+
+#, python-brace-format
+msgid "New profile name (copy of “{source}”):"
+msgstr "Nom du nouveau profil (copie de « {source} ») :"
+
+msgid "Rename profile"
+msgstr "Renommer le profil"
+
+#, python-brace-format
+msgid "New name of the profile “{name}” (letters, digits, “-” and “_”):"
+msgstr "Nouveau nom du profil « {name} » (lettres, chiffres, « - » et « _ ») :"
+
+#, python-brace-format
+msgid "Profile “{old}” renamed to “{name}”."
+msgstr "Profil « {old} » renommé en « {name} »."
+
+msgid "Delete profile"
+msgstr "Supprimer le profil"
+
+msgid "There is no profile to delete: at least one visible profile must remain."
+msgstr "Aucun profil à supprimer : au moins un profil visible doit rester."
+
+msgid "Profile to delete:"
+msgstr "Profil à supprimer :"
+
+#, python-brace-format
+msgid "Delete the profile “{name}” and all its settings? This cannot be undone."
+msgstr ""
+"Supprimer le profil « {name} » et tous ses réglages ? Cette action est "
+"irréversible."
+
+msgid ""
+"It is the default profile: at the next start you will be asked to choose "
+"a profile, and the command line will fail without --profile, until "
+"another default profile is set in the settings."
+msgstr ""
+"C'est le profil par défaut : au prochain démarrage, il vous sera demandé "
+"de choisir un profil, et la ligne de commande échouera sans --profile, "
+"tant qu'un autre profil par défaut n'aura pas été défini dans les "
+"préférences."
+
+#, python-brace-format
+msgid "Profile “{name}” deleted."
+msgstr "Profil « {name} » supprimé."
+
+#, python-brace-format
 msgid "The default profile “{name}” was not found."
 msgstr "Le profil par défaut « {name} » est introuvable."
 
@@ -2879,6 +2841,44 @@ msgstr "jour"
 
 msgid "Unit of the step: 1.5 day is 1 day 12 hours"
 msgstr "Unité du pas : 1,5 jour correspond à 1 jour 12 heures"
+
+msgid "⚠ orphan sidecar, not renamed"
+msgstr "⚠ sidecar orphelin, non renommé"
+
+msgid "⚠ directory, not renamed"
+msgstr "⚠ dossier, non renommé"
+
+msgid "Target(s) already taken:"
+msgstr "Cible(s) déjà prise(s) :"
+
+msgid "Nothing was renamed."
+msgstr "Aucun fichier n'a été renommé."
+
+#, python-brace-format
+msgid "{n} file(s) renamed."
+msgstr "{n} fichier(s) renommé(s)."
+
+msgid "Rename errors"
+msgstr "Erreurs de renommage"
+
+msgid "Files are already correctly numbered."
+msgstr "Les fichiers sont déjà correctement numérotés."
+
+msgid "Confirm renumber"
+msgstr "Confirmer la renumérotation"
+
+#, python-brace-format
+msgid "Renumber {n} file(s) starting from 1?"
+msgstr "Renuméroter {n} fichier(s) à partir de 1 ?"
+
+msgid "Renumber errors"
+msgstr "Erreurs de renumérotation"
+
+msgid "Undoing…"
+msgstr "Annulation en cours…"
+
+msgid "Undo errors"
+msgstr "Erreurs d'annulation"
 
 #, python-brace-format
 msgid "⚠ no destination for {dest}"

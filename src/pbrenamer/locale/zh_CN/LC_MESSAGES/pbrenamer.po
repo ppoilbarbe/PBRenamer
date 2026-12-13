@@ -454,6 +454,50 @@ msgid "Remove the selected entries"
 msgstr "移除所选条目"
 
 # ==AUTO== Automatically translated
+msgid "Open"
+msgstr "打开"
+
+# ==AUTO== Automatically translated
+msgid "Open the folder in the file manager"
+msgstr "在文件管理器中打开该文件夹"
+
+# ==AUTO== Automatically translated
+msgid "Create folder…"
+msgstr "新建文件夹…"
+
+# ==AUTO== Automatically translated
+msgid "Create a new folder in this folder"
+msgstr "在此文件夹中新建文件夹"
+
+# ==AUTO== Automatically translated
+msgid "Add as shortcut…"
+msgstr "添加为快捷方式…"
+
+# ==AUTO== Automatically translated
+msgid "Create folder"
+msgstr "新建文件夹"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Name of the new folder in {path}:"
+msgstr "{path} 中新文件夹的名称："
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Invalid folder name: “{name}”."
+msgstr "无效的文件夹名称：“{name}”。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{name}” already exists."
+msgstr "“{name}”已存在。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Folder “{name}” created."
+msgstr "已创建文件夹“{name}”。"
+
+# ==AUTO== Automatically translated
 msgid "Open with the last application"
 msgstr "用上次的应用程序打开"
 
@@ -611,6 +655,35 @@ msgid "{n} EXIF orientation tag(s) reset."
 msgstr "已重置 {n} 个 EXIF 方向标签。"
 
 # ==AUTO== Automatically translated
+msgid "cannot move/copy a folder into itself"
+msgstr "无法将文件夹移动/复制到其自身内部"
+
+# ==AUTO== Automatically translated
+msgid "Confirm overwrite"
+msgstr "确认覆盖"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} item(s) already exist in {dir} and would be overwritten."
+msgstr "{n} 个项目已存在于 {dir} 中，将被覆盖。"
+
+# ==AUTO== Automatically translated
+msgid "Overwrite"
+msgstr "覆盖"
+
+# ==AUTO== Automatically translated
+msgid "Skip"
+msgstr "跳过"
+
+# ==AUTO== Automatically translated
+msgid "Move errors"
+msgstr "移动错误"
+
+# ==AUTO== Automatically translated
+msgid "Copy errors"
+msgstr "复制错误"
+
+# ==AUTO== Automatically translated
 msgid "File information"
 msgstr "文件信息"
 
@@ -693,35 +766,6 @@ msgstr "无 Sidecar 文件：双击以创建"
 #, python-brace-format
 msgid "Cannot create {name}: {error}"
 msgstr "无法创建 {name}：{error}"
-
-# ==AUTO== Automatically translated
-msgid "cannot move/copy a folder into itself"
-msgstr "无法将文件夹移动/复制到其自身内部"
-
-# ==AUTO== Automatically translated
-msgid "Move errors"
-msgstr "移动错误"
-
-# ==AUTO== Automatically translated
-msgid "Copy errors"
-msgstr "复制错误"
-
-# ==AUTO== Automatically translated
-msgid "Confirm overwrite"
-msgstr "确认覆盖"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "{n} item(s) already exist in {dir} and would be overwritten."
-msgstr "{n} 个项目已存在于 {dir} 中，将被覆盖。"
-
-# ==AUTO== Automatically translated
-msgid "Overwrite"
-msgstr "覆盖"
-
-# ==AUTO== Automatically translated
-msgid "Skip"
-msgstr "跳过"
 
 # ==AUTO== Automatically translated
 msgid "▲ Move up"
@@ -909,10 +953,6 @@ msgstr "应用 EXIF 方向  F9"
 # ==AUTO== Automatically translated
 msgid "Force EXIF orientation to 0°  F10"
 msgstr "将 EXIF 方向强制设为 0°  F10"
-
-# ==AUTO== Automatically translated
-msgid "Open"
-msgstr "打开"
 
 # ==AUTO== Automatically translated
 msgid "Show metadata panel"
@@ -1246,60 +1286,6 @@ msgid "{path} — {n} item(s)"
 msgstr "{path} — {n} 个项目"
 
 # ==AUTO== Automatically translated
-msgid "⚠ orphan sidecar, not renamed"
-msgstr "⚠ 孤立的 Sidecar 文件，未重命名"
-
-# ==AUTO== Automatically translated
-msgid "⚠ directory, not renamed"
-msgstr "⚠ 目录，未重命名"
-
-# ==AUTO== Automatically translated
-msgid "Target(s) already taken:"
-msgstr "目标已被占用："
-
-# ==AUTO== Automatically translated
-msgid "Nothing was renamed."
-msgstr "未重命名任何文件。"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "{n} file(s) renamed."
-msgstr "已重命名 {n} 个文件。"
-
-# ==AUTO== Automatically translated
-msgid "Rename errors"
-msgstr "重命名错误"
-
-# ==AUTO== Automatically translated
-msgid "Renumber"
-msgstr "重新编号"
-
-# ==AUTO== Automatically translated
-msgid "Files are already correctly numbered."
-msgstr "文件已正确编号。"
-
-# ==AUTO== Automatically translated
-msgid "Confirm renumber"
-msgstr "确认重新编号"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Renumber {n} file(s) starting from 1?"
-msgstr "从 1 开始重新编号 {n} 个文件？"
-
-# ==AUTO== Automatically translated
-msgid "Renumber errors"
-msgstr "重新编号错误"
-
-# ==AUTO== Automatically translated
-msgid "Undoing…"
-msgstr "正在撤销…"
-
-# ==AUTO== Automatically translated
-msgid "Undo errors"
-msgstr "撤销错误"
-
-# ==AUTO== Automatically translated
 msgid "Invalid conversion tables"
 msgstr "转换表无效"
 
@@ -1328,105 +1314,8 @@ msgstr "键盘和鼠标快捷操作"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
-msgid "Switch to the profile “{name}”"
-msgstr "切换到配置文件“{name}”"
-
-# ==AUTO== Automatically translated
-msgid "Profile name (letters, digits, “-” and “_”):"
-msgstr "配置文件名（字母、数字、“-”和“_”）："
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "New profile name (copy of “{source}”):"
-msgstr "新配置文件名（“{source}”的副本）："
-
-# ==AUTO== Automatically translated
-msgid "Rename profile"
-msgstr "重命名配置文件"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "New name of the profile “{name}” (letters, digits, “-” and “_”):"
-msgstr "配置文件“{name}”的新名称（字母、数字、“-”和“_”）："
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Profile “{old}” renamed to “{name}”."
-msgstr "配置文件“{old}”已重命名为“{name}”。"
-
-# ==AUTO== Automatically translated
-msgid "Delete profile"
-msgstr "删除配置文件"
-
-# ==AUTO== Automatically translated
-msgid "There is no profile to delete: at least one visible profile must remain."
-msgstr "没有可删除的配置文件：必须至少保留一个可见的配置文件。"
-
-# ==AUTO== Automatically translated
-msgid "Profile to delete:"
-msgstr "要删除的配置文件："
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Delete the profile “{name}” and all its settings? This cannot be undone."
-msgstr "删除配置文件“{name}”及其所有设置？此操作无法撤销。"
-
-# ==AUTO== Automatically translated
-msgid ""
-"It is the default profile: at the next start you will be asked to choose "
-"a profile, and the command line will fail without --profile, until "
-"another default profile is set in the settings."
-msgstr "这是默认配置文件：下次启动时将要求您选择一个配置文件；在设置中指定其他默认配置文件之前，不带 --profile 的命令行将会失败。"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Profile “{name}” deleted."
-msgstr "已删除配置文件“{name}”。"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
 msgid "Profile “{name}” loaded."
 msgstr "已加载配置文件“{name}”。"
-
-# ==AUTO== Automatically translated
-msgid "Open the folder in the file manager"
-msgstr "在文件管理器中打开该文件夹"
-
-# ==AUTO== Automatically translated
-msgid "Create folder…"
-msgstr "新建文件夹…"
-
-# ==AUTO== Automatically translated
-msgid "Create a new folder in this folder"
-msgstr "在此文件夹中新建文件夹"
-
-# ==AUTO== Automatically translated
-msgid "Add as shortcut…"
-msgstr "添加为快捷方式…"
-
-# ==AUTO== Automatically translated
-msgid "Create folder"
-msgstr "新建文件夹"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Name of the new folder in {path}:"
-msgstr "{path} 中新文件夹的名称："
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Invalid folder name: “{name}”."
-msgstr "无效的文件夹名称：“{name}”。"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "“{name}” already exists."
-msgstr "“{name}”已存在。"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Folder “{name}” created."
-msgstr "已创建文件夹“{name}”。"
 
 # ==AUTO== Automatically translated
 msgid "Open current folder"
@@ -1783,6 +1672,10 @@ msgstr "从预览列中删除所有预览值"
 # ==AUTO== Automatically translated
 msgid "Reverse the last batch of renames performed on disk"
 msgstr "撤销磁盘上执行的最后一批重命名"
+
+# ==AUTO== Automatically translated
+msgid "Renumber"
+msgstr "重新编号"
 
 # ==AUTO== Automatically translated
 msgid "Renumber from 1 in place"
@@ -3279,6 +3172,63 @@ msgstr "随后删除依次变空的上级文件夹"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
+msgid "Switch to the profile “{name}”"
+msgstr "切换到配置文件“{name}”"
+
+# ==AUTO== Automatically translated
+msgid "Profile name (letters, digits, “-” and “_”):"
+msgstr "配置文件名（字母、数字、“-”和“_”）："
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "New profile name (copy of “{source}”):"
+msgstr "新配置文件名（“{source}”的副本）："
+
+# ==AUTO== Automatically translated
+msgid "Rename profile"
+msgstr "重命名配置文件"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "New name of the profile “{name}” (letters, digits, “-” and “_”):"
+msgstr "配置文件“{name}”的新名称（字母、数字、“-”和“_”）："
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Profile “{old}” renamed to “{name}”."
+msgstr "配置文件“{old}”已重命名为“{name}”。"
+
+# ==AUTO== Automatically translated
+msgid "Delete profile"
+msgstr "删除配置文件"
+
+# ==AUTO== Automatically translated
+msgid "There is no profile to delete: at least one visible profile must remain."
+msgstr "没有可删除的配置文件：必须至少保留一个可见的配置文件。"
+
+# ==AUTO== Automatically translated
+msgid "Profile to delete:"
+msgstr "要删除的配置文件："
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Delete the profile “{name}” and all its settings? This cannot be undone."
+msgstr "删除配置文件“{name}”及其所有设置？此操作无法撤销。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"It is the default profile: at the next start you will be asked to choose "
+"a profile, and the command line will fail without --profile, until "
+"another default profile is set in the settings."
+msgstr "这是默认配置文件：下次启动时将要求您选择一个配置文件；在设置中指定其他默认配置文件之前，不带 --profile 的命令行将会失败。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Profile “{name}” deleted."
+msgstr "已删除配置文件“{name}”。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
 msgid "The default profile “{name}” was not found."
 msgstr "未找到默认配置文件“{name}”。"
 
@@ -3423,6 +3373,56 @@ msgstr "天"
 # ==AUTO== Automatically translated
 msgid "Unit of the step: 1.5 day is 1 day 12 hours"
 msgstr "间隔的单位：1.5 天即 1 天 12 小时"
+
+# ==AUTO== Automatically translated
+msgid "⚠ orphan sidecar, not renamed"
+msgstr "⚠ 孤立的 Sidecar 文件，未重命名"
+
+# ==AUTO== Automatically translated
+msgid "⚠ directory, not renamed"
+msgstr "⚠ 目录，未重命名"
+
+# ==AUTO== Automatically translated
+msgid "Target(s) already taken:"
+msgstr "目标已被占用："
+
+# ==AUTO== Automatically translated
+msgid "Nothing was renamed."
+msgstr "未重命名任何文件。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) renamed."
+msgstr "已重命名 {n} 个文件。"
+
+# ==AUTO== Automatically translated
+msgid "Rename errors"
+msgstr "重命名错误"
+
+# ==AUTO== Automatically translated
+msgid "Files are already correctly numbered."
+msgstr "文件已正确编号。"
+
+# ==AUTO== Automatically translated
+msgid "Confirm renumber"
+msgstr "确认重新编号"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Renumber {n} file(s) starting from 1?"
+msgstr "从 1 开始重新编号 {n} 个文件？"
+
+# ==AUTO== Automatically translated
+msgid "Renumber errors"
+msgstr "重新编号错误"
+
+# ==AUTO== Automatically translated
+msgid "Undoing…"
+msgstr "正在撤销…"
+
+# ==AUTO== Automatically translated
+msgid "Undo errors"
+msgstr "撤销错误"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

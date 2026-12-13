@@ -9,16 +9,89 @@ All three lists are LRU-managed: the most recently used entry is at the top.
 from __future__ import annotations
 
 import json
+import logging
 import re
 from pathlib import Path
 
+_log = logging.getLogger(__name__)
+
 _SEARCH_MODES = {"pattern", "regex", "plain"}
 _SAVE_NAME_RE = re.compile(r"^[a-zA-Z0-9_-]+$")
+_EXTENSION_MODES = {"keep", "lower", "upper", "normalize", "modify"}
 
 _MAX_HISTORY = 20
 
 _SEARCH_DEFAULTS: list[tuple[str, str]] = [("pattern", "{X}")]
 _REPLACE_DEFAULTS: list[str] = ["{1}"]
+
+
+def _text(value: object) -> str:
+    if not isinstance(value, str):
+        raise TypeError(value)
+    return value
+
+
+def _search_mode(value: object) -> str:
+    if value not in _SEARCH_MODES:
+        raise ValueError(value)
+    return str(value)
+
+
+# Fields of a named save → conversion of a stored value (raises if invalid).
+# Index fields (separator, case) have their range checked by the caller.
+_SAVE_FIELDS = {
+    "search_pattern": _text,
+    "search_mode": _search_mode,
+    "case_insensitive": bool,
+    "replace_pattern": _text,
+    "separator": int,
+    "remove_accents": bool,
+    "remove_duplicates": bool,
+    "case": int,
+    "sidecar_mode": bool,
+    "filter": _text,
+}
+
+
+def resolve_extension_mode(cfg: dict) -> str | None:
+    """Return the extension mode from *cfg*, or None if absent.
+
+    Reads the current ``"extension_mode"`` key if present, else migrates the
+    legacy ``"keep_extension"`` bool (``True`` -> "keep", ``False`` ->
+    "modify") from configs saved before the enum was introduced.
+    """
+    if "extension_mode" in cfg:
+        return str(cfg["extension_mode"])
+    if "keep_extension" in cfg:
+        return "keep" if cfg["keep_extension"] else "modify"
+    return None
+
+
+def clean_save_config(cfg: dict) -> dict:
+    """Return the fields of the named save *cfg* that have a valid value.
+
+    A hand-edited or damaged ``saves.json`` must not stop the program: a
+    field of the wrong type or with an unknown value is left out (and
+    logged), so that the caller falls back to its default.  Index fields
+    (``separator``, ``case``) are converted to int; their range is checked
+    by the caller, which knows the choices.  The legacy ``keep_extension``
+    becomes ``extension_mode``."""
+    clean: dict = {}
+    bad: list[str] = []
+    for key, convert in _SAVE_FIELDS.items():
+        if key in cfg:
+            try:
+                clean[key] = convert(cfg[key])
+            except (TypeError, ValueError):
+                bad.append(key)
+    ext_mode = resolve_extension_mode(cfg)
+    if ext_mode in _EXTENSION_MODES:
+        clean["extension_mode"] = ext_mode
+    elif ext_mode is not None:
+        bad.append("extension_mode")
+    if bad:
+        _log.warning("Ignoring invalid saved values: %s", ", ".join(bad))
+    return clean
 
 
 def _read_json(path: Path) -> object:
@@ -154,6 +227,12 @@ class PatternPresets:
     def get_saves(self) -> dict[str, dict]:
         """Return all named saves as {name: config_dict} in LRU order."""
         return dict(self._read_saves_raw())
+
+    def load_save(self, name: str) -> dict | None:
+        """Return the valid fields of the save *name* (see
+        :func:`clean_save_config`), or None if there is no such save."""
+        cfg = self.get_saves().get(name)
+        return None if cfg is None else clean_save_config(cfg)
 
     def set_save(self, name: str, config: dict) -> None:
         """Create or overwrite *name* with *config* (LRU: moves to front)."""

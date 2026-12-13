@@ -12,7 +12,7 @@ import pbrenamer.settings as _cfg
 from pbrenamer import profiles
 from pbrenamer.ui.action_bar import ActionBar
 from pbrenamer.ui.file_list import FileListController
-from pbrenamer.ui.rule_panel_pattern import resolve_extension_mode
+from pbrenamer.ui.presets import resolve_extension_mode
 from pbrenamer.ui.rule_panel_schema import SchemaRulePanel
 
 _log = logging.getLogger(__name__)

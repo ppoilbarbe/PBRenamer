@@ -478,6 +478,50 @@ msgid "Remove the selected entries"
 msgstr "Rimuovi le voci selezionate"
 
 # ==AUTO== Automatically translated
+msgid "Open"
+msgstr "Apri"
+
+# ==AUTO== Automatically translated
+msgid "Open the folder in the file manager"
+msgstr "Apri la cartella nel gestore di file"
+
+# ==AUTO== Automatically translated
+msgid "Create folder…"
+msgstr "Crea cartella…"
+
+# ==AUTO== Automatically translated
+msgid "Create a new folder in this folder"
+msgstr "Crea una nuova cartella in questa cartella"
+
+# ==AUTO== Automatically translated
+msgid "Add as shortcut…"
+msgstr "Aggiungi come scorciatoia…"
+
+# ==AUTO== Automatically translated
+msgid "Create folder"
+msgstr "Crea cartella"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Name of the new folder in {path}:"
+msgstr "Nome della nuova cartella in {path}:"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Invalid folder name: “{name}”."
+msgstr "Nome di cartella non valido: «{name}»."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "“{name}” already exists."
+msgstr "«{name}» esiste già."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Folder “{name}” created."
+msgstr "Cartella «{name}» creata."
+
+# ==AUTO== Automatically translated
 msgid "Open with the last application"
 msgstr "Apri con l'ultima applicazione"
 
@@ -637,6 +681,35 @@ msgid "{n} EXIF orientation tag(s) reset."
 msgstr "{n} tag di orientamento EXIF reimpostato/i."
 
 # ==AUTO== Automatically translated
+msgid "cannot move/copy a folder into itself"
+msgstr "impossibile spostare/copiare una cartella al suo interno"
+
+# ==AUTO== Automatically translated
+msgid "Confirm overwrite"
+msgstr "Conferma sovrascrittura"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} item(s) already exist in {dir} and would be overwritten."
+msgstr "{n} elemento/i esistono già in {dir} e verrebbero sovrascritti."
+
+# ==AUTO== Automatically translated
+msgid "Overwrite"
+msgstr "Sovrascrivi"
+
+# ==AUTO== Automatically translated
+msgid "Skip"
+msgstr "Salta"
+
+# ==AUTO== Automatically translated
+msgid "Move errors"
+msgstr "Errori di spostamento"
+
+# ==AUTO== Automatically translated
+msgid "Copy errors"
+msgstr "Errori di copia"
+
+# ==AUTO== Automatically translated
 msgid "File information"
 msgstr "Informazioni sul file"
 
@@ -721,35 +794,6 @@ msgstr "Nessun sidecar: fai doppio clic per crearne uno"
 #, python-brace-format
 msgid "Cannot create {name}: {error}"
 msgstr "Impossibile creare {name}: {error}"
-
-# ==AUTO== Automatically translated
-msgid "cannot move/copy a folder into itself"
-msgstr "impossibile spostare/copiare una cartella al suo interno"
-
-# ==AUTO== Automatically translated
-msgid "Move errors"
-msgstr "Errori di spostamento"
-
-# ==AUTO== Automatically translated
-msgid "Copy errors"
-msgstr "Errori di copia"
-
-# ==AUTO== Automatically translated
-msgid "Confirm overwrite"
-msgstr "Conferma sovrascrittura"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "{n} item(s) already exist in {dir} and would be overwritten."
-msgstr "{n} elemento/i esistono già in {dir} e verrebbero sovrascritti."
-
-# ==AUTO== Automatically translated
-msgid "Overwrite"
-msgstr "Sovrascrivi"
-
-# ==AUTO== Automatically translated
-msgid "Skip"
-msgstr "Salta"
 
 # ==AUTO== Automatically translated
 msgid "▲ Move up"
@@ -937,10 +981,6 @@ msgstr "Applica l'orientamento EXIF  F9"
 # ==AUTO== Automatically translated
 msgid "Force EXIF orientation to 0°  F10"
 msgstr "Forza l'orientamento EXIF a 0°  F10"
-
-# ==AUTO== Automatically translated
-msgid "Open"
-msgstr "Apri"
 
 # ==AUTO== Automatically translated
 msgid "Show metadata panel"
@@ -1278,60 +1318,6 @@ msgid "{path} — {n} item(s)"
 msgstr "{path} — {n} elemento/i"
 
 # ==AUTO== Automatically translated
-msgid "⚠ orphan sidecar, not renamed"
-msgstr "⚠ sidecar orfano, non rinominato"
-
-# ==AUTO== Automatically translated
-msgid "⚠ directory, not renamed"
-msgstr "⚠ cartella, non rinominata"
-
-# ==AUTO== Automatically translated
-msgid "Target(s) already taken:"
-msgstr "Destinazione/i già occupata/e:"
-
-# ==AUTO== Automatically translated
-msgid "Nothing was renamed."
-msgstr "Nessun file è stato rinominato."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "{n} file(s) renamed."
-msgstr "{n} file rinominato/i."
-
-# ==AUTO== Automatically translated
-msgid "Rename errors"
-msgstr "Errori di rinominazione"
-
-# ==AUTO== Automatically translated
-msgid "Renumber"
-msgstr "Rinumera"
-
-# ==AUTO== Automatically translated
-msgid "Files are already correctly numbered."
-msgstr "I file sono già numerati correttamente."
-
-# ==AUTO== Automatically translated
-msgid "Confirm renumber"
-msgstr "Conferma rinumerazione"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Renumber {n} file(s) starting from 1?"
-msgstr "Rinumerare {n} file a partire da 1?"
-
-# ==AUTO== Automatically translated
-msgid "Renumber errors"
-msgstr "Errori di rinumerazione"
-
-# ==AUTO== Automatically translated
-msgid "Undoing…"
-msgstr "Annullamento in corso…"
-
-# ==AUTO== Automatically translated
-msgid "Undo errors"
-msgstr "Errori di annullamento"
-
-# ==AUTO== Automatically translated
 msgid "Invalid conversion tables"
 msgstr "Tabelle di conversione non valide"
 
@@ -1364,110 +1350,8 @@ msgstr "Scorciatoie da tastiera e mouse"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
-msgid "Switch to the profile “{name}”"
-msgstr "Passa al profilo «{name}»"
-
-# ==AUTO== Automatically translated
-msgid "Profile name (letters, digits, “-” and “_”):"
-msgstr "Nome del profilo (lettere, cifre, «-» e «_»):"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "New profile name (copy of “{source}”):"
-msgstr "Nome del nuovo profilo (copia di «{source}»):"
-
-# ==AUTO== Automatically translated
-msgid "Rename profile"
-msgstr "Rinomina profilo"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "New name of the profile “{name}” (letters, digits, “-” and “_”):"
-msgstr "Nuovo nome del profilo «{name}» (lettere, cifre, «-» e «_»):"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Profile “{old}” renamed to “{name}”."
-msgstr "Profilo «{old}» rinominato in «{name}»."
-
-# ==AUTO== Automatically translated
-msgid "Delete profile"
-msgstr "Elimina profilo"
-
-# ==AUTO== Automatically translated
-msgid "There is no profile to delete: at least one visible profile must remain."
-msgstr "Nessun profilo da eliminare: deve restare almeno un profilo visibile."
-
-# ==AUTO== Automatically translated
-msgid "Profile to delete:"
-msgstr "Profilo da eliminare:"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Delete the profile “{name}” and all its settings? This cannot be undone."
-msgstr ""
-"Eliminare il profilo «{name}» e tutte le sue impostazioni? L'operazione "
-"non può essere annullata."
-
-# ==AUTO== Automatically translated
-msgid ""
-"It is the default profile: at the next start you will be asked to choose "
-"a profile, and the command line will fail without --profile, until "
-"another default profile is set in the settings."
-msgstr ""
-"È il profilo predefinito: al prossimo avvio verrà chiesto di scegliere un"
-" profilo, e la riga di comando non funzionerà senza --profile finché non "
-"verrà impostato un altro profilo predefinito nelle impostazioni."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Profile “{name}” deleted."
-msgstr "Profilo «{name}» eliminato."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
 msgid "Profile “{name}” loaded."
 msgstr "Profilo «{name}» caricato."
-
-# ==AUTO== Automatically translated
-msgid "Open the folder in the file manager"
-msgstr "Apri la cartella nel gestore di file"
-
-# ==AUTO== Automatically translated
-msgid "Create folder…"
-msgstr "Crea cartella…"
-
-# ==AUTO== Automatically translated
-msgid "Create a new folder in this folder"
-msgstr "Crea una nuova cartella in questa cartella"
-
-# ==AUTO== Automatically translated
-msgid "Add as shortcut…"
-msgstr "Aggiungi come scorciatoia…"
-
-# ==AUTO== Automatically translated
-msgid "Create folder"
-msgstr "Crea cartella"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Name of the new folder in {path}:"
-msgstr "Nome della nuova cartella in {path}:"
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Invalid folder name: “{name}”."
-msgstr "Nome di cartella non valido: «{name}»."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "“{name}” already exists."
-msgstr "«{name}» esiste già."
-
-# ==AUTO== Automatically translated
-#, python-brace-format
-msgid "Folder “{name}” created."
-msgstr "Cartella «{name}» creata."
 
 # ==AUTO== Automatically translated
 msgid "Open current folder"
@@ -1840,6 +1724,10 @@ msgstr "Rimuovi tutti i valori di anteprima dalla colonna Anteprima"
 # ==AUTO== Automatically translated
 msgid "Reverse the last batch of renames performed on disk"
 msgstr "Annulla l'ultimo batch di rinominazioni eseguite su disco"
+
+# ==AUTO== Automatically translated
+msgid "Renumber"
+msgstr "Rinumera"
 
 # ==AUTO== Automatically translated
 msgid "Renumber from 1 in place"
@@ -3474,6 +3362,68 @@ msgstr "Elimina poi le cartelle superiori che a loro volta restano vuote"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
+msgid "Switch to the profile “{name}”"
+msgstr "Passa al profilo «{name}»"
+
+# ==AUTO== Automatically translated
+msgid "Profile name (letters, digits, “-” and “_”):"
+msgstr "Nome del profilo (lettere, cifre, «-» e «_»):"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "New profile name (copy of “{source}”):"
+msgstr "Nome del nuovo profilo (copia di «{source}»):"
+
+# ==AUTO== Automatically translated
+msgid "Rename profile"
+msgstr "Rinomina profilo"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "New name of the profile “{name}” (letters, digits, “-” and “_”):"
+msgstr "Nuovo nome del profilo «{name}» (lettere, cifre, «-» e «_»):"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Profile “{old}” renamed to “{name}”."
+msgstr "Profilo «{old}» rinominato in «{name}»."
+
+# ==AUTO== Automatically translated
+msgid "Delete profile"
+msgstr "Elimina profilo"
+
+# ==AUTO== Automatically translated
+msgid "There is no profile to delete: at least one visible profile must remain."
+msgstr "Nessun profilo da eliminare: deve restare almeno un profilo visibile."
+
+# ==AUTO== Automatically translated
+msgid "Profile to delete:"
+msgstr "Profilo da eliminare:"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Delete the profile “{name}” and all its settings? This cannot be undone."
+msgstr ""
+"Eliminare il profilo «{name}» e tutte le sue impostazioni? L'operazione "
+"non può essere annullata."
+
+# ==AUTO== Automatically translated
+msgid ""
+"It is the default profile: at the next start you will be asked to choose "
+"a profile, and the command line will fail without --profile, until "
+"another default profile is set in the settings."
+msgstr ""
+"È il profilo predefinito: al prossimo avvio verrà chiesto di scegliere un"
+" profilo, e la riga di comando non funzionerà senza --profile finché non "
+"verrà impostato un altro profilo predefinito nelle impostazioni."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Profile “{name}” deleted."
+msgstr "Profilo «{name}» eliminato."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
 msgid "The default profile “{name}” was not found."
 msgstr "Profilo predefinito «{name}» non trovato."
 
@@ -3620,6 +3570,56 @@ msgstr "giorno"
 # ==AUTO== Automatically translated
 msgid "Unit of the step: 1.5 day is 1 day 12 hours"
 msgstr "Unità del passo: 1,5 giorni sono 1 giorno e 12 ore"
+
+# ==AUTO== Automatically translated
+msgid "⚠ orphan sidecar, not renamed"
+msgstr "⚠ sidecar orfano, non rinominato"
+
+# ==AUTO== Automatically translated
+msgid "⚠ directory, not renamed"
+msgstr "⚠ cartella, non rinominata"
+
+# ==AUTO== Automatically translated
+msgid "Target(s) already taken:"
+msgstr "Destinazione/i già occupata/e:"
+
+# ==AUTO== Automatically translated
+msgid "Nothing was renamed."
+msgstr "Nessun file è stato rinominato."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) renamed."
+msgstr "{n} file rinominato/i."
+
+# ==AUTO== Automatically translated
+msgid "Rename errors"
+msgstr "Errori di rinominazione"
+
+# ==AUTO== Automatically translated
+msgid "Files are already correctly numbered."
+msgstr "I file sono già numerati correttamente."
+
+# ==AUTO== Automatically translated
+msgid "Confirm renumber"
+msgstr "Conferma rinumerazione"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Renumber {n} file(s) starting from 1?"
+msgstr "Rinumerare {n} file a partire da 1?"
+
+# ==AUTO== Automatically translated
+msgid "Renumber errors"
+msgstr "Errori di rinumerazione"
+
+# ==AUTO== Automatically translated
+msgid "Undoing…"
+msgstr "Annullamento in corso…"
+
+# ==AUTO== Automatically translated
+msgid "Undo errors"
+msgstr "Errori di annullamento"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

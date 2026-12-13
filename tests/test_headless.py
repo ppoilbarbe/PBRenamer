@@ -533,6 +533,86 @@ class TestResolveNs:
         assert ns.replace == "from_cli"
         assert ns.case == "upper"
 
+    def test_saved_case_insensitive_reaches_the_rule(self, tmp_path, monkeypatch):
+        from pbrenamer.ui import presets as _presets
+
+        p = self._make_presets(
+            tmp_path,
+            {"p": {"search_pattern": "photo", "case_insensitive": True}},
+        )
+        monkeypatch.setattr(_presets, "PatternPresets", lambda: p)
+        ns = self._raw_ns(saved="p")
+        _resolve_ns(ns)
+        assert ns.case_insensitive is True
+        assert _rule(ns).case_insensitive is True
+
+    def test_saved_case_insensitive_renames(self, tmp_path, monkeypatch, capsys):
+        from pbrenamer.ui import presets as _presets
+
+        p = self._make_presets(
+            tmp_path,
+            {
+                "p": {
+                    "search_pattern": "photo",
+                    "search_mode": "plain",
+                    "case_insensitive": True,
+                    "replace_pattern": "img",
+                }
+            },
+        )
+        monkeypatch.setattr(_presets, "PatternPresets", lambda: p)
+        folder = tmp_path / "files"
+        folder.mkdir()
+        (folder / "Photo.jpg").touch()
+        ns = self._raw_ns(saved="p", directory=str(folder), dry_run=True, select=None)
+        _resolve_ns(ns)
+        _headless_run(ns)
+        assert "img.jpg" in capsys.readouterr().out
+
+    def test_search_flag_is_case_sensitive(self):
+        ns = self._raw_ns(search="foo")
+        _resolve_ns(ns)
+        assert _rule(ns).case_insensitive is False
+
+    def test_saved_filter_restricts_listing(self, tmp_path, monkeypatch):
+        from pbrenamer.ui import presets as _presets
+
+        p = self._make_presets(
+            tmp_path, {"p": {"search_pattern": "x", "filter": "*.jpg"}}
+        )
+        monkeypatch.setattr(_presets, "PatternPresets", lambda: p)
+        ns = self._raw_ns(saved="p")
+        _resolve_ns(ns)
+        assert ns.filter_glob == "*.jpg"
+        ns = self._raw_ns(saved="p", filter_glob="*.png")
+        _resolve_ns(ns)
+        assert ns.filter_glob == "*.png"
+
+    def test_damaged_save_falls_back_to_defaults(self, tmp_path, monkeypatch):
+        from pbrenamer.ui import presets as _presets
+
+        p = self._make_presets(
+            tmp_path,
+            {"p": {"search_pattern": "x", "separator": "x", "case": None}},
+        )
+        monkeypatch.setattr(_presets, "PatternPresets", lambda: p)
+        ns = self._raw_ns(saved="p")
+        _resolve_ns(ns)
+        assert ns.sep == "none"
+        assert ns.case == "none"
+
+    def test_out_of_range_index_means_none(self, tmp_path, monkeypatch):
+        from pbrenamer.ui import presets as _presets
+
+        p = self._make_presets(
+            tmp_path, {"p": {"search_pattern": "x", "separator": 99, "case": -1}}
+        )
+        monkeypatch.setattr(_presets, "PatternPresets", lambda: p)
+        ns = self._raw_ns(saved="p")
+        _resolve_ns(ns)
+        assert ns.sep == "none"
+        assert ns.case == "none"
+
     def test_saved_search_can_be_overridden_by_search_flag(self, tmp_path, monkeypatch):
         from pbrenamer.ui import presets as _presets
 

@@ -467,37 +467,10 @@ def _resolve_ns(ns: argparse.Namespace) -> None:
     if ns.fill_gaps is None:
         ns.fill_gaps = False
 
+    # No CLI flag: only a save makes the search case-insensitive.
+    ns.case_insensitive = False
     if ns.saved is not None:
-        from pbrenamer.ui.presets import PatternPresets
-
-        saves = PatternPresets().get_saves()
-        if ns.saved not in saves:
-            print(f"error: save '{ns.saved}' not found", file=sys.stderr)
-            sys.exit(1)
-        cfg = saves[ns.saved]
-        if ns.search is None and "search_pattern" in cfg:
-            ns.search = str(cfg["search_pattern"])
-        if ns.mode is None and "search_mode" in cfg:
-            ns.mode = str(cfg["search_mode"])
-        if ns.replace is None and "replace_pattern" in cfg:
-            ns.replace = str(cfg["replace_pattern"])
-        if ns.sep is None and "separator" in cfg:
-            idx = int(cfg["separator"])
-            ns.sep = _SEP_IDX[idx] if 0 <= idx < len(_SEP_IDX) else "none"
-        if ns.accent is None and "remove_accents" in cfg:
-            ns.accent = bool(cfg["remove_accents"])
-        if ns.dup is None and "remove_duplicates" in cfg:
-            ns.dup = bool(cfg["remove_duplicates"])
-        if ns.case is None and "case" in cfg:
-            idx = int(cfg["case"])
-            ns.case = _CASE_IDX[idx] if 0 <= idx < len(_CASE_IDX) else "none"
-        if ns.ext_mode is None:
-            if "extension_mode" in cfg:
-                ns.ext_mode = str(cfg["extension_mode"])
-            elif "keep_extension" in cfg:
-                ns.ext_mode = "keep" if cfg["keep_extension"] else "modify"
-        if ns.sidecar_mode is None and "sidecar_mode" in cfg:
-            ns.sidecar_mode = bool(cfg["sidecar_mode"])
+        _apply_saved(ns)
 
     if ns.search is None:
         print(
@@ -507,23 +480,59 @@ def _resolve_ns(ns: argparse.Namespace) -> None:
         sys.exit(1)
 
     # Fill remaining None fields with hardcoded defaults
-    if ns.mode is None:
-        ns.mode = "pattern"
-    if ns.replace is None:
-        ns.replace = ""
-    if ns.sep is None:
-        ns.sep = "none"
-    if ns.accent is None:
-        ns.accent = False
-    if ns.dup is None:
-        ns.dup = False
-    if ns.case is None:
-        ns.case = "none"
-    if ns.ext_mode is None:
-        ns.ext_mode = "keep"
-    if ns.sidecar_mode is None:
-        ns.sidecar_mode = False
+    for attr, default in _PATTERN_DEFAULTS.items():
+        if getattr(ns, attr) is None:
+            setattr(ns, attr, default)
 
+
+# Defaults of the headless pattern mode options not given on the command line
+# nor by the save --saved names.
+_PATTERN_DEFAULTS = {
+    "mode": "pattern",
+    "replace": "",
+    "sep": "none",
+    "accent": False,
+    "dup": False,
+    "case": "none",
+    "ext_mode": "keep",
+    "sidecar_mode": False,
+}
+
+
+def _apply_saved(ns: argparse.Namespace) -> None:
+    """Fill the options of *ns* left unset with the save --saved names."""
+    from pbrenamer.ui.presets import PatternPresets
+
+    cfg = PatternPresets().load_save(ns.saved)
+    if cfg is None:
+        print(f"error: save '{ns.saved}' not found", file=sys.stderr)
+        sys.exit(1)
+    if "separator" in cfg:
+        idx = cfg["separator"]
+        cfg["separator"] = _SEP_IDX[idx] if 0 <= idx < len(_SEP_IDX) else "none"
+    if "case" in cfg:
+        idx = cfg["case"]
+        cfg["case"] = _CASE_IDX[idx] if 0 <= idx < len(_CASE_IDX) else "none"
+    if "case_insensitive" in cfg:
+        ns.case_insensitive = cfg["case_insensitive"]
+    for attr, key in _SAVED_FIELDS.items():
+        if getattr(ns, attr) is None and key in cfg:
+            setattr(ns, attr, cfg[key])
+
+
+# Option of the headless pattern mode → field of a named save (--saved).
+_SAVED_FIELDS = {
+    "search": "search_pattern",
+    "mode": "search_mode",
+    "replace": "replace_pattern",
+    "sep": "separator",
+    "accent": "remove_accents",
+    "dup": "remove_duplicates",
+    "case": "case",
+    "ext_mode": "extension_mode",
+    "sidecar_mode": "sidecar_mode",
+    "filter_glob": "filter",
+}
 
 # Pattern-mode options that have no meaning with --schema.
 _PATTERN_ONLY = {
@@ -611,6 +620,7 @@ def _rule(ns: argparse.Namespace):
         search=ns.search,
         replace=ns.replace,
         mode=ns.mode,
+        case_insensitive=getattr(ns, "case_insensitive", False),
         ext_mode=ns.ext_mode,
         normalization=_settings.get_extension_normalization_map(),
         spaces=_SEP_MAP[ns.sep] if ns.sep != "none" else None,

@@ -6,7 +6,12 @@ import json
 
 import pytest
 
-from pbrenamer.ui.presets import _REPLACE_DEFAULTS, _SEARCH_DEFAULTS, PatternPresets
+from pbrenamer.ui.presets import (
+    _REPLACE_DEFAULTS,
+    _SEARCH_DEFAULTS,
+    PatternPresets,
+    clean_save_config,
+)
 
 
 @pytest.fixture
@@ -252,3 +257,58 @@ def test_default_dir_is_current_profile(config_dir):
     profiles.create("p")
     profiles.use("p")
     assert PatternPresets().get_replace() == list(_REPLACE_DEFAULTS)
+
+
+class TestCleanSaveConfig:
+    def test_valid_config_is_kept(self):
+        cfg = {
+            "search_pattern": "a",
+            "search_mode": "regex",
+            "case_insensitive": True,
+            "replace_pattern": "b",
+            "separator": 2,
+            "remove_accents": False,
+            "remove_duplicates": True,
+            "case": 3,
+            "extension_mode": "lower",
+            "sidecar_mode": True,
+            "filter": "*.jpg",
+        }
+        assert clean_save_config(cfg) == cfg
+
+    def test_invalid_values_are_dropped_and_logged(self, caplog):
+        cfg = {
+            "search_pattern": 5,
+            "search_mode": "fuzzy",
+            "separator": "x",
+            "case": None,
+            "extension_mode": "shout",
+            "filter": ["*.jpg"],
+            "replace_pattern": "kept",
+        }
+        assert clean_save_config(cfg) == {"replace_pattern": "kept"}
+        assert "search_pattern" in caplog.text
+        assert "extension_mode" in caplog.text
+
+    def test_index_given_as_text_is_converted(self):
+        assert clean_save_config({"separator": "3", "case": 1.0}) == {
+            "separator": 3,
+            "case": 1,
+        }
+
+    def test_legacy_keep_extension_is_migrated(self):
+        assert clean_save_config({"keep_extension": False}) == {
+            "extension_mode": "modify"
+        }
+
+    def test_unknown_fields_are_dropped(self):
+        assert clean_save_config({"other": 1}) == {}
+
+
+class TestLoadSave:
+    def test_missing_save_returns_none(self, presets):
+        assert presets.load_save("ghost") is None
+
+    def test_returns_the_cleaned_config(self, presets):
+        presets.set_save("s", {"search_pattern": "x", "separator": "bad"})
+        assert presets.load_save("s") == {"search_pattern": "x"}
