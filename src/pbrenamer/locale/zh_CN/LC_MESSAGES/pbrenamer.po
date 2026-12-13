@@ -749,6 +749,14 @@ msgid "Date"
 msgstr "日期"
 
 # ==AUTO== Automatically translated
+msgid "Same new name as another file"
+msgstr "与另一个文件的新名称相同"
+
+# ==AUTO== Automatically translated
+msgid "A file with this name already exists"
+msgstr "已存在同名文件"
+
+# ==AUTO== Automatically translated
 msgid "Selected files / listed files"
 msgstr "已选文件 / 列出的文件"
 

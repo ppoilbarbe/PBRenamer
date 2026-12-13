@@ -771,6 +771,14 @@ msgid "Date"
 msgstr "Ngày"
 
 # ==AUTO== Automatically translated
+msgid "Same new name as another file"
+msgstr "Trùng tên mới với một tệp khác"
+
+# ==AUTO== Automatically translated
+msgid "A file with this name already exists"
+msgstr "Đã có một tệp mang tên này"
+
+# ==AUTO== Automatically translated
 msgid "Selected files / listed files"
 msgstr "Tệp đã chọn / tệp được liệt kê"
 

@@ -200,8 +200,10 @@ Click **Preview** (**Ctrl+R**) to compute the Preview column, or check
 **Auto-preview** to recompute it whenever the pattern or an option changes
 (the delay is set in :ref:`settings`).  **Clear** empties the column.
 
-Rows with a naming conflict are highlighted in red.  The **Rename** button is
-disabled until all conflicts are resolved.
+Rows with a naming conflict are highlighted in red and marked with a warning
+icon, also visible on selected rows; its tooltip gives the reason (same new name
+as another file, or a file with this name already exists).  The **Rename**
+button is disabled until all conflicts are resolved.
 
 You can select a subset of rows with the usual keyboard/mouse modifiers
 (Shift+click, Ctrl+click).  Renaming then applies only to the selected files;

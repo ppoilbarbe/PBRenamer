@@ -779,6 +779,14 @@ msgid "Date"
 msgstr "Datum"
 
 # ==AUTO== Automatically translated
+msgid "Same new name as another file"
+msgstr "Gleicher neuer Name wie eine andere Datei"
+
+# ==AUTO== Automatically translated
+msgid "A file with this name already exists"
+msgstr "Eine Datei mit diesem Namen existiert bereits"
+
+# ==AUTO== Automatically translated
 msgid "Selected files / listed files"
 msgstr "Ausgewählte Dateien / aufgelistete Dateien"
 

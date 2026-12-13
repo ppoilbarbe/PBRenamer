@@ -487,11 +487,12 @@ msgstr ""
 
 # ==AUTO== Automatically translated
 msgid ""
-"Rows with a naming conflict are highlighted in red.  The **Rename** "
-"button is disabled until all conflicts are resolved."
-msgstr ""
-"Các hàng có xung đột tên được tô đỏ.  Nút **Đổi tên** bị tắt cho đến khi "
-"mọi xung đột được giải quyết."
+"Rows with a naming conflict are highlighted in red and marked with a "
+"warning icon, also visible on selected rows; its tooltip gives the reason"
+" (same new name as another file, or a file with this name already "
+"exists).  The **Rename** button is disabled until all conflicts are "
+"resolved."
+msgstr "Các hàng có xung đột tên được tô đỏ và đánh dấu bằng biểu tượng cảnh báo, hiển thị cả trên các hàng đang chọn; chú thích của biểu tượng nêu lý do (trùng tên mới với một tệp khác, hoặc đã có một tệp mang tên này).  Nút **Đổi tên** bị tắt cho đến khi mọi xung đột được giải quyết."
 
 # ==AUTO== Automatically translated
 msgid ""

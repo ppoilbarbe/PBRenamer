@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Video fields (`{vi:…}`) resolved on numbered photos (`photo_0001.jpg`,
   `photo_0002.jpg`…), which MediaInfo reads as an image sequence, i.e. a video (#30).
   Each file is now read on its own, and an image is never treated as a video.
+- Naming conflicts were invisible on selected rows, the red text being painted with the
+  selection colors (#31). A conflicting row now also shows a warning icon in the Preview
+  column, with the reason as tooltip: same new name as another file, or a file with this
+  name already exists.
 
 ## [2.8.0] - 2026-12-13
 

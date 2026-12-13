@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 import time
+from collections import Counter
 from typing import NamedTuple
 
 from PySide6.QtCore import (
@@ -16,7 +17,7 @@ from PySide6.QtCore import (
     QUrl,
     Signal,
 )
-from PySide6.QtGui import QColor, QCursor, QDesktopServices
+from PySide6.QtGui import QColor, QCursor, QDesktopServices, QIcon
 from PySide6.QtWidgets import (
     QApplication,
     QMainWindow,
@@ -26,7 +27,7 @@ from PySide6.QtWidgets import (
 )
 
 import pbrenamer.settings as _cfg
-from pbrenamer import profiles
+from pbrenamer import profiles, resources
 from pbrenamer.core import filetools, planner, sidecar
 from pbrenamer.ui.column_sizer import ColumnSizer
 from pbrenamer.ui.dates import date_text
@@ -123,6 +124,7 @@ class FileListController(QObject):
         self._linking_selection = False
         self._prev_group_selection: set[str] = set()
         self._file_info: FileInfoWindow | None = None
+        self._warning_icon: QIcon | None = None
 
         self._fs_watcher = QFileSystemWatcher(self)
         self._fs_watcher.directoryChanged.connect(self._on_dir_changed_external)
@@ -573,8 +575,8 @@ class FileListController(QObject):
                     )
         self._apply_sidecar_coloring()
 
-        self._sizer.fit(1)
         self.refresh_conflicts()
+        self._sizer.fit(1)  # after the conflict icons
 
     @staticmethod
     def _target_of(item: QTreeWidgetItem) -> str:
@@ -595,6 +597,7 @@ class FileListController(QObject):
         has_field_error = False
         for i in range(n):
             item = root.child(i)
+            self._mark_conflict(item, None)
             preview = item.text(1)
             if not preview:
                 continue
@@ -623,10 +626,17 @@ class FileListController(QObject):
         }
 
         has_conflict = bool(conflicting)
+        targets = Counter(
+            filetools.path_key(dst) for src, dst in pairs if src in conflicting
+        )
         any_changed = False
         for (_preview, path, item), (_src, dst) in zip(valid, pairs, strict=True):
             if path in conflicting:
                 item.setForeground(1, _CONFLICT_COLOR)
+                if targets[filetools.path_key(dst)] > 1:
+                    self._mark_conflict(item, _("Same new name as another file"))
+                else:
+                    self._mark_conflict(item, _("A file with this name already exists"))
             elif dst != path:
                 item.setForeground(1, _PREVIEW_COLOR)
                 any_changed = True
@@ -636,9 +646,23 @@ class FileListController(QObject):
         allowed = any_changed and not has_conflict and not has_field_error
         self.rename_count_changed.emit(len(self.pending_renames()) if allowed else 0)
 
+    def _mark_conflict(self, item: QTreeWidgetItem, reason: str | None) -> None:
+        """Show a warning icon and *reason* as tooltip on the Preview cell of
+        *item*, or remove them (*reason* None).  The red text alone does not
+        show on a selected row, painted with the selection colors."""
+        if reason is None:
+            item.setIcon(1, QIcon())
+            item.setToolTip(1, "")
+            return
+        if self._warning_icon is None:
+            self._warning_icon = QIcon(resources.path("warning.svg"))
+        item.setIcon(1, self._warning_icon)
+        item.setToolTip(1, reason)
+
     def clear_preview(self) -> None:
         root = self._ui.tblFiles.invisibleRootItem()
         for i in range(root.childCount()):
+            self._mark_conflict(root.child(i), None)
             root.child(i).setText(1, "")
             root.child(i).setData(1, _TARGET_ROLE, None)
             root.child(i).setData(1, _SKIPPED_ROLE, None)

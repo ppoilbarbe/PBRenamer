@@ -506,12 +506,12 @@ msgstr ""
 
 # ==AUTO== Automatically translated
 msgid ""
-"Rows with a naming conflict are highlighted in red.  The **Rename** "
-"button is disabled until all conflicts are resolved."
-msgstr ""
-"Zeilen mit einem Namenskonflikt werden rot hervorgehoben.  Die "
-"Schaltfläche **Umbenennen** bleibt deaktiviert, bis alle Konflikte gelöst"
-" sind."
+"Rows with a naming conflict are highlighted in red and marked with a "
+"warning icon, also visible on selected rows; its tooltip gives the reason"
+" (same new name as another file, or a file with this name already "
+"exists).  The **Rename** button is disabled until all conflicts are "
+"resolved."
+msgstr "Zeilen mit einem Namenskonflikt werden rot hervorgehoben und mit einem Warnsymbol markiert, das auch in ausgewählten Zeilen sichtbar ist; sein Tooltip nennt den Grund (gleicher neuer Name wie eine andere Datei, oder eine Datei mit diesem Namen existiert bereits).  Die Schaltfläche **Umbenennen** bleibt deaktiviert, bis alle Konflikte gelöst sind."
 
 # ==AUTO== Automatically translated
 msgid ""

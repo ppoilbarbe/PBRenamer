@@ -621,6 +621,12 @@ msgstr "Sidecar"
 msgid "Date"
 msgstr "Date"
 
+msgid "Same new name as another file"
+msgstr "Same new name as another file"
+
+msgid "A file with this name already exists"
+msgstr "A file with this name already exists"
+
 msgid "Selected files / listed files"
 msgstr "Selected files / listed files"
 

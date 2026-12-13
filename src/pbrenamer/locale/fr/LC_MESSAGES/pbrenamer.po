@@ -627,6 +627,12 @@ msgstr "Sidecar"
 msgid "Date"
 msgstr "Date"
 
+msgid "Same new name as another file"
+msgstr "Même nouveau nom qu’un autre fichier"
+
+msgid "A file with this name already exists"
+msgstr "Un fichier portant ce nom existe déjà"
+
 msgid "Selected files / listed files"
 msgstr "Fichiers sélectionnés / fichiers listés"
 

@@ -423,9 +423,12 @@ msgstr ""
 
 # ==AUTO== Automatically translated
 msgid ""
-"Rows with a naming conflict are highlighted in red.  The **Rename** "
-"button is disabled until all conflicts are resolved."
-msgstr "存在命名冲突的行以红色突出显示。在所有冲突解决之前，**重命名** 按钮保持禁用。"
+"Rows with a naming conflict are highlighted in red and marked with a "
+"warning icon, also visible on selected rows; its tooltip gives the reason"
+" (same new name as another file, or a file with this name already "
+"exists).  The **Rename** button is disabled until all conflicts are "
+"resolved."
+msgstr "存在命名冲突的行以红色突出显示，并带有警告图标（在已选中的行上同样可见）；图标的提示说明冲突原因（与另一个文件的新名称相同，或已存在同名文件）。在所有冲突解决之前，\\ **重命名**\\ 按钮保持禁用。"
 
 # ==AUTO== Automatically translated
 msgid ""

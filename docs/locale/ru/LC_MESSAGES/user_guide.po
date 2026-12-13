@@ -495,11 +495,12 @@ msgstr ""
 
 # ==AUTO== Automatically translated
 msgid ""
-"Rows with a naming conflict are highlighted in red.  The **Rename** "
-"button is disabled until all conflicts are resolved."
-msgstr ""
-"Строки с конфликтом имён выделяются красным.  Кнопка **Переименовать** "
-"остаётся неактивной, пока все конфликты не будут устранены."
+"Rows with a naming conflict are highlighted in red and marked with a "
+"warning icon, also visible on selected rows; its tooltip gives the reason"
+" (same new name as another file, or a file with this name already "
+"exists).  The **Rename** button is disabled until all conflicts are "
+"resolved."
+msgstr "Строки с конфликтом имён выделяются красным и отмечаются значком предупреждения, который виден и на выделенных строках; его всплывающая подсказка указывает причину (такое же новое имя, как у другого файла, или файл с таким именем уже существует).  Кнопка **Переименовать** остаётся неактивной, пока все конфликты не будут устранены."
 
 # ==AUTO== Automatically translated
 msgid ""

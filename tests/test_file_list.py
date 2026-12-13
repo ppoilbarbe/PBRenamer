@@ -65,6 +65,29 @@ def test_show_previews_conflict_blocks_rename(files, tmp_path, qtbot):
         ctrl.show_previews(items, [PreviewEntry("c.txt"), PreviewEntry("c.txt")])
 
 
+def test_conflicts_marked_with_icon_and_reason(files, tmp_path):
+    ctrl, _ui = files
+    for name in ("a.txt", "b.txt", "c.txt", "taken.txt"):
+        (tmp_path / name).write_text("x")
+    ctrl.set_directory(str(tmp_path))
+    items = ctrl.active_items()  # a, b, c, taken
+    entries = ["same.txt", "same.txt", "taken.txt", "taken.txt"]  # taken: unchanged
+    ctrl.show_previews(items, [PreviewEntry(e) for e in entries])
+    a, b, c, taken = items
+    for item in (a, b):
+        assert not item.icon(1).isNull()
+        assert item.toolTip(1) == "Same new name as another file"
+    assert not c.icon(1).isNull()
+    assert c.toolTip(1) == "A file with this name already exists"
+    assert taken.icon(1).isNull()
+    assert taken.toolTip(1) == ""
+    ctrl.show_previews(items, [PreviewEntry(e) for e in ("1", "2", "3", "4")])
+    assert all(i.icon(1).isNull() and not i.toolTip(1) for i in items)
+    ctrl.show_previews(items, [PreviewEntry(e) for e in entries])
+    ctrl.clear_preview()
+    assert all(i.icon(1).isNull() and not i.toolTip(1) for i in items)
+
+
 def test_error_entry_is_not_renamed(files, tmp_path):
     ctrl, _ui = files
     (tmp_path / "a.txt").write_text("x")
