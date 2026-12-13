@@ -39,7 +39,7 @@ def _schema_window(window, src, dest, *fields):
     window._files.set_directory(str(src))
     window._schema.edtDest.setText(str(dest))
     window._schema.set_fields(list(fields) + [""] * (6 - len(fields)))
-    window._on_preview()
+    window._renames.preview()
 
 
 def _set_ext_mode(window, mode):
@@ -160,12 +160,12 @@ class TestModeTabs:
         assert not window._ui.btnRenumber.isHidden()
         assert not window._ui.btnRenumber.isEnabled()
         assert not window._ui.btnRename.isEnabled()
-        window._on_preview()
+        window._renames.preview()
         assert window._ui.btnRenumber.isEnabled()
         assert window._ui.btnRename.isEnabled()
         window._files.clear_preview()
         assert not window._ui.btnRenumber.isEnabled()
-        window._on_preview()
+        window._renames.preview()
         window._files.reload()
         assert not window._ui.btnRenumber.isEnabled()
         window._ui.tabRules.setCurrentIndex(0)
@@ -189,7 +189,7 @@ class TestShowDest:
         dest = tmp_path / "dest"
         _schema_window(window, photos, dest, "Paris", "###")
         assert not window._schema.btnShowDest.isEnabled()
-        window._on_rename()
+        window._renames.rename()
         assert dest.is_dir()
         assert window._schema.btnShowDest.isEnabled()
 
@@ -252,7 +252,7 @@ class TestSchemaRename:
         _schema_window(window, photos, tmp_path / "dest", "A", "###")
         assert window._ui.btnRename.isEnabled()
         window._schema.edtDest.setText("")
-        window._on_preview()
+        window._renames.preview()
         assert window._ui.tblFiles.topLevelItem(0).text(1) == ""
         assert not window._ui.btnRename.isEnabled()
 
@@ -261,7 +261,7 @@ class TestSchemaRename:
     ):
         dest = tmp_path / "dest"
         _schema_window(window, photos, dest, "Paris", "2024", "###")
-        window._on_rename()
+        window._renames.rename()
         assert sorted(p.name for p in (dest / "Paris" / "2024").iterdir()) == [
             "Paris_2024_001.jpg",
             "Paris_2024_001.mp4",
@@ -274,7 +274,7 @@ class TestSchemaRename:
         assert profiles.get_schema()["dest"] == str(dest)
         assert "4 file(s) renamed" in window.statusBar().currentMessage()
 
-        window._on_undo()
+        window._renames.undo()
         assert sorted(p.name for p in photos.iterdir()) == [
             "IMG_1.JPG",
             "IMG_1.xmp",
@@ -290,9 +290,9 @@ class TestSchemaRename:
             item.setSelected(item.text(0) == "IMG_2.jpg")
         window._schema.edtDest.setText(str(tmp_path / "dest"))
         window._schema.set_fields(["A"])
-        window._on_preview()
+        window._renames.preview()
         assert window._ui.btnRename.text() == "Rename (1)"
-        window._on_rename()
+        window._renames.rename()
         assert (tmp_path / "dest" / "A" / "A.jpg").exists()
         assert (photos / "IMG_1.JPG").exists()
 
@@ -306,7 +306,7 @@ class TestSchemaRename:
         monkeypatch.setattr(
             QMessageBox, "warning", lambda *a, **k: warnings.append(a[2])
         )
-        window._on_rename()
+        window._renames.rename()
         assert warnings and "Nothing was renamed" in warnings[0]
         assert (photos / "IMG_1.JPG").exists()
         assert profiles.get_history("field_0") == []
@@ -344,14 +344,14 @@ class TestOrphanSidecars:
         pending = [src for src, _dst in window._files.pending_renames()]
         assert str(photos / "lost.xmp") not in pending
         assert len(pending) == 4
-        window._on_rename()
+        window._renames.rename()
         assert sorted(p.name for p in photos.iterdir()) == ["lost.xmp"]
 
     def test_not_renumbered(self, window, photos, monkeypatch):
         (photos / "lost.xmp").write_text("x")
         _schema_window(window, photos, "/unused", "A", "###")
         _answer(monkeypatch, QMessageBox.StandardButton.Yes)
-        window._on_renumber()
+        window._renames.renumber()
         assert (photos / "lost.xmp").read_text() == "x"
         assert (photos / "A_001.xmp").read_text() == "IMG_1.xmp"
 
@@ -361,7 +361,7 @@ class TestOrphanSidecars:
         assert window._files.listed_orphan_sidecars() == set()
         window._ui.chkSidecarMode.setChecked(True)
         assert window._files.listed_orphan_sidecars() == {str(photos / "lost.xmp")}
-        window._on_preview()
+        window._renames.preview()
         assert "orphan" not in self._texts(window)["lost.xmp"]
 
 
@@ -393,7 +393,7 @@ class TestDirectories:
         pending = [src for src, _dst in window._files.pending_renames()]
         assert str(mixed / "album") not in pending
         assert len(pending) == 4
-        window._on_rename()
+        window._renames.rename()
         assert sorted(p.name for p in mixed.iterdir()) == ["album"]
 
     def test_renamed_when_allowed(self, window, mixed, tmp_path):
@@ -407,14 +407,14 @@ class TestDirectories:
     def test_not_renumbered(self, window, mixed, monkeypatch):
         self._show_dirs(window, mixed, "/unused", "A", "###")
         _answer(monkeypatch, QMessageBox.StandardButton.Yes)
-        window._on_renumber()
+        window._renames.renumber()
         assert (mixed / "album" / "inner.jpg").exists()
         assert (mixed / "A_001.jpg").read_text() == "IMG_1.JPG"
 
     def test_pattern_mode_renames_dirs(self, window, mixed):
         window._ui.cmbMode.setCurrentIndex(2)
         window._files.set_directory(str(mixed))
-        window._on_preview()
+        window._renames.preview()
         assert "not renamed" not in self._texts(window)["album"]
 
 
@@ -433,13 +433,13 @@ class TestRenumber:
     def test_confirmed(self, window, numbered, monkeypatch):
         _schema_window(window, numbered, "/unused", "A", "###")
         _answer(monkeypatch, QMessageBox.StandardButton.Yes)
-        window._on_renumber()
+        window._renames.renumber()
         assert sorted(p.name for p in numbered.iterdir()) == [
             "A_001.jpg",
             "A_001.xmp",
             "A_002.jpg",
         ]
-        window._on_undo()
+        window._renames.undo()
         assert sorted(p.name for p in numbered.iterdir()) == [
             "A_003.jpg",
             "A_003.xmp",
@@ -450,7 +450,7 @@ class TestRenumber:
         """A renumber records the schema fields like a rename (7.2 #11)."""
         _schema_window(window, numbered, "/unused", "Bx", "###")
         _answer(monkeypatch, QMessageBox.StandardButton.Yes)
-        window._on_renumber()
+        window._renames.renumber()
         assert profiles.get_history("field_0")[0] == "Bx"
         assert profiles.get_history("field_1")[0] == "###"
 
@@ -459,7 +459,7 @@ class TestRenumber:
         _schema_window(window, numbered, "/unused", "A", "###")
         window._actions.set_auto_preview(True)
         _answer(monkeypatch, QMessageBox.StandardButton.Yes)
-        window._on_renumber()
+        window._renames.renumber()
         assert (numbered / "A_001.jpg").exists()
         assert all(i.text(1) for i in window._files.all_items())
         assert window._ui.btnRename.isEnabled()
@@ -468,14 +468,14 @@ class TestRenumber:
     def test_preview_empty_without_auto_preview(self, window, numbered, monkeypatch):
         _schema_window(window, numbered, "/unused", "A", "###")
         _answer(monkeypatch, QMessageBox.StandardButton.Yes)
-        window._on_renumber()
+        window._renames.renumber()
         assert [i.text(1) for i in window._files.all_items()] == ["", "", ""]
         assert not window._ui.btnRename.isEnabled()
 
     def test_declined(self, window, numbered, monkeypatch):
         _schema_window(window, numbered, "/unused", "A", "###")
         _answer(monkeypatch, QMessageBox.StandardButton.No)
-        window._on_renumber()
+        window._renames.renumber()
         assert (numbered / "A_007.jpg").exists()
 
     def test_already_numbered(self, window, tmp_path, monkeypatch):
@@ -485,7 +485,7 @@ class TestRenumber:
         _schema_window(window, src, "/unused", "A", "###")
         asked = []
         monkeypatch.setattr(QMessageBox, "question", lambda *a: asked.append(a))
-        window._on_renumber()
+        window._renames.renumber()
         assert not asked
         assert "already" in window.statusBar().currentMessage()
 
@@ -495,12 +495,12 @@ class TestRenumber:
         monkeypatch.setattr(
             QMessageBox, "warning", lambda *a, **k: warnings.append(a[2])
         )
-        window._on_renumber()
+        window._renames.renumber()
         assert "numeric" in warnings[0]
 
     def test_no_directory(self, window):
         window._files.current_dir = None
-        window._on_renumber()
+        window._renames.renumber()
 
     def test_failure_reported(self, window, numbered, monkeypatch):
         from pbrenamer.core import filetools
@@ -516,7 +516,7 @@ class TestRenumber:
         monkeypatch.setattr(
             QMessageBox, "warning", lambda *a, **k: warnings.append(a[1:3])
         )
-        window._on_renumber()
+        window._renames.renumber()
         assert warnings[0][0] == "Renumber errors"
         assert "disk full" in warnings[0][1]
 

@@ -116,7 +116,7 @@ def test_previews(window, photo_dir):
     window._ui.cmbPatternSearch.setEditText("IMG_{#}")
     window._ui.cmbPatternDest.setEditText("photo_{newnum:05}")
     start = time.perf_counter()
-    window._on_preview()
+    window._renames.preview()
     _report("preview_pattern", time.perf_counter() - start)
     assert window._ui.btnRename.isEnabled()
 
@@ -124,7 +124,7 @@ def test_previews(window, photo_dir):
     window._schema.edtDest.setText(str(photo_dir.parent / "perf-dest"))
     window._schema.set_fields(["Paris", "2024", "", "", "", "###"])
     start = time.perf_counter()
-    window._on_preview()
+    window._renames.preview()
     _report("preview_schema", time.perf_counter() - start)
     assert window._ui.btnRename.isEnabled()
 

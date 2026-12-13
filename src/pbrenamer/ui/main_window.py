@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import os
 
-from PySide6.QtCore import QByteArray, Qt, QTimer, QUrl
+from PySide6.QtCore import QByteArray, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QApplication,
@@ -14,21 +14,20 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QMenu,
     QMessageBox,
-    QTreeWidgetItem,
 )
 
 import pbrenamer.settings as _cfg
 from pbrenamer import i18n, profiles
 from pbrenamer.core import conversion, filetools
 from pbrenamer.core.trash import SessionTrash
-from pbrenamer.core.undo import RenameEntry, UndoError, UndoManager
+from pbrenamer.core.undo import UndoManager
 from pbrenamer.ui.about_dialog import AboutDialog
 from pbrenamer.ui.action_bar import ActionBar
 from pbrenamer.ui.conversion_dialog import ConversionDialog
 from pbrenamer.ui.directory_panel import DirectoryPanel, nearest_existing_dir
 from pbrenamer.ui.file_actions import FileActions
 from pbrenamer.ui.file_drops import FileDrops
-from pbrenamer.ui.file_list import FileListController, PreviewEntry
+from pbrenamer.ui.file_list import FileListController
 from pbrenamer.ui.history_dialog import HistoryDialog
 from pbrenamer.ui.keyboard_help import keyboard_html
 from pbrenamer.ui.main_window_ui import Ui_MainWindow
@@ -36,7 +35,7 @@ from pbrenamer.ui.option_bar import SCHEMA_TAB, TAB_OF_MODE, OptionBar
 from pbrenamer.ui.pattern_help import PatternHelpDialog
 from pbrenamer.ui.presets import PatternPresets
 from pbrenamer.ui.profile_dialog import ProfileDialog
-from pbrenamer.ui.progress import FileProgress
+from pbrenamer.ui.rename_actions import RenameActions
 from pbrenamer.ui.rule_panel_pattern import PatternRulePanel
 from pbrenamer.ui.rule_panel_schema import SchemaRulePanel
 from pbrenamer.ui.settings_dialog import SettingsDialog
@@ -94,6 +93,16 @@ class MainWindow(QMainWindow):
         self._actions = ActionBar(self._ui, self._undo, self)
         self._options = OptionBar(
             self._ui, self._files, self._schema, self._actions, self
+        )
+        self._renames = RenameActions(
+            self._ui,
+            self._files,
+            self._pattern,
+            self._schema,
+            self._options,
+            self._undo,
+            self._actions,
+            self,
         )
         self._file_actions = FileActions(
             self._ui, self._files, self._undo, self._window_state, self, self._trash
@@ -180,12 +189,14 @@ class MainWindow(QMainWindow):
 
     def _connect_signals(self) -> None:
         # Components
-        self._actions.preview_requested.connect(self._on_preview)
+        self._actions.preview_requested.connect(self._renames.preview)
         self._actions.clear_requested.connect(self._files.clear_preview)
-        self._actions.undo_requested.connect(self._on_undo)
-        self._actions.rename_requested.connect(self._on_rename)
-        self._ui.btnRenumber.clicked.connect(self._on_renumber)
-        self._ui.actionRenumber.triggered.connect(self._on_renumber)
+        self._actions.undo_requested.connect(self._renames.undo)
+        self._actions.rename_requested.connect(self._renames.rename)
+        self._ui.btnRenumber.clicked.connect(self._renames.renumber)
+        self._ui.actionRenumber.triggered.connect(self._renames.renumber)
+        self._renames.status_message.connect(self.statusBar().showMessage)
+        self._renames.current_dir_removed.connect(self._dirs.leave_removed_dir)
         self._options.mode_applied.connect(self._update_renumber_button)
         self._pattern.edited.connect(self._actions.schedule_preview)
         self._pattern.changed.connect(self._actions.request_auto_preview)
@@ -248,171 +259,6 @@ class MainWindow(QMainWindow):
         for widget in (self._ui.btnRenumber, self._ui.actionRenumber):
             widget.setVisible(visible)
             widget.setEnabled(enabled)
-
-    # ── Preview / Rename / Undo ───────────────────────────────────────────────
-
-    def _on_preview(self) -> None:
-        if not self._files.current_dir:
-            return
-        items = self._files.active_items()
-        panel = self._schema if self._schema_mode() else self._pattern
-        orphans = self._schema_orphans()
-        kept: list[QTreeWidgetItem] = []
-        skipped: list[tuple[QTreeWidgetItem, PreviewEntry]] = []
-        for item in items:
-            path = item.data(0, Qt.ItemDataRole.UserRole)
-            if path in orphans:
-                note = _("⚠ orphan sidecar, not renamed")
-            elif self._schema_dir_skipped(path):
-                note = _("⚠ directory, not renamed")
-            else:
-                kept.append(item)
-                continue
-            skipped.append((item, PreviewEntry(note, skipped=True)))
-        entries = panel.preview(
-            [item.data(0, Qt.ItemDataRole.UserRole) for item in kept],
-            self._files.sidecar_followers(),
-        )
-        if entries is None:
-            if self._schema_mode():
-                self._files.clear_preview()
-            return
-        self._files.show_previews(
-            kept + [item for item, _note in skipped],
-            entries + [note for _item, note in skipped],
-        )
-
-    def _schema_dir_skipped(self, path: str) -> bool:
-        """Schema mode: directories are left alone unless the profile
-        allows renaming them."""
-        return (
-            self._schema_mode()
-            and not self._schema.rename_dirs()
-            and os.path.isdir(path)
-        )
-
-    def _schema_orphans(self) -> set[str]:
-        """Schema mode: the orphan sidecars are left alone (numbered like a
-        base file, they would get attached to another file)."""
-        return self._files.listed_orphan_sidecars() if self._schema_mode() else set()
-
-    def _execute(self, pairs: list[tuple[str, str]], title: str) -> bool:
-        """Rename *pairs* all or nothing, record the undo entry and reload
-        the list, selecting the renamed files still listed (else the row
-        that followed them); on failure show why under *title*.  Return
-        True on success."""
-        next_path = self._files.next_path_after([src for src, _dst in pairs])
-        options = profiles.load()["files"]
-        try:
-            result = filetools.execute_renames(
-                pairs,
-                prune=options["prune_dirs_on_rename"],
-                prune_ancestors=options["prune_parent_dirs"],
-            )
-        except filetools.RenameError as exc:
-            _log.warning("Rename refused or rolled back: %s", exc)
-            if exc.conflicts:
-                detail = "\n".join(
-                    f"{os.path.basename(src)} → {dst}" for src, dst in exc.conflicts
-                )
-                message = _("Target(s) already taken:") + "\n" + detail
-            else:
-                message = str(exc)
-            QMessageBox.warning(
-                self,
-                title,
-                _("Nothing was renamed.") + "\n\n" + message,
-                QMessageBox.StandardButton.Ok,
-            )
-            self._files.clear_preview()
-            self._files.reload()
-            self._ui.tblFiles.setFocus()
-            return False
-        _log.info("Renamed %d file(s)", len(result.pairs))
-        self._undo.add(RenameEntry.from_result(result))
-        self._actions.refresh_undo()
-        # The reload and the new selection each request an auto-preview:
-        # hold them, then compute it once for the final selection.
-        with self._actions.auto_preview_held():
-            self._files.clear_preview()
-            self._dirs.leave_removed_dir()
-            self._files.reload()
-            self._files.select_after_change(
-                [dst for _src, dst in result.pairs], next_path
-            )
-        # The Rename button had the focus: give it back to the list, so the
-        # selection is shown as active and the keyboard acts on it.
-        self._ui.tblFiles.setFocus()
-        self._actions.request_auto_preview()
-        self.statusBar().showMessage(
-            _("{n} file(s) renamed.").format(n=len(result.pairs))
-        )
-        return True
-
-    def _on_rename(self) -> None:
-        renames = self._files.pending_renames()
-        if not renames:
-            return
-
-        _log.info("Renaming %d file(s)", len(renames))
-        if self._execute(renames, _("Rename errors")):
-            if self._schema_mode():
-                self._schema.record_history()
-                self._schema.save_dest()
-            else:
-                self._pattern.record_history()
-
-    def _on_renumber(self) -> None:
-        if not self._files.current_dir:
-            return
-        orphans = self._schema_orphans()
-        paths = [
-            path
-            for item in self._files.active_items()
-            if (path := item.data(0, Qt.ItemDataRole.UserRole)) not in orphans
-            and not self._schema_dir_skipped(path)
-        ]
-        pairs = self._schema.renumber_plan(paths, self._files.sidecar_followers())
-        if pairs is None:
-            QMessageBox.warning(
-                self,
-                _("Renumber"),
-                self._schema.lblMessage.text(),
-                QMessageBox.StandardButton.Ok,
-            )
-            return
-        if not pairs:
-            self.statusBar().showMessage(_("Files are already correctly numbered."))
-            return
-        reply = QMessageBox.question(
-            self,
-            _("Confirm renumber"),
-            _("Renumber {n} file(s) starting from 1?").format(n=len(pairs)),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-        if reply != QMessageBox.StandardButton.Yes:
-            return
-        _log.info("Renumbering %d file(s)", len(pairs))
-        if self._execute(pairs, _("Renumber errors")):
-            self._schema.record_history()
-
-    def _on_undo(self) -> None:
-        _log.info("Undoing last batch")
-        total = self._undo.next_content_files()
-        try:
-            with FileProgress(self, _("Undoing…"), total) as progress:
-                self._undo.undo(progress.step if total else None)
-        except UndoError as exc:
-            _log.warning("Undo failed: %s", exc)
-            QMessageBox.warning(
-                self,
-                _("Undo errors"),
-                str(exc),
-                QMessageBox.StandardButton.Ok,
-            )
-        self._actions.refresh_undo()
-        self._files.reload()
-        self._ui.tblFiles.setFocus()
 
     # ── Window state (geometry, splitters, toolbars) ─────────────────────────
 

@@ -879,7 +879,7 @@ class TestDelete:
         _load(window, tmp_path)
         window._file_actions.delete([a])
         assert not sub.exists()
-        window._on_undo()
+        window._renames.undo()
         assert os.path.isfile(a)
 
     def test_permanent_count_and_error(self, window, tmp_path, calls, monkeypatch):
@@ -918,7 +918,7 @@ class TestDelete:
         window._file_actions.delete([a])
         assert not os.path.exists(a)
         assert window._ui.btnUndo.isEnabled()
-        window._on_undo()
+        window._renames.undo()
         assert os.path.exists(a)
         assert (tmp_path / "a.xmp").exists()
         assert _names(window) == ["a.png", "a.xmp"]
@@ -939,7 +939,7 @@ class TestDelete:
         ]
         entry = window._undo._history[-1]
         assert isinstance(entry, DeleteEntry) and not entry.system
-        window._on_undo()
+        window._renames.undo()
         assert os.path.exists(a)
         assert (tmp_path / "a.xmp").read_text() == "x"
         assert list(trash_dir.iterdir()) == []
@@ -1067,7 +1067,7 @@ class TestRotate:
         assert isinstance(window._undo._history[-1], RotationEntry)
         assert window._ui.btnUndo.isEnabled()
         assert window._files.selected_paths() == [a]
-        window._on_undo()
+        window._renames.undo()
         assert _size(a) == (40, 20)
 
     @pytest.mark.parametrize(
@@ -1105,7 +1105,7 @@ class TestRotate:
         assert _size(a) == (96, 160)
         assert _size(b) == (160, 96)
         assert window._undo._history[-1].items[0][2] == 6
-        window._on_undo()
+        window._renames.undo()
         assert image_ops.get_exif_orientation(a) == 6
 
     @needs_pyexiv2
@@ -1118,7 +1118,7 @@ class TestRotate:
         assert image_ops.get_exif_orientation(a) is None
         assert isinstance(window._undo._history[-1], ExifResetEntry)
         assert window._undo._history[-1].items == [(a, 6)]
-        window._on_undo()
+        window._renames.undo()
         assert image_ops.get_exif_orientation(a) == 6
 
     def test_progress_window_cancel(self, window, tmp_path, monkeypatch):

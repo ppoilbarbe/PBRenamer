@@ -97,7 +97,7 @@ class TestSelectionAfterRename:
         for name in ("a.txt", "b.txt", "c.txt"):
             (tmp_path / name).write_text(name)
         window._files.set_directory(str(tmp_path))
-        assert window._execute(
+        assert window._renames._execute(
             [(str(tmp_path / "a.txt"), str(tmp_path / "z.txt"))], "t"
         )
         assert _selected(window) == ["z.txt"]
@@ -113,8 +113,8 @@ class TestSelectionAfterRename:
         window._files.select_paths([str(src / "a.jpg")])
         window._schema.edtDest.setText(str(tmp_path / "dest"))
         window._schema.set_fields(["Paris", "", "", "", "", ""])
-        window._on_preview()
-        window._on_rename()
+        window._renames.preview()
+        window._renames.rename()
         assert not (src / "a.jpg").exists()
         assert window._ui.tblFiles.selectedItems() == []
         assert _current(window) == "b.jpg"
@@ -125,7 +125,7 @@ class TestSelectionAfterRename:
         (tmp_path / "a.txt").write_text("a")
         window._files.set_directory(str(tmp_path))
         window._ui.btnRename.setFocus()
-        assert window._execute(
+        assert window._renames._execute(
             [(str(tmp_path / "a.txt"), str(tmp_path / "z.txt"))], "t"
         )
         assert window.focusWidget() is window._ui.tblFiles
@@ -140,7 +140,7 @@ class TestSelectionAfterRename:
         window._ui.cmbPatternDest.setCurrentText("{1}_x")
         window._ui.chkAutoPreview.setChecked(True)
         window._files.select_paths([str(tmp_path / "a.txt")])
-        window._on_rename()
+        window._renames.rename()
         item = window._ui.tblFiles.selectedItems()[0]
         assert item.text(0) == "a_x.txt"
         assert item.text(1) == "a_x_x.txt"
@@ -151,7 +151,7 @@ class TestSelectionAfterRename:
         (tmp_path / "b.txt").write_text("b")
         window._files.set_directory(str(tmp_path))
         monkeypatch.setattr(QMessageBox, "warning", lambda *a, **k: None)
-        assert not window._execute(
+        assert not window._renames._execute(
             [(str(tmp_path / "a.txt"), str(tmp_path / "b.txt"))], "t"
         )
         assert _current(window) == "a.txt"

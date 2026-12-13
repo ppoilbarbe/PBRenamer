@@ -264,7 +264,7 @@ class TestAction:
         assert modal["dialogs"] == [(3, T0 + 10 * S, T0 + 30 * S)]
         assert self._offsets(files) == {"a": 10, "b": 12, "c": 14}
         assert window.statusBar().currentMessage() == "3 file(s) redated."
-        window._on_undo()
+        window._renames.undo()
         assert self._offsets(files) == {"a": 30, "b": 20, "c": 10}
 
     def test_selection_only_and_kept(self, window, tmp_path, files, modal):

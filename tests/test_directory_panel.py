@@ -31,6 +31,18 @@ def window(qtbot):
 
 
 class TestNavigation:
+    @pytest.mark.parametrize("current", [None, "exists"])
+    def test_leave_removed_dir_noop(self, window, tmp_path, current):
+        window._files.current_dir = str(tmp_path) if current else None
+        window._dirs.leave_removed_dir()
+        assert window._files.current_dir == (str(tmp_path) if current else None)
+
+    def test_leave_removed_dir_nothing_exists(self, window, monkeypatch):
+        window._files.current_dir = "/nonexistent/xyz"
+        monkeypatch.setattr(_dpmod, "nearest_existing_dir", lambda _p: None)
+        window._dirs.leave_removed_dir()
+        assert window._files.current_dir == "/nonexistent/xyz"
+
     def test_nearest_existing_dir(self, tmp_path, monkeypatch):
         assert _dpmod.nearest_existing_dir(str(tmp_path)) == str(tmp_path)
         assert _dpmod.nearest_existing_dir(str(tmp_path / "a" / "b")) == str(tmp_path)
