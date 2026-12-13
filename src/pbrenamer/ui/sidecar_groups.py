@@ -105,3 +105,53 @@ class SidecarGroups:
         for path in paths:
             expanded |= self.group_of(path)
         return expanded
+
+    def grouped_order(self, entries: list[tuple[str, str]]) -> list[tuple[str, str]]:
+        """Sidecar mode: put each base file's sidecars right after it, sorted
+        by name (hence by suffix); only the other entries keep the sort order
+        of the listing."""
+        result = self._grouped
+        by_path = {path: (name, path) for name, path in entries}
+        ordered: list[tuple[str, str]] = []
+        for name, path in entries:
+            if path in result.sidecar_of:
+                continue
+            ordered.append((name, path))
+            sidecars = sorted(
+                (p for p in result.groups.get(path, ()) if p in by_path),
+                key=lambda p: os.path.basename(p),
+            )
+            ordered.extend(by_path[p] for p in sidecars)
+        return ordered
+
+    def linked_selection(
+        self, new_selected: set[str], previous: set[str], toggling: bool
+    ) -> set[str]:
+        """The selection that keeps whole sidecar groups selected/deselected
+        together, after Qt changed it from *previous* to *new_selected*.
+
+        A plain click (no modifier) or Shift range-select *replaces* the
+        whole selection with whatever Qt just computed — it is never a
+        per-item toggle, even when the click lands on a file that was
+        already selected as part of a group (re-clicking any member of an
+        already-selected group must keep the whole group selected, just
+        like re-clicking a lone, ungrouped file leaves it selected). In
+        that case every newly selected file simply pulls its whole group
+        in, with no reference to what was selected before.
+
+        Only a genuine Ctrl+click (*toggling*) is a toggle of a single item
+        against the existing selection. There, comparing against the
+        selection left by the previous call (*previous*) is required:
+        every newly *deselected* file pushes its whole group back out,
+        even though other members of that group are still individually
+        selected. Without tracking what changed, a Ctrl+click meant to
+        deselect one member of an already-fully-selected group would be
+        immediately undone: the remaining selected siblings would still
+        resolve to the same group and re-select it whole.
+        """
+        if not toggling:
+            return self.expand(new_selected)
+        to_select = set(new_selected)
+        for path in previous - new_selected:
+            to_select -= self.group_of(path)
+        return to_select | self.expand(new_selected - previous)

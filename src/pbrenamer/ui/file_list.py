@@ -276,24 +276,6 @@ class FileListController(QObject):
             files.reverse()
         return dirs + files
 
-    def _grouped_order(self, entries: list[tuple[str, str]]) -> list[tuple[str, str]]:
-        """Sidecar mode: put each base file's sidecars right after it, sorted
-        by name (hence by suffix); only the other entries keep the sort order
-        of the listing."""
-        result = self._sidecars.grouped
-        by_path = {path: (name, path) for name, path in entries}
-        ordered: list[tuple[str, str]] = []
-        for name, path in entries:
-            if path in result.sidecar_of:
-                continue
-            ordered.append((name, path))
-            sidecars = sorted(
-                (p for p in result.groups.get(path, ()) if p in by_path),
-                key=lambda p: os.path.basename(p),
-            )
-            ordered.extend(by_path[p] for p in sidecars)
-        return ordered
-
     def _delete_empty_sidecars_now(self) -> None:
         """Remove the empty sidecar files of the displayed directory, except
         those created by a double-click and not edited yet."""
@@ -354,7 +336,7 @@ class FileListController(QObject):
         entries = self._list_entries()
         self._recompute_sidecar_grouping(entries)
         if self._sidecars.grouped is not None:
-            entries = self._grouped_order(entries)
+            entries = self._sidecars.grouped_order(entries)
         if not same_dir:
             selected, current = self._memory.recall(
                 self.current_dir, [p for _name, p in entries]
@@ -566,10 +548,7 @@ class FileListController(QObject):
 
         result = self._sidecars.grouped
         if self.sidecar_mode_active() and result is not None:
-            path_to_item = {
-                root.child(i).data(0, Qt.ItemDataRole.UserRole): root.child(i)
-                for i in range(root.childCount())
-            }
+            path_to_item = self._items_by_path()
             for sidecar_path, base_path in result.sidecar_of.items():
                 sidecar_item = path_to_item[sidecar_path]
                 base_item = path_to_item[base_path]
@@ -925,52 +904,21 @@ class FileListController(QObject):
                     item.setData(1, Qt.ItemDataRole.UserRole, True)
 
     def _link_group_selection(self) -> None:
-        """Keep whole sidecar groups selected/deselected together.
-
-        A plain click (no modifier) or Shift range-select *replaces* the
-        whole selection with whatever Qt just computed — it is never a
-        per-item toggle, even when the click lands on a file that was
-        already selected as part of a group (re-clicking any member of an
-        already-selected group must keep the whole group selected, just
-        like re-clicking a lone, ungrouped file leaves it selected). In
-        that case every newly selected file simply pulls its whole group
-        in, with no reference to what was selected before.
-
-        Only a genuine Ctrl+click is a toggle of a single item against the
-        existing selection. There, comparing against the selection left by
-        the previous call (``self._prev_group_selection``) is required:
-        every newly *deselected* file pushes its whole group back out,
-        even though other members of that group are still individually
-        selected. Without tracking what changed, a Ctrl+click meant to
-        deselect one member of an already-fully-selected group would be
-        immediately undone: the remaining selected siblings would still
-        resolve to the same group and re-select it whole.
-        """
+        """Keep whole sidecar groups selected/deselected together (see
+        :meth:`SidecarGroups.linked_selection`)."""
         if self._sidecars.grouped is None:
             return
-        root = self._ui.tblFiles.invisibleRootItem()
-        path_to_item = {
-            root.child(i).data(0, Qt.ItemDataRole.UserRole): root.child(i)
-            for i in range(root.childCount())
-        }
+        path_to_item = self._items_by_path()
         new_selected = {
             i.data(0, Qt.ItemDataRole.UserRole)
             for i in self._ui.tblFiles.selectedItems()
         }
-
         toggling = bool(
             QApplication.keyboardModifiers() & Qt.KeyboardModifier.ControlModifier
         )
-        if toggling:
-            to_select = set(new_selected)
-            for path in self._prev_group_selection - new_selected:
-                to_select -= self._sidecars.group_of(path)
-            to_select |= self._sidecars.expand(
-                new_selected - self._prev_group_selection
-            )
-        else:
-            to_select = self._sidecars.expand(new_selected)
-
+        to_select = self._sidecars.linked_selection(
+            new_selected, self._prev_group_selection, toggling
+        )
         if to_select != new_selected:
             self._linking_selection = True
             self._ui.tblFiles.blockSignals(True)

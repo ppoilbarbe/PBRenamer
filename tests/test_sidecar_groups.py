@@ -70,3 +70,32 @@ class TestSidecarsMap:
 
 def test_orphans_in(listing, tmp_path):
     assert SidecarGroups.orphans_in(str(tmp_path)) == [_p(listing, "x.xmp")]
+
+
+class TestSidecarModeOrder:
+    def test_sidecars_follow_their_base(self, listing):
+        groups = SidecarGroups()
+        groups.compute(listing, needed=True, grouped=True)
+        reversed_listing = list(reversed(listing))
+        names = [n for n, _p in groups.grouped_order(reversed_listing)]
+        assert names == ["x.xmp", "b.jpg", "a.jpg", "a.xmp"]
+
+
+class TestLinkedSelection:
+    @pytest.fixture
+    def groups(self, listing):
+        groups = SidecarGroups()
+        groups.compute(listing, needed=True, grouped=True)
+        return groups
+
+    def test_plain_click_pulls_group(self, groups, listing):
+        a, a_xmp, b = (_p(listing, n) for n in ("a.jpg", "a.xmp", "b.jpg"))
+        assert groups.linked_selection({a_xmp}, {b}, toggling=False) == {a, a_xmp}
+
+    def test_ctrl_click_deselects_whole_group(self, groups, listing):
+        a, a_xmp, b = (_p(listing, n) for n in ("a.jpg", "a.xmp", "b.jpg"))
+        assert groups.linked_selection({a, b}, {a, a_xmp, b}, toggling=True) == {b}
+
+    def test_ctrl_click_adds_whole_group(self, groups, listing):
+        a, a_xmp, b = (_p(listing, n) for n in ("a.jpg", "a.xmp", "b.jpg"))
+        assert groups.linked_selection({a, b}, {b}, toggling=True) == {a, a_xmp, b}
