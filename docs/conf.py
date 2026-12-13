@@ -112,7 +112,12 @@ def _md_inline(text: str) -> str:
     """Convert inline Markdown to RST (bold, inline code, backticks)."""
     text = re.sub(r"`([^`]+)`", r"``\1``", text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"**\1**", text)
-    return text
+    # Outside inline code, a word ending with "_" (e.g. "IMG_…") would be a
+    # RST reference to an unknown target: escape the underscore.
+    parts = re.split(r"(``[^`]+``)", text)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r"(\w)_(?!\w)", r"\1\\_", parts[i])
+    return "".join(parts)
 
 
 def _heading(out: list[str], title: str, level: int) -> None:
