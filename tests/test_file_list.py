@@ -762,8 +762,25 @@ class TestSelectedBases:
         ctrl._file_info.update_file = shown.append
         ctrl.set_directory(str(tmp_path / "c"))
         assert shown == [str(tmp_path / "c" / "c.txt")]
-        ctrl.reload()  # same directory: no refresh
-        assert len(shown) == 1
+        ctrl.reload()  # same directory: same file, read again
+        assert shown == [str(tmp_path / "c" / "c.txt")] * 2
+
+    def test_file_info_read_again_on_reload(self, files, tmp_path):
+        # A rotation reloads the list: the window must show the new values.
+        ctrl, ui = files
+        for name in ("a.txt", "b.txt"):
+            (tmp_path / name).write_text("x")
+        ctrl.set_directory(str(tmp_path))
+        ctrl.show_file_info()
+        _item(ui, "b.txt").setSelected(True)
+        shown = []
+        ctrl._file_info.update_file = shown.append
+        ctrl.reload()
+        assert shown == [str(tmp_path / "b.txt")]
+        ui.tblFiles.clearSelection()  # nothing selected: nothing shown
+        ctrl._file_info.show_empty = lambda: shown.append("empty")
+        ctrl.reload()
+        assert shown[-1] == "empty"
 
 
 class TestFileCount:

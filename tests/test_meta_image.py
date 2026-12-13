@@ -11,6 +11,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from pbrenamer.core import image_meta
+from pbrenamer.core.meta_common import FieldType
 
 # Real JPEG with known EXIF data (Canon EOS 30D, crafted for PBRenamer tests).
 # Fields present: ImageDescription, Make, Model, DateTime, Copyright,
@@ -550,3 +551,50 @@ def test_pillow_fallback_open_error(monkeypatch):
     _without_pyexiv2(monkeypatch)
     with patch.object(image_meta.Image, "open", side_effect=OSError("bad")):
         assert image_meta.read_raw_sections("x.jpg") == []
+
+
+class TestReadSize:
+    """{im:width} / {im:height}: pixel size from the image header."""
+
+    def _image(self, path: Path, size: tuple[int, int], orientation=None) -> str:
+        from PIL import Image
+
+        img = Image.new("RGB", size)
+        exif = Image.Exif()
+        if orientation is not None:
+            exif[0x0112] = orientation
+        img.save(path, exif=exif.tobytes())
+        return str(path)
+
+    def test_real_file(self):
+        assert image_meta.read_field(str(SAMPLE_EXIF), "width") == 5
+        assert image_meta.read_field(str(SAMPLE_EXIF), "Height") == 3
+
+    def test_without_exif(self, tmp_path):
+        from PIL import Image
+
+        path = str(tmp_path / "plain.png")
+        Image.new("RGB", (40, 30)).save(path)
+        assert image_meta.read_field(path, "width") == 40
+        assert image_meta.read_field(path, "height") == 30
+
+    @pytest.mark.parametrize("orientation", [1, 2, 3, 4])
+    def test_kept_without_quarter_turn(self, tmp_path, orientation):
+        path = self._image(tmp_path / "a.jpg", (40, 30), orientation)
+        assert image_meta.read_field(path, "width") == 40
+        assert image_meta.read_field(path, "height") == 30
+
+    @pytest.mark.parametrize("orientation", [5, 6, 7, 8])
+    def test_swapped_with_quarter_turn(self, tmp_path, orientation):
+        path = self._image(tmp_path / "a.jpg", (40, 30), orientation)
+        assert image_meta.read_field(path, "width") == 30
+        assert image_meta.read_field(path, "height") == 40
+
+    def test_none_for_non_image(self, tmp_path):
+        path = tmp_path / "notes.txt"
+        path.write_text("not an image")
+        assert image_meta.read_field(str(path), "width") is None
+
+    def test_registered_as_integers(self):
+        for key in ("width", "height"):
+            assert image_meta.field_type(key) == FieldType.INTEGER

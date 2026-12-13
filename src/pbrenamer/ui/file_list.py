@@ -32,6 +32,7 @@ from pbrenamer.core import filetools, planner, sidecar
 from pbrenamer.ui.column_sizer import ColumnSizer
 from pbrenamer.ui.dates import date_text
 from pbrenamer.ui.file_info_window import FileInfoWindow
+from pbrenamer.ui.list_follower import ListFollower
 from pbrenamer.ui.selection_memory import SelectionMemory
 from pbrenamer.ui.sidecar_filter import SidecarFilter
 from pbrenamer.ui.sidecar_groups import SidecarGroups
@@ -124,6 +125,10 @@ class FileListController(QObject):
         self._linking_selection = False
         self._prev_group_selection: set[str] = set()
         self._file_info: FileInfoWindow | None = None
+        # follow_current of the last refresh of the information window.
+        self._info_follows_current = False
+        # True when the last reload opened another folder.
+        self.directory_changed = False
         self._warning_icon: QIcon | None = None
 
         self._fs_watcher = QFileSystemWatcher(self)
@@ -154,6 +159,16 @@ class FileListController(QObject):
         self._ui.tblFiles.customContextMenuRequested.connect(self._on_context_menu)
         self._ui.tblFiles.itemSelectionChanged.connect(self._on_selection_changed)
         self._ui.tblFiles.itemDoubleClicked.connect(self._on_item_double_clicked)
+        # The file information window follows the list like the image viewer.
+        self._info_follower = ListFollower(
+            self,
+            lambda: self._file_info,
+            on_selection=lambda: self._refresh_file_info(),
+            # With nothing selected, the first row (now current) rather than
+            # a file of the old folder.
+            on_directory=lambda: self._refresh_file_info(follow_current=True),
+            on_reload=lambda: self._refresh_file_info(self._info_follows_current),
+        )
 
     # ── Filesystem change notifications ──────────────────────────────────────
 
@@ -375,12 +390,9 @@ class FileListController(QObject):
         )
         self.rename_count_changed.emit(0)
         self.update_file_count()
+        self.directory_changed = not same_dir
         self.files_reloaded.emit()
         if not same_dir:
-            # When nothing is selected, the file information window shows the
-            # first row, now current, instead of a file of the old folder.
-            if self._file_info is not None and self._file_info.isVisible():
-                self._refresh_file_info(follow_current=True)
             self.directory_loaded.emit()
 
     # ── Selection and current row ─────────────────────────────────────────────
@@ -960,8 +972,6 @@ class FileListController(QObject):
     def _on_selection_changed(self) -> None:
         if self.sidecar_mode_active() and not self._linking_selection:
             self._link_group_selection()
-        if self._file_info is not None and self._file_info.isVisible():
-            self._refresh_file_info()
         self.update_file_count()
         self.selection_changed.emit()
 
@@ -977,6 +987,7 @@ class FileListController(QObject):
     def _refresh_file_info(self, follow_current: bool = False) -> None:
         if self._file_info is None:
             return
+        self._info_follows_current = follow_current
         paths = self.shown_bases(follow_current)
         if len(paths) > 1:
             self._file_info.show_multiple()

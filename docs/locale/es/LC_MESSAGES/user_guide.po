@@ -506,7 +506,12 @@ msgid ""
 " (same new name as another file, or a file with this name already "
 "exists).  The **Rename** button is disabled until all conflicts are "
 "resolved."
-msgstr "Las filas con un conflicto de nombre se resaltan en rojo y se marcan con un icono de advertencia, visible también en las filas seleccionadas; su información emergente indica el motivo (mismo nombre nuevo que otro archivo, o ya existe un archivo con este nombre).  El botón **Renombrar** queda desactivado hasta que se resuelven todos los conflictos."
+msgstr ""
+"Las filas con un conflicto de nombre se resaltan en rojo y se marcan con "
+"un icono de advertencia, visible también en las filas seleccionadas; su "
+"información emergente indica el motivo (mismo nombre nuevo que otro "
+"archivo, o ya existe un archivo con este nombre).  El botón **Renombrar**"
+" queda desactivado hasta que se resuelven todos los conflictos."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2390,6 +2395,14 @@ msgstr ""
 
 # ==AUTO== Automatically translated
 msgid ""
+"Rotations and EXIF resets keep the modification date of the files.  After"
+" a rotation, the EXIF tags giving the pixel size of the image "
+"(``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / "
+"``ExifImageHeight``) are set to its new size, when the file has them."
+msgstr "Las rotaciones y los restablecimientos EXIF conservan la fecha de modificación de los archivos.  Tras una rotación, las etiquetas EXIF que indican el tamaño en píxeles de la imagen (``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / ``ExifImageHeight``) reciben su nuevo tamaño, cuando el archivo las contiene."
+
+# ==AUTO== Automatically translated
+msgid ""
 "From 50 files on, a progress window shows how many files are done (in "
 "sidecar mode, only the main files are counted).  **Cancel** stops after "
 "the current file: the files already processed stay changed and can be "
@@ -3833,6 +3846,24 @@ msgstr "``DateTime``"
 msgid "Date/time the file was last changed (EXIF)"
 msgstr "Fecha y hora del último cambio del archivo (EXIF)"
 
+msgid "``width``"
+msgstr "``width``"
+
+# ==AUTO== Automatically translated
+msgid "integer"
+msgstr "entero"
+
+# ==AUTO== Automatically translated
+msgid "Image width in pixels, as displayed (see below)"
+msgstr "Anchura de la imagen en píxeles, tal como se muestra (véase más abajo)"
+
+msgid "``height``"
+msgstr "``height``"
+
+# ==AUTO== Automatically translated
+msgid "Image height in pixels, as displayed (see below)"
+msgstr "Altura de la imagen en píxeles, tal como se muestra (véase más abajo)"
+
 msgid "``Make``"
 msgstr "``Make``"
 
@@ -3860,10 +3891,6 @@ msgstr "Modelo del objetivo"
 
 msgid "``ISOSpeedRatings``"
 msgstr "``ISOSpeedRatings``"
-
-# ==AUTO== Automatically translated
-msgid "integer"
-msgstr "entero"
 
 # ==AUTO== Automatically translated
 msgid "ISO speed"
@@ -3977,6 +4004,23 @@ msgstr "``Source``"
 # ==AUTO== Automatically translated
 msgid "IPTC source"
 msgstr "Fuente IPTC"
+
+# ==AUTO== Automatically translated
+msgid ""
+"``width`` and ``height`` are not metadata: they are read from the image "
+"header, for any image, with or without EXIF.  They give the size of the "
+"image as displayed: when the EXIF orientation is a quarter turn (portrait"
+" photo stored in landscape), width and height are swapped.  The EXIF tags"
+" ``ImageWidth``, ``ImageLength``, ``ExifImageWidth`` and "
+"``ExifImageHeight``, written by the camera, are often missing or wrong."
+msgstr ""
+"``width`` y ``height`` no son metadatos: se leen de la cabecera de la "
+"imagen, para cualquier imagen, con o sin EXIF.  Dan el tamaño de la "
+"imagen tal como se muestra: cuando la orientación EXIF es un cuarto de "
+"vuelta (foto vertical guardada en horizontal), la anchura y la altura se "
+"intercambian.  Las etiquetas EXIF ``ImageWidth``, ``ImageLength``, "
+"``ExifImageWidth`` y ``ExifImageHeight``, escritas por la cámara, a "
+"menudo faltan o son erróneas."
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -4113,15 +4157,9 @@ msgstr ""
 "Formatos admitidos: mp4, mkv, avi, mov, webm y otros que gestiona "
 "MediaInfo.  Los nombres de campo no distinguen mayúsculas."
 
-msgid "``width``"
-msgstr "``width``"
-
 # ==AUTO== Automatically translated
 msgid "Video width in pixels"
 msgstr "Anchura del vídeo en píxeles"
-
-msgid "``height``"
-msgstr "``height``"
 
 # ==AUTO== Automatically translated
 msgid "Video height in pixels"

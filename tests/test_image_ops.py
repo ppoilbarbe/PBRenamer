@@ -7,6 +7,7 @@ are covered by ``test_image_io.py``).  EXIF blocks are written with Pillow.
 from __future__ import annotations
 
 import io
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -350,3 +351,113 @@ def test_exif_reset_entry(tmp_path):
     set_exif_orientation(p, 1)
     ExifResetEntry([(str(p), 6)]).undo()
     assert get_exif_orientation(p) == 6
+
+
+# ---------------------------------------------------------------------------
+# File dates and EXIF pixel size kept in step
+# ---------------------------------------------------------------------------
+
+_OLD_NS = 1_600_000_000_123_456_789
+_EXIF_IFD = 0x8769
+
+
+def _age(path: Path) -> Path:
+    os.utime(path, ns=(_OLD_NS, _OLD_NS))
+    return path
+
+
+def _jpeg_with_size_tags(path: Path, size: tuple[int, int], tags=(1, 1)) -> Path:
+    """JPEG of *size* whose EXIF holds ImageWidth/ImageLength (tags[0]) and
+    PixelXDimension/PixelYDimension (tags[1]), set to *size*."""
+    exif = Image.Exif()
+    exif[274] = 1
+    if tags[0]:
+        exif[256], exif[257] = size
+    if tags[1]:
+        exif.get_ifd(_EXIF_IFD).update({0xA002: size[0], 0xA003: size[1]})
+    Image.new("RGB", size).save(path, format="JPEG", exif=exif)
+    return path
+
+
+def _size_tags(path: Path) -> tuple:
+    with Image.open(path) as img:
+        exif = img.getexif()
+        sub = exif.get_ifd(_EXIF_IFD)
+        return exif.get(256), exif.get(257), sub.get(0xA002), sub.get(0xA003)
+
+
+class TestKeepDates:
+    @needs_jpegtran
+    def test_jpeg_rotation(self, tmp_path):
+        p = _age(_jpeg(tmp_path / "img.jpg", orientation=6))
+        rotate_lossless(p, 90)
+        assert p.stat().st_mtime_ns == _OLD_NS
+
+    @needs_jpegtran
+    def test_jpeg_auto(self, tmp_path):
+        p = _age(_jpeg(tmp_path / "img.jpg", orientation=6))
+        rotate_lossless(p, "auto")
+        assert p.stat().st_mtime_ns == _OLD_NS
+
+    def test_pillow_rotation(self, tmp_path):
+        p = _age(_image(tmp_path / "img.png", "PNG"))
+        rotate_lossless(p, 90)
+        assert p.stat().st_mtime_ns == _OLD_NS
+
+    @needs_pyexiv2
+    def test_set_exif_orientation(self, tmp_path):
+        p = _age(_jpeg(tmp_path / "img.jpg", orientation=6))
+        set_exif_orientation(p, 1)
+        assert _raw_orientation(p) == 1
+        assert p.stat().st_mtime_ns == _OLD_NS
+
+    def test_restored_after_failure(self, tmp_path, monkeypatch):
+        p = _age(_image(tmp_path / "img.png", "PNG"))
+
+        def half_done(path, op):
+            path.write_bytes(b"partial")
+            raise RuntimeError("boom")
+
+        monkeypatch.setattr(image_ops, "_pil_apply", half_done)
+        with pytest.raises(RuntimeError):
+            rotate_lossless(p, 90)
+        assert p.stat().st_mtime_ns == _OLD_NS
+
+    def test_missing_file_still_raises(self, tmp_path):
+        with pytest.raises(OSError):
+            rotate_lossless(tmp_path / "gone.png", 90)
+
+
+@needs_jpegtran
+@needs_pyexiv2
+class TestExifSizeTags:
+    def test_swapped_by_quarter_turn(self, tmp_path):
+        p = _jpeg_with_size_tags(tmp_path / "img.jpg", (W, H))
+        rotate_lossless(p, 90)
+        assert _size_tags(p) == (H, W, H, W)
+
+    def test_kept_by_half_turn(self, tmp_path):
+        p = _jpeg_with_size_tags(tmp_path / "img.jpg", (W, H))
+        rotate_lossless(p, 180)
+        assert _size_tags(p) == (W, H, W, H)
+
+    def test_follow_trimmed_edges(self, tmp_path):
+        # Not MCU-aligned: jpegtran -trim drops the partial edge blocks.
+        p = _jpeg_with_size_tags(tmp_path / "img.jpg", (100, 60))
+        rotate_lossless(p, 90)
+        width, height = _size(p)
+        assert _size_tags(p) == (width, height, width, height)
+
+    def test_absent_tags_not_added(self, tmp_path):
+        p = _jpeg_with_size_tags(tmp_path / "img.jpg", (W, H), tags=(0, 1))
+        rotate_lossless(p, 90)
+        assert _size_tags(p) == (None, None, H, W)
+
+    def test_wrong_tags_fixed(self, tmp_path):
+        # Tags already wrong (e.g. a rotation by a tool that left them as is).
+        p = tmp_path / "img.jpg"
+        exif = Image.Exif()
+        exif[256], exif[257] = 999, 777
+        Image.new("RGB", (W, H)).save(p, format="JPEG", exif=exif)
+        rotate_lossless(p, 180)
+        assert _size_tags(p) == (W, H, None, None)

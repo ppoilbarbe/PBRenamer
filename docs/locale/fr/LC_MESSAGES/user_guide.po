@@ -444,7 +444,12 @@ msgid ""
 " (same new name as another file, or a file with this name already "
 "exists).  The **Rename** button is disabled until all conflicts are "
 "resolved."
-msgstr "Les lignes en conflit de nom sont surlignées en rouge et marquées d’une icône d’avertissement, visible aussi sur les lignes sélectionnées ; son infobulle en donne la raison (même nouveau nom qu’un autre fichier, ou un fichier portant ce nom existe déjà).  Le bouton **Renommer** reste désactivé tant que tous les conflits ne sont pas résolus."
+msgstr ""
+"Les lignes en conflit de nom sont surlignées en rouge et marquées d’une "
+"icône d’avertissement, visible aussi sur les lignes sélectionnées ; son "
+"infobulle en donne la raison (même nouveau nom qu’un autre fichier, ou un"
+" fichier portant ce nom existe déjà).  Le bouton **Renommer** reste "
+"désactivé tant que tous les conflits ne sont pas résolus."
 
 msgid ""
 "You can select a subset of rows with the usual keyboard/mouse modifiers "
@@ -2095,6 +2100,13 @@ msgstr ""
 "**Annuler**."
 
 msgid ""
+"Rotations and EXIF resets keep the modification date of the files.  After"
+" a rotation, the EXIF tags giving the pixel size of the image "
+"(``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / "
+"``ExifImageHeight``) are set to its new size, when the file has them."
+msgstr "Les rotations et les réinitialisations EXIF conservent la date de modification des fichiers.  Après une rotation, les balises EXIF donnant la taille en pixels de l’image (``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / ``ExifImageHeight``) reçoivent sa nouvelle taille, quand le fichier les contient."
+
+msgid ""
 "From 50 files on, a progress window shows how many files are done (in "
 "sidecar mode, only the main files are counted).  **Cancel** stops after "
 "the current file: the files already processed stay changed and can be "
@@ -3355,6 +3367,21 @@ msgstr "``DateTime``"
 msgid "Date/time the file was last changed (EXIF)"
 msgstr "Date et heure de dernière modification du fichier (EXIF)"
 
+msgid "``width``"
+msgstr "``width``"
+
+msgid "integer"
+msgstr "entier"
+
+msgid "Image width in pixels, as displayed (see below)"
+msgstr "Largeur de l’image en pixels, telle qu’affichée (voir plus bas)"
+
+msgid "``height``"
+msgstr "``height``"
+
+msgid "Image height in pixels, as displayed (see below)"
+msgstr "Hauteur de l’image en pixels, telle qu’affichée (voir plus bas)"
+
 msgid "``Make``"
 msgstr "``Make``"
 
@@ -3378,9 +3405,6 @@ msgstr "Modèle de l'objectif"
 
 msgid "``ISOSpeedRatings``"
 msgstr "``ISOSpeedRatings``"
-
-msgid "integer"
-msgstr "entier"
 
 msgid "ISO speed"
 msgstr "Sensibilité ISO"
@@ -3477,6 +3501,22 @@ msgstr "``Source``"
 
 msgid "IPTC source"
 msgstr "Source IPTC"
+
+msgid ""
+"``width`` and ``height`` are not metadata: they are read from the image "
+"header, for any image, with or without EXIF.  They give the size of the "
+"image as displayed: when the EXIF orientation is a quarter turn (portrait"
+" photo stored in landscape), width and height are swapped.  The EXIF tags"
+" ``ImageWidth``, ``ImageLength``, ``ExifImageWidth`` and "
+"``ExifImageHeight``, written by the camera, are often missing or wrong."
+msgstr ""
+"``width`` et ``height`` ne sont pas des métadonnées : elles sont lues "
+"dans l’en-tête de l’image, pour toute image, avec ou sans EXIF.  Elles "
+"donnent la taille de l’image telle qu’affichée : quand l’orientation EXIF"
+" est un quart de tour (photo en portrait enregistrée en paysage), largeur"
+" et hauteur sont interverties.  Les balises EXIF ``ImageWidth``, "
+"``ImageLength``, ``ExifImageWidth`` et ``ExifImageHeight``, écrites par "
+"l’appareil, sont souvent absentes ou fausses."
 
 #, python-brace-format
 msgid "Audio metadata fields ``{au:…}``"
@@ -3595,14 +3635,8 @@ msgstr ""
 "gérés par MediaInfo.  Les noms de champs ne tiennent pas compte de la "
 "casse."
 
-msgid "``width``"
-msgstr "``width``"
-
 msgid "Video width in pixels"
 msgstr "Largeur de la vidéo en pixels"
-
-msgid "``height``"
-msgstr "``height``"
 
 msgid "Video height in pixels"
 msgstr "Hauteur de la vidéo en pixels"

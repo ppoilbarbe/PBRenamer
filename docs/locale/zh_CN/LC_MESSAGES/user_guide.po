@@ -428,7 +428,9 @@ msgid ""
 " (same new name as another file, or a file with this name already "
 "exists).  The **Rename** button is disabled until all conflicts are "
 "resolved."
-msgstr "存在命名冲突的行以红色突出显示，并带有警告图标（在已选中的行上同样可见）；图标的提示说明冲突原因（与另一个文件的新名称相同，或已存在同名文件）。在所有冲突解决之前，\\ **重命名**\\ 按钮保持禁用。"
+msgstr ""
+"存在命名冲突的行以红色突出显示，并带有警告图标（在已选中的行上同样可见）；图标的提示说明冲突原因（与另一个文件的新名称相同，或已存在同名文件）。在所有冲突解决之前，\\"
+" **重命名**\\ 按钮保持禁用。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1996,6 +1998,14 @@ msgstr ""
 
 # ==AUTO== Automatically translated
 msgid ""
+"Rotations and EXIF resets keep the modification date of the files.  After"
+" a rotation, the EXIF tags giving the pixel size of the image "
+"(``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / "
+"``ExifImageHeight``) are set to its new size, when the file has them."
+msgstr "旋转和重置 EXIF 会保留文件的修改日期。旋转后，图像中给出像素尺寸的 EXIF 标签（\\ ``ImageWidth`` / ``ImageLength``\\ 、\\ ``ExifImageWidth`` / ``ExifImageHeight``\\ ）会更新为新的尺寸（如果文件中有这些标签）。"
+
+# ==AUTO== Automatically translated
+msgid ""
 "From 50 files on, a progress window shows how many files are done (in "
 "sidecar mode, only the main files are counted).  **Cancel** stops after "
 "the current file: the files already processed stay changed and can be "
@@ -3279,6 +3289,24 @@ msgstr "``DateTime``"
 msgid "Date/time the file was last changed (EXIF)"
 msgstr "文件最后更改的日期和时间（EXIF）"
 
+msgid "``width``"
+msgstr "``width``"
+
+# ==AUTO== Automatically translated
+msgid "integer"
+msgstr "整数"
+
+# ==AUTO== Automatically translated
+msgid "Image width in pixels, as displayed (see below)"
+msgstr "图像宽度（像素，按显示方向；见下文）"
+
+msgid "``height``"
+msgstr "``height``"
+
+# ==AUTO== Automatically translated
+msgid "Image height in pixels, as displayed (see below)"
+msgstr "图像高度（像素，按显示方向；见下文）"
+
 msgid "``Make``"
 msgstr "``Make``"
 
@@ -3306,10 +3334,6 @@ msgstr "镜头型号"
 
 msgid "``ISOSpeedRatings``"
 msgstr "``ISOSpeedRatings``"
-
-# ==AUTO== Automatically translated
-msgid "integer"
-msgstr "整数"
 
 # ==AUTO== Automatically translated
 msgid "ISO speed"
@@ -3423,6 +3447,19 @@ msgstr "``Source``"
 # ==AUTO== Automatically translated
 msgid "IPTC source"
 msgstr "IPTC 来源"
+
+# ==AUTO== Automatically translated
+msgid ""
+"``width`` and ``height`` are not metadata: they are read from the image "
+"header, for any image, with or without EXIF.  They give the size of the "
+"image as displayed: when the EXIF orientation is a quarter turn (portrait"
+" photo stored in landscape), width and height are swapped.  The EXIF tags"
+" ``ImageWidth``, ``ImageLength``, ``ExifImageWidth`` and "
+"``ExifImageHeight``, written by the camera, are often missing or wrong."
+msgstr ""
+"``width`` 和 ``height`` 不是元数据：它们从图像文件头读取，适用于任何图像，无论有无 EXIF。它们给出图像显示时的尺寸：当 "
+"EXIF 方向为四分之一圈旋转（以横向存储的竖拍照片）时，宽度和高度会互换。相机写入的 EXIF 标签 ``ImageWidth``、\\ "
+"``ImageLength``、\\ ``ExifImageWidth`` 和 ``ExifImageHeight`` 常常缺失或有误。"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -3555,15 +3592,9 @@ msgstr ""
 "需要 **pymediainfo**\\ （以及 MediaInfo 系统库）。支持的格式：mp4、mkv、avi、mov、webm 以及 "
 "MediaInfo 支持的其他格式。字段名不区分大小写。"
 
-msgid "``width``"
-msgstr "``width``"
-
 # ==AUTO== Automatically translated
 msgid "Video width in pixels"
 msgstr "视频宽度（像素）"
-
-msgid "``height``"
-msgstr "``height``"
 
 # ==AUTO== Automatically translated
 msgid "Video height in pixels"

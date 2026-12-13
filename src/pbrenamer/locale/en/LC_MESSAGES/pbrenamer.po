@@ -2170,6 +2170,12 @@ msgstr "Date/time the image was digitised"
 msgid "Date/time the file was last changed (EXIF)"
 msgstr "Date/time the file was last changed (EXIF)"
 
+msgid "Image width in pixels, as displayed"
+msgstr "Image width in pixels, as displayed"
+
+msgid "Image height in pixels, as displayed"
+msgstr "Image height in pixels, as displayed"
+
 msgid "Camera manufacturer"
 msgstr "Camera manufacturer"
 

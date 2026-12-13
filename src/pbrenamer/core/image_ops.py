@@ -10,16 +10,26 @@ from __future__ import annotations
 
 import importlib.util
 import logging
+import os
 import shutil
 import struct
 import subprocess
 import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 _log = logging.getLogger(__name__)
 
 _JPEG_EXTS = frozenset({".jpg", ".jpeg", ".jpe"})
 _EXIF_ORIENTATION_TAG = 274
+
+# EXIF tags holding the pixel size (width tag, height tag), kept in step with
+# the image by a rotation when the file has them.
+_EXIF_SIZE_TAGS = (
+    ("Exif.Image.ImageWidth", "Exif.Image.ImageLength"),
+    ("Exif.Photo.PixelXDimension", "Exif.Photo.PixelYDimension"),
+)
 
 Op = int | str
 
@@ -113,6 +123,24 @@ def repair_jpeg_sos(data: bytes) -> bytes:
     return data
 
 
+@contextmanager
+def _keep_times(path: str | Path) -> Iterator[None]:
+    """Give *path* back its access and modification dates once the block has
+    changed its content (even when it fails half-way)."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        yield
+        return
+    try:
+        yield
+    finally:
+        try:
+            os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns))
+        except OSError:
+            _log.warning("Could not restore the dates of %s", path, exc_info=True)
+
+
 def get_exif_orientation(path: str | Path) -> int | None:
     """Return the EXIF Orientation value 2–8 if present and non-trivial,
     else None (also without Pillow or on any read error)."""
@@ -135,11 +163,17 @@ def rotate_lossless(path: str | Path, op: Op) -> Op:
     orientation), or "hflip" / "vflip" / "transpose" / "transverse" (for the
     undo of flip-type orientations).
 
-    Return the inverse op, for undo.  Raise RuntimeError (user-friendly) if
-    jpegtran is unavailable for a JPEG file or fails, ValueError if op is
-    "auto" and the file has no usable EXIF orientation.
+    The file keeps its dates; the EXIF pixel size tags it has are set to the
+    new size.  Return the inverse op, for undo.  Raise RuntimeError
+    (user-friendly) if jpegtran is unavailable for a JPEG file or fails,
+    ValueError if op is "auto" and the file has no usable EXIF orientation.
     """
     path = Path(path)
+    with _keep_times(path):
+        return _rotate(path, op)
+
+
+def _rotate(path: Path, op: Op) -> Op:
     if op == "auto":
         orient = get_exif_orientation(path)
         if orient is None:
@@ -154,6 +188,7 @@ def rotate_lossless(path: str | Path, op: Op) -> Op:
         _jpeg_apply(path, op)
     else:
         _pil_apply(path, op)
+    sync_exif_size(path)
     return _OP_INVERSE[op]
 
 
@@ -215,7 +250,8 @@ def _jpeg_apply(path: Path, op: Op) -> None:
 
 
 def set_exif_orientation(path: str | Path, value: int) -> None:
-    """Set the EXIF Orientation tag of *path* in place (requires pyexiv2).
+    """Set the EXIF Orientation tag of *path* in place (requires pyexiv2);
+    the file keeps its dates.
 
     No-op if the file has no EXIF block at all, matching the pre-rotation
     state (a rotated file that never had EXIF should not gain one just to
@@ -227,14 +263,48 @@ def set_exif_orientation(path: str | Path, value: int) -> None:
         _log.warning("pyexiv2 unavailable: EXIF orientation of %s left as is", path)
         return
     try:
+        with _keep_times(path):
+            img = pyexiv2.Image(str(path))
+            try:
+                if img.read_exif():
+                    img.modify_exif({"Exif.Image.Orientation": str(value)})
+            finally:
+                img.close()
+    except Exception:  # noqa: BLE001
+        _log.warning("Could not set the EXIF orientation of %s", path, exc_info=True)
+
+
+def sync_exif_size(path: str | Path) -> None:
+    """Set the EXIF pixel size tags of *path* (ImageWidth / ImageLength,
+    PixelXDimension / PixelYDimension) to the size of its pixels, as stored.
+
+    Only the tags already in the file are changed: none is added.  No-op
+    without pyexiv2 or Pillow.
+    """
+    try:
+        import pyexiv2
+        from PIL import Image
+    except ImportError:
+        return
+    try:
+        with Image.open(path) as pil:
+            width, height = pil.size
         img = pyexiv2.Image(str(path))
         try:
-            if img.read_exif():
-                img.modify_exif({"Exif.Image.Orientation": str(value)})
+            exif = img.read_exif()
+            changes = {}
+            for width_tag, height_tag in _EXIF_SIZE_TAGS:
+                if width_tag in exif:
+                    changes[width_tag] = str(width)
+                if height_tag in exif:
+                    changes[height_tag] = str(height)
+            changes = {k: v for k, v in changes.items() if exif[k] != v}
+            if changes:
+                img.modify_exif(changes)
         finally:
             img.close()
     except Exception:  # noqa: BLE001
-        _log.warning("Could not set the EXIF orientation of %s", path, exc_info=True)
+        _log.warning("Could not update the EXIF size of %s", path, exc_info=True)
 
 
 # ---------------------------------------------------------------------------

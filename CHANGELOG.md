@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `{im:width}` and `{im:height}` fields: pixel size of an image as displayed, read from
+  the image header (with or without EXIF), swapped for a quarter-turn EXIF orientation
+  (#32).
+
+### Changed
+
+- Rotations and EXIF orientation resets (and their undo) keep the dates of the files.
+  After a rotation, the EXIF pixel size tags of the image (`ImageWidth` / `ImageLength`,
+  `ExifImageWidth` / `ExifImageHeight`) are set to its new size, when the file has them
+  (#33).
+
 ### Fixed
 
 - Renaming a selection after changing **By date** or **Reversed** numbered the files in
@@ -19,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   selection colors (#31). A conflicting row now also shows a warning icon in the Preview
   column, with the reason as tooltip: same new name as another file, or a file with this
   name already exists.
+- The file information window was not refreshed after a rotation or an EXIF orientation
+  reset of the file it shows (e.g. `{im:width}` / `{im:height}` kept their old values). It
+  now follows the file list exactly like the image viewer, through the same mechanism
+  (#34).
 
 ## [2.8.0] - 2026-12-13
 

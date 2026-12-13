@@ -979,6 +979,11 @@ them without recompressing; other formats are saved by Pillow, without loss
 where the format allows it.  Rotations and EXIF resets can be undone with
 **Undo**.
 
+Rotations and EXIF resets keep the modification date of the files.  After a
+rotation, the EXIF tags giving the pixel size of the image (``ImageWidth`` /
+``ImageLength``, ``ExifImageWidth`` / ``ExifImageHeight``) are set to its new
+size, when the file has them.
+
 From 50 files on, a progress window shows how many files are done (in sidecar
 mode, only the main files are counted).  **Cancel** stops after the current
 file: the files already processed stay changed and can be undone.  An
@@ -1549,6 +1554,12 @@ without EXIF/IPTC data.
    * - ``DateTime``
      - datetime
      - Date/time the file was last changed (EXIF)
+   * - ``width``
+     - integer
+     - Image width in pixels, as displayed (see below)
+   * - ``height``
+     - integer
+     - Image height in pixels, as displayed (see below)
    * - ``Make``
      - text
      - Camera manufacturer
@@ -1606,6 +1617,13 @@ without EXIF/IPTC data.
    * - ``Source``
      - text
      - IPTC source
+
+``width`` and ``height`` are not metadata: they are read from the image header,
+for any image, with or without EXIF.  They give the size of the image as
+displayed: when the EXIF orientation is a quarter turn (portrait photo stored in
+landscape), width and height are swapped.  The EXIF tags ``ImageWidth``,
+``ImageLength``, ``ExifImageWidth`` and ``ExifImageHeight``, written by the
+camera, are often missing or wrong.
 
 .. _audio-fields:
 

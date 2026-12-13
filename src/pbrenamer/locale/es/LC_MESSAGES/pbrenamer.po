@@ -2778,6 +2778,14 @@ msgid "Date/time the file was last changed (EXIF)"
 msgstr "Fecha/hora del último cambio del archivo (EXIF)"
 
 # ==AUTO== Automatically translated
+msgid "Image width in pixels, as displayed"
+msgstr "Anchura de la imagen en píxeles, tal como se muestra"
+
+# ==AUTO== Automatically translated
+msgid "Image height in pixels, as displayed"
+msgstr "Altura de la imagen en píxeles, tal como se muestra"
+
+# ==AUTO== Automatically translated
 msgid "Camera manufacturer"
 msgstr "Fabricante de la cámara"
 

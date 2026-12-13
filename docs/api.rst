@@ -271,6 +271,13 @@ selection\_memory
    :members:
    :undoc-members:
 
+list\_follower
+~~~~~~~~~~~~~~
+
+.. automodule:: pbrenamer.ui.list_follower
+   :members:
+   :undoc-members:
+
 dnd\_widgets
 ~~~~~~~~~~~~
 

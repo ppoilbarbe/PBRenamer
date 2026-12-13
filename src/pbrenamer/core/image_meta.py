@@ -30,6 +30,9 @@ FIELD_REGISTRY: dict[str, FieldInfo] = {
         "Date/time the image was digitised", FieldType.DATETIME
     ),
     "datetime": FieldInfo("File last-modified date/time (EXIF)", FieldType.DATETIME),
+    # Image header (not EXIF): displayed pixel dimensions
+    "width": FieldInfo("Image width in pixels, as displayed", FieldType.INTEGER),
+    "height": FieldInfo("Image height in pixels, as displayed", FieldType.INTEGER),
     # EXIF — image-level text
     "imagedescription": FieldInfo("Image description / title", FieldType.STRING),
     "artist": FieldInfo("Photographer / creator (EXIF)", FieldType.STRING),
@@ -68,6 +71,13 @@ _IPTC_DATASETS: dict[tuple[int, int], str] = {
 }
 
 _IPTC_KEYS: frozenset[str] = frozenset(_IPTC_DATASETS.values())
+
+# Fields read from the image header rather than from EXIF / IPTC.
+_SIZE_KEYS: frozenset[str] = frozenset({"width", "height"})
+_ORIENTATION_TAG = 0x0112
+# EXIF orientations of a quarter turn (with or without flip): width and height
+# of the displayed image are swapped.
+_QUARTER_TURN_ORIENTATIONS = frozenset({5, 6, 7, 8})
 
 # Reverse mapping: lowercase EXIF tag name → tag ID (built once at import time)
 _EXIF_TAG_IDS: dict[str, int] = (
@@ -169,6 +179,21 @@ def _read_exif(path: str, key: str) -> Any | None:
     return result
 
 
+def _read_size(path: str, key: str) -> int | None:
+    """Pixel width or height of *path* as displayed: read from the image header
+    (the pixels are not decoded), swapped for a quarter-turn EXIF orientation."""
+    try:
+        with Image.open(path) as img:
+            width, height = img.size
+            orientation = img.getexif().get(_ORIENTATION_TAG)
+    except Exception as exc:  # noqa: BLE001
+        _log.debug("Image open failed for %s: %s", path, exc)
+        return None
+    if orientation in _QUARTER_TURN_ORIENTATIONS:
+        width, height = height, width
+    return width if key == "width" else height
+
+
 def _read_iptc(path: str, key: str) -> Any | None:
     dataset = next((ds for ds, name in _IPTC_DATASETS.items() if name == key), None)
     if dataset is None:
@@ -248,6 +273,8 @@ def read_field(path: str, field: str) -> Any | None:
     if not _PILLOW:
         return None
     key = field.lower()
+    if key in _SIZE_KEYS:
+        return _read_size(path, key)
     if key in _IPTC_KEYS:
         return _read_iptc(path, key)
     return _read_exif(path, key)

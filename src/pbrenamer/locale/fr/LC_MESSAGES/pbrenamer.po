@@ -2214,6 +2214,12 @@ msgstr "Date/heure de numérisation"
 msgid "Date/time the file was last changed (EXIF)"
 msgstr "Date/heure de la dernière modification du fichier (EXIF)"
 
+msgid "Image width in pixels, as displayed"
+msgstr "Largeur de l’image en pixels, telle qu’affichée"
+
+msgid "Image height in pixels, as displayed"
+msgstr "Hauteur de l’image en pixels, telle qu’affichée"
+
 msgid "Camera manufacturer"
 msgstr "Fabricant de l'appareil"
 

@@ -511,7 +511,12 @@ msgid ""
 " (same new name as another file, or a file with this name already "
 "exists).  The **Rename** button is disabled until all conflicts are "
 "resolved."
-msgstr "Zeilen mit einem Namenskonflikt werden rot hervorgehoben und mit einem Warnsymbol markiert, das auch in ausgewählten Zeilen sichtbar ist; sein Tooltip nennt den Grund (gleicher neuer Name wie eine andere Datei, oder eine Datei mit diesem Namen existiert bereits).  Die Schaltfläche **Umbenennen** bleibt deaktiviert, bis alle Konflikte gelöst sind."
+msgstr ""
+"Zeilen mit einem Namenskonflikt werden rot hervorgehoben und mit einem "
+"Warnsymbol markiert, das auch in ausgewählten Zeilen sichtbar ist; sein "
+"Tooltip nennt den Grund (gleicher neuer Name wie eine andere Datei, oder "
+"eine Datei mit diesem Namen existiert bereits).  Die Schaltfläche "
+"**Umbenennen** bleibt deaktiviert, bis alle Konflikte gelöst sind."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2426,6 +2431,14 @@ msgstr ""
 
 # ==AUTO== Automatically translated
 msgid ""
+"Rotations and EXIF resets keep the modification date of the files.  After"
+" a rotation, the EXIF tags giving the pixel size of the image "
+"(``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / "
+"``ExifImageHeight``) are set to its new size, when the file has them."
+msgstr "Drehungen und EXIF-Zurücksetzungen behalten das Änderungsdatum der Dateien bei.  Nach einer Drehung erhalten die EXIF-Tags mit der Pixelgröße des Bildes (``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / ``ExifImageHeight``) seine neue Größe, sofern die Datei sie enthält."
+
+# ==AUTO== Automatically translated
+msgid ""
 "From 50 files on, a progress window shows how many files are done (in "
 "sidecar mode, only the main files are counted).  **Cancel** stops after "
 "the current file: the files already processed stay changed and can be "
@@ -3876,6 +3889,24 @@ msgstr "``DateTime``"
 msgid "Date/time the file was last changed (EXIF)"
 msgstr "Datum und Uhrzeit der letzten Änderung der Datei (EXIF)"
 
+msgid "``width``"
+msgstr "``width``"
+
+# ==AUTO== Automatically translated
+msgid "integer"
+msgstr "Ganzzahl"
+
+# ==AUTO== Automatically translated
+msgid "Image width in pixels, as displayed (see below)"
+msgstr "Bildbreite in Pixeln, wie angezeigt (siehe unten)"
+
+msgid "``height``"
+msgstr "``height``"
+
+# ==AUTO== Automatically translated
+msgid "Image height in pixels, as displayed (see below)"
+msgstr "Bildhöhe in Pixeln, wie angezeigt (siehe unten)"
+
 msgid "``Make``"
 msgstr "``Make``"
 
@@ -3903,10 +3934,6 @@ msgstr "Objektivmodell"
 
 msgid "``ISOSpeedRatings``"
 msgstr "``ISOSpeedRatings``"
-
-# ==AUTO== Automatically translated
-msgid "integer"
-msgstr "Ganzzahl"
 
 # ==AUTO== Automatically translated
 msgid "ISO speed"
@@ -4020,6 +4047,23 @@ msgstr "``Source``"
 # ==AUTO== Automatically translated
 msgid "IPTC source"
 msgstr "IPTC-Quelle"
+
+# ==AUTO== Automatically translated
+msgid ""
+"``width`` and ``height`` are not metadata: they are read from the image "
+"header, for any image, with or without EXIF.  They give the size of the "
+"image as displayed: when the EXIF orientation is a quarter turn (portrait"
+" photo stored in landscape), width and height are swapped.  The EXIF tags"
+" ``ImageWidth``, ``ImageLength``, ``ExifImageWidth`` and "
+"``ExifImageHeight``, written by the camera, are often missing or wrong."
+msgstr ""
+"``width`` und ``height`` sind keine Metadaten: Sie werden aus dem Bild-"
+"Header gelesen, für jedes Bild, mit oder ohne EXIF.  Sie geben die Größe "
+"des Bildes wie angezeigt an: Ist die EXIF-Ausrichtung eine Vierteldrehung"
+" (Hochformatfoto im Querformat gespeichert), werden Breite und Höhe "
+"vertauscht.  Die von der Kamera geschriebenen EXIF-Tags ``ImageWidth``, "
+"``ImageLength``, ``ExifImageWidth`` und ``ExifImageHeight`` fehlen oft "
+"oder sind falsch."
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -4157,15 +4201,9 @@ msgstr ""
 "unterstützte.  Bei Feldnamen spielt die Groß- und Kleinschreibung keine "
 "Rolle."
 
-msgid "``width``"
-msgstr "``width``"
-
 # ==AUTO== Automatically translated
 msgid "Video width in pixels"
 msgstr "Videobreite in Pixeln"
-
-msgid "``height``"
-msgstr "``height``"
 
 # ==AUTO== Automatically translated
 msgid "Video height in pixels"

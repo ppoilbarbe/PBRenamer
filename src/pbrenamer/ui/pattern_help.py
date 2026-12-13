@@ -350,6 +350,8 @@ def replace_html() -> str:
             _("Date/time the file was last changed (EXIF)"),
             _BG1,
         )
+        + _row3("width", "integer", _("Image width in pixels, as displayed"))
+        + _row3("height", "integer", _("Image height in pixels, as displayed"), _BG1)
         + _row3("Make", "text", _("Camera manufacturer"))
         + _row3("Model", "text", _("Camera model"), _BG1)
         + _row3("LensModel", "text", _("Lens model"))

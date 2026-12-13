@@ -2727,6 +2727,14 @@ msgid "Date/time the file was last changed (EXIF)"
 msgstr "Ngày/giờ thay đổi tệp lần cuối (EXIF)"
 
 # ==AUTO== Automatically translated
+msgid "Image width in pixels, as displayed"
+msgstr "Chiều rộng ảnh tính bằng điểm ảnh, như khi hiển thị"
+
+# ==AUTO== Automatically translated
+msgid "Image height in pixels, as displayed"
+msgstr "Chiều cao ảnh tính bằng điểm ảnh, như khi hiển thị"
+
+# ==AUTO== Automatically translated
 msgid "Camera manufacturer"
 msgstr "Nhà sản xuất máy ảnh"
 

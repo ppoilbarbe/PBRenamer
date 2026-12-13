@@ -32,6 +32,7 @@ from pbrenamer.platform import open_with as _open_with
 from pbrenamer.platform import trash as system_trash
 from pbrenamer.ui.file_list import FileListController, _open_path
 from pbrenamer.ui.image_viewer import ImageViewer
+from pbrenamer.ui.list_follower import ListFollower
 from pbrenamer.ui.orphan_sidecars_dialog import OrphanSidecarsDialog
 from pbrenamer.ui.progress import FileProgress
 from pbrenamer.ui.redate_dialog import RedateDialog
@@ -119,9 +120,14 @@ class FileActions(QObject):
             menu.aboutToShow.connect(self._update_open_with_last)
             menu.aboutToHide.connect(self._reset_open_with_last)
         files.selection_changed.connect(self.update_enabled)
-        files.selection_changed.connect(self._sync_viewer)
         files.files_reloaded.connect(self._on_files_reloaded)
-        files.directory_loaded.connect(lambda: self._sync_viewer(first_listed=True))
+        self._viewer_follower = ListFollower(
+            files,
+            lambda: self._viewer,
+            on_selection=lambda: self._sync_viewer(),
+            on_directory=lambda: self._sync_viewer(first_listed=True),
+            on_reload=lambda: self._redisplay_viewer(),
+        )
         files.view_requested.connect(self.show_in_viewer)
 
     # ── Targets ───────────────────────────────────────────────────────────────
@@ -186,10 +192,13 @@ class FileActions(QObject):
         self.update_enabled()
         # Kept up to date for the File toolbar, not only when a menu opens.
         self._update_orphans_action()
-        if self._viewer is not None and self._viewer.isVisible():
-            current = self._viewer.current_path
-            if current is not None and os.path.isfile(current):
-                self._viewer.refresh_paths({current})
+
+    def _redisplay_viewer(self) -> None:
+        """Same folder listed again: show the file of the viewer anew (its
+        pixels may have changed, e.g. after a rotation)."""
+        current = self._viewer.current_path
+        if current is not None and os.path.isfile(current):
+            self._viewer.refresh_paths({current})
 
     # ── Open, Open with ───────────────────────────────────────────────────────
 
@@ -292,15 +301,13 @@ class FileActions(QObject):
         self._viewer.activateWindow()
 
     def _sync_viewer(self, first_listed: bool = False) -> None:
-        """Selection changed while the viewer is shown: it browses the
+        """Selection changed (the viewer is shown): it browses the
         selected media files.  It shows the current row when selected (the
         file just added), else keeps its file if still selected, else the
         first one.  An empty or media-less selection leaves it unchanged,
         except with *first_listed* (a folder just opened): the viewer then
         shows the first media file listed."""
         viewer = self._viewer
-        if viewer is None or not viewer.isVisible():
-            return
         media = self._media(self._files.selected_bases())
         if first_listed and not media:
             media = self._media(self._files.listed_bases())[:1]
