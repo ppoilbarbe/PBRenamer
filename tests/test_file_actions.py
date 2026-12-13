@@ -232,6 +232,15 @@ class TestUpdateEnabled:
         window._ui.menuContext.aboutToShow.emit()
         assert not window._ui.actionFileOrphans.isEnabled()
 
+    def test_orphans_updated_when_listed(self, window, tmp_path):
+        """For the File toolbar: up to date without opening a menu."""
+        (tmp_path / "lone.xmp").write_text("x")
+        _load(window, tmp_path)
+        assert window._ui.actionFileOrphans.isEnabled()
+        os.remove(tmp_path / "lone.xmp")
+        window._files.reload()
+        assert not window._ui.actionFileOrphans.isEnabled()
+
 
 # ---------------------------------------------------------------------------
 # Open, Open with

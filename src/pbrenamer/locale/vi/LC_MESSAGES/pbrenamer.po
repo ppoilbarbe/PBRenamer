@@ -1766,6 +1766,14 @@ msgid "Filters"
 msgstr "Bộ lọc"
 
 # ==AUTO== Automatically translated
+msgid "File"
+msgstr "Tệp"
+
+# ==AUTO== Automatically translated
+msgid "Images"
+msgstr "Ảnh"
+
+# ==AUTO== Automatically translated
 msgid "Show:"
 msgstr "Hiển thị:"
 
@@ -2261,20 +2269,12 @@ msgid "Open or create sidecar"
 msgstr "Mở hoặc tạo sidecar"
 
 # ==AUTO== Automatically translated
-msgid "File"
-msgstr "Tệp"
-
-# ==AUTO== Automatically translated
 msgid "Edit"
 msgstr "Chỉnh sửa"
 
 # ==AUTO== Automatically translated
 msgid "Profile"
 msgstr "Hồ sơ"
-
-# ==AUTO== Automatically translated
-msgid "Images"
-msgstr "Ảnh"
 
 # ==AUTO== Automatically translated
 msgid "Shortcuts"
@@ -4062,3 +4062,8 @@ msgstr ""
 "Không thể xóa các tệp này:\n"
 "\n"
 "{files}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{action} ({shortcut})"
+msgstr "{action} ({shortcut})"

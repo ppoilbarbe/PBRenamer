@@ -263,25 +263,76 @@ msgstr ""
 
 # ==AUTO== Automatically translated
 msgid ""
+"Two more toolbars, hidden by default, hold buttons for the actions of the"
+" **File** and **Images** menus, on a row of their own above the options:"
+msgstr ""
+"Hai thanh công cụ khác, ẩn theo mặc định, chứa các nút cho các thao tác "
+"của menu **Tệp** và **Ảnh**, trên một hàng riêng phía trên các tùy chọn:"
+
+# ==AUTO== Automatically translated
+msgid "**File**"
+msgstr "**Tệp**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"**Open**, **Open with…**, **Template**, **Redate…**, **Delete**, **Orphan"
+" sidecars…**, **Information** and **Refresh**."
+msgstr ""
+"**Mở**, **Mở bằng…**, **Mẫu**, **Đặt lại ngày…**, **Xóa**, **Sidecar mồ "
+"côi…**, **Thông tin** và **Làm mới**."
+
+# ==AUTO== Automatically translated
+msgid "**Images**"
+msgstr "**Ảnh**"
+
+# ==AUTO== Automatically translated
+msgid ""
+"**View**, **Rotate 90° left**, **Rotate 180°**, **Rotate 90° right**, "
+"**Apply EXIF orientation** and **Force EXIF orientation to 0°**."
+msgstr ""
+"**Xem**, **Xoay trái 90°**, **Xoay 180°**, **Xoay phải 90°**, **Áp dụng "
+"định hướng EXIF** và **Buộc hướng EXIF về 0°**."
+
+# ==AUTO== Automatically translated
+msgid ""
+"Their buttons do what the menu entries do, on the same files, and are "
+"greyed out in the same cases.  They show the icon only: hover a button to"
+" read the name of its action and its shortcut.  The size of their icons "
+"is the **Toolbar icon size** of :ref:`settings`."
+msgstr ""
+"Các nút này làm đúng như các mục menu, trên cùng các tệp, và bị làm mờ "
+"trong cùng các trường hợp.  Chúng chỉ hiển thị biểu tượng: di chuột lên "
+"một nút để đọc tên thao tác và phím tắt của nó.  Kích thước biểu tượng "
+"của chúng là **Kích thước biểu tượng thanh công cụ** trong "
+":ref:`settings`."
+
+# ==AUTO== Automatically translated
+msgid ""
 "Drag a toolbar by its handle to move it along the row, to another row, or"
-" to the bottom of the window.  Toolbars stay in the top or bottom area: "
-"they cannot float or stand vertically."
+" to the bottom of the window.  The option toolbars stay in the top or "
+"bottom area: they cannot float or stand vertically.  The **File** and "
+"**Images** toolbars can also stand vertically on the left or right side "
+"of the window."
 msgstr ""
 "Kéo một thanh công cụ bằng tay nắm của nó để di chuyển dọc theo hàng, "
-"sang hàng khác hoặc xuống cuối cửa sổ.  Các thanh công cụ luôn nằm ở vùng"
-" trên hoặc dưới: chúng không thể nổi tự do hay đứng dọc."
+"sang hàng khác hoặc xuống cuối cửa sổ.  Các thanh công cụ tùy chọn luôn "
+"nằm ở vùng trên hoặc dưới: chúng không thể nổi tự do hay đứng dọc.  Các "
+"thanh **Tệp** và **Ảnh** cũng có thể đứng dọc ở cạnh trái hoặc phải của "
+"cửa sổ."
 
 # ==AUTO== Automatically translated
 msgid ""
 "**Tools ‣ Toolbars**, also shown by right-clicking a toolbar or the menu "
-"bar, shows or hides the **Display**, **Sort** and **Renaming** toolbars; "
-"**Filters** always stays shown.  **Reset** puts every toolbar back in its"
-" default place and shows them all."
+"bar, shows or hides the **Display**, **Sort**, **Renaming**, **File** and"
+" **Images** toolbars; **Filters** always stays shown.  **Reset** puts "
+"every toolbar back in its default place, shows the option toolbars and "
+"hides **File** and **Images**."
 msgstr ""
 "**Công cụ ‣ Thanh công cụ**, cũng hiện ra khi nhấp chuột phải vào một "
 "thanh công cụ hoặc thanh menu, hiển thị hoặc ẩn các thanh **Hiển thị**, "
-"**Sắp xếp** và **Đổi tên**; **Bộ lọc** luôn được hiển thị.  **Đặt lại** "
-"đưa mọi thanh công cụ về vị trí mặc định và hiển thị tất cả."
+"**Sắp xếp**, **Đổi tên**, **Tệp** và **Ảnh**; **Bộ lọc** luôn được hiển "
+"thị.  **Đặt lại** đưa mọi thanh công cụ về vị trí mặc định, hiển thị các "
+"thanh tùy chọn và ẩn **Tệp** và **Ảnh**."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2413,15 +2464,16 @@ msgstr "**Kích thước biểu tượng thanh công cụ**"
 
 # ==AUTO== Automatically translated
 msgid ""
-"Size of the icons of the toolbar buttons (currently those of the image "
-"viewer): **System** (default) uses the toolbar icon size of the desktop "
-"environment; the other choices go from 16 × 16 to 128 × 128 pixels.  The "
-"change applies at once."
+"Size of the icons of the toolbar buttons (the **File** and **Images** "
+":ref:`toolbars <toolbars>` and the image viewer): **System** (default) "
+"uses the toolbar icon size of the desktop environment; the other choices "
+"go from 16 × 16 to 128 × 128 pixels.  The change applies at once."
 msgstr ""
-"Kích thước biểu tượng của các nút trên thanh công cụ (hiện là các nút của"
-" trình xem ảnh): **Hệ thống** (mặc định) dùng kích thước biểu tượng thanh"
-" công cụ của môi trường máy tính để bàn; các lựa chọn khác từ 16 × 16 đến"
-" 128 × 128 điểm ảnh. Thay đổi được áp dụng ngay."
+"Kích thước biểu tượng của các nút trên thanh công cụ (các :ref:`thanh "
+"công cụ <toolbars>` **Tệp** và **Ảnh** và trình xem ảnh): **Hệ thống** "
+"(mặc định) dùng kích thước biểu tượng thanh công cụ của môi trường máy "
+"tính để bàn; các lựa chọn khác từ 16 × 16 đến 128 × 128 điểm ảnh. Thay "
+"đổi được áp dụng ngay."
 
 # ==AUTO== Automatically translated
 msgid "**Button icon size**"

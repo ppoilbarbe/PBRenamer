@@ -184,6 +184,8 @@ class FileActions(QObject):
 
     def _on_files_reloaded(self) -> None:
         self.update_enabled()
+        # Kept up to date for the File toolbar, not only when a menu opens.
+        self._update_orphans_action()
         if self._viewer is not None and self._viewer.isVisible():
             current = self._viewer.current_path
             if current is not None and os.path.isfile(current):

@@ -1382,6 +1382,12 @@ msgstr "Renaming"
 msgid "Filters"
 msgstr "Filters"
 
+msgid "File"
+msgstr "File"
+
+msgid "Images"
+msgstr "Images"
+
 msgid "Show:"
 msgstr "Show:"
 
@@ -1794,17 +1800,11 @@ msgstr "Clear"
 msgid "Open or create sidecar"
 msgstr "Open or create sidecar"
 
-msgid "File"
-msgstr "File"
-
 msgid "Edit"
 msgstr "Edit"
 
 msgid "Profile"
 msgstr "Profile"
-
-msgid "Images"
-msgstr "Images"
 
 msgid "Shortcuts"
 msgstr "Shortcuts"
@@ -3220,3 +3220,7 @@ msgstr ""
 "These files could not be deleted:\n"
 "\n"
 "{files}"
+
+#, python-brace-format
+msgid "{action} ({shortcut})"
+msgstr "{action} ({shortcut})"

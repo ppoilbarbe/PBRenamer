@@ -41,14 +41,20 @@ from pbrenamer.ui.settings_dialog import SettingsDialog
 from pbrenamer.ui.sidecar_dialog import SidecarDialog
 from pbrenamer.ui.undo_stack_dialog import UndoStackDialog
 from pbrenamer.ui.v1_cleanup import offer_v1_cleanup
-from pbrenamer.ui.widgets import apply_button_icon_size
+from pbrenamer.ui.widgets import (
+    apply_button_icon_size,
+    apply_toolbar_icon_size,
+    name_and_shortcut_tooltips,
+)
 from pbrenamer.ui.window_state import WindowState
 
 _log = logging.getLogger(__name__)
 
 # Version of the toolbar layout given to saveState() and restoreState(): a
 # layout saved with another version is ignored.  Increase it when a toolbar
-# is added or removed.
+# is removed or should not keep its saved place; an added toolbar keeps its
+# default place in a layout saved before it (Qt ignores toolbars it does not
+# find in the saved layout).
 _TOOLBARS_VERSION = 1
 
 
@@ -114,6 +120,9 @@ class MainWindow(QMainWindow):
         self._options.apply_mode_state()
         self._files.apply_display()
         apply_button_icon_size(self)
+        apply_toolbar_icon_size(*self._ui.fileImageToolbars)
+        for bar in self._ui.fileImageToolbars:
+            name_and_shortcut_tooltips(bar)
         self._update_title()
         self._ui.splitterMain.setSizes([220, 880])
         self._ui.splitterRight.setSizes([380, 200])
@@ -301,8 +310,11 @@ class MainWindow(QMainWindow):
         self._ui.tbrFilters.setVisible(True)
 
     def _reset_toolbars(self) -> None:
-        """Default toolbar layout, every toolbar shown."""
+        """Default toolbar layout: every option toolbar shown, the File and
+        Images toolbars hidden."""
         self.restoreState(self._default_toolbars, _TOOLBARS_VERSION)
+        for bar in self._ui.fileImageToolbars:
+            bar.setVisible(False)
         for bar in (*self._ui.hideableToolbars, self._ui.tbrFilters):
             bar.setVisible(True)
 
@@ -354,6 +366,7 @@ class MainWindow(QMainWindow):
         SettingsDialog(self._window_state, self).exec()
         self._file_actions.apply_icon_size()
         apply_button_icon_size(self)
+        apply_toolbar_icon_size(*self._ui.fileImageToolbars)
         if self._ui.cmbExtensionMode.currentData() == "normalize":
             self._actions.request_auto_preview()
 

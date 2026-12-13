@@ -114,14 +114,32 @@ default:
     The **Filter** field and, when enabled, the
     :ref:`sidecar filter <sidecar-filter>`.
 
+Two more toolbars, hidden by default, hold buttons for the actions of the
+**File** and **Images** menus, on a row of their own above the options:
+
+**File**
+    **Open**, **Open with…**, **Template**, **Redate…**, **Delete**,
+    **Orphan sidecars…**, **Information** and **Refresh**.
+
+**Images**
+    **View**, **Rotate 90° left**, **Rotate 180°**, **Rotate 90° right**,
+    **Apply EXIF orientation** and **Force EXIF orientation to 0°**.
+
+Their buttons do what the menu entries do, on the same files, and are greyed
+out in the same cases.  They show the icon only: hover a button to read the
+name of its action and its shortcut.  The size of their icons is the
+**Toolbar icon size** of :ref:`settings`.
+
 Drag a toolbar by its handle to move it along the row, to another row, or to
-the bottom of the window.  Toolbars stay in the top or bottom area: they
-cannot float or stand vertically.
+the bottom of the window.  The option toolbars stay in the top or bottom
+area: they cannot float or stand vertically.  The **File** and **Images**
+toolbars can also stand vertically on the left or right side of the window.
 
 **Tools ‣ Toolbars**, also shown by right-clicking a toolbar or the menu bar,
-shows or hides the **Display**, **Sort** and **Renaming** toolbars;
-**Filters** always stays shown.  **Reset** puts every toolbar back in its
-default place and shows them all.
+shows or hides the **Display**, **Sort**, **Renaming**, **File** and
+**Images** toolbars; **Filters** always stays shown.  **Reset** puts every
+toolbar back in its default place, shows the option toolbars and hides
+**File** and **Images**.
 
 When the window is too narrow for a toolbar, its last options go behind an
 arrow button at its end: click it to reach them.
@@ -1022,8 +1040,8 @@ Settings
     profiles (see :ref:`profiles`).
 
 **Toolbar icon size**
-    Size of the icons of the toolbar buttons (currently those of the image
-    viewer): **System** (default) uses the toolbar icon size of the desktop
+    Size of the icons of the toolbar buttons (the **File** and **Images**
+    :ref:`toolbars <toolbars>` and the image viewer): **System** (default) uses the toolbar icon size of the desktop
     environment; the other choices go from 16 × 16 to 128 × 128 pixels.  The
     change applies at once.
 

@@ -4,8 +4,14 @@ from __future__ import annotations
 
 import math
 
-from PySide6.QtCore import QPointF, QRect, QSize, Qt
-from PySide6.QtGui import QColor, QFontDatabase, QPainter, QTextLayout
+from PySide6.QtCore import QEvent, QObject, QPointF, QRect, QSize, Qt
+from PySide6.QtGui import (
+    QColor,
+    QFontDatabase,
+    QKeySequence,
+    QPainter,
+    QTextLayout,
+)
 from PySide6.QtWidgets import (
     QAbstractButton,
     QCheckBox,
@@ -15,6 +21,9 @@ from PySide6.QtWidgets import (
     QRadioButton,
     QStyle,
     QStyleOptionFrame,
+    QToolBar,
+    QToolButton,
+    QToolTip,
     QWidget,
 )
 
@@ -61,13 +70,62 @@ def button_icon_size(widget: QWidget) -> QSize:
 def apply_button_icon_size(window: QWidget) -> None:
     """Give the button icon size to the push and tool buttons of *window*
     (check boxes, radio buttons and the buttons of its separate windows,
-    such as the image viewer toolbar, are left alone)."""
+    such as the image viewer toolbar, are left alone, and so are the
+    buttons of the window's toolbars, which follow the toolbar icon size)."""
     size = button_icon_size(window)
     for button in window.findChildren(QAbstractButton):
-        if isinstance(button, (QCheckBox, QRadioButton)):
+        if isinstance(button, (QCheckBox, QRadioButton)) or _is_toolbar_action(button):
             continue
         if button.window() is window:
             button.setIconSize(size)
+
+
+def _is_toolbar_action(button: QAbstractButton) -> bool:
+    """True for the button a toolbar shows for one of its actions."""
+    return (
+        isinstance(button, QToolButton)
+        and button.defaultAction() is not None
+        and isinstance(button.parentWidget(), QToolBar)
+    )
+
+
+def apply_toolbar_icon_size(*bars: QToolBar) -> None:
+    """Give the toolbar icon size of the settings to *bars*."""
+    for bar in bars:
+        bar.setIconSize(toolbar_icon_size(bar))
+
+
+def action_tooltip(action) -> str:
+    """Name of *action* followed by its shortcut, if any."""
+    name = action.text().replace("&&", "\0").replace("&", "").replace("\0", "&")
+    keys = action.shortcut().toString(QKeySequence.SequenceFormat.NativeText)
+    if not keys:
+        return name
+    return _("{action} ({shortcut})").format(action=name, shortcut=keys)
+
+
+class _ActionTooltips(QObject):
+    """Event filter giving the buttons of a toolbar the tooltip of
+    :func:`action_tooltip` instead of the action's own tooltip, which the
+    menus and the image viewer keep."""
+
+    def eventFilter(self, obj, event) -> bool:  # noqa: N802
+        if event.type() == QEvent.Type.ToolTip and isinstance(obj, QToolButton):
+            action = obj.defaultAction()
+            if action is not None:
+                QToolTip.showText(event.globalPos(), action_tooltip(action), obj)
+                return True
+        return False
+
+
+def name_and_shortcut_tooltips(bar: QToolBar) -> None:
+    """Show the name and shortcut of its action as the tooltip of each
+    button of *bar*."""
+    tooltips = _ActionTooltips(bar)
+    for action in bar.actions():
+        button = bar.widgetForAction(action)
+        if isinstance(button, QToolButton):
+            button.installEventFilter(tooltips)
 
 
 class WhitespaceLineEdit(QLineEdit):

@@ -1782,6 +1782,14 @@ msgid "Filters"
 msgstr "Filtri"
 
 # ==AUTO== Automatically translated
+msgid "File"
+msgstr "File"
+
+# ==AUTO== Automatically translated
+msgid "Images"
+msgstr "Immagini"
+
+# ==AUTO== Automatically translated
 msgid "Show:"
 msgstr "Mostra:"
 
@@ -2296,20 +2304,12 @@ msgid "Open or create sidecar"
 msgstr "Apri o crea sidecar"
 
 # ==AUTO== Automatically translated
-msgid "File"
-msgstr "File"
-
-# ==AUTO== Automatically translated
 msgid "Edit"
 msgstr "Modifica"
 
 # ==AUTO== Automatically translated
 msgid "Profile"
 msgstr "Profilo"
-
-# ==AUTO== Automatically translated
-msgid "Images"
-msgstr "Immagini"
 
 # ==AUTO== Automatically translated
 msgid "Shortcuts"
@@ -4129,3 +4129,8 @@ msgstr ""
 "Impossibile eliminare questi file:\n"
 "\n"
 "{files}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{action} ({shortcut})"
+msgstr "{action} ({shortcut})"

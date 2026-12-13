@@ -1723,6 +1723,14 @@ msgid "Filters"
 msgstr "过滤器"
 
 # ==AUTO== Automatically translated
+msgid "File"
+msgstr "文件"
+
+# ==AUTO== Automatically translated
+msgid "Images"
+msgstr "图像"
+
+# ==AUTO== Automatically translated
 msgid "Show:"
 msgstr "显示："
 
@@ -2186,20 +2194,12 @@ msgid "Open or create sidecar"
 msgstr "打开或创建附属文件"
 
 # ==AUTO== Automatically translated
-msgid "File"
-msgstr "文件"
-
-# ==AUTO== Automatically translated
 msgid "Edit"
 msgstr "编辑"
 
 # ==AUTO== Automatically translated
 msgid "Profile"
 msgstr "配置文件"
-
-# ==AUTO== Automatically translated
-msgid "Images"
-msgstr "图像"
 
 # ==AUTO== Automatically translated
 msgid "Shortcuts"
@@ -3900,3 +3900,8 @@ msgstr ""
 "无法删除这些文件：\n"
 "\n"
 "{files}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{action} ({shortcut})"
+msgstr "{action}（{shortcut}）"

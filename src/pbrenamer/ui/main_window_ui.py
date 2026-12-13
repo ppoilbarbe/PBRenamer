@@ -429,7 +429,9 @@ class Ui_MainWindow:
 
         Movable between the top and bottom areas only: their combos and fields
         do not fit a vertical bar.  Not floating: a floating toolbar cannot be
-        placed reliably under Wayland."""
+        placed reliably under Wayland.  The File and Images action toolbars,
+        hidden by default, take a row of their own above them."""
+        self._setup_action_toolbars(window)
         self.tbrDisplay = self._add_toolbar(window, "tbrDisplay", _("Display"))
         self._fill_display_toolbar(self.tbrDisplay)
         self.tbrSort = self._add_toolbar(window, "tbrSort", _("Sort"))
@@ -440,6 +442,41 @@ class Ui_MainWindow:
         self._fill_filters_toolbar(self.tbrFilters)
         # The toolbars that can be hidden: Filters always stays shown.
         self.hideableToolbars = (self.tbrDisplay, self.tbrSort, self.tbrRenaming)
+
+    def _setup_action_toolbars(self, window):
+        """File and Images toolbars: buttons for the actions of the menus,
+        icon only.  Hidden by default; any area, they fit a vertical bar."""
+        self.tbrFile = self._add_toolbar(window, "tbrFile", _("File"))
+        self.tbrFile.addActions(
+            [
+                self.actionFileOpen,
+                self.actionFileOpenWith,
+                self.actionFileTemplate,
+                self.actionFileRedate,
+            ]
+        )
+        self.tbrFile.addSeparator()
+        self.tbrFile.addActions([self.actionFileDelete, self.actionFileOrphans])
+        self.tbrFile.addSeparator()
+        self.tbrFile.addActions([self.actionFileInfo, self.actionRefresh])
+        self.tbrImages = self._add_toolbar(window, "tbrImages", _("Images"))
+        self.tbrImages.addAction(self.actionImageView)
+        self.tbrImages.addSeparator()
+        self.tbrImages.addActions(
+            [
+                self.actionRotateLeft,
+                self.actionRotate180,
+                self.actionRotateRight,
+                self.actionRotateExif,
+                self.actionResetExif,
+            ]
+        )
+        self.fileImageToolbars = (self.tbrFile, self.tbrImages)
+        for bar in self.fileImageToolbars:
+            bar.setAllowedAreas(Qt.ToolBarArea.AllToolBarAreas)
+            bar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
+            bar.hide()
+        window.addToolBarBreak(Qt.ToolBarArea.TopToolBarArea)
 
     @staticmethod
     def _add_toolbar(window, name, title):
@@ -1123,6 +1160,8 @@ class Ui_MainWindow:
         self._add_actions(
             self.menuToolbars,
             *(bar.toggleViewAction() for bar in self.hideableToolbars),
+            None,
+            *(bar.toggleViewAction() for bar in self.fileImageToolbars),
             None,
             self.actionToolbarsReset,
         )

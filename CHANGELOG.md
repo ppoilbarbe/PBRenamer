@@ -23,6 +23,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Shortcuts can be named: **Add as shortcut…** (folder tree context menu) asks for the
   name, the folder name by default, and the *Edit Shortcuts* dialog renames the selected
   shortcut with **Rename…** or a double click.
+- **File** and **Images** toolbars: buttons for the actions of the File and Images menus,
+  icon only, the tooltip giving the action and its shortcut (#26). Hidden by default, shown
+  from **Tools ‣ Toolbars**; they can also stand on the left or right side of the window.
+  Their icons follow the **Toolbar icon size** setting. **Orphan sidecars…** is now
+  enabled or greyed out as soon as the folder is listed, not only when a menu opens.
 - `make metrics`: code metrics report (ruff complexity rules, radon and lizard) in
   `build/metrics/index.html`: complexity (cyclomatic and cognitive), maintainability,
   duplicated code, modules each keeping their own copy of a data format (same keys,

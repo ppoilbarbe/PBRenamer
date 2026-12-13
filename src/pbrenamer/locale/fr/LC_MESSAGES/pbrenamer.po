@@ -1411,6 +1411,12 @@ msgstr "Renommage"
 msgid "Filters"
 msgstr "Filtres"
 
+msgid "File"
+msgstr "Fichier"
+
+msgid "Images"
+msgstr "Images"
+
 msgid "Show:"
 msgstr "Afficher :"
 
@@ -1826,17 +1832,11 @@ msgstr "Effacer"
 msgid "Open or create sidecar"
 msgstr "Ouvrir ou créer un sidecar"
 
-msgid "File"
-msgstr "Fichier"
-
 msgid "Edit"
 msgstr "Édition"
 
 msgid "Profile"
 msgstr "Profil"
-
-msgid "Images"
-msgstr "Images"
 
 msgid "Shortcuts"
 msgstr "Raccourcis"
@@ -3292,3 +3292,7 @@ msgstr ""
 "Ces fichiers n'ont pas pu être supprimés :\n"
 "\n"
 "{files}"
+
+#, python-brace-format
+msgid "{action} ({shortcut})"
+msgstr "{action} ({shortcut})"
