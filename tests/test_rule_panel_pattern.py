@@ -5,7 +5,6 @@ from __future__ import annotations
 import pytest
 from PySide6.QtWidgets import QMainWindow
 
-from pbrenamer.core.undo import UndoManager
 from pbrenamer.ui.file_list import FileListController, PreviewEntry
 from pbrenamer.ui.main_window_ui import Ui_MainWindow
 from pbrenamer.ui.presets import PatternPresets
@@ -21,7 +20,7 @@ def panel(qtbot):
     ui.setupUi(win)
     presets = PatternPresets()
     state = WindowState()
-    files = FileListController(ui, UndoManager(), state, win)
+    files = FileListController(ui, state, win)
     panel = PatternRulePanel(ui, presets, state, files, win)
     yield panel, ui, presets
     win.close()

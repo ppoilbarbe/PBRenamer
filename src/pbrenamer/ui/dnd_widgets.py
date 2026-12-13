@@ -3,8 +3,8 @@
 These subclasses only handle Qt drag-and-drop mechanics (accepting or
 ignoring events, extracting dropped URLs, resolving the target directory).
 All filesystem mutation and user-facing confirmation lives in
-``FileListController._on_files_dropped``, connected to the ``files_dropped`` signal
-both classes emit.
+``FileDrops.drop_files``, connected to the ``files_dropped`` signal both
+classes emit.
 """
 
 from __future__ import annotations

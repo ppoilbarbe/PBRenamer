@@ -29,8 +29,6 @@ from PySide6.QtWidgets import (
 import pbrenamer.settings as _cfg
 from pbrenamer import profiles
 from pbrenamer.core import filetools, planner, sidecar
-from pbrenamer.core.undo import CopyEntry, MoveEntry, UndoManager
-from pbrenamer.platform.fs import same_file_path
 from pbrenamer.ui.column_sizer import ColumnSizer
 from pbrenamer.ui.dates import date_text
 from pbrenamer.ui.file_info_window import FileInfoWindow
@@ -90,23 +88,18 @@ class FileListController(QObject):
     directory_loaded = Signal()
     selection_changed = Signal()
     rename_count_changed = Signal(int)
-    undo_stack_changed = Signal()
-    # The folder shown was removed because a move left it empty.
-    current_dir_removed = Signal()
     field_requested = Signal(str)
     view_requested = Signal(str)
 
     def __init__(
         self,
         ui,
-        undo: UndoManager,
         window_state: WindowState,
         parent: QMainWindow,
     ) -> None:
         super().__init__(parent)
         self._ui = ui
         self._window = parent
-        self._undo = undo
         self._window_state = window_state
 
         self.current_dir: str | None = None
@@ -144,11 +137,8 @@ class FileListController(QObject):
         self._fs_change_timer.timeout.connect(self._on_fs_change)
         self._last_internal_reload: float = 0.0
 
-        # Drag'n'drop
-        self._ui.treeDirectory.files_dropped.connect(self._on_files_dropped)
-        self._ui.tblFiles.files_dropped.connect(self._on_files_dropped)
+        # Drag'n'drop (the drops themselves: FileDrops)
         self._ui.tblFiles.current_dir_getter = lambda: self.current_dir
-        self._ui.tblFiles.sidecars_of = self._dragged_sidecars_of
         self._ui.tblFiles.is_follower = self._is_follower
 
         # Options that trigger a file list reload
@@ -739,17 +729,18 @@ class FileListController(QObject):
         result = self._sidecar_result
         return result is not None and path in result.sidecar_of
 
-    def _sidecars_of(self, path: str) -> list[str]:
-        """Sidecars of the listed file *path* (empty if none or unknown)."""
+    def listed_sidecars(self, path: str) -> list[str] | None:
+        """Sidecars of the listed file *path* (empty if none), from the
+        listing's groups; None when they are not computed."""
         if self._groups is None:
-            return []
+            return None
         return list(self._groups.groups.get(path, []))
 
     def sidecars_map(self, paths: list[str]) -> dict[str, list[str]]:
         """Sidecars of each file of *paths*: from the listing's groups when
         computed, else read from the disk."""
         if self._groups is not None:
-            return {p: self._sidecars_of(p) for p in paths}
+            return {p: self.listed_sidecars(p) for p in paths}
         found = sidecar.sidecars_on_disk(paths, _cfg.get_sidecar_config())
         return {p: found.get(p, []) for p in paths}
 
@@ -883,7 +874,7 @@ class FileListController(QObject):
         """Open the sidecar of *item* (choosing among several), or create
         an empty one with the profile's extension and open it."""
         path = item.data(0, Qt.ItemDataRole.UserRole)
-        sidecars = sorted(self._sidecars_of(path))
+        sidecars = sorted(self.listed_sidecars(path) or [])
         if len(sidecars) == 1:
             _open_path(sidecars[0])
             return
@@ -1096,143 +1087,6 @@ class FileListController(QObject):
             self._linking_selection = False
 
         self._prev_group_selection = to_select
-
-    # ── Drag'n'drop ───────────────────────────────────────────────────────────
-
-    def _dragged_sidecars_of(self, path: str) -> list[str]:
-        """Sidecars dragged along with *path*: only in sidecar mode, where a
-        sidecar follows its base file; otherwise every file is independent."""
-        return self._sidecars_of(path) if self.sidecar_mode_active() else []
-
-    def _with_sidecars(self, paths: list[str]) -> list[list[str]]:
-        """Group dropped *paths* with the sidecars that follow them: each
-        unit is [path, *sidecars], moved or skipped as a whole.  Sidecars
-        come from the listing, or from the disk for files dropped from
-        another application.  Outside sidecar mode, each file is a unit of
-        its own and no sidecar follows it."""
-        paths = list(dict.fromkeys(paths))
-        if not self.sidecar_mode_active():
-            return [[p] for p in paths]
-        listed = self._items_by_path()
-        on_disk = sidecar.sidecars_on_disk(
-            [p for p in paths if self._groups is None or p not in listed],
-            _cfg.get_sidecar_config(),
-        )
-        followers = {p: self._sidecars_of(p) or on_disk.get(p, []) for p in paths}
-        claimed = {sc for p in paths for sc in followers[p]}
-        return [[p, *followers[p]] for p in paths if p not in claimed]
-
-    def _on_files_dropped(self, paths: list[str], target_dir: str, move: bool) -> None:
-        if not paths or not os.path.isdir(target_dir):
-            return
-
-        units: list[list[tuple[str, str]]] = []
-        errors: list[str] = []
-        for unit in self._with_sidecars(paths):
-            pairs: list[tuple[str, str]] = []
-            for src in unit:
-                if not os.path.exists(src):
-                    continue
-                dest = os.path.join(target_dir, os.path.basename(src.rstrip(os.sep)))
-                if same_file_path(dest, src, target_dir):
-                    continue
-                if os.path.isdir(src):
-                    src_abs = os.path.abspath(src)
-                    target_abs = os.path.abspath(target_dir)
-                    if target_abs == src_abs or target_abs.startswith(src_abs + os.sep):
-                        errors.append(
-                            f"{os.path.basename(src)}: "
-                            + _("cannot move/copy a folder into itself")
-                        )
-                        continue
-                pairs.append((src, dest))
-            if pairs:
-                units.append(pairs)
-
-        if not units:
-            if errors:
-                QMessageBox.warning(
-                    self._window,
-                    _("Move errors") if move else _("Copy errors"),
-                    "\n".join(errors),
-                    QMessageBox.StandardButton.Ok,
-                )
-            return
-
-        conflicts = [(s, d) for unit in units for s, d in unit if os.path.exists(d)]
-        overwrite_all = False
-        if conflicts:
-            box = QMessageBox(self._window)
-            box.setIcon(QMessageBox.Icon.Warning)
-            box.setWindowTitle(_("Confirm overwrite"))
-            msg = _("{n} item(s) already exist in {dir} and would be overwritten.")
-            box.setText(msg.format(n=len(conflicts), dir=target_dir))
-            overwrite_btn = box.addButton(
-                _("Overwrite"), QMessageBox.ButtonRole.YesRole
-            )
-            skip_btn = box.addButton(_("Skip"), QMessageBox.ButtonRole.NoRole)
-            cancel_btn = box.addButton(QMessageBox.StandardButton.Cancel)
-            box.setDefaultButton(cancel_btn)
-            box.exec()
-            clicked = box.clickedButton()
-            if clicked is cancel_btn:
-                return
-            overwrite_all = clicked is overwrite_btn
-            if clicked is skip_btn:
-                # A file and its sidecars are skipped together.
-                conflict_set = set(conflicts)
-                units = [u for u in units if not conflict_set.intersection(u)]
-
-        pending = [pair for unit in units for pair in unit]
-        _log.info(
-            "%s %d file(s) into %s",
-            "Moving" if move else "Copying",
-            len(pending),
-            target_dir,
-        )
-        next_path = self.next_path_after([src for src, _dest in pending])
-        done: list[tuple[str, str]] = []
-        any_success = False
-        for src, dest in pending:
-            existed = os.path.lexists(dest)
-            op = filetools.move_path if move else filetools.copy_path
-            ok, err = op(src, dest, overwrite=overwrite_all)
-            if ok:
-                any_success = True
-                # An overwritten copy cannot be undone by deleting it.
-                if move or not existed:
-                    done.append((src, dest))
-            else:
-                errors.append(f"{os.path.basename(src)}: {err}")
-
-        if done:
-            self._undo.add(MoveEntry(done) if move else CopyEntry(done))
-            self.undo_stack_changed.emit()
-        if move and done:
-            self._prune_after_move([src for src, _dest in done])
-
-        if errors:
-            QMessageBox.warning(
-                self._window,
-                _("Move errors") if move else _("Copy errors"),
-                "\n".join(errors),
-                QMessageBox.StandardButton.Ok,
-            )
-
-        if any_success:
-            self.reload()
-            if move and not self._ui.tblFiles.selectedItems():
-                self.set_current_path(next_path)
-
-    def _prune_after_move(self, sources: list[str]) -> None:
-        """Remove the folders the move left empty, as the profile says; when
-        the folder shown is one of them, tell the window."""
-        options = profiles.load()["files"]
-        if not options["prune_dirs_on_move"]:
-            return
-        filetools.prune_empty_dirs(sources, ancestors=options["prune_parent_dirs"])
-        if self.current_dir and not os.path.isdir(self.current_dir):
-            self.current_dir_removed.emit()
 
     # ── Selection, context menu, file information window ─────────────────────
 

@@ -30,6 +30,7 @@ from pbrenamer.ui.about_dialog import AboutDialog
 from pbrenamer.ui.action_bar import ActionBar
 from pbrenamer.ui.conversion_dialog import ConversionDialog
 from pbrenamer.ui.file_actions import FileActions
+from pbrenamer.ui.file_drops import FileDrops
 from pbrenamer.ui.file_list import FileListController, PreviewEntry
 from pbrenamer.ui.history_dialog import HistoryDialog
 from pbrenamer.ui.keyboard_help import keyboard_html
@@ -104,7 +105,8 @@ class MainWindow(QMainWindow):
 
         self._schema = SchemaRulePanel(self._ui.tabSchema)
         self._ui.tabSchema.layout().addWidget(self._schema)
-        self._files = FileListController(self._ui, self._undo, self._window_state, self)
+        self._files = FileListController(self._ui, self._window_state, self)
+        self._drops = FileDrops(self._ui, self._files, self._undo, self)
         # Like the Pattern tab, the schema rule reads the extension mode in
         # the toolbar, which shows the values of the active tab.
         self._schema.set_extension_mode_source(self._ui.cmbExtensionMode.currentData)
@@ -307,8 +309,8 @@ class MainWindow(QMainWindow):
         self._files.selection_changed.connect(self._actions.request_auto_preview)
         self._files.rename_count_changed.connect(self._actions.set_rename_count)
         self._files.rename_count_changed.connect(self._update_renumber_button)
-        self._files.undo_stack_changed.connect(self._actions.refresh_undo)
-        self._files.current_dir_removed.connect(self._leave_removed_dir)
+        self._drops.undo_stack_changed.connect(self._actions.refresh_undo)
+        self._drops.current_dir_removed.connect(self._leave_removed_dir)
         self._files.field_requested.connect(self._pattern.insert_field)
         self._file_actions.undo_stack_changed.connect(self._actions.refresh_undo)
         self._file_actions.status_message.connect(self.statusBar().showMessage)

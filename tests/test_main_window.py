@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
 )
 
 import pbrenamer.core.planner as _planmod
+import pbrenamer.ui.file_drops as _dropmod
 import pbrenamer.ui.file_list as _flmod
 import pbrenamer.ui.main_window as _mwmod
 from pbrenamer.core import replacement as _repl
@@ -1417,7 +1418,7 @@ class TestRenameUndo:
 
 
 # ---------------------------------------------------------------------------
-# _on_files_dropped (drag'n'drop)
+# FileDrops.drop_files (drag'n'drop)
 # ---------------------------------------------------------------------------
 
 
@@ -1446,7 +1447,7 @@ class TestFilesDropped:
         f = src_dir / "a.txt"
         f.write_text("x")
 
-        window._files._on_files_dropped([str(f)], str(dst_dir), True)
+        window._drops.drop_files([str(f)], str(dst_dir), True)
 
         assert not f.exists()
         assert (dst_dir / "a.txt").exists()
@@ -1457,9 +1458,7 @@ class TestFilesDropped:
         (tmp_path / "dst").mkdir()
         src_dir.mkdir()
         (src_dir / "a.txt").write_text("x")
-        window._files._on_files_dropped(
-            [str(src_dir / "a.txt")], str(tmp_path / "dst"), True
-        )
+        window._drops.drop_files([str(src_dir / "a.txt")], str(tmp_path / "dst"), True)
         assert src_dir.is_dir()
 
     @pytest.mark.parametrize(("parents", "shown"), [(False, "top"), (True, "")])
@@ -1478,7 +1477,7 @@ class TestFilesDropped:
         f = folder / "a.txt"
         f.write_text("x")
         window._files.current_dir = str(folder)
-        window._files._on_files_dropped([str(f)], str(dst_dir), True)
+        window._drops.drop_files([str(f)], str(dst_dir), True)
         assert not folder.exists()
         assert window._files.current_dir == str(tmp_path / shown)
         window._on_undo()
@@ -1492,7 +1491,7 @@ class TestFilesDropped:
         f = src_dir / "a.txt"
         f.write_text("x")
 
-        window._files._on_files_dropped([str(f)], str(dst_dir), False)
+        window._drops.drop_files([str(f)], str(dst_dir), False)
 
         assert f.exists()  # original untouched
         assert (dst_dir / "a.txt").exists()
@@ -1508,7 +1507,7 @@ class TestFilesDropped:
         src_sub.mkdir()
         (src_sub / "inner.txt").write_text("x")
 
-        window._files._on_files_dropped([str(src_sub)], str(dst_dir), True)
+        window._drops.drop_files([str(src_sub)], str(dst_dir), True)
 
         assert not src_sub.exists()
         assert (dst_dir / "sub" / "inner.txt").exists()
@@ -1517,7 +1516,7 @@ class TestFilesDropped:
         f = tmp_path / "a.txt"
         f.write_text("x")
 
-        window._files._on_files_dropped([str(f)], str(tmp_path), True)
+        window._drops.drop_files([str(f)], str(tmp_path), True)
 
         assert f.exists()
         assert len(window._undo) == 0
@@ -1528,7 +1527,7 @@ class TestFilesDropped:
         child.mkdir(parents=True)
 
         with patch.object(QMessageBox, "warning", return_value=None) as mock_warn:
-            window._files._on_files_dropped([str(src_dir)], str(child), True)
+            window._drops.drop_files([str(src_dir)], str(child), True)
 
         mock_warn.assert_called_once()
         assert src_dir.exists()
@@ -1538,7 +1537,7 @@ class TestFilesDropped:
         dst_dir.mkdir()
         missing = tmp_path / "gone.txt"
 
-        window._files._on_files_dropped([str(missing)], str(dst_dir), True)
+        window._drops.drop_files([str(missing)], str(dst_dir), True)
 
         assert list(dst_dir.iterdir()) == []
 
@@ -1546,9 +1545,7 @@ class TestFilesDropped:
         f = tmp_path / "a.txt"
         f.write_text("x")
 
-        window._files._on_files_dropped(
-            [str(f)], str(tmp_path / "does-not-exist"), True
-        )
+        window._drops.drop_files([str(f)], str(tmp_path / "does-not-exist"), True)
 
         assert f.exists()
 
@@ -1560,7 +1557,7 @@ class TestFilesDropped:
         (dst_dir / "a.txt").write_text("existing")
 
         _mock_conflict_choice(monkeypatch, QMessageBox.ButtonRole.RejectRole)
-        window._files._on_files_dropped([str(src)], str(dst_dir), True)
+        window._drops.drop_files([str(src)], str(dst_dir), True)
 
         assert src.exists()
         assert (dst_dir / "a.txt").read_text() == "existing"
@@ -1575,9 +1572,7 @@ class TestFilesDropped:
         (dst_dir / "a.txt").write_text("existing")
 
         _mock_conflict_choice(monkeypatch, QMessageBox.ButtonRole.NoRole)
-        window._files._on_files_dropped(
-            [str(conflicting), str(clean)], str(dst_dir), True
-        )
+        window._drops.drop_files([str(conflicting), str(clean)], str(dst_dir), True)
 
         assert conflicting.exists()  # skipped, move never happened
         assert (dst_dir / "a.txt").read_text() == "existing"
@@ -1592,7 +1587,7 @@ class TestFilesDropped:
         (dst_dir / "a.txt").write_text("existing")
 
         _mock_conflict_choice(monkeypatch, QMessageBox.ButtonRole.YesRole)
-        window._files._on_files_dropped([str(src)], str(dst_dir), True)
+        window._drops.drop_files([str(src)], str(dst_dir), True)
 
         assert not src.exists()
         assert (dst_dir / "a.txt").read_text() == "source"
@@ -1604,10 +1599,10 @@ class TestFilesDropped:
         src.write_text("x")
 
         monkeypatch.setattr(
-            _flmod.filetools, "move_path", lambda *a, **kw: (False, "boom")
+            _dropmod.filetools, "move_path", lambda *a, **kw: (False, "boom")
         )
         with patch.object(QMessageBox, "warning", return_value=None) as mock_warn:
-            window._files._on_files_dropped([str(src)], str(dst_dir), True)
+            window._drops.drop_files([str(src)], str(dst_dir), True)
 
         mock_warn.assert_called_once()
 
@@ -1620,7 +1615,7 @@ class TestFilesDropped:
 
         called = []
         monkeypatch.setattr(window._files, "reload", lambda: called.append(1))
-        window._files._on_files_dropped([str(src)], str(dst_dir), True)
+        window._drops.drop_files([str(src)], str(dst_dir), True)
 
         assert called
 

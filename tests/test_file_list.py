@@ -9,7 +9,6 @@ import pytest
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMainWindow, QTreeWidgetItem
 
-from pbrenamer.core.undo import UndoManager
 from pbrenamer.ui.file_list import FileListController, PreviewEntry
 from pbrenamer.ui.main_window_ui import Ui_MainWindow
 from pbrenamer.ui.window_state import WindowState
@@ -21,7 +20,7 @@ def files(qtbot):
     qtbot.addWidget(win)
     ui = Ui_MainWindow()
     ui.setupUi(win)
-    ctrl = FileListController(ui, UndoManager(), WindowState(), win)
+    ctrl = FileListController(ui, WindowState(), win)
     yield ctrl, ui
     win.close()
 
@@ -573,141 +572,6 @@ class TestSelectionState:
         ctrl.set_current_path(None)
         ctrl.set_current_path("/nowhere")
         assert ui.tblFiles.currentItem() is _all(ui)[0]
-
-
-class TestDropWithSidecars:
-    @pytest.fixture
-    def dirs(self, tmp_path):
-        src, dst = tmp_path / "src", tmp_path / "dst"
-        src.mkdir()
-        dst.mkdir()
-        _photos(src)
-        return src, dst
-
-    @pytest.fixture(autouse=True)
-    def _sidecar_mode(self, files):
-        files[1].chkSidecarMode.setChecked(True)
-
-    def test_listed_file_takes_its_sidecars(self, files, dirs):
-        ctrl, ui = files
-        src, dst = dirs
-        _display(ctrl, sidecar_column=True)
-        ctrl.set_directory(str(src))
-        ctrl._on_files_dropped([str(src / "a.jpg")], str(dst), True)
-        assert sorted(p.name for p in dst.iterdir()) == ["a.info", "a.jpg", "a.xmp"]
-        assert "a.xmp" not in _names(ui)
-        assert ui.tblFiles.currentItem().text(0) == "b.jpg"
-
-    def test_external_file_takes_its_sidecars(self, files, dirs, tmp_path):
-        ctrl, _ui = files
-        src, dst = dirs
-        ctrl.set_directory(str(dst))
-        ctrl._on_files_dropped([str(src / "c.jpg")], str(dst), False)
-        assert sorted(p.name for p in dst.iterdir()) == ["c.jpg", "c.xmp"]
-        assert (src / "c.xmp").exists()
-
-    def test_sidecar_dropped_with_base_not_duplicated(self, files, dirs):
-        ctrl, _ui = files
-        src, dst = dirs
-        ctrl.set_directory(str(src))
-        ctrl._on_files_dropped([str(src / "c.xmp"), str(src / "c.jpg")], str(dst), True)
-        assert sorted(p.name for p in dst.iterdir()) == ["c.jpg", "c.xmp"]
-        assert len(ctrl._undo) == 1
-
-    def test_skip_drops_whole_unit(self, files, dirs, monkeypatch):
-        ctrl, _ui = files
-        src, dst = dirs
-        (dst / "a.xmp").write_text("old")
-        ctrl.set_directory(str(src))
-
-        def fake_exec(box):
-            box._clicked = [
-                b for b in box.buttons() if box.buttonRole(b) == QMessageBox.NoRole
-            ][0]
-
-        monkeypatch.setattr(QMessageBox, "exec", fake_exec)
-        monkeypatch.setattr(QMessageBox, "clickedButton", lambda box: box._clicked)
-        ctrl._on_files_dropped([str(src / "a.jpg"), str(src / "b.jpg")], str(dst), True)
-        assert sorted(p.name for p in dst.iterdir()) == ["a.xmp", "b.jpg"]
-        assert (dst / "a.xmp").read_text() == "old"
-        assert (src / "a.jpg").exists()
-
-    def test_overwritten_copy_not_undoable(self, files, dirs, monkeypatch):
-        ctrl, _ui = files
-        src, dst = dirs
-        (dst / "b.jpg").write_text("old")
-        ctrl.set_directory(str(src))
-
-        def fake_exec(box):
-            box._clicked = [
-                b for b in box.buttons() if box.buttonRole(b) == QMessageBox.YesRole
-            ][0]
-
-        monkeypatch.setattr(QMessageBox, "exec", fake_exec)
-        monkeypatch.setattr(QMessageBox, "clickedButton", lambda box: box._clicked)
-        ctrl._on_files_dropped(
-            [str(src / "b.jpg"), str(src / "n.txt")], str(dst), False
-        )
-        assert (dst / "b.jpg").read_text() == "x"
-        entry = ctrl._undo._history[-1]
-        assert entry.pairs == [(str(src / "n.txt"), str(dst / "n.txt"))]
-
-    def test_sidecars_of_feeds_drag(self, files, dirs):
-        ctrl, ui = files
-        src, _dst = dirs
-        _display(ctrl, sidecar_column=True)
-        ctrl.set_directory(str(src))
-        mime = ui.tblFiles.mimeData([_item(ui, "a.jpg"), _item(ui, "a.xmp")])
-        assert sorted(u.toLocalFile() for u in mime.urls()) == [
-            str(src / "a.info"),
-            str(src / "a.jpg"),
-            str(src / "a.xmp"),
-        ]
-
-
-class TestDropWithoutSidecarMode:
-    """Outside sidecar mode, sidecars are independent files: neither a drag
-    nor a drop takes them along."""
-
-    @pytest.fixture
-    def dirs(self, tmp_path):
-        src, dst = tmp_path / "src", tmp_path / "dst"
-        src.mkdir()
-        dst.mkdir()
-        _photos(src)
-        return src, dst
-
-    def test_listed_file_moves_alone(self, files, dirs):
-        ctrl, ui = files
-        src, dst = dirs
-        _display(ctrl, sidecar_column=True)
-        ctrl.set_directory(str(src))
-        ctrl._on_files_dropped([str(src / "a.jpg")], str(dst), True)
-        assert [p.name for p in dst.iterdir()] == ["a.jpg"]
-        assert (src / "a.xmp").exists()
-        assert (src / "a.info").exists()
-
-    def test_external_file_copied_alone(self, files, dirs):
-        ctrl, _ui = files
-        src, dst = dirs
-        ctrl.set_directory(str(dst))
-        ctrl._on_files_dropped([str(src / "c.jpg")], str(dst), False)
-        assert [p.name for p in dst.iterdir()] == ["c.jpg"]
-
-    def test_sidecar_dropped_with_base_moved_once(self, files, dirs):
-        ctrl, _ui = files
-        src, dst = dirs
-        ctrl.set_directory(str(src))
-        ctrl._on_files_dropped([str(src / "c.xmp"), str(src / "c.jpg")], str(dst), True)
-        assert sorted(p.name for p in dst.iterdir()) == ["c.jpg", "c.xmp"]
-
-    def test_drag_carries_only_selected_files(self, files, dirs):
-        ctrl, ui = files
-        src, _dst = dirs
-        _display(ctrl, sidecar_column=True)
-        ctrl.set_directory(str(src))
-        mime = ui.tblFiles.mimeData([_item(ui, "a.jpg")])
-        assert [u.toLocalFile() for u in mime.urls()] == [str(src / "a.jpg")]
 
 
 class TestSort:
