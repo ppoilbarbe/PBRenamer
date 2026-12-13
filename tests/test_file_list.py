@@ -163,7 +163,7 @@ class TestApplyDisplay:
         _display(ctrl, sidecar_filter=True)
         ctrl.set_directory(str(tmp_path))
         ui.cmbSidecarFilter.setEditText("paris")
-        ctrl._apply_content_filter()
+        ctrl._filter.apply_pattern()
         assert len(_paths(ui)) == 3
         _display(ctrl, sidecar_filter=False)
         assert ui.cmbSidecarFilter.currentText() == ""
@@ -413,84 +413,6 @@ class TestEmptySidecars:
             file_list_mod.os, "listdir", lambda _p: (_ for _ in ()).throw(OSError())
         )
         ctrl._delete_empty_sidecars_now()
-
-
-class TestContentFilter:
-    @pytest.fixture
-    def shown(self, files, tmp_path):
-        ctrl, ui = files
-        _photos(tmp_path)
-        _display(ctrl, sidecar_filter=True)
-        ctrl.set_directory(str(tmp_path))
-        return ctrl, ui
-
-    def test_debounced_filter(self, shown, qtbot):
-        ctrl, ui = shown
-        ui.cmbSidecarFilter.setEditText("PARIS")
-        assert ctrl._filter_timer.isActive()
-        qtbot.waitUntil(lambda: len(_paths(ui)) == 3, timeout=2000)
-        assert _names(ui) == ["a.info", "a.jpg", "a.xmp"]
-
-    def test_invalid_pattern_marked(self, shown):
-        ctrl, ui = shown
-        ui.cmbSidecarFilter.setEditText("(")
-        assert "red" in ui.cmbSidecarFilter.lineEdit().styleSheet()
-        assert not ctrl._filter_timer.isActive()
-        ctrl._apply_content_filter()
-        assert len(_paths(ui)) == 7
-        ui.cmbSidecarFilter.setEditText("(a)")
-        assert ui.cmbSidecarFilter.lineEdit().styleSheet() == ""
-
-    def test_unchanged_pattern_no_reload(self, shown, qtbot):
-        ctrl, ui = shown
-        ui.cmbSidecarFilter.setEditText("lyon")
-        ctrl._apply_content_filter()
-        with qtbot.assertNotEmitted(ctrl.files_reloaded):
-            ctrl._apply_content_filter()
-
-    def test_cleared_shows_all(self, shown):
-        ctrl, ui = shown
-        ui.cmbSidecarFilter.setEditText("lyon")
-        ctrl._apply_content_filter()
-        assert _names(ui) == ["c.jpg", "c.xmp"]
-        ui.cmbSidecarFilter.setEditText("")
-        ctrl._apply_content_filter()
-        assert len(_paths(ui)) == 7
-
-    def test_return_records_history(self, shown):
-        ctrl, ui = shown
-        profiles.set_history("sidecar_filter", ["lyon", "paris"])
-        data = profiles.load()
-        data["display"]["history_max"] = 2
-        profiles.save(data)
-        ui.cmbSidecarFilter.setEditText("subject")
-        ctrl._on_filter_return()
-        assert profiles.get_history("sidecar_filter") == ["subject", "lyon"]
-        combo = ui.cmbSidecarFilter
-        assert [combo.itemText(i) for i in range(combo.count())] == [
-            "subject",
-            "lyon",
-        ]
-        assert combo.currentText() == "subject"
-
-    def test_return_ignores_empty_and_invalid(self, shown):
-        ctrl, ui = shown
-        ui.cmbSidecarFilter.setEditText("(")
-        ctrl._on_filter_return()
-        ui.cmbSidecarFilter.setEditText("")
-        ctrl._on_filter_return()
-        assert profiles.get_history("sidecar_filter") == []
-
-    def test_cleared_on_directory_change(self, shown, tmp_path):
-        ctrl, ui = shown
-        ui.cmbSidecarFilter.setEditText("lyon")
-        ctrl._apply_content_filter()
-        other = tmp_path / "sub"
-        other.mkdir()
-        (other / "x.jpg").write_text("x")
-        ctrl.set_directory(str(other))
-        assert ui.cmbSidecarFilter.currentText() == ""
-        assert _names(ui) == ["x.jpg"]
 
 
 class TestSelectionState:

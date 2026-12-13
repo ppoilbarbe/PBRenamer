@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import logging
 import os
-import re
 import time
 from typing import NamedTuple
 
@@ -33,6 +32,7 @@ from pbrenamer.ui.column_sizer import ColumnSizer
 from pbrenamer.ui.dates import date_text
 from pbrenamer.ui.file_info_window import FileInfoWindow
 from pbrenamer.ui.selection_memory import SelectionMemory
+from pbrenamer.ui.sidecar_filter import SidecarFilter
 from pbrenamer.ui.sidecar_groups import SidecarGroups
 from pbrenamer.ui.thumbnails import THUMB_COLUMN, ThumbnailLoader
 from pbrenamer.ui.window_state import WindowState
@@ -53,8 +53,6 @@ _TARGET_ROLE = Qt.ItemDataRole.UserRole + 1
 _SKIPPED_ROLE = Qt.ItemDataRole.UserRole + 2
 _SIDECAR_COLUMN = 3
 _DATE_COLUMN = 4
-_FILTER_DEBOUNCE_MS = 400
-_INVALID_FILTER_STYLE = "QLineEdit { border: 1px solid red; }"
 
 
 class PreviewEntry(NamedTuple):
@@ -110,8 +108,6 @@ class FileListController(QObject):
         self._memory = SelectionMemory()
         self._remember_selection = profiles.DEFAULTS["display"]["remember_selection"]
         self._sidecars = SidecarGroups()
-        self._content_cache = sidecar.ContentCache()
-        self._content_filter: re.Pattern[str] | None = None
         # Sidecars created by a double-click: kept while still empty.
         self._pending_edit: set[str] = set()
         self._sidecar_column = False
@@ -148,14 +144,8 @@ class FileListController(QObject):
         self._ui.chkSortReverse.toggled.connect(self._on_sort_toggled)
 
         # Sidecar content filter
-        self._filter_timer = QTimer(self)
-        self._filter_timer.setSingleShot(True)
-        self._filter_timer.setInterval(_FILTER_DEBOUNCE_MS)
-        self._filter_timer.timeout.connect(self._apply_content_filter)
-        self._ui.cmbSidecarFilter.editTextChanged.connect(self._on_filter_edited)
-        self._ui.cmbSidecarFilter.lineEdit().returnPressed.connect(
-            self._on_filter_return
-        )
+        self._filter = SidecarFilter(self._ui, self)
+        self._filter.changed.connect(self.reload)
 
         # Context menu, selection tracking, file information window
         self._ui.actionFileInfo.triggered.connect(self.show_file_info)
@@ -233,8 +223,8 @@ class FileListController(QObject):
         self._ui.tblFiles.setColumnHidden(_DATE_COLUMN, not self._date_column)
         self._ui.actSidecarFilter.setVisible(self._filter_shown)
         if not self._filter_shown:
-            self._clear_content_filter()
-        self.reload_filter_history()
+            self._filter.clear()
+        self._filter.reload_history()
         self.reload()
 
     def _on_sort_toggled(self) -> None:
@@ -263,12 +253,7 @@ class FileListController(QObject):
             )
         else:
             entries = filetools.get_file_listing(self.current_dir, mode, pattern)
-        if self._content_filter is not None:
-            groups = sidecar.build_sidecar_groups(entries, _cfg.get_sidecar_config())
-            entries = sidecar.filter_by_content(
-                entries, groups, self._content_filter, self._content_cache
-            )
-        return self._sorted(entries)
+        return self._sorted(self._filter.apply(entries))
 
     def _sorted(self, entries: list[tuple[str, str]]) -> list[tuple[str, str]]:
         """Apply the sort options to a by-name listing; folders stay first."""
@@ -328,11 +313,7 @@ class FileListController(QObject):
                 _log.warning("Cannot delete empty sidecar %s: %s", path, exc)
 
     def _needs_groups(self) -> bool:
-        return (
-            self.sidecar_mode_active()
-            or self._sidecar_column
-            or self._content_filter is not None
-        )
+        return self.sidecar_mode_active() or self._sidecar_column or self._filter.active
 
     def reload(self) -> None:
         """List the current directory.  Reloading the same directory keeps
@@ -349,7 +330,7 @@ class FileListController(QObject):
         elif not same_dir:
             self._remember_loaded_dir()
         if not same_dir:
-            self._clear_content_filter()
+            self._filter.clear()
             self._sizer.reset()
         self._last_internal_reload = time.monotonic()
         self._fs_change_timer.stop()
@@ -894,63 +875,9 @@ class FileListController(QObject):
         if created:
             self.reload()
 
-    # ── Sidecar content filter ────────────────────────────────────────────────
-
-    def _on_filter_edited(self, text: str) -> None:
-        line = self._ui.cmbSidecarFilter.lineEdit()
-        try:
-            sidecar.compile_content_filter(text)
-        except re.error:
-            line.setStyleSheet(_INVALID_FILTER_STYLE)
-            self._filter_timer.stop()
-            return
-        line.setStyleSheet("")
-        self._filter_timer.start()
-
-    def _apply_content_filter(self) -> None:
-        text = self._ui.cmbSidecarFilter.currentText()
-        try:
-            regex = sidecar.compile_content_filter(text) if text else None
-        except re.error:
-            return
-        old = self._content_filter.pattern if self._content_filter else None
-        if (regex.pattern if regex else None) == old:
-            return
-        _log.info("Sidecar filter: %r", text)
-        self._content_filter = regex
-        self.reload()
-
-    def _on_filter_return(self) -> None:
-        self._filter_timer.stop()
-        self._apply_content_filter()
-        text = self._ui.cmbSidecarFilter.currentText().strip()
-        if not text or self._content_filter is None:
-            return
-        history = [h for h in profiles.get_history("sidecar_filter") if h != text]
-        history.insert(0, text)
-        del history[profiles.load()["display"]["history_max"] :]
-        profiles.set_history("sidecar_filter", history)
-        self.reload_filter_history()
-
     def reload_filter_history(self) -> None:
         """Refill the sidecar filter list from the profile, keeping the text."""
-        combo = self._ui.cmbSidecarFilter
-        text = combo.currentText()
-        combo.blockSignals(True)
-        combo.clear()
-        combo.addItems(profiles.get_history("sidecar_filter"))
-        combo.setCurrentIndex(-1)
-        combo.setEditText(text)
-        combo.blockSignals(False)
-
-    def _clear_content_filter(self) -> None:
-        self._filter_timer.stop()
-        self._content_filter = None
-        combo = self._ui.cmbSidecarFilter
-        combo.blockSignals(True)
-        combo.setEditText("")
-        combo.lineEdit().setStyleSheet("")
-        combo.blockSignals(False)
+        self._filter.reload_history()
 
     def _apply_sidecar_coloring(self) -> None:
         """Tint sidecar rows (column 0) and surface ambiguity errors for

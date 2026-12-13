@@ -133,6 +133,6 @@ def test_sidecar_filter(window, photo_dir):
     window._files.set_directory(str(photo_dir))
     window._ui.cmbSidecarFilter.setEditText("paris")
     start = time.perf_counter()
-    window._files._apply_content_filter()
+    window._files._filter.apply_pattern()
     _report("sidecar_filter", time.perf_counter() - start)
     assert window._ui.tblFiles.topLevelItemCount() == N_SIDECARS
