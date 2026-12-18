@@ -1,5 +1,5 @@
-"""Actions on the listed files (ported from PBPicat): the File menu, the
-Images menu, the file list context menu, and the image viewer.
+"""Actions on the listed files: the File menu, the Images menu, the file list
+context menu, and the image viewer.
 
 Any file: Open, Open with, Open or create sidecar, Template, Redate, Delete,
 Orphan sidecars, Refresh.  Images and videos only: View (image viewer),

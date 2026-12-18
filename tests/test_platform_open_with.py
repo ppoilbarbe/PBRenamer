@@ -1,7 +1,6 @@
 """Tests for pbrenamer.platform.open_with and its per-OS modules.
 
-Ports PBPicat's ``test_platform_linux.py``, ``test_platform_macos.py`` and
-``test_platform_windows.py``; the MRU list lives in ``settings``.
+The MRU list lives in ``settings``.
 """
 
 import pathlib

@@ -281,7 +281,7 @@ def read_field(path: str, field: str) -> Any | None:
 
 
 # ---------------------------------------------------------------------------
-# Raw tag listing (ported from PBPicat's metadata.py)
+# Raw tag listing
 # ---------------------------------------------------------------------------
 
 # (section title, [(tag, value), ...])

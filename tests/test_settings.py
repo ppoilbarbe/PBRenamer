@@ -491,7 +491,7 @@ class TestSetSidecarSettings:
         mock_dirs = MagicMock()
         mock_dirs.config_home = nested
         monkeypatch.setattr(settings, "_dirs", mock_dirs)
-        profiles.reset(None)
+        profiles.reset()
         set_sidecar_settings({"common_suffixes": []})
         assert (nested / "profiles" / "default" / "sidecar_config.json").exists()
 
@@ -610,7 +610,7 @@ class TestViewerAndOpenWith:
         assert settings.get_viewer_metadata_visible() is True
 
     def test_flag_read_from_text(self):
-        # Values migrated from PBPicat's app.conf are strings.
+        # INI values written by hand are read back as strings.
         settings._settings().setValue("viewer/circular_navigation", "true")
         assert settings.get_viewer_circular() is True
 

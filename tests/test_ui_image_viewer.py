@@ -1,7 +1,7 @@
-"""Tests for pbrenamer.ui.image_viewer (ported from PBPicat).
+"""Tests for pbrenamer.ui.image_viewer.
 
-``ImageViewer`` below wraps the real class with PBPicat's constructor, which
-displayed its file at once, so that the ported tests read as before.
+``ImageViewer`` below wraps the real class with a constructor that displays
+its file at once, which keeps the tests short.
 """
 
 import os

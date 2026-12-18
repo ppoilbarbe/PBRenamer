@@ -1,4 +1,4 @@
-"""Lazy thumbnail loading for the file list (ported from PBPicat).
+"""Lazy thumbnail loading for the file list.
 
 Only the visible rows, plus one screenful on each side, are decoded, by up to
 four background threads.  Scrolling and resizing are debounced; nothing is

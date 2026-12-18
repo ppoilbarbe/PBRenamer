@@ -1,4 +1,4 @@
-"""Windows file-open helpers (ported from PBPicat)."""
+"""Windows file-open helpers."""
 
 from __future__ import annotations
 

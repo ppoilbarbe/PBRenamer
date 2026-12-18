@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ExifImageWidth` / `ExifImageHeight`) are set to its new size, when the file has them
   (#33).
 
+### Removed
+
+- The one-time import of the PBPicat configuration (catalogues as profiles, "Open with"
+  applications, viewer options) and the "Migrating from PBPicat" chapter of the user
+  guide (#35).
+
 ### Fixed
 
 - Renaming a selection after changing **By date** or **Reversed** numbered the files in

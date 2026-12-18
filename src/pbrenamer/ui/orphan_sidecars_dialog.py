@@ -1,5 +1,4 @@
-"""Dialog listing the sidecar files of the folder that have no base file
-(ported from PBPicat)."""
+"""Dialog listing the sidecar files of the folder that have no base file."""
 
 from __future__ import annotations
 

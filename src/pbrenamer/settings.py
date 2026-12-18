@@ -11,7 +11,7 @@ from PySide6.QtCore import QSettings
 
 from pbrenamer import profiles
 from pbrenamer.core import conversion, sidecar
-from pbrenamer.platform import AppDirs, pbpicat_config_dir
+from pbrenamer.platform import AppDirs
 
 _log = logging.getLogger(__name__)
 
@@ -44,15 +44,10 @@ _DEFAULT_OWN_SUFFIX_LISTS = {
 }
 
 
-def configure(
-    config_dir: Path | None = None, *, pbpicat_dir: Path | None = None
-) -> None:
+def configure(config_dir: Path | None = None) -> None:
     """Override the configuration directory used by all settings functions.
 
-    Pass ``None`` to restore the platform default. PBPicat's catalogues are
-    imported from *pbpicat_dir* when the profiles are created; with a custom
-    *config_dir* nothing is imported unless *pbpicat_dir* is given, so that a
-    test or scratch configuration never reads the user's PBPicat settings.
+    Pass ``None`` to restore the platform default.
     """
     global _dirs, _EXTENSION_NORMALIZATION_FILE
     if config_dir is None:
@@ -64,9 +59,7 @@ def configure(
             cache_home=config_dir,
         )
     _EXTENSION_NORMALIZATION_FILE = _dirs.config_home / "extension_normalization.json"
-    if pbpicat_dir is None and config_dir is None:
-        pbpicat_dir = pbpicat_config_dir()
-    profiles.reset(pbpicat_dir)
+    profiles.reset()
 
 
 def config_home() -> Path:

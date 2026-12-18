@@ -14,10 +14,6 @@ Its Schema mode files photos and videos into a folder tree built from a few
 fields, and its optional image tools (thumbnails, viewer, lossless rotation,
 EXIF orientation) cover a whole photo-sorting workflow.
 
-PBRenamer 2.0 replaces **PBPicat**: its catalogues are imported as profiles on
-the first start (see
-[Migrating from PBPicat](https://pbrenamer.readthedocs.io/en/latest/user_guide.html#pbpicat-migration)).
-
 ## Features
 
 - **Live preview** with conflict detection — renamed entries that collide with

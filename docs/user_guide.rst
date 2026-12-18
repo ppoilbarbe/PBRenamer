@@ -1154,7 +1154,7 @@ One folder per profile, ``profiles/NAME/``:
 None of these files are required to exist — deleting any one of them simply
 resets that piece of state to its default the next time PBRenamer starts.
 Deleting the ``profiles`` folder recreates the profiles from the 1.x
-configuration and PBPicat's catalogues, as on the first start of version 2.
+configuration, as on the first start of version 2.
 
 Up to version 2.7, the shortcuts were shared by every profile, in a
 ``shortcuts.json`` file at the top of the configuration folder.  At the
@@ -1167,78 +1167,6 @@ At the following starts, while they are still there, PBRenamer offers to
 delete them, as they are no longer used.  Answering **No** creates the file
 ``keep_v1_files`` in the configuration folder and the question is not asked
 again; delete this file to be asked again.
-
-.. _pbpicat-migration:
-
-Migrating from PBPicat
-----------------------
-
-PBRenamer 2 includes every function of PBPicat, which it replaces: the
-schema, the destination tree, renumbering, the video marker, the image
-viewer, rotations, the sidecar tools and the catalogues.
-
-Automatic import
-~~~~~~~~~~~~~~~~
-
-On its first start, PBRenamer 2 reads PBPicat's configuration (without
-modifying it) and turns each **catalogue** into a **profile** of the same
-name, or ``pbpicat-NAME`` if a profile already has that name.  The imported
-profile opens on the Schema tab with thumbnails, the sidecar column and the
-sidecar filter, and keeps:
-
-* the number and titles of the schema fields, the destination, the video
-  marker and its position, fill gaps;
-* the image and video extensions and the sidecar extensions;
-* the display, viewer and deletion options;
-* the field histories and the last folder.
-
-The **Open with** application lists and the viewer's navigation and
-metadata panel options are imported too.  Window sizes, the language and
-PBPicat's defaults for new catalogues are not.  The settings of PBRenamer
-1.x go to the ``default`` profile.
-
-Where things are now
-~~~~~~~~~~~~~~~~~~~~
-
-.. list-table::
-   :header-rows: 1
-   :widths: 40 60
-
-   * - PBPicat
-     - PBRenamer 2
-   * - Catalogue, catalogue menu
-     - Profile, **Profile** menu
-   * - Catalogue settings, program settings
-     - **Profile → Profile configuration…**, **Edit → Settings…**
-   * - Schema fields, destination, video marker buttons
-     - **Schema** tab
-   * - *Rename All* / *Rename selection*
-     - **Rename** (the selection, or every listed file when none is
-       selected), after a preview
-   * - *Renumber from 1*
-     - **Renumber** (Schema tab with a counter field)
-   * - Tooltip preview of the new name
-     - **Preview** column
-   * - Open, open with, delete, template, orphan sidecars
-     - **File** menu and context menu of the file list
-   * - Rotations, EXIF
-     - **Images** menu and context menu of the file list
-   * - Image viewer
-     - **Images → View** (**Enter**)
-   * - Catalogue on the command line
-     - ``pbrenamer --profile NAME``
-
-What changes
-~~~~~~~~~~~~
-
-* There is no ``pbpicat`` command: start ``pbrenamer``, or
-  ``pbrenamer --profile NAME`` for a given profile.
-* **Rename** and **Renumber** apply what the Preview column shows: compute
-  the preview first (or check **Auto-preview**).
-* A sidecar without a base file is not renamed in schema mode.
-* Every rename can be undone with **Undo**, like rotations, EXIF resets and
-  deletions to a trash.
-* Schemas can also be applied without the GUI, with ``--schema``.
 
 .. _search-patterns:
 

@@ -2,8 +2,7 @@
 
 Run with ``make perf`` (excluded from ``make test``).  The photos are
 generated once in the pytest cache.  Each measure is printed, then checked
-against a budget derived from PBPicat v1.21.0 on the same data (see
-``merge_renamers.md``, task 5.6).
+against a fixed budget.
 """
 
 from __future__ import annotations
@@ -23,9 +22,7 @@ N_PHOTOS = 5000
 N_SIDECARS = 1000
 _SCHEMA_TAB = 1
 
-# Budgets in seconds: about three times PBPicat v1.21.0 on the same data
-# (reload 0.35 s, first thumbnails 0.51 s, 0.009 s per page, filter 0.07 s);
-# PBPicat has no preview column, the preview budgets are absolute.
+# Budgets in seconds.
 BUDGET = {
     "reload": 1.0,
     "first_thumbnails": 1.5,

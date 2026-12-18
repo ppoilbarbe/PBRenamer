@@ -1610,8 +1610,7 @@ class TestWhitespaceLineEdit:
 
 
 # ---------------------------------------------------------------------------
-# HistoryDialog — schema field histories (ports PBPicat's
-# tests/test_ui_history_dialog.py)
+# HistoryDialog — schema field histories
 # ---------------------------------------------------------------------------
 
 

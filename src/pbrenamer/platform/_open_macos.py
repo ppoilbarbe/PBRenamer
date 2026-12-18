@@ -1,4 +1,4 @@
-"""macOS file-open helpers (ported from PBPicat)."""
+"""macOS file-open helpers."""
 
 from __future__ import annotations
 

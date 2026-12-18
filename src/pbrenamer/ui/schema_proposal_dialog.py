@@ -1,5 +1,5 @@
-"""Read-only preview of the schema fields inferred by "Template" (ported
-from PBPicat); the user confirms or cancels."""
+"""Read-only preview of the schema fields inferred by "Template"; the user
+confirms or cancels."""
 
 from __future__ import annotations
 

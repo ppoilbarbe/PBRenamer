@@ -1,4 +1,4 @@
-"""Schema rule panel: PBPicat-style fields, destination, video marker position."""
+"""Schema rule panel: fields, destination, video marker position."""
 
 from __future__ import annotations
 

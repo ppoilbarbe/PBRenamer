@@ -1,4 +1,4 @@
-"""Rename schema: PBPicat-style fields compiled into a pattern-mode rule.
+"""Rename schema: fields compiled into a pattern-mode rule.
 
 A schema is a list of fields.  Non-empty, non-numeric fields (the *parts*)
 form both the directory tree under the destination root and the file name,
@@ -160,7 +160,7 @@ def infer_fields(
     path: str, field_count: int, history: dict[str, list[str]]
 ) -> list[str] | None:
     """Guess the schema fields of *path* from the field histories
-    (``history["field_<i>"]``), as PBPicat's "Template" does.
+    (``history["field_<i>"]``), for the "Template" action.
 
     The stem is split on ``_``; a trailing number marks the counter.  The
     stem parts, then up to three parent directory names, are assigned in

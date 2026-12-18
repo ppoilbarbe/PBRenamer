@@ -1,10 +1,10 @@
-"""Profiles: named sets of per-workflow settings (PBPicat catalogues + presets).
+"""Profiles: named sets of per-workflow settings and pattern presets.
 
 Each profile is a directory ``<config>/profiles/<name>/`` holding::
 
     profile.json        mode, schema settings, display, file and image
                         viewer options, last directory, toolbar state
-    history.json        input histories ({key: [str, ...]}, PBPicat format)
+    history.json        input histories ({key: [str, ...]})
     sidecar_config.json sidecar categories and suffixes (see ``settings``)
     shortcuts.json      directory shortcuts (``Shortcuts`` menu)
     patterns/           search/replace histories and named saves (``PatternPresets``)
@@ -15,7 +15,7 @@ profile always exists: ``default`` is (re)created when there is none, and the
 last visible profile can be neither deleted nor hidden by a rename.  Apart
 from that, ``default`` is a profile like any other.  The ``profiles/`` tree
 is created on first access, after migrating the 1.x configuration into
-``default`` and importing PBPicat's catalogues (``migration``).
+``default`` (``migration``).
 
 The profile selected at start-up is the *default profile* chosen in the
 application settings, or the last profile used when none is chosen.  When
@@ -32,8 +32,6 @@ import logging
 import re
 import shutil
 from pathlib import Path
-
-from pbrenamer.platform.dirs import pbpicat_config_dir
 
 _log = logging.getLogger(__name__)
 
@@ -104,7 +102,6 @@ DEFAULTS: dict = {
 }
 
 _current: str | None = None
-_pbpicat_source: Path | None = pbpicat_config_dir()
 # True once this run has built profiles/ (1.x settings migrated).
 _created = False
 # Start-up profile that was not found (the fallback was selected instead).
@@ -115,15 +112,13 @@ class ProfileError(ValueError):
     """Invalid, missing or protected profile."""
 
 
-def reset(pbpicat_source: Path | None) -> None:
+def reset() -> None:
     """Forget the current profile; the next access re-reads the configuration.
 
-    *pbpicat_source* is the PBPicat directory imported when the profiles are
-    created (None: no import).  Called by ``settings.configure``.
+    Called by ``settings.configure``.
     """
-    global _current, _pbpicat_source, _created, _missing
+    global _current, _created, _missing
     _current = None
-    _pbpicat_source = pbpicat_source
     _created = False
     _missing = None
 
@@ -255,7 +250,7 @@ def missing_startup() -> str | None:
 
 
 def _create_tree(root: Path) -> None:
-    """Build profiles/ from the 1.x configuration and PBPicat's catalogues.
+    """Build profiles/ from the 1.x configuration.
 
     The tree is assembled next to its final place and renamed at the end,
     so an interrupted migration is simply replayed at the next start.
@@ -268,8 +263,6 @@ def _create_tree(root: Path) -> None:
     tmp.mkdir(parents=True)
     config_home = root.parent
     migration.migrate_v1(config_home, tmp / DEFAULT)
-    if _pbpicat_source is not None and _pbpicat_source.is_dir():
-        migration.import_pbpicat(_pbpicat_source, tmp, config_home)
     tmp.rename(root)
     _created = True
 

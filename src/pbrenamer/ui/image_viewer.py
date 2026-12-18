@@ -1,4 +1,4 @@
-"""Non-modal image viewer (ported from PBPicat).
+"""Non-modal image viewer.
 
 Zoom modes, a selection strip for multi-file selections, linear or circular
 navigation through the list, a video placeholder, and the metadata tree

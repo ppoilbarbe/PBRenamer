@@ -1,4 +1,4 @@
-"""Linux (XDG) file-open helpers (ported from PBPicat)."""
+"""Linux (XDG) file-open helpers."""
 
 from __future__ import annotations
 

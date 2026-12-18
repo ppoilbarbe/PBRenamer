@@ -1,7 +1,7 @@
 # Backward compatibility
 
 Operations PBRenamer performs on its own to read the configuration written by
-earlier versions (or by PBPicat, which it replaces), since version 2.0.
+earlier versions, since version 2.0.
 
 Most recent first. Each heading gives the version that introduced the
 operations below it, followed by ` - ` and the version that removed them once
@@ -24,11 +24,12 @@ While 1.x files remain in the configuration directory, the GUI offers to
 delete them at start-up. Answering no creates `keep_v1_files` and the question
 is no longer asked.
 
-## 2.0.0
+## 2.0.0 - Unreleased
 
-On the first start, each PBPicat catalogue is imported as a profile, together
-with PBPicat's "Open with" applications and image viewer options. The PBPicat
-configuration is only read; nothing is imported with a custom `--config-dir`.
+On the first start, each PBPicat catalogue was imported as a profile, together
+with PBPicat's "Open with" applications and image viewer options.
+
+## 2.0.0
 
 On the first start, the 1.x settings (pattern presets, sidecar configuration,
 last directory and toolbar state) are copied into the `default` profile. The

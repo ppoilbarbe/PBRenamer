@@ -432,7 +432,7 @@ class TestFieldType:
 
 
 # ---------------------------------------------------------------------------
-# read_raw_sections (ported from PBPicat's test_metadata.py)
+# read_raw_sections
 # ---------------------------------------------------------------------------
 
 _XMP_SIDECAR = """<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>

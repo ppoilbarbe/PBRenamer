@@ -1,5 +1,5 @@
-"""Lossless image operations (ported from PBPicat): rotation, EXIF orientation,
-and the repair of malformed JPEG SOS headers.
+"""Lossless image operations: rotation, EXIF orientation, and the repair of
+malformed JPEG SOS headers.
 
 JPEG files are rotated by jpegtran (libjpeg-turbo); other formats by Pillow,
 saved without loss where the format allows it.  Pillow and pyexiv2 belong to

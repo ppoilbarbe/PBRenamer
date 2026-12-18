@@ -1,6 +1,6 @@
 """Tests for pbrenamer.core.planner — batch name computation and {newnum}.
 
-Includes the cases of PBPicat's renamer tests (schema examples, numbering,
+Includes the schema cases (schema examples, numbering,
 fill gaps, separate image/video counters, video marker, renumbering),
 expressed as pattern-mode rules: a schema ``A, B, ###`` with destination
 ROOT compiles to search ``{X}`` / replace ``{dest}/A/B/A_B_{newnum:03}``.
@@ -28,7 +28,7 @@ def _touch(directory, *names):
 
 
 def _schema_rule(dest, replace, **kw):
-    """Rule equivalent to a compiled PBPicat schema."""
+    """Rule equivalent to a compiled schema."""
     kw.setdefault("per_category", True)
     return planner.Rule(
         search="{X}",
@@ -47,7 +47,7 @@ def _names(rule, paths, **kw):
 
 
 # ---------------------------------------------------------------------------
-# PBPicat SPEC — § Rename Schema / Examples
+# Schema — examples
 # ---------------------------------------------------------------------------
 
 
@@ -72,7 +72,7 @@ class TestSpecExamples:
 
 
 # ---------------------------------------------------------------------------
-# PBPicat SPEC — § Numbering (max + 1, numeric comparison)
+# Schema — numbering (max + 1, numeric comparison)
 # ---------------------------------------------------------------------------
 
 

@@ -2104,7 +2104,12 @@ msgid ""
 " a rotation, the EXIF tags giving the pixel size of the image "
 "(``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / "
 "``ExifImageHeight``) are set to its new size, when the file has them."
-msgstr "Les rotations et les réinitialisations EXIF conservent la date de modification des fichiers.  Après une rotation, les balises EXIF donnant la taille en pixels de l’image (``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / ``ExifImageHeight``) reçoivent sa nouvelle taille, quand le fichier les contient."
+msgstr ""
+"Les rotations et les réinitialisations EXIF conservent la date de "
+"modification des fichiers.  Après une rotation, les balises EXIF donnant "
+"la taille en pixels de l’image (``ImageWidth`` / ``ImageLength``, "
+"``ExifImageWidth`` / ``ExifImageHeight``) reçoivent sa nouvelle taille, "
+"quand le fichier les contient."
 
 msgid ""
 "From 50 files on, a progress window shows how many files are done (in "
@@ -2495,14 +2500,13 @@ msgid ""
 "None of these files are required to exist — deleting any one of them "
 "simply resets that piece of state to its default the next time PBRenamer "
 "starts. Deleting the ``profiles`` folder recreates the profiles from the "
-"1.x configuration and PBPicat's catalogues, as on the first start of "
-"version 2."
+"1.x configuration, as on the first start of version 2."
 msgstr ""
 "Aucun de ces fichiers n'est obligatoire : en supprimer un remet "
 "simplement l'élément correspondant à sa valeur par défaut au prochain "
 "démarrage de PBRenamer.  Supprimer le dossier ``profiles`` recrée les "
-"profils à partir de la configuration 1.x et des catalogues de PBPicat, "
-"comme au premier démarrage de la version 2."
+"profils à partir de la configuration 1.x, comme au premier démarrage de "
+"la version 2."
 
 msgid ""
 "Up to version 2.7, the shortcuts were shared by every profile, in a "
@@ -2531,166 +2535,6 @@ msgstr ""
 " Répondre **Non** crée le fichier ``keep_v1_files`` dans le dossier de "
 "configuration et la question n'est plus posée ; supprimez ce fichier pour"
 " qu'elle le soit de nouveau."
-
-msgid "Migrating from PBPicat"
-msgstr "Migrer depuis PBPicat"
-
-msgid ""
-"PBRenamer 2 includes every function of PBPicat, which it replaces: the "
-"schema, the destination tree, renumbering, the video marker, the image "
-"viewer, rotations, the sidecar tools and the catalogues."
-msgstr ""
-"PBRenamer 2 reprend toutes les fonctions de PBPicat, qu'il remplace : le "
-"schéma, l'arborescence de destination, la renumérotation, le marqueur "
-"vidéo, le visualiseur d'images, les rotations, les outils sidecar et les "
-"catalogues."
-
-msgid "Automatic import"
-msgstr "Import automatique"
-
-msgid ""
-"On its first start, PBRenamer 2 reads PBPicat's configuration (without "
-"modifying it) and turns each **catalogue** into a **profile** of the same"
-" name, or ``pbpicat-NAME`` if a profile already has that name.  The "
-"imported profile opens on the Schema tab with thumbnails, the sidecar "
-"column and the sidecar filter, and keeps:"
-msgstr ""
-"À son premier démarrage, PBRenamer 2 lit la configuration de PBPicat "
-"(sans la modifier) et transforme chaque **catalogue** en **profil** du "
-"même nom, ou ``pbpicat-NAME`` si un profil porte déjà ce nom.  Le profil "
-"importé s'ouvre sur l'onglet Schéma avec les miniatures, la colonne "
-"sidecar et le filtre sidecar, et conserve :"
-
-msgid ""
-"the number and titles of the schema fields, the destination, the video "
-"marker and its position, fill gaps;"
-msgstr ""
-"le nombre et les titres des champs du schéma, la destination, le marqueur"
-" vidéo et sa position, combler les trous ;"
-
-msgid "the image and video extensions and the sidecar extensions;"
-msgstr "les extensions d'images et de vidéos et les extensions de sidecar ;"
-
-msgid "the display, viewer and deletion options;"
-msgstr "les options d'affichage, du visualiseur et de suppression ;"
-
-msgid "the field histories and the last folder."
-msgstr "les historiques des champs et le dernier dossier."
-
-msgid ""
-"The **Open with** application lists and the viewer's navigation and "
-"metadata panel options are imported too.  Window sizes, the language and "
-"PBPicat's defaults for new catalogues are not.  The settings of PBRenamer"
-" 1.x go to the ``default`` profile."
-msgstr ""
-"Les listes d'applications **Ouvrir avec** et les options de navigation et"
-" de panneau de métadonnées du visualiseur sont aussi importées.  Les "
-"tailles de fenêtres, la langue et les valeurs par défaut de PBPicat pour "
-"les nouveaux catalogues ne le sont pas.  Les réglages de PBRenamer 1.x "
-"vont dans le profil ``default``."
-
-msgid "Where things are now"
-msgstr "Où retrouver les fonctions"
-
-msgid "PBPicat"
-msgstr "PBPicat"
-
-msgid "PBRenamer 2"
-msgstr "PBRenamer 2"
-
-msgid "Catalogue, catalogue menu"
-msgstr "Catalogue, menu des catalogues"
-
-msgid "Profile, **Profile** menu"
-msgstr "Profil, menu **Profil**"
-
-msgid "Catalogue settings, program settings"
-msgstr "Réglages du catalogue, réglages du programme"
-
-msgid "**Profile → Profile configuration…**, **Edit → Settings…**"
-msgstr "**Profil → Configuration du profil…**, **Édition → Préférences…**"
-
-msgid "Schema fields, destination, video marker buttons"
-msgstr "Champs du schéma, destination, boutons du marqueur vidéo"
-
-msgid "**Schema** tab"
-msgstr "Onglet **Schéma**"
-
-msgid "*Rename All* / *Rename selection*"
-msgstr "*Rename All* / *Rename selection*"
-
-msgid ""
-"**Rename** (the selection, or every listed file when none is selected), "
-"after a preview"
-msgstr ""
-"**Renommer** (la sélection, ou tous les fichiers listés s'il n'y a pas de"
-" sélection), après un aperçu"
-
-msgid "*Renumber from 1*"
-msgstr "*Renumber from 1*"
-
-msgid "**Renumber** (Schema tab with a counter field)"
-msgstr "**Renuméroter** (onglet Schéma avec un champ compteur)"
-
-msgid "Tooltip preview of the new name"
-msgstr "Aperçu du nouveau nom en infobulle"
-
-msgid "**Preview** column"
-msgstr "Colonne **Aperçu**"
-
-msgid "Open, open with, delete, template, orphan sidecars"
-msgstr "Ouvrir, ouvrir avec, supprimer, modèle, sidecars orphelins"
-
-msgid "**File** menu and context menu of the file list"
-msgstr "Menu **Fichier** et menu contextuel de la liste des fichiers"
-
-msgid "Rotations, EXIF"
-msgstr "Rotations, EXIF"
-
-msgid "**Images** menu and context menu of the file list"
-msgstr "Menu **Images** et menu contextuel de la liste des fichiers"
-
-msgid "Image viewer"
-msgstr "Visualiseur d'images"
-
-msgid "**Images → View** (**Enter**)"
-msgstr "**Images → Visualiser** (**Entrée**)"
-
-msgid "Catalogue on the command line"
-msgstr "Catalogue en ligne de commande"
-
-msgid "``pbrenamer --profile NAME``"
-msgstr "``pbrenamer --profile NAME``"
-
-msgid "What changes"
-msgstr "Ce qui change"
-
-msgid ""
-"There is no ``pbpicat`` command: start ``pbrenamer``, or ``pbrenamer "
-"--profile NAME`` for a given profile."
-msgstr ""
-"Il n'y a pas de commande ``pbpicat`` : lancez ``pbrenamer``, ou "
-"``pbrenamer --profile NAME`` pour un profil donné."
-
-msgid ""
-"**Rename** and **Renumber** apply what the Preview column shows: compute "
-"the preview first (or check **Auto-preview**)."
-msgstr ""
-"**Renommer** et **Renuméroter** appliquent ce que montre la colonne "
-"Aperçu : calculez d'abord l'aperçu (ou cochez **Aperçu automatique**)."
-
-msgid "A sidecar without a base file is not renamed in schema mode."
-msgstr "En mode schéma, un sidecar sans fichier principal n'est pas renommé."
-
-msgid ""
-"Every rename can be undone with **Undo**, like rotations, EXIF resets and"
-" deletions to a trash."
-msgstr ""
-"Tout renommage peut être défait avec **Annuler**, comme les rotations, "
-"les remises à zéro EXIF et les suppressions vers une corbeille."
-
-msgid "Schemas can also be applied without the GUI, with ``--schema``."
-msgstr "Les schémas peuvent aussi s'appliquer sans interface, avec ``--schema``."
 
 msgid "Search Patterns"
 msgstr "Motifs de recherche"

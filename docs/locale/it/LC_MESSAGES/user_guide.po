@@ -2400,7 +2400,12 @@ msgid ""
 " a rotation, the EXIF tags giving the pixel size of the image "
 "(``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / "
 "``ExifImageHeight``) are set to its new size, when the file has them."
-msgstr "Le rotazioni e i ripristini EXIF conservano la data di modifica dei file.  Dopo una rotazione, i tag EXIF che indicano la dimensione in pixel dell'immagine (``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / ``ExifImageHeight``) ricevono la sua nuova dimensione, quando il file li contiene."
+msgstr ""
+"Le rotazioni e i ripristini EXIF conservano la data di modifica dei file."
+"  Dopo una rotazione, i tag EXIF che indicano la dimensione in pixel "
+"dell'immagine (``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / "
+"``ExifImageHeight``) ricevono la sua nuova dimensione, quando il file li "
+"contiene."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2845,14 +2850,13 @@ msgid ""
 "None of these files are required to exist — deleting any one of them "
 "simply resets that piece of state to its default the next time PBRenamer "
 "starts. Deleting the ``profiles`` folder recreates the profiles from the "
-"1.x configuration and PBPicat's catalogues, as on the first start of "
-"version 2."
+"1.x configuration, as on the first start of version 2."
 msgstr ""
 "Nessuno di questi file è obbligatorio: eliminarne uno riporta "
 "semplicemente l'elemento corrispondente al valore predefinito al "
 "successivo avvio di PBRenamer.  Eliminare la cartella ``profiles`` ricrea"
-" i profili dalla configurazione 1.x e dai cataloghi di PBPicat, come al "
-"primo avvio della versione 2."
+" i profili dalla configurazione 1.x, come al primo avvio della versione "
+"2."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2883,204 +2887,6 @@ msgstr ""
 "il file ``keep_v1_files`` nella cartella di configurazione e la domanda "
 "non viene più posta; eliminare questo file per ricevere di nuovo la "
 "domanda."
-
-# ==AUTO== Automatically translated
-msgid "Migrating from PBPicat"
-msgstr "Migrare da PBPicat"
-
-# ==AUTO== Automatically translated
-msgid ""
-"PBRenamer 2 includes every function of PBPicat, which it replaces: the "
-"schema, the destination tree, renumbering, the video marker, the image "
-"viewer, rotations, the sidecar tools and the catalogues."
-msgstr ""
-"PBRenamer 2 include tutte le funzioni di PBPicat, che sostituisce: lo "
-"schema, l'albero di destinazione, la rinumerazione, il marcatore video, "
-"il visualizzatore di immagini, le rotazioni, gli strumenti sidecar e i "
-"cataloghi."
-
-# ==AUTO== Automatically translated
-msgid "Automatic import"
-msgstr "Importazione automatica"
-
-# ==AUTO== Automatically translated
-msgid ""
-"On its first start, PBRenamer 2 reads PBPicat's configuration (without "
-"modifying it) and turns each **catalogue** into a **profile** of the same"
-" name, or ``pbpicat-NAME`` if a profile already has that name.  The "
-"imported profile opens on the Schema tab with thumbnails, the sidecar "
-"column and the sidecar filter, and keeps:"
-msgstr ""
-"Al primo avvio, PBRenamer 2 legge la configurazione di PBPicat (senza "
-"modificarla) e trasforma ogni **catalogo** in un **profilo** con lo "
-"stesso nome, oppure ``pbpicat-NAME`` se esiste già un profilo con quel "
-"nome.  Il profilo importato si apre sulla scheda Schema con le miniature,"
-" la colonna sidecar e il filtro sidecar, e conserva:"
-
-# ==AUTO== Automatically translated
-msgid ""
-"the number and titles of the schema fields, the destination, the video "
-"marker and its position, fill gaps;"
-msgstr ""
-"il numero e i titoli dei campi dello schema, la destinazione, il "
-"marcatore video e la sua posizione, colmare i vuoti;"
-
-# ==AUTO== Automatically translated
-msgid "the image and video extensions and the sidecar extensions;"
-msgstr "le estensioni di immagini e video e le estensioni dei sidecar;"
-
-# ==AUTO== Automatically translated
-msgid "the display, viewer and deletion options;"
-msgstr "le opzioni di visualizzazione, del visualizzatore e di eliminazione;"
-
-# ==AUTO== Automatically translated
-msgid "the field histories and the last folder."
-msgstr "le cronologie dei campi e l'ultima cartella."
-
-# ==AUTO== Automatically translated
-msgid ""
-"The **Open with** application lists and the viewer's navigation and "
-"metadata panel options are imported too.  Window sizes, the language and "
-"PBPicat's defaults for new catalogues are not.  The settings of PBRenamer"
-" 1.x go to the ``default`` profile."
-msgstr ""
-"Vengono importati anche gli elenchi di applicazioni di **Apri con** e le "
-"opzioni di navigazione e del pannello dei metadati del visualizzatore.  "
-"Non vengono importati le dimensioni delle finestre, la lingua e i valori "
-"predefiniti di PBPicat per i nuovi cataloghi.  Le impostazioni di "
-"PBRenamer 1.x vanno nel profilo ``default``."
-
-# ==AUTO== Automatically translated
-msgid "Where things are now"
-msgstr "Dove si trovano ora le funzioni"
-
-# ==AUTO== Automatically translated
-msgid "PBPicat"
-msgstr "PBPicat"
-
-# ==AUTO== Automatically translated
-msgid "PBRenamer 2"
-msgstr "PBRenamer 2"
-
-# ==AUTO== Automatically translated
-msgid "Catalogue, catalogue menu"
-msgstr "Catalogo, menu dei cataloghi"
-
-# ==AUTO== Automatically translated
-msgid "Profile, **Profile** menu"
-msgstr "Profilo, menu **Profilo**"
-
-# ==AUTO== Automatically translated
-msgid "Catalogue settings, program settings"
-msgstr "Impostazioni del catalogo, impostazioni del programma"
-
-# ==AUTO== Automatically translated
-msgid "**Profile → Profile configuration…**, **Edit → Settings…**"
-msgstr "**Profilo → Configurazione del profilo…**, **Modifica → Impostazioni…**"
-
-# ==AUTO== Automatically translated
-msgid "Schema fields, destination, video marker buttons"
-msgstr "Campi dello schema, destinazione, pulsanti del marcatore video"
-
-# ==AUTO== Automatically translated
-msgid "**Schema** tab"
-msgstr "Scheda **Schema**"
-
-# ==AUTO== Automatically translated
-msgid "*Rename All* / *Rename selection*"
-msgstr "*Rename All* / *Rename selection*"
-
-# ==AUTO== Automatically translated
-msgid ""
-"**Rename** (the selection, or every listed file when none is selected), "
-"after a preview"
-msgstr ""
-"**Rinomina** (la selezione, o tutti i file elencati se non c'è "
-"selezione), dopo un'anteprima"
-
-# ==AUTO== Automatically translated
-msgid "*Renumber from 1*"
-msgstr "*Renumber from 1*"
-
-# ==AUTO== Automatically translated
-msgid "**Renumber** (Schema tab with a counter field)"
-msgstr "**Rinumera** (scheda Schema con un campo contatore)"
-
-# ==AUTO== Automatically translated
-msgid "Tooltip preview of the new name"
-msgstr "Anteprima del nuovo nome nel suggerimento"
-
-# ==AUTO== Automatically translated
-msgid "**Preview** column"
-msgstr "Colonna **Anteprima**"
-
-# ==AUTO== Automatically translated
-msgid "Open, open with, delete, template, orphan sidecars"
-msgstr "Apri, apri con, elimina, modello, sidecar orfani"
-
-# ==AUTO== Automatically translated
-msgid "**File** menu and context menu of the file list"
-msgstr "Menu **File** e menu contestuale dell'elenco dei file"
-
-# ==AUTO== Automatically translated
-msgid "Rotations, EXIF"
-msgstr "Rotazioni, EXIF"
-
-# ==AUTO== Automatically translated
-msgid "**Images** menu and context menu of the file list"
-msgstr "Menu **Immagini** e menu contestuale dell'elenco dei file"
-
-# ==AUTO== Automatically translated
-msgid "Image viewer"
-msgstr "Visualizzatore di immagini"
-
-# ==AUTO== Automatically translated
-msgid "**Images → View** (**Enter**)"
-msgstr "**Immagini → Visualizza** (**Invio**)"
-
-# ==AUTO== Automatically translated
-msgid "Catalogue on the command line"
-msgstr "Catalogo sulla riga di comando"
-
-msgid "``pbrenamer --profile NAME``"
-msgstr "``pbrenamer --profile NAME``"
-
-# ==AUTO== Automatically translated
-msgid "What changes"
-msgstr "Cosa cambia"
-
-# ==AUTO== Automatically translated
-msgid ""
-"There is no ``pbpicat`` command: start ``pbrenamer``, or ``pbrenamer "
-"--profile NAME`` for a given profile."
-msgstr ""
-"Non esiste il comando ``pbpicat``: avviare ``pbrenamer``, oppure "
-"``pbrenamer --profile NAME`` per un dato profilo."
-
-# ==AUTO== Automatically translated
-msgid ""
-"**Rename** and **Renumber** apply what the Preview column shows: compute "
-"the preview first (or check **Auto-preview**)."
-msgstr ""
-"**Rinomina** e **Rinumera** applicano ciò che mostra la colonna "
-"Anteprima: calcolare prima l'anteprima (o spuntare **Anteprima "
-"automatica**)."
-
-# ==AUTO== Automatically translated
-msgid "A sidecar without a base file is not renamed in schema mode."
-msgstr "In modalità schema, un sidecar senza file principale non viene rinominato."
-
-# ==AUTO== Automatically translated
-msgid ""
-"Every rename can be undone with **Undo**, like rotations, EXIF resets and"
-" deletions to a trash."
-msgstr ""
-"Ogni rinomina si può annullare con **Annulla**, come le rotazioni, gli "
-"azzeramenti EXIF e le eliminazioni verso un cestino."
-
-# ==AUTO== Automatically translated
-msgid "Schemas can also be applied without the GUI, with ``--schema``."
-msgstr "Gli schemi si possono applicare anche senza interfaccia, con ``--schema``."
 
 # ==AUTO== Automatically translated
 msgid "Search Patterns"

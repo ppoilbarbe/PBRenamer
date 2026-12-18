@@ -1,7 +1,4 @@
-"""Tests for core/image_io.py and the JPEG helpers of core/image_ops.py.
-
-Ports PBPicat's ``tests/test_image_io.py`` and its ``is_jpeg`` cases.
-"""
+"""Tests for core/image_io.py and the JPEG helpers of core/image_ops.py."""
 
 from __future__ import annotations
 

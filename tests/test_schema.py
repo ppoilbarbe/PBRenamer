@@ -1,8 +1,5 @@
-"""Tests for pbrenamer.core.schema — PBPicat-style rename schemas.
-
-Ports the schema cases of PBPicat's ``tests/test_renamer.py``
-(``validate_schema``, ``build_rename_plan``, ``build_renumber_plan``) and the
-examples of its SPEC, run through the planner.
+"""Tests for pbrenamer.core.schema — rename schemas: validation, renaming and
+renumbering, run through the planner.
 """
 
 import os
@@ -134,7 +131,7 @@ class TestCompileTemplate:
 
 
 # ---------------------------------------------------------------------------
-# compile_rule — renaming (PBPicat build_rename_plan)
+# compile_rule — renaming
 # ---------------------------------------------------------------------------
 
 
@@ -259,7 +256,7 @@ class TestRename:
 
 
 # ---------------------------------------------------------------------------
-# compile_rule — renumbering (PBPicat build_renumber_plan)
+# compile_rule — renumbering
 # ---------------------------------------------------------------------------
 
 

@@ -1,8 +1,7 @@
 """Tests for pbrenamer.profiles — profile set, current profile, contents.
 
-Ports the catalogue cases of PBPicat's ``tests/test_config.py``
-(listing, hidden catalogues, creation, duplication, deletion, last catalogue,
-typed settings, histories).
+Covers listing, hidden profiles, creation, duplication, deletion, last
+profile, typed settings and histories.
 """
 
 import json
@@ -464,19 +463,6 @@ class TestInit:
         (config_dir / "patterns" / "replace.json").write_text('["x"]')
         assert profiles.list_profiles() == ["default"]
         assert not (config_dir / "profiles" / "default" / "patterns").exists()
-
-    def test_no_pbpicat_import_with_custom_config_dir(self, config_dir, tmp_path):
-        source = tmp_path / "pbpicat"
-        (source / "cat").mkdir(parents=True)
-        settings.configure(config_dir)
-        assert profiles.list_profiles() == ["default"]
-
-    def test_configure_without_dir_uses_platform_pbpicat_dir(self, monkeypatch):
-        seen = []
-        monkeypatch.setattr(profiles, "reset", seen.append)
-        monkeypatch.setattr(settings, "pbpicat_config_dir", lambda: "PBPICAT")
-        settings.configure()
-        assert seen == ["PBPICAT"]
 
 
 # ---------------------------------------------------------------------------

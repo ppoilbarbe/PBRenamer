@@ -2002,7 +2002,10 @@ msgid ""
 " a rotation, the EXIF tags giving the pixel size of the image "
 "(``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / "
 "``ExifImageHeight``) are set to its new size, when the file has them."
-msgstr "旋转和重置 EXIF 会保留文件的修改日期。旋转后，图像中给出像素尺寸的 EXIF 标签（\\ ``ImageWidth`` / ``ImageLength``\\ 、\\ ``ExifImageWidth`` / ``ExifImageHeight``\\ ）会更新为新的尺寸（如果文件中有这些标签）。"
+msgstr ""
+"旋转和重置 EXIF 会保留文件的修改日期。旋转后，图像中给出像素尺寸的 EXIF 标签（\\ ``ImageWidth`` / "
+"``ImageLength``\\ 、\\ ``ExifImageWidth`` / ``ExifImageHeight``\\ "
+"）会更新为新的尺寸（如果文件中有这些标签）。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2372,11 +2375,10 @@ msgid ""
 "None of these files are required to exist — deleting any one of them "
 "simply resets that piece of state to its default the next time PBRenamer "
 "starts. Deleting the ``profiles`` folder recreates the profiles from the "
-"1.x configuration and PBPicat's catalogues, as on the first start of "
-"version 2."
+"1.x configuration, as on the first start of version 2."
 msgstr ""
 "这些文件都不是必需的：删除其中任何一个，只会在 PBRenamer 下次启动时将相应状态恢复为默认值。删除 ``profiles`` 文件夹会根据"
-" 1.x 的配置和 PBPicat 的目录重新创建配置文件，就像版本 2 首次启动时那样。"
+" 1.x 的配置重新创建配置文件，就像版本 2 首次启动时那样。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2400,188 +2402,6 @@ msgstr ""
 "1.x 的文件（\\ ``patterns/`` 和位于配置文件夹顶层的 ``sidecar_config.json``\\ ）在版本 2 "
 "首次启动时会被静默复制。之后每次启动时，只要这些文件仍然存在，PBRenamer 都会提议删除它们，因为它们已不再使用。回答 **否** "
 "会在配置文件夹中创建文件 ``keep_v1_files``\\ ，此后不再询问；删除该文件即可再次收到询问。"
-
-# ==AUTO== Automatically translated
-msgid "Migrating from PBPicat"
-msgstr "从 PBPicat 迁移"
-
-# ==AUTO== Automatically translated
-msgid ""
-"PBRenamer 2 includes every function of PBPicat, which it replaces: the "
-"schema, the destination tree, renumbering, the video marker, the image "
-"viewer, rotations, the sidecar tools and the catalogues."
-msgstr ""
-"PBRenamer 2 包含 PBPicat 的全部功能并取代它：模式结构、目标文件夹树、重新编号、视频标记、图片查看器、旋转、Sidecar "
-"工具和目录。"
-
-# ==AUTO== Automatically translated
-msgid "Automatic import"
-msgstr "自动导入"
-
-# ==AUTO== Automatically translated
-msgid ""
-"On its first start, PBRenamer 2 reads PBPicat's configuration (without "
-"modifying it) and turns each **catalogue** into a **profile** of the same"
-" name, or ``pbpicat-NAME`` if a profile already has that name.  The "
-"imported profile opens on the Schema tab with thumbnails, the sidecar "
-"column and the sidecar filter, and keeps:"
-msgstr ""
-"首次启动时，PBRenamer 2 会读取 PBPicat 的配置（不做修改），把每个 **目录** 转换为同名的 "
-"**配置文件**；若已有同名配置文件，则命名为 ``pbpicat-"
-"NAME``。导入的配置文件会在“模式结构”选项卡中打开，启用缩略图、Sidecar 列和 Sidecar 过滤器，并保留："
-
-# ==AUTO== Automatically translated
-msgid ""
-"the number and titles of the schema fields, the destination, the video "
-"marker and its position, fill gaps;"
-msgstr "模式结构字段的数量和标题、目标、视频标记及其位置、填补编号空缺；"
-
-# ==AUTO== Automatically translated
-msgid "the image and video extensions and the sidecar extensions;"
-msgstr "图像和视频扩展名以及 Sidecar 扩展名；"
-
-# ==AUTO== Automatically translated
-msgid "the display, viewer and deletion options;"
-msgstr "显示、查看器和删除选项；"
-
-# ==AUTO== Automatically translated
-msgid "the field histories and the last folder."
-msgstr "字段历史记录和上次的文件夹。"
-
-# ==AUTO== Automatically translated
-msgid ""
-"The **Open with** application lists and the viewer's navigation and "
-"metadata panel options are imported too.  Window sizes, the language and "
-"PBPicat's defaults for new catalogues are not.  The settings of PBRenamer"
-" 1.x go to the ``default`` profile."
-msgstr ""
-"**打开方式** 的应用程序列表以及查看器的导航和元数据面板选项也会导入。窗口尺寸、语言以及 PBPicat "
-"为新目录设置的默认值不会导入。PBRenamer 1.x 的设置会转入 ``default`` 配置文件。"
-
-# ==AUTO== Automatically translated
-msgid "Where things are now"
-msgstr "功能现在的位置"
-
-# ==AUTO== Automatically translated
-msgid "PBPicat"
-msgstr "PBPicat"
-
-# ==AUTO== Automatically translated
-msgid "PBRenamer 2"
-msgstr "PBRenamer 2"
-
-# ==AUTO== Automatically translated
-msgid "Catalogue, catalogue menu"
-msgstr "目录、目录菜单"
-
-# ==AUTO== Automatically translated
-msgid "Profile, **Profile** menu"
-msgstr "配置文件、**配置文件** 菜单"
-
-# ==AUTO== Automatically translated
-msgid "Catalogue settings, program settings"
-msgstr "目录设置、程序设置"
-
-# ==AUTO== Automatically translated
-msgid "**Profile → Profile configuration…**, **Edit → Settings…**"
-msgstr "**配置文件 → 配置文件设置…**、**编辑 → 设置…**"
-
-# ==AUTO== Automatically translated
-msgid "Schema fields, destination, video marker buttons"
-msgstr "模式结构字段、目标、视频标记按钮"
-
-# ==AUTO== Automatically translated
-msgid "**Schema** tab"
-msgstr "**模式结构** 选项卡"
-
-# ==AUTO== Automatically translated
-msgid "*Rename All* / *Rename selection*"
-msgstr "*Rename All* / *Rename selection*"
-
-# ==AUTO== Automatically translated
-msgid ""
-"**Rename** (the selection, or every listed file when none is selected), "
-"after a preview"
-msgstr "**重命名**\\ （所选文件，若未选择则为列表中的所有文件），需先预览"
-
-# ==AUTO== Automatically translated
-msgid "*Renumber from 1*"
-msgstr "*Renumber from 1*"
-
-# ==AUTO== Automatically translated
-msgid "**Renumber** (Schema tab with a counter field)"
-msgstr "**重新编号**\\ （带计数器字段的“模式结构”选项卡）"
-
-# ==AUTO== Automatically translated
-msgid "Tooltip preview of the new name"
-msgstr "工具提示中的新名称预览"
-
-# ==AUTO== Automatically translated
-msgid "**Preview** column"
-msgstr "**预览** 列"
-
-# ==AUTO== Automatically translated
-msgid "Open, open with, delete, template, orphan sidecars"
-msgstr "打开、打开方式、删除、模板、孤立 Sidecar 文件"
-
-# ==AUTO== Automatically translated
-msgid "**File** menu and context menu of the file list"
-msgstr "**文件** 菜单和文件列表的右键菜单"
-
-# ==AUTO== Automatically translated
-msgid "Rotations, EXIF"
-msgstr "旋转、EXIF"
-
-# ==AUTO== Automatically translated
-msgid "**Images** menu and context menu of the file list"
-msgstr "**图像** 菜单和文件列表的右键菜单"
-
-# ==AUTO== Automatically translated
-msgid "Image viewer"
-msgstr "图片查看器"
-
-# ==AUTO== Automatically translated
-msgid "**Images → View** (**Enter**)"
-msgstr "**图像 → 查看**\\ （**Enter**）"
-
-# ==AUTO== Automatically translated
-msgid "Catalogue on the command line"
-msgstr "命令行中的目录"
-
-msgid "``pbrenamer --profile NAME``"
-msgstr "``pbrenamer --profile NAME``"
-
-# ==AUTO== Automatically translated
-msgid "What changes"
-msgstr "有哪些变化"
-
-# ==AUTO== Automatically translated
-msgid ""
-"There is no ``pbpicat`` command: start ``pbrenamer``, or ``pbrenamer "
-"--profile NAME`` for a given profile."
-msgstr ""
-"没有 ``pbpicat`` 命令：请启动 ``pbrenamer``，或用 ``pbrenamer --profile NAME`` "
-"指定配置文件。"
-
-# ==AUTO== Automatically translated
-msgid ""
-"**Rename** and **Renumber** apply what the Preview column shows: compute "
-"the preview first (or check **Auto-preview**)."
-msgstr "**重命名** 和 **重新编号** 应用的是“预览”列显示的内容：请先计算预览（或勾选 **自动预览**）。"
-
-# ==AUTO== Automatically translated
-msgid "A sidecar without a base file is not renamed in schema mode."
-msgstr "在模式结构模式下，没有主文件的 Sidecar 文件不会被重命名。"
-
-# ==AUTO== Automatically translated
-msgid ""
-"Every rename can be undone with **Undo**, like rotations, EXIF resets and"
-" deletions to a trash."
-msgstr "每次重命名都可以用 **撤销** 撤回，旋转、EXIF 重置和移到回收站的删除也一样。"
-
-# ==AUTO== Automatically translated
-msgid "Schemas can also be applied without the GUI, with ``--schema``."
-msgstr "模式结构也可以在无界面模式下用 ``--schema`` 应用。"
 
 # ==AUTO== Automatically translated
 msgid "Search Patterns"

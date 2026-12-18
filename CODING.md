@@ -282,7 +282,7 @@ pytest --no-cov         # skip coverage instrumentation
 
 Tests live in `tests/`, one `test_<module>.py` file per module or widget
 (`test_platform_<module>.py` for `platform/`). Fixture files (sample media,
-PBRenamer 1.x and PBPicat configurations) are in `tests/data/`. Slow tests are
+PBRenamer 1.x configuration) are in `tests/data/`. Slow tests are
 marked `perf`, live in `tests/perf/`, and are excluded by default
 (`make perf` runs them).
 

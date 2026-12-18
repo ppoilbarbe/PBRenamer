@@ -2312,7 +2312,11 @@ msgid ""
 " a rotation, the EXIF tags giving the pixel size of the image "
 "(``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / "
 "``ExifImageHeight``) are set to its new size, when the file has them."
-msgstr "Thao tác xoay và đặt lại EXIF giữ nguyên ngày sửa đổi của tệp.  Sau khi xoay, các thẻ EXIF cho kích thước điểm ảnh của ảnh (``ImageWidth`` / ``ImageLength``, ``ExifImageWidth`` / ``ExifImageHeight``) được cập nhật theo kích thước mới, nếu tệp có các thẻ này."
+msgstr ""
+"Thao tác xoay và đặt lại EXIF giữ nguyên ngày sửa đổi của tệp.  Sau khi "
+"xoay, các thẻ EXIF cho kích thước điểm ảnh của ảnh (``ImageWidth`` / "
+"``ImageLength``, ``ExifImageWidth`` / ``ExifImageHeight``) được cập nhật "
+"theo kích thước mới, nếu tệp có các thẻ này."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2738,13 +2742,12 @@ msgid ""
 "None of these files are required to exist — deleting any one of them "
 "simply resets that piece of state to its default the next time PBRenamer "
 "starts. Deleting the ``profiles`` folder recreates the profiles from the "
-"1.x configuration and PBPicat's catalogues, as on the first start of "
-"version 2."
+"1.x configuration, as on the first start of version 2."
 msgstr ""
 "Không tệp nào trong số này là bắt buộc: xóa bất kỳ tệp nào chỉ đơn giản "
 "đưa phần trạng thái tương ứng về mặc định ở lần khởi động PBRenamer tiếp "
-"theo.  Xóa thư mục ``profiles`` sẽ tạo lại các hồ sơ từ cấu hình 1.x và "
-"các danh mục của PBPicat, như ở lần khởi động đầu tiên của phiên bản 2."
+"theo.  Xóa thư mục ``profiles`` sẽ tạo lại các hồ sơ từ cấu hình 1.x, như"
+" ở lần khởi động đầu tiên của phiên bản 2."
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2773,200 +2776,6 @@ msgstr ""
 "chúng vì chúng không còn được dùng. Trả lời **Không** sẽ tạo tệp "
 "``keep_v1_files`` trong thư mục cấu hình và câu hỏi sẽ không được hỏi "
 "lại; hãy xóa tệp này để được hỏi lại."
-
-# ==AUTO== Automatically translated
-msgid "Migrating from PBPicat"
-msgstr "Chuyển từ PBPicat"
-
-# ==AUTO== Automatically translated
-msgid ""
-"PBRenamer 2 includes every function of PBPicat, which it replaces: the "
-"schema, the destination tree, renumbering, the video marker, the image "
-"viewer, rotations, the sidecar tools and the catalogues."
-msgstr ""
-"PBRenamer 2 có mọi tính năng của PBPicat, chương trình mà nó thay thế: "
-"lược đồ, cây đích, đánh số lại, dấu đánh dấu video, trình xem ảnh, xoay "
-"ảnh, công cụ sidecar và các danh mục."
-
-# ==AUTO== Automatically translated
-msgid "Automatic import"
-msgstr "Nhập tự động"
-
-# ==AUTO== Automatically translated
-msgid ""
-"On its first start, PBRenamer 2 reads PBPicat's configuration (without "
-"modifying it) and turns each **catalogue** into a **profile** of the same"
-" name, or ``pbpicat-NAME`` if a profile already has that name.  The "
-"imported profile opens on the Schema tab with thumbnails, the sidecar "
-"column and the sidecar filter, and keeps:"
-msgstr ""
-"Ở lần khởi động đầu tiên, PBRenamer 2 đọc cấu hình của PBPicat (không sửa"
-" đổi) và biến mỗi **danh mục** thành một **hồ sơ** cùng tên, hoặc "
-"``pbpicat-NAME`` nếu đã có hồ sơ mang tên đó.  Hồ sơ được nhập mở ở thẻ "
-"Lược đồ với hình thu nhỏ, cột sidecar và bộ lọc sidecar, và giữ lại:"
-
-# ==AUTO== Automatically translated
-msgid ""
-"the number and titles of the schema fields, the destination, the video "
-"marker and its position, fill gaps;"
-msgstr ""
-"số lượng và tiêu đề các trường lược đồ, đích, dấu đánh dấu video và vị "
-"trí của nó, lấp khoảng trống;"
-
-# ==AUTO== Automatically translated
-msgid "the image and video extensions and the sidecar extensions;"
-msgstr "phần mở rộng ảnh và video cùng phần mở rộng sidecar;"
-
-# ==AUTO== Automatically translated
-msgid "the display, viewer and deletion options;"
-msgstr "các tùy chọn hiển thị, trình xem và xóa;"
-
-# ==AUTO== Automatically translated
-msgid "the field histories and the last folder."
-msgstr "lịch sử các trường và thư mục cuối cùng."
-
-# ==AUTO== Automatically translated
-msgid ""
-"The **Open with** application lists and the viewer's navigation and "
-"metadata panel options are imported too.  Window sizes, the language and "
-"PBPicat's defaults for new catalogues are not.  The settings of PBRenamer"
-" 1.x go to the ``default`` profile."
-msgstr ""
-"Danh sách ứng dụng của **Mở bằng** và các tùy chọn điều hướng và bảng "
-"siêu dữ liệu của trình xem cũng được nhập.  Kích thước cửa sổ, ngôn ngữ "
-"và các giá trị mặc định của PBPicat cho danh mục mới thì không.  Cài đặt "
-"của PBRenamer 1.x được đưa vào hồ sơ ``default``."
-
-# ==AUTO== Automatically translated
-msgid "Where things are now"
-msgstr "Các tính năng giờ nằm ở đâu"
-
-# ==AUTO== Automatically translated
-msgid "PBPicat"
-msgstr "PBPicat"
-
-# ==AUTO== Automatically translated
-msgid "PBRenamer 2"
-msgstr "PBRenamer 2"
-
-# ==AUTO== Automatically translated
-msgid "Catalogue, catalogue menu"
-msgstr "Danh mục, menu danh mục"
-
-# ==AUTO== Automatically translated
-msgid "Profile, **Profile** menu"
-msgstr "Hồ sơ, menu **Hồ sơ**"
-
-# ==AUTO== Automatically translated
-msgid "Catalogue settings, program settings"
-msgstr "Cài đặt danh mục, cài đặt chương trình"
-
-# ==AUTO== Automatically translated
-msgid "**Profile → Profile configuration…**, **Edit → Settings…**"
-msgstr "**Hồ sơ → Cấu hình hồ sơ…**, **Chỉnh sửa → Cài đặt…**"
-
-# ==AUTO== Automatically translated
-msgid "Schema fields, destination, video marker buttons"
-msgstr "Các trường lược đồ, đích, nút dấu đánh dấu video"
-
-# ==AUTO== Automatically translated
-msgid "**Schema** tab"
-msgstr "Thẻ **Lược đồ**"
-
-# ==AUTO== Automatically translated
-msgid "*Rename All* / *Rename selection*"
-msgstr "*Rename All* / *Rename selection*"
-
-# ==AUTO== Automatically translated
-msgid ""
-"**Rename** (the selection, or every listed file when none is selected), "
-"after a preview"
-msgstr ""
-"**Đổi tên** (vùng chọn, hoặc mọi tệp trong danh sách nếu không chọn gì), "
-"sau khi xem trước"
-
-# ==AUTO== Automatically translated
-msgid "*Renumber from 1*"
-msgstr "*Renumber from 1*"
-
-# ==AUTO== Automatically translated
-msgid "**Renumber** (Schema tab with a counter field)"
-msgstr "**Đánh số lại** (thẻ Lược đồ có trường bộ đếm)"
-
-# ==AUTO== Automatically translated
-msgid "Tooltip preview of the new name"
-msgstr "Xem trước tên mới trong chú giải công cụ"
-
-# ==AUTO== Automatically translated
-msgid "**Preview** column"
-msgstr "Cột **Xem trước**"
-
-# ==AUTO== Automatically translated
-msgid "Open, open with, delete, template, orphan sidecars"
-msgstr "Mở, mở bằng, xóa, mẫu, sidecar mồ côi"
-
-# ==AUTO== Automatically translated
-msgid "**File** menu and context menu of the file list"
-msgstr "Menu **Tệp** và menu ngữ cảnh của danh sách tệp"
-
-# ==AUTO== Automatically translated
-msgid "Rotations, EXIF"
-msgstr "Xoay, EXIF"
-
-# ==AUTO== Automatically translated
-msgid "**Images** menu and context menu of the file list"
-msgstr "Menu **Ảnh** và menu ngữ cảnh của danh sách tệp"
-
-# ==AUTO== Automatically translated
-msgid "Image viewer"
-msgstr "Trình xem ảnh"
-
-# ==AUTO== Automatically translated
-msgid "**Images → View** (**Enter**)"
-msgstr "**Ảnh → Xem** (**Enter**)"
-
-# ==AUTO== Automatically translated
-msgid "Catalogue on the command line"
-msgstr "Danh mục trên dòng lệnh"
-
-msgid "``pbrenamer --profile NAME``"
-msgstr "``pbrenamer --profile NAME``"
-
-# ==AUTO== Automatically translated
-msgid "What changes"
-msgstr "Những gì thay đổi"
-
-# ==AUTO== Automatically translated
-msgid ""
-"There is no ``pbpicat`` command: start ``pbrenamer``, or ``pbrenamer "
-"--profile NAME`` for a given profile."
-msgstr ""
-"Không có lệnh ``pbpicat``: hãy chạy ``pbrenamer``, hoặc ``pbrenamer "
-"--profile NAME`` cho một hồ sơ cụ thể."
-
-# ==AUTO== Automatically translated
-msgid ""
-"**Rename** and **Renumber** apply what the Preview column shows: compute "
-"the preview first (or check **Auto-preview**)."
-msgstr ""
-"**Đổi tên** và **Đánh số lại** áp dụng những gì cột Xem trước hiển thị: "
-"hãy tính bản xem trước trước (hoặc đánh dấu **Xem trước tự động**)."
-
-# ==AUTO== Automatically translated
-msgid "A sidecar without a base file is not renamed in schema mode."
-msgstr "Trong chế độ lược đồ, sidecar không có tệp chính sẽ không được đổi tên."
-
-# ==AUTO== Automatically translated
-msgid ""
-"Every rename can be undone with **Undo**, like rotations, EXIF resets and"
-" deletions to a trash."
-msgstr ""
-"Mọi thao tác đổi tên đều có thể hoàn tác bằng **Hoàn tác**, cũng như xoay"
-" ảnh, đặt lại EXIF và xóa vào thùng rác."
-
-# ==AUTO== Automatically translated
-msgid "Schemas can also be applied without the GUI, with ``--schema``."
-msgstr "Lược đồ cũng có thể áp dụng không cần giao diện, bằng ``--schema``."
 
 # ==AUTO== Automatically translated
 msgid "Search Patterns"

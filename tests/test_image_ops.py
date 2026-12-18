@@ -1,7 +1,7 @@
 """Tests for pbrenamer.core.image_ops — lossless rotation and EXIF orientation.
 
-Ports PBPicat's ``tests/test_image_ops.py`` (``is_jpeg`` and the SOS repair
-are covered by ``test_image_io.py``).  EXIF blocks are written with Pillow.
+``is_jpeg`` and the SOS repair are covered by ``test_image_io.py``.  EXIF blocks
+are written with Pillow.
 """
 
 from __future__ import annotations

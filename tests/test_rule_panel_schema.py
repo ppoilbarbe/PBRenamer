@@ -1,8 +1,7 @@
 """Tests for SchemaRulePanel, instantiated on its own.
 
-Ports the cases of PBPicat's ``tests/test_ui_schema_frame.py`` (validator,
-field histories, video marker position, rebuild) and adds the preview and
-renumbering plans computed by the panel.
+Covers the validator, field histories, video marker position, rebuild, and
+the preview and renumbering plans computed by the panel.
 """
 
 from __future__ import annotations
