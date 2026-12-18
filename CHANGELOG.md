@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.9.0] - 2026-12-18
 
 ### Added
 
@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   After a rotation, the EXIF pixel size tags of the image (`ImageWidth` / `ImageLength`,
   `ExifImageWidth` / `ExifImageHeight`) are set to its new size, when the file has them
   (#33).
+- Build: pixi is pinned to 0.86.0 (CI and pre-commit), and the osx-arm64 platform is
+  declared with `subdir`, which pixi 0.86 requires.
 
 ### Removed
 

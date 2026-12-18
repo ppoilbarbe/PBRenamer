@@ -8,7 +8,7 @@ operations below it, followed by ` - ` and the version that removed them once
 they are removed. An operation removed in another version than the others of
 its heading moves under a heading of its own.
 
-## Unreleased
+## 2.8.0
 
 The `shortcuts.json` shared by every profile up to 2.7 is copied at start-up
 into every profile that has no shortcuts of its own, hidden ones included,
@@ -24,7 +24,7 @@ While 1.x files remain in the configuration directory, the GUI offers to
 delete them at start-up. Answering no creates `keep_v1_files` and the question
 is no longer asked.
 
-## 2.0.0 - Unreleased
+## 2.0.0 - 2.9.0
 
 On the first start, each PBPicat catalogue was imported as a profile, together
 with PBPicat's "Open with" applications and image viewer options.
