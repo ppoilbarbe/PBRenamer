@@ -669,6 +669,56 @@ msgstr ""
 "campos de reemplazo."
 
 # ==AUTO== Automatically translated
+msgid "Event field"
+msgstr "Campo Evento"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"The **Event** field, under the replace field, holds a free text that the "
+"replacement pattern uses through the ``{event}`` field.  It lets one "
+"pattern serve several series of files: only the event changes, not the "
+"pattern (on the command line, give it with ``--event`` instead of typing "
+"the whole ``--replace`` again).  The text cannot contain ``/`` or ``\\``,"
+" which separate folders."
+msgstr ""
+"El campo **Evento**, bajo el campo de reemplazo, contiene un texto libre "
+"que el patrón de reemplazo usa mediante el campo ``{event}``.  Permite "
+"que un mismo patrón sirva para varias series de archivos: solo cambia el "
+"evento, no el patrón (en la línea de comandos, indíquelo con ``--event`` "
+"en lugar de volver a escribir todo el ``--replace``).  El texto no puede "
+"contener ``/`` ni ``\\``, que separan las carpetas."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "For instance, the search pattern ``{X}`` with the replacement::"
+msgstr "Por ejemplo, el patrón de búsqueda ``{X}`` con el reemplazo::"
+
+# ==AUTO== Automatically translated
+msgid ""
+"renames any series of photos after their shooting date and time.  Typing "
+"``Sarah birthday`` in the **Event** field personalizes the series: "
+"``2025-02-09 - Sarah birthday - 15-37-00 - 01.jpg``…"
+msgstr ""
+"renombra cualquier serie de fotos según su fecha y hora de la toma.  "
+"Escribir ``Cumpleaños de Sarah`` en el campo **Evento** personaliza la "
+"serie: ``2025-02-09 - Cumpleaños de Sarah - 15-37-00 - 01.jpg``…"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Like the other fields, ``{event}`` accepts a case, an alignment and a "
+"default: ``{event:+}`` writes it in uppercase.  When the **Event** field "
+"is empty, ``{event}`` is absent: its default is used if it has one "
+"(``{event::}`` gives nothing), otherwise the files are shown in error."
+msgstr ""
+"Como los demás campos, ``{event}`` admite mayúsculas/minúsculas, "
+"alineación y un valor por defecto: ``{event:+}`` lo escribe en "
+"mayúsculas.  Si el campo **Evento** está vacío, ``{event}`` está ausente:"
+" se usa su valor por defecto si lo tiene (``{event::}`` no da nada); si "
+"no, los archivos se muestran con error."
+
+# ==AUTO== Automatically translated
 msgid "Extension mode"
 msgstr "Modo de extensión"
 
@@ -3681,6 +3731,19 @@ msgstr "``{dir}``"
 msgid "Name of the immediate parent folder"
 msgstr "Nombre de la carpeta superior inmediata"
 
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "``{event}``"
+msgstr "``{event}``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Text of the **Event** field (``--event`` in headless mode); absent when "
+"empty (see :ref:`event-field`)"
+msgstr ""
+"Texto del campo **Evento** (``--event`` en modo sin interfaz); ausente si"
+" está vacío (véase :ref:`event-field`)"
+
 #, python-brace-format
 msgid "``{im:Field}``"
 msgstr "``{im:Field}``"
@@ -4376,6 +4439,20 @@ msgstr "``--replace TEXT``"
 # ==AUTO== Automatically translated
 msgid "Replacement string (default: empty string)."
 msgstr "Cadena de reemplazo (por defecto: cadena vacía)."
+
+# ==AUTO== Automatically translated
+msgid "``--event TEXT``"
+msgstr "``--event TEXT``"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Text of the ``{event}`` field of the replacement (see :ref:`event-"
+"field`); it cannot contain ``/`` or ``\\``.  Not available with "
+"``--schema``."
+msgstr ""
+"Texto del campo ``{event}`` del reemplazo (véase :ref:`event-field`); no "
+"puede contener ``/`` ni ``\\``.  No disponible con ``--schema``."
 
 #, python-brace-format
 msgid "``--mode {pattern,regex,plain}``"

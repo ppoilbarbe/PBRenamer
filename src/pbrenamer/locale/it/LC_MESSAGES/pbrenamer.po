@@ -2157,6 +2157,28 @@ msgstr ""
 "contatore, data, token directory)"
 
 # ==AUTO== Automatically translated
+msgid "Event:"
+msgstr "Evento:"
+
+# ==AUTO== Automatically translated
+msgid "e.g. Sarah birthday"
+msgstr "ad es. Compleanno di Sarah"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Text of the {event} field"
+msgstr "Testo del campo {event}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Text put in place of {event} in the replacement pattern, to reuse one "
+"pattern for several series; / and \\ are not allowed"
+msgstr ""
+"Testo messo al posto di {event} nel pattern di sostituzione, per riusare "
+"uno stesso pattern per più serie; / e \\ non sono ammessi"
+
+# ==AUTO== Automatically translated
 msgid "Post-processing"
 msgstr "Post-elaborazione"
 
@@ -2734,6 +2756,14 @@ msgid "Name of the immediate parent folder"
 msgstr "Nome della cartella padre immediata"
 
 # ==AUTO== Automatically translated
+msgid ""
+"Text of the <b>Event</b> field, under the replacement "
+"(<code>--event</code> on the command line); absent when empty"
+msgstr ""
+"Testo del campo <b>Evento</b>, sotto la sostituzione "
+"(<code>--event</code> dalla riga di comando); assente se vuoto"
+
+# ==AUTO== Automatically translated
 msgid "EXIF or IPTC metadata field (images only — see list below)"
 msgstr "Campo metadati EXIF o IPTC (solo immagini — vedere l'elenco sotto)"
 
@@ -3067,6 +3097,16 @@ msgid ""
 msgstr ""
 "Gruppo 1 convertito dalla tabella «months» (ad es. January → 01); «00» se"
 " non è nella tabella"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Photos of a series: shooting date, event, shooting time and counter; set "
+"the Event field to “Sarah birthday” to name the series without changing "
+"the pattern"
+msgstr ""
+"Foto di una serie: data dello scatto, evento, ora dello scatto e "
+"contatore; scrivere «Compleanno di Sarah» nel campo Evento per nominare "
+"la serie senza cambiare il pattern"
 
 # ==AUTO== Automatically translated
 msgid "Replacement fields"

@@ -715,6 +715,35 @@ class TestOnClearPreview:
 # ---------------------------------------------------------------------------
 
 
+class TestPatternEvent:
+    def test_event_in_rule(self, window):
+        window._ui.cmbPatternSearch.setCurrentText("{X}")
+        window._ui.edtPatternEvent.setText("Sarah birthday")
+        assert window._pattern.rule().event == "Sarah birthday"
+
+    def test_separators_refused(self, window, qtbot):
+        edit = window._ui.edtPatternEvent
+        qtbot.keyClicks(edit, "a/b\\c")
+        assert edit.text() == "abc"
+
+    def test_change_schedules_preview(self, window, monkeypatch):
+        called = []
+        monkeypatch.setattr(
+            window._actions, "schedule_preview", lambda: called.append(1)
+        )
+        window._pattern.edited.disconnect()
+        window._pattern.edited.connect(window._actions.schedule_preview)
+        window._ui.edtPatternEvent.setText("x")
+        assert called
+
+    def test_listed_in_help(self):
+        from pbrenamer.ui.pattern_help import replace_html
+
+        html = replace_html()
+        assert "{event}" in html
+        assert "Sarah birthday" in html
+
+
 class TestPatternHelp:
     def test_search_help_created_on_first_call(self, window):
         window._pattern._on_search_help()

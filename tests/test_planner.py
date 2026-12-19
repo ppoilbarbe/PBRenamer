@@ -562,3 +562,19 @@ class TestConversionTables:
         (entry,) = planner.compute_names(rule, paths)
         assert isinstance(entry.error, TableLookupError)
         assert entry.new_name is None
+
+
+class TestEvent:
+    def test_series_named_by_the_event(self, tmp_path):
+        paths = _touch(tmp_path, "IMG_1.jpg", "IMG_2.jpg")
+        rule = planner.Rule(
+            search="{X}", replace="{event} - {newnum:02}", event="Sarah birthday"
+        )
+        names = [e.new_name for e in planner.compute_names(rule, paths)]
+        assert names == ["Sarah birthday - 01.jpg", "Sarah birthday - 02.jpg"]
+
+    def test_no_event_is_an_error(self, tmp_path):
+        paths = _touch(tmp_path, "IMG_1.jpg")
+        rule = planner.Rule(search="{X}", replace="{event}")
+        (entry,) = planner.compute_names(rule, paths)
+        assert entry.new_name is None and entry.error is not None

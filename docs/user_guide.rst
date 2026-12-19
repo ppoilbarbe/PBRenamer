@@ -270,6 +270,31 @@ modes.  See :ref:`replacement-fields` for the complete field reference.
 Click the **?** button next to the replace field to open the non-modal
 Replacement Fields help dialog.
 
+.. _event-field:
+
+Event field
+^^^^^^^^^^^
+
+The **Event** field, under the replace field, holds a free text that the
+replacement pattern uses through the ``{event}`` field.  It lets one pattern
+serve several series of files: only the event changes, not the pattern (on
+the command line, give it with ``--event`` instead of typing the whole
+``--replace`` again).  The text cannot contain ``/`` or ``\``, which separate
+folders.
+
+For instance, the search pattern ``{X}`` with the replacement::
+
+    {im:DateTimeOriginal:%Y-%m-%d} - {event} - {im:DateTimeOriginal:%H-%M-%S} - {newnum:02}
+
+renames any series of photos after their shooting date and time.  Typing
+``Sarah birthday`` in the **Event** field personalizes the series:
+``2025-02-09 - Sarah birthday - 15-37-00 - 01.jpg``…
+
+Like the other fields, ``{event}`` accepts a case, an alignment and a
+default: ``{event:+}`` writes it in uppercase.  When the **Event** field is
+empty, ``{event}`` is absent: its default is used if it has one
+(``{event::}`` gives nothing), otherwise the files are shown in error.
+
 .. _extension-mode:
 
 Extension mode
@@ -1485,6 +1510,10 @@ Available fields
    * - ``{dir}``
      - all modes
      - Name of the immediate parent folder
+   * - ``{event}``
+     - all modes
+     - Text of the **Event** field (``--event`` in headless mode); absent
+       when empty (see :ref:`event-field`)
    * - ``{im:Field}``
      - all modes
      - EXIF or IPTC metadata field (images — see :ref:`image-fields`)
@@ -1768,7 +1797,7 @@ command exits with an error listing the conflicts.
               [--fill-gaps | --no-fill-gaps]
               [--renumber]
               [--video-marker TEXT] [--video-marker-pos N]
-              [--replace TEXT]
+              [--replace TEXT] [--event TEXT]
               [--mode {pattern,regex,plain}]
               [--list {files,dirs,all}]
               [--recurse | --no-recurse]
@@ -1837,6 +1866,11 @@ Rename options
 
 ``--replace TEXT``
     Replacement string (default: empty string).
+
+``--event TEXT``
+    Text of the ``{event}`` field of the replacement (see
+    :ref:`event-field`); it cannot contain ``/`` or ``\``.  Not available
+    with ``--schema``.
 
 ``--mode {pattern,regex,plain}``
     Search mode: ``pattern`` (default), ``regex``, or ``plain``.

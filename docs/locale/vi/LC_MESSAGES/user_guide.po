@@ -649,6 +649,54 @@ msgstr ""
 "thế."
 
 # ==AUTO== Automatically translated
+msgid "Event field"
+msgstr "Trường Sự kiện"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"The **Event** field, under the replace field, holds a free text that the "
+"replacement pattern uses through the ``{event}`` field.  It lets one "
+"pattern serve several series of files: only the event changes, not the "
+"pattern (on the command line, give it with ``--event`` instead of typing "
+"the whole ``--replace`` again).  The text cannot contain ``/`` or ``\\``,"
+" which separate folders."
+msgstr ""
+"Trường **Sự kiện**, bên dưới trường thay thế, chứa một văn bản tự do mà "
+"mẫu thay thế dùng qua trường ``{event}``.  Nhờ đó một mẫu dùng được cho "
+"nhiều loạt tệp: chỉ sự kiện thay đổi, không phải mẫu (trên dòng lệnh, hãy"
+" truyền bằng ``--event`` thay vì gõ lại toàn bộ ``--replace``).  Văn bản "
+"không được chứa ``/`` hay ``\\``, là ký tự phân tách thư mục."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "For instance, the search pattern ``{X}`` with the replacement::"
+msgstr "Ví dụ, mẫu tìm ``{X}`` với mẫu thay thế::"
+
+# ==AUTO== Automatically translated
+msgid ""
+"renames any series of photos after their shooting date and time.  Typing "
+"``Sarah birthday`` in the **Event** field personalizes the series: "
+"``2025-02-09 - Sarah birthday - 15-37-00 - 01.jpg``…"
+msgstr ""
+"đổi tên bất kỳ loạt ảnh nào theo ngày và giờ chụp.  Nhập ``Sinh nhật "
+"Sarah`` vào trường **Sự kiện** sẽ cá nhân hóa loạt ảnh: ``2025-02-09 - "
+"Sinh nhật Sarah - 15-37-00 - 01.jpg``…"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Like the other fields, ``{event}`` accepts a case, an alignment and a "
+"default: ``{event:+}`` writes it in uppercase.  When the **Event** field "
+"is empty, ``{event}`` is absent: its default is used if it has one "
+"(``{event::}`` gives nothing), otherwise the files are shown in error."
+msgstr ""
+"Như các trường khác, ``{event}`` nhận kiểu chữ, căn lề và giá trị mặc "
+"định: ``{event:+}`` viết nó bằng chữ hoa.  Khi trường **Sự kiện** trống, "
+"``{event}`` vắng mặt: giá trị mặc định được dùng nếu có (``{event::}`` "
+"không cho gì), nếu không các tệp hiển thị lỗi."
+
+# ==AUTO== Automatically translated
 msgid "Extension mode"
 msgstr "Chế độ phần mở rộng"
 
@@ -3558,6 +3606,19 @@ msgstr "``{dir}``"
 msgid "Name of the immediate parent folder"
 msgstr "Tên thư mục cha trực tiếp"
 
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "``{event}``"
+msgstr "``{event}``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Text of the **Event** field (``--event`` in headless mode); absent when "
+"empty (see :ref:`event-field`)"
+msgstr ""
+"Văn bản của trường **Sự kiện** (``--event`` ở chế độ không giao diện); "
+"vắng mặt khi trống (xem :ref:`event-field`)"
+
 #, python-brace-format
 msgid "``{im:Field}``"
 msgstr "``{im:Field}``"
@@ -4247,6 +4308,21 @@ msgstr "``--replace TEXT``"
 # ==AUTO== Automatically translated
 msgid "Replacement string (default: empty string)."
 msgstr "Chuỗi thay thế (mặc định: chuỗi rỗng)."
+
+# ==AUTO== Automatically translated
+msgid "``--event TEXT``"
+msgstr "``--event TEXT``"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Text of the ``{event}`` field of the replacement (see :ref:`event-"
+"field`); it cannot contain ``/`` or ``\\``.  Not available with "
+"``--schema``."
+msgstr ""
+"Văn bản của trường ``{event}`` trong mẫu thay thế (xem :ref:`event-"
+"field`); không được chứa ``/`` hay ``\\``.  Không dùng được với "
+"``--schema``."
 
 #, python-brace-format
 msgid "``--mode {pattern,regex,plain}``"

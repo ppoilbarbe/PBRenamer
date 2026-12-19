@@ -52,6 +52,7 @@ def _ns(**kwargs) -> argparse.Namespace:
         renumber=False,
         video_marker=None,
         video_marker_pos=None,
+        event="",
     )
     defaults.update(kwargs)
     return argparse.Namespace(**defaults)
@@ -395,9 +396,29 @@ class TestResolveNs:
             renumber=False,
             video_marker=None,
             video_marker_pos=None,
+            event=None,
         )
         defaults.update(kwargs)
         return argparse.Namespace(**defaults)
+
+    def test_event(self):
+        ns = self._raw_ns(search="foo")
+        _resolve_ns(ns)
+        assert ns.event == ""
+        ns = self._raw_ns(search="foo", event="Sarah birthday")
+        _resolve_ns(ns)
+        assert ns.event == "Sarah birthday"
+
+    @pytest.mark.parametrize("event", ["a/b", "a\\b"])
+    def test_event_with_separator_exits(self, event, capsys):
+        with pytest.raises(SystemExit):
+            _resolve_ns(self._raw_ns(search="foo", event=event))
+        assert "directory separator" in capsys.readouterr().err
+
+    def test_event_refused_with_schema(self, tmp_path):
+        ns = self._raw_ns(schema="A,#", dest=str(tmp_path), event="x")
+        with pytest.raises(SystemExit):
+            _resolve_ns(ns)
 
     def test_search_sets_hardcoded_defaults(self):
         ns = self._raw_ns(search="foo")
@@ -715,6 +736,12 @@ class TestPlan:
         ns = _ns(search="_", replace="-", mode="plain", ext_mode="normalize")
         result = _plan(entries, ns)
         assert result[0][2] == "my-file.png"
+
+    def test_event(self, tmp_path):
+        _make_files(tmp_path, "IMG_1.jpg")
+        entries = [("IMG_1.jpg", str(tmp_path / "IMG_1.jpg"))]
+        ns = _ns(search="IMG_{#}", replace="{event} {1}", event="Sarah birthday")
+        assert _plan(entries, ns)[0][2] == "Sarah birthday 1.jpg"
 
     def test_normalize_mode_uses_configured_case(self, tmp_path):
         _make_files(tmp_path, "a_1.jpeg", "b_2.png")

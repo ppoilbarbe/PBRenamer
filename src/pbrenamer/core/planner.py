@@ -49,6 +49,8 @@ class Rule:
     sidecar_config: SidecarConfig = field(default_factory=SidecarConfig.defaults)
     # Conversion tables available to %table% formats in the replacement.
     conversion_tables: Mapping[str, ConversionTable] = field(default_factory=dict)
+    # Text of {event}; empty makes {event} absent.
+    event: str = ""
 
 
 @dataclass
@@ -92,6 +94,7 @@ def _apply_rule(rule: Rule, stem: str, path: str, counter: int, **fields) -> str
             rule.replace,
             case_insensitive=rule.case_insensitive,
             tables=rule.conversion_tables,
+            event=rule.event,
             **fields,
         )
     elif rule.mode == _repl.SEARCH_PLAIN:
@@ -102,6 +105,7 @@ def _apply_rule(rule: Rule, stem: str, path: str, counter: int, **fields) -> str
             rule.replace,
             case_insensitive=rule.case_insensitive,
             tables=rule.conversion_tables,
+            event=rule.event,
             **fields,
         )
     else:
@@ -113,6 +117,7 @@ def _apply_rule(rule: Rule, stem: str, path: str, counter: int, **fields) -> str
             counter,
             case_insensitive=rule.case_insensitive,
             tables=rule.conversion_tables,
+            event=rule.event,
             **fields,
         )
     return raw

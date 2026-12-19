@@ -17,6 +17,7 @@ from pbrenamer.core.replacement import (
     LiteralSegment,
     ReplacementSyntaxError,
     TableLookupError,
+    event_is_valid,
     parse,
     substitute,
     validate,
@@ -761,3 +762,34 @@ class TestConversionTables:
     def test_counter_default_is_not_a_fallback(self):
         with pytest.raises(TableLookupError):
             self._tsub("{num:%dates%:5}", counter=1)
+
+
+# ---------------------------------------------------------------------------
+# {event}
+# ---------------------------------------------------------------------------
+
+
+class TestEvent:
+    def test_value(self):
+        assert _sub("{event}_{num:02}", event="Sarah birthday") == "Sarah birthday_01"
+
+    def test_options(self):
+        assert _sub("{event:+}", event="Sarah") == "SARAH"
+        assert _sub("{event:*>8}", event="ab cd") == "   Ab Cd"
+
+    def test_empty_is_absent(self):
+        with pytest.raises(FieldResolutionError):
+            _sub("{event}")
+        assert _sub("x{event::}y") == "xy"
+        assert _sub("{event::no event}") == "no event"
+
+    @pytest.mark.parametrize("mode", [SEARCH_PATTERN, SEARCH_REGEX, SEARCH_PLAIN])
+    def test_valid_in_every_mode(self, mode):
+        assert validate(parse("{event}"), mode) == []
+
+    @pytest.mark.parametrize(
+        ("event", "valid"),
+        [("", True), ("Sarah birthday", True), ("a/b", False), ("a\\b", False)],
+    )
+    def test_event_is_valid(self, event, valid):
+        assert event_is_valid(event) is valid

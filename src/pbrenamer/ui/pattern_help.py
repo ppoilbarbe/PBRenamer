@@ -309,20 +309,29 @@ def replace_html() -> str:
         )
         + _row3("{dir}", all_m, _("Name of the immediate parent folder"), _BG1)
         + _row3(
+            "{event}",
+            all_m,
+            _(
+                "Text of the <b>Event</b> field, under the replacement"
+                " (<code>--event</code> on the command line); absent when empty"
+            ),
+        )
+        + _row3(
             "{im:Field}",
             all_m,
             _("EXIF or IPTC metadata field (images only — see list below)"),
+            _BG1,
         )
         + _row3(
             "{au:Field}",
             all_m,
             _("Audio metadata field (mp3, ogg, flac… — see list below)"),
-            _BG1,
         )
         + _row3(
             "{vi:Field}",
             all_m,
             _("Video metadata field (mp4, mkv, avi… — see list below)"),
+            _BG1,
         )
     )
 
@@ -512,6 +521,15 @@ def replace_html() -> str:
                 " “00” when it is not in the table"
             ),
             _BG1,
+        )
+        + _row2(
+            "{im:DateTimeOriginal:%Y-%m-%d} - {event} -"
+            " {im:DateTimeOriginal:%H-%M-%S} - {newnum:02}",
+            _(
+                "Photos of a series: shooting date, event, shooting time and"
+                " counter; set the Event field to “Sarah birthday” to name the"
+                " series without changing the pattern"
+            ),
         )
     )
 

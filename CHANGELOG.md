@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `{event}` replacement field, for every file type and search mode: its text is typed
+  in the new **Event** field of the Pattern tab, or given with `--event` on the command
+  line, so that one replacement pattern serves several series of files. It cannot
+  contain `/` or `\`; when empty, the field is absent (its default applies) (#36).
+
 - **Redate…** can give each image the date it was taken or scanned, read from its
   metadata instead of evenly spaced dates: XMP sidecar first, then EXIF
   (`DateTimeOriginal` / `DateTimeDigitized`, with `OffsetTime*` and `SubSecTime*`),

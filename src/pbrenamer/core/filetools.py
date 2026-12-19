@@ -178,6 +178,7 @@ def _apply_replacement(
     category: str | None = None,
     newnum_probe: bool = False,
     tables: Mapping[str, ConversionTable] | None = None,
+    event: str = "",
 ) -> str | None:
     """Parse and apply *replacement_template*. Returns None on syntax error."""
     from pbrenamer.core import replacement  # local import to avoid circular deps
@@ -196,6 +197,7 @@ def _apply_replacement(
             category=category,
             newnum_probe=newnum_probe,
             tables=tables,
+            event=event,
         )
     except replacement.ReplacementSyntaxError:
         return None
@@ -215,6 +217,7 @@ def rename_using_patterns(
     category: str | None = None,
     newnum_probe: bool = False,
     tables: Mapping[str, ConversionTable] | None = None,
+    event: str = "",
 ) -> tuple[str | None, str | None]:
     """Apply a search/replacement pattern pair to all matches within *name*.
 
@@ -248,6 +251,7 @@ def rename_using_patterns(
             category=category,
             newnum_probe=newnum_probe,
             tables=tables,
+            event=event,
         )
         if result is None:
             _syntax_error = True
@@ -271,6 +275,7 @@ def rename_using_plain_text(
     category: str | None = None,
     newnum_probe: bool = False,
     tables: Mapping[str, ConversionTable] | None = None,
+    event: str = "",
 ) -> tuple[str | None, str | None]:
     """Literal string search; unified replacement syntax.
 
@@ -302,6 +307,7 @@ def rename_using_plain_text(
         category=category,
         newnum_probe=newnum_probe,
         tables=tables,
+        event=event,
     )
     if newname is None:
         return None, None
@@ -323,6 +329,7 @@ def rename_using_regex(
     category: str | None = None,
     newnum_probe: bool = False,
     tables: Mapping[str, ConversionTable] | None = None,
+    event: str = "",
 ) -> tuple[str | None, str | None]:
     """Apply a Python regex substitution to all matches within *name*.
 
@@ -358,6 +365,7 @@ def rename_using_regex(
             category=category,
             newnum_probe=newnum_probe,
             tables=tables,
+            event=event,
         )
         if result is None:
             _syntax_error = True

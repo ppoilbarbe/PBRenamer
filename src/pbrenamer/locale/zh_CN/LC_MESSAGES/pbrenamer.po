@@ -2058,6 +2058,26 @@ msgid ""
 msgstr "显示替换模式帮助（捕获组、计数器、日期、目录标记）"
 
 # ==AUTO== Automatically translated
+msgid "Event:"
+msgstr "事件："
+
+# ==AUTO== Automatically translated
+msgid "e.g. Sarah birthday"
+msgstr "例如：Sarah 的生日"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Text of the {event} field"
+msgstr "{event} 字段的文本"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Text put in place of {event} in the replacement pattern, to reuse one "
+"pattern for several series; / and \\ are not allowed"
+msgstr "在替换模式中替代 {event} 的文本，以便同一模式用于多个系列；不允许使用 / 和 \\"
+
+# ==AUTO== Automatically translated
 msgid "Post-processing"
 msgstr "后处理"
 
@@ -2583,6 +2603,12 @@ msgid "Name of the immediate parent folder"
 msgstr "直接父文件夹名称"
 
 # ==AUTO== Automatically translated
+msgid ""
+"Text of the <b>Event</b> field, under the replacement "
+"(<code>--event</code> on the command line); absent when empty"
+msgstr "<b>事件</b>字段的文本，位于替换下方（命令行中为 <code>--event</code>）；为空时视为缺失"
+
+# ==AUTO== Automatically translated
 msgid "EXIF or IPTC metadata field (images only — see list below)"
 msgstr "EXIF 或 IPTC 元数据字段（仅限图像 — 见下方列表）"
 
@@ -2896,6 +2922,13 @@ msgid ""
 "Group 1 converted by the table “months” (e.g. January → 01); “00” when it"
 " is not in the table"
 msgstr "第 1 组经表“months”转换（例如 January → 01）；不在表中时为“00”"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Photos of a series: shooting date, event, shooting time and counter; set "
+"the Event field to “Sarah birthday” to name the series without changing "
+"the pattern"
+msgstr "系列照片：拍摄日期、事件、拍摄时间和计数器；在“事件”字段中输入“Sarah 的生日”，即可在不修改模式的情况下命名该系列"
 
 # ==AUTO== Automatically translated
 msgid "Replacement fields"

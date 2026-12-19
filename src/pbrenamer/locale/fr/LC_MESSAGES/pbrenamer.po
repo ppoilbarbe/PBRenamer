@@ -1714,6 +1714,24 @@ msgstr ""
 "Afficher l'aide sur les motifs de remplacement (groupes de capture, "
 "compteur, date, jetons de répertoire)"
 
+msgid "Event:"
+msgstr "Événement :"
+
+msgid "e.g. Sarah birthday"
+msgstr "ex. Anniversaire de Sarah"
+
+#, python-brace-format
+msgid "Text of the {event} field"
+msgstr "Texte du champ {event}"
+
+#, python-brace-format
+msgid ""
+"Text put in place of {event} in the replacement pattern, to reuse one "
+"pattern for several series; / and \\ are not allowed"
+msgstr ""
+"Texte mis à la place de {event} dans le motif de remplacement, pour "
+"réutiliser un même motif pour plusieurs séries ; / et \\ sont interdits"
+
 msgid "Post-processing"
 msgstr "Post-traitement"
 
@@ -2175,6 +2193,13 @@ msgstr ""
 msgid "Name of the immediate parent folder"
 msgstr "Nom du dossier parent immédiat"
 
+msgid ""
+"Text of the <b>Event</b> field, under the replacement "
+"(<code>--event</code> on the command line); absent when empty"
+msgstr ""
+"Texte du champ <b>Événement</b>, sous le remplacement "
+"(<code>--event</code> en ligne de commande) ; absent s'il est vide"
+
 msgid "EXIF or IPTC metadata field (images only — see list below)"
 msgstr ""
 "Champ de métadonnées EXIF ou IPTC (images uniquement, voir la liste ci-"
@@ -2441,6 +2466,15 @@ msgid ""
 msgstr ""
 "Groupe 1 converti par la table « months » (par ex. January → 01) ; « 00 »"
 " s’il n’est pas dans la table"
+
+msgid ""
+"Photos of a series: shooting date, event, shooting time and counter; set "
+"the Event field to “Sarah birthday” to name the series without changing "
+"the pattern"
+msgstr ""
+"Photos d'une série : date de prise de vue, événement, heure de prise de "
+"vue et compteur ; saisissez « Anniversaire de Sarah » dans le champ "
+"Événement pour nommer la série sans changer le motif"
 
 msgid "Replacement fields"
 msgstr "Champs de remplacement"

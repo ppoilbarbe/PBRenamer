@@ -2123,6 +2123,28 @@ msgid ""
 msgstr "Hiển thị trợ giúp về mẫu thay thế (nhóm chụp, bộ đếm, ngày, token thư mục)"
 
 # ==AUTO== Automatically translated
+msgid "Event:"
+msgstr "Sự kiện:"
+
+# ==AUTO== Automatically translated
+msgid "e.g. Sarah birthday"
+msgstr "vd. Sinh nhật Sarah"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "Text of the {event} field"
+msgstr "Văn bản của trường {event}"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Text put in place of {event} in the replacement pattern, to reuse one "
+"pattern for several series; / and \\ are not allowed"
+msgstr ""
+"Văn bản thay cho {event} trong mẫu thay thế, để dùng lại một mẫu cho "
+"nhiều loạt; không được dùng / và \\"
+
+# ==AUTO== Automatically translated
 msgid "Post-processing"
 msgstr "Xử lý hậu kỳ"
 
@@ -2684,6 +2706,14 @@ msgid "Name of the immediate parent folder"
 msgstr "Tên thư mục cha trực tiếp"
 
 # ==AUTO== Automatically translated
+msgid ""
+"Text of the <b>Event</b> field, under the replacement "
+"(<code>--event</code> on the command line); absent when empty"
+msgstr ""
+"Văn bản của trường <b>Sự kiện</b>, bên dưới phần thay thế "
+"(<code>--event</code> trên dòng lệnh); vắng mặt khi để trống"
+
+# ==AUTO== Automatically translated
 msgid "EXIF or IPTC metadata field (images only — see list below)"
 msgstr "Trường siêu dữ liệu EXIF hoặc IPTC (chỉ hình ảnh — xem danh sách bên dưới)"
 
@@ -3011,6 +3041,15 @@ msgid ""
 msgstr ""
 "Nhóm 1 được chuyển đổi bằng bảng “months” (vd. January → 01); “00” khi "
 "không có trong bảng"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Photos of a series: shooting date, event, shooting time and counter; set "
+"the Event field to “Sarah birthday” to name the series without changing "
+"the pattern"
+msgstr ""
+"Ảnh của một loạt: ngày chụp, sự kiện, giờ chụp và bộ đếm; nhập “Sinh nhật"
+" Sarah” vào trường Sự kiện để đặt tên loạt mà không đổi mẫu"
 
 # ==AUTO== Automatically translated
 msgid "Replacement fields"

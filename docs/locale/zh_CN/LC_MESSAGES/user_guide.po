@@ -562,6 +562,49 @@ msgid ""
 msgstr "点击替换字段旁的 **?** 按钮可打开非模态的替换字段帮助。"
 
 # ==AUTO== Automatically translated
+msgid "Event field"
+msgstr "事件字段"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"The **Event** field, under the replace field, holds a free text that the "
+"replacement pattern uses through the ``{event}`` field.  It lets one "
+"pattern serve several series of files: only the event changes, not the "
+"pattern (on the command line, give it with ``--event`` instead of typing "
+"the whole ``--replace`` again).  The text cannot contain ``/`` or ``\\``,"
+" which separate folders."
+msgstr ""
+"替换字段下方的\\ **事件**\\ 字段保存一段自由文本，替换模式通过 ``{event}`` "
+"字段使用它。这样同一个模式可用于多个文件系列：只需更改事件，而不必修改模式（在命令行中，用 ``--event`` 指定，而不必重新输入整个 "
+"``--replace``）。文本不能包含用于分隔文件夹的 ``/`` 或 ``\\``。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "For instance, the search pattern ``{X}`` with the replacement::"
+msgstr "例如，搜索模式 ``{X}`` 配合以下替换::"
+
+# ==AUTO== Automatically translated
+msgid ""
+"renames any series of photos after their shooting date and time.  Typing "
+"``Sarah birthday`` in the **Event** field personalizes the series: "
+"``2025-02-09 - Sarah birthday - 15-37-00 - 01.jpg``…"
+msgstr ""
+"可按拍摄日期和时间重命名任意照片系列。在\\ **事件**\\ 字段中输入 ``Sarah 的生日`` 即可为该系列命名：``2025-02-09"
+" - Sarah 的生日 - 15-37-00 - 01.jpg``…"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Like the other fields, ``{event}`` accepts a case, an alignment and a "
+"default: ``{event:+}`` writes it in uppercase.  When the **Event** field "
+"is empty, ``{event}`` is absent: its default is used if it has one "
+"(``{event::}`` gives nothing), otherwise the files are shown in error."
+msgstr ""
+"与其他字段一样，``{event}`` 接受大小写、对齐和默认值：``{event:+}`` 将其写成大写。当\\ **事件**\\ "
+"字段为空时，``{event}`` 视为缺失：若有默认值则使用默认值（``{event::}`` 不产生任何内容），否则文件显示为错误。"
+
+# ==AUTO== Automatically translated
 msgid "Extension mode"
 msgstr "扩展名模式"
 
@@ -3124,6 +3167,17 @@ msgstr "``{dir}``"
 msgid "Name of the immediate parent folder"
 msgstr "直接上级文件夹的名称"
 
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "``{event}``"
+msgstr "``{event}``"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Text of the **Event** field (``--event`` in headless mode); absent when "
+"empty (see :ref:`event-field`)"
+msgstr "\\ **事件**\\ 字段的文本（无界面模式下为 ``--event``）；为空时视为缺失（见 :ref:`event-field`）"
+
 #, python-brace-format
 msgid "``{im:Field}``"
 msgstr "``{im:Field}``"
@@ -3786,6 +3840,20 @@ msgstr "``--replace TEXT``"
 # ==AUTO== Automatically translated
 msgid "Replacement string (default: empty string)."
 msgstr "替换字符串（默认：空字符串）。"
+
+# ==AUTO== Automatically translated
+msgid "``--event TEXT``"
+msgstr "``--event TEXT``"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"Text of the ``{event}`` field of the replacement (see :ref:`event-"
+"field`); it cannot contain ``/`` or ``\\``.  Not available with "
+"``--schema``."
+msgstr ""
+"替换中 ``{event}`` 字段的文本（见 :ref:`event-field`）；不能包含 ``/`` 或 ``\\``。不能与 "
+"``--schema`` 一起使用。"
 
 #, python-brace-format
 msgid "``--mode {pattern,regex,plain}``"

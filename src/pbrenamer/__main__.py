@@ -172,6 +172,15 @@ def _build_parser(*, frozen: bool | None = None) -> argparse.ArgumentParser:
         help="Replacement string (default: empty string)",
     )
     rename_group.add_argument(
+        "--event",
+        metavar="TEXT",
+        default=None,
+        help=(
+            "Text of the {event} field of the replacement, so that one"
+            " replacement serves several series (no / or \\)"
+        ),
+    )
+    rename_group.add_argument(
         "--mode",
         choices=["pattern", "regex", "plain"],
         default=None,
@@ -466,6 +475,15 @@ def _resolve_ns(ns: argparse.Namespace) -> None:
             sys.exit(1)
     if ns.fill_gaps is None:
         ns.fill_gaps = False
+    if ns.event is not None:
+        from pbrenamer.core import replacement
+
+        if not replacement.event_is_valid(ns.event):
+            print(
+                "error: --event cannot contain a directory separator (/ or \\)",
+                file=sys.stderr,
+            )
+            sys.exit(1)
 
     # No CLI flag: only a save makes the search case-insensitive.
     ns.case_insensitive = False
@@ -496,6 +514,7 @@ _PATTERN_DEFAULTS = {
     "case": "none",
     "ext_mode": "keep",
     "sidecar_mode": False,
+    "event": "",
 }
 
 
@@ -537,6 +556,7 @@ _SAVED_FIELDS = {
 # Pattern-mode options that have no meaning with --schema.
 _PATTERN_ONLY = {
     "replace": "--replace",
+    "event": "--event",
     "mode": "--mode",
     "sep": "--sep",
     "case": "--case",
@@ -629,6 +649,7 @@ def _rule(ns: argparse.Namespace):
         remove_accents=ns.accent,
         remove_duplicates=ns.dup,
         capitalization=_CASE_MAP[ns.case] if ns.case != "none" else None,
+        event=ns.event,
         dest_root=ns.dest,
         fill_gaps=ns.fill_gaps,
         renumber=ns.renumber,

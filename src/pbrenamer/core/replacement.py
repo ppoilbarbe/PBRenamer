@@ -35,6 +35,11 @@ Syntax::
     Destination root; only valid at the very start of the result, which
     may contain ``/`` to place the file in sub-directories.
 
+``{event}``
+    Free text of the rename, given apart from the template (Pattern tab,
+    ``--event``), so that one template serves several series; absent when
+    empty.  It cannot contain a directory separator (EVENT_FORBIDDEN_CHARS).
+
 ``{if:category:text}``
     Literal *text* when the file belongs to *category* (image, video,
     audio, other), nothing otherwise.  *text* may contain ``:``.
@@ -77,8 +82,11 @@ _SIMPLE_FIELDS = frozenset(
         "cdatetime",
         "dir",
         "dest",
+        "event",
     }
 )
+# Characters the {event} text may not contain: directory separators.
+EVENT_FORBIDDEN_CHARS = "/\\"
 _GROUP_RE = re.compile(r"^[1-9][0-9]*$")
 _TOKEN_RE = re.compile(r"\{\{|\{([^{}]*)\}")
 # Format naming a conversion table: %name% followed by an optional width.
@@ -177,6 +185,11 @@ class TableLookupError(FieldResolutionError):
         self.value = value
         super().__init__(field)
         self.args = (f"Value {value!r} of {field!r} not found in table {table!r}",)
+
+
+def event_is_valid(event: str) -> bool:
+    """True if *event* can be the value of {event}: no directory separator."""
+    return not any(ch in event for ch in EVENT_FORBIDDEN_CHARS)
 
 
 # ---------------------------------------------------------------------------
@@ -422,6 +435,7 @@ def substitute(
     category: str | None = None,
     newnum_probe: bool = False,
     tables: Mapping[str, ConversionTable] | None = None,
+    event: str = "",
 ) -> str:
     """Resolve all field segments and return the assembled replacement string.
 
@@ -434,6 +448,7 @@ def substitute(
     *newnum_probe* replaces every {newnum} by NEWNUM_MARKER (used to locate
     the counter within the computed name); {dest} always yields DEST_MARKER.
     *tables* are the conversion tables available to ``%table%`` formats.
+    *event* is the text of {event}; empty, the field is absent.
 
     Raises FieldResolutionError if a field is absent and has no default,
     TableLookupError if a value is missing from a table that requires a match.
@@ -491,6 +506,7 @@ def substitute(
             counter=counter,
             now=now,
             newnum=newnum,
+            event=event,
         )
 
         if value is None:
@@ -528,6 +544,7 @@ def _resolve(
     counter: int,
     now: datetime.datetime,
     newnum: int | None = None,
+    event: str = "",
 ) -> object | None:
     name = seg.name
     low = name.lower()
@@ -547,6 +564,9 @@ def _resolve(
 
     if name == "newnum":
         return newnum  # pre-resolved by NewNumState; None if not provided
+
+    if name == "event":
+        return event or None
 
     if name == "date":
         return now.date()

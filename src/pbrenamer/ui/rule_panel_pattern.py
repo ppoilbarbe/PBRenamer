@@ -6,8 +6,8 @@ import logging
 import re
 from collections.abc import Mapping
 
-from PySide6.QtCore import QObject, Qt, Signal
-from PySide6.QtGui import QIcon
+from PySide6.QtCore import QObject, QRegularExpression, Qt, Signal
+from PySide6.QtGui import QIcon, QRegularExpressionValidator
 from PySide6.QtWidgets import QMainWindow, QStyledItemDelegate
 
 import pbrenamer.settings as _cfg
@@ -122,6 +122,12 @@ class PatternRulePanel(QObject):
         for combo in (self._ui.cmbPatternSearch, self._ui.cmbPatternDest):
             combo.setLineEdit(WhitespaceLineEdit())
             disable_inline_completion(combo)
+        # {event} text: no directory separator can be typed or pasted.
+        forbidden = re.escape(_repl.EVENT_FORBIDDEN_CHARS)
+        event = self._ui.edtPatternEvent
+        event.setValidator(
+            QRegularExpressionValidator(QRegularExpression(f"[^{forbidden}]*"), event)
+        )
 
     def populate_pattern_combos(self) -> None:
         self._populate_search_combo()
@@ -173,6 +179,7 @@ class PatternRulePanel(QObject):
         self._ui.cmbPatternDest.currentTextChanged.connect(
             lambda _: self._on_replace_text_changed()
         )
+        self._ui.edtPatternEvent.textChanged.connect(lambda _: self.edited.emit())
 
     # ── Public interface ──────────────────────────────────────────────────────
 
@@ -257,6 +264,7 @@ class PatternRulePanel(QObject):
             capitalization=caps_idx - 1 if caps_idx > 0 else None,
             sidecar_config=_cfg.get_sidecar_config(),
             conversion_tables=_cfg.get_conversion_tables(),
+            event=self._ui.edtPatternEvent.text(),
         )
 
     # ── Validation ────────────────────────────────────────────────────────────

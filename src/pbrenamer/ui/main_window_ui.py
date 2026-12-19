@@ -698,6 +698,9 @@ class Ui_MainWindow:
         # Replace row
         col.addLayout(self._make_replace_row(frame))
 
+        # Event row: text of the {event} field
+        col.addLayout(self._make_event_row(frame))
+
         col.addItem(
             QSpacerItem(20, 5, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
         )
@@ -841,6 +844,28 @@ class Ui_MainWindow:
             )
         )
         row.addWidget(self.btnReplaceHelp)
+
+        return row
+
+    def _make_event_row(self, parent):
+        row = QHBoxLayout()
+
+        lbl = QLabel(_("Event:"), parent)
+        lbl.setMinimumWidth(60)
+        row.addWidget(lbl)
+
+        self.edtPatternEvent = QLineEdit(parent)
+        self.edtPatternEvent.setClearButtonEnabled(True)
+        self.edtPatternEvent.setPlaceholderText(_("e.g. Sarah birthday"))
+        self.edtPatternEvent.setToolTip(_("Text of the {event} field"))
+        self.edtPatternEvent.setStatusTip(
+            _(
+                "Text put in place of {event} in the replacement pattern, to"
+                " reuse one pattern for several series; / and \\ are not allowed"
+            )
+        )
+        lbl.setBuddy(self.edtPatternEvent)
+        row.addWidget(self.edtPatternEvent)
 
         return row
 
