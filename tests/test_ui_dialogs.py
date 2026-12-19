@@ -214,6 +214,19 @@ class TestSettingsDialog:
         assert dlg._ui.cmbLanguage.count() > 0
         assert dlg._ui.cmbLanguage.itemData(0) == ""
 
+    def test_extension_case_saved_at_once(self, qtbot: QtBot, window_state):
+        from pbrenamer import settings
+        from pbrenamer.ui.settings_dialog import SettingsDialog
+
+        settings.set_extension_normalization_case("lower")
+        dlg = SettingsDialog(window_state)
+        qtbot.addWidget(dlg)
+        combo = dlg._ui.cmbExtensionCase
+        assert combo.currentData() == "lower"
+        combo.setCurrentIndex(combo.findData("upper"))
+        dlg.reject()
+        assert settings.get_extension_normalization_case() == "upper"
+
     def test_accept_persists_settings(self, qtbot: QtBot, window_state):
         from pbrenamer.ui.settings_dialog import SettingsDialog
 

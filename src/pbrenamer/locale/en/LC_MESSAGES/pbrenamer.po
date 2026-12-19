@@ -440,15 +440,14 @@ msgstr ""
 "Could not determine a template for “{name}”.\n"
 "No part of the file name matches any field history."
 
+msgid "Reading the dates of the images…"
+msgstr "Reading the dates of the images…"
+
 msgid "Redate"
 msgstr "Redate"
 
-msgid ""
-"Files can only be redated within a single folder.\n"
-"Uncheck “Recursive”, then try again."
-msgstr ""
-"Files can only be redated within a single folder.\n"
-"Uncheck “Recursive”, then try again."
+msgid "Only within a single folder: uncheck “Recursive” to use it."
+msgstr "Only within a single folder: uncheck “Recursive” to use it."
 
 msgid "The dates of the files cannot be read."
 msgstr "The dates of the files cannot be read."
@@ -2722,9 +2721,27 @@ msgstr "{n} min"
 msgid "{n} s"
 msgstr "{n} s"
 
+msgid "At least two files are needed."
+msgstr "At least two files are needed."
+
 #, python-brace-format
 msgid "{n} file(s) to redate."
 msgstr "{n} file(s) to redate."
+
+msgid "No file has this date in its metadata."
+msgstr "No file has this date in its metadata."
+
+#, python-brace-format
+msgid ""
+"{n} file(s) to redate from their metadata,\n"
+"from {first} to {last}."
+msgstr ""
+"{n} file(s) to redate from their metadata,\n"
+"from {first} to {last}."
+
+#, python-brace-format
+msgid "{n} file(s) without this date left unchanged."
+msgstr "{n} file(s) without this date left unchanged."
 
 #, python-brace-format
 msgid ""
@@ -2747,11 +2764,39 @@ msgid "The last date is too far in the future."
 msgstr "The last date is too far in the future."
 
 msgid ""
-"The modification dates are set again, evenly spaced, in the order of the "
-"list: the first file gets the start date."
+"The modification dates are set again: evenly spaced in the order of the "
+"list, or to the date each image was taken."
 msgstr ""
-"The modification dates are set again, evenly spaced, in the order of the "
-"list: the first file gets the start date."
+"The modification dates are set again: evenly spaced in the order of the "
+"list, or to the date each image was taken."
+
+msgid "New dates"
+msgstr "New dates"
+
+msgid "Evenly spaced"
+msgstr "Evenly spaced"
+
+msgid "In the order of the list: the first file gets the start date"
+msgstr "In the order of the list: the first file gets the start date"
+
+msgid "From the metadata:"
+msgstr "From the metadata:"
+
+msgid ""
+"Date read in the XMP sidecar, the EXIF or the XMP of each image; a "
+"sidecar gets the date of its main file"
+msgstr ""
+"Date read in the XMP sidecar, the EXIF or the XMP of each image; a "
+"sidecar gets the date of its main file"
+
+msgid "Shooting date"
+msgstr "Shooting date"
+
+msgid "Digitization date"
+msgstr "Digitization date"
+
+msgid "When an image lacks this date, its other date is used"
+msgstr "When an image lacks this date, its other date is used"
 
 msgid "Start date"
 msgstr "Start date"
@@ -3051,10 +3096,31 @@ msgstr "A restart is required for the language change to take effect."
 
 msgid ""
 "Extensions mapped here are applied by the \"Normalize extension\" mode. "
-"Matching is case-insensitive; extensions not listed are left unchanged."
+"Matching is case-insensitive; extensions not listed are not replaced. The"
+" extension case then applies to every extension."
 msgstr ""
 "Extensions mapped here are applied by the \"Normalize extension\" mode. "
-"Matching is case-insensitive; extensions not listed are left unchanged."
+"Matching is case-insensitive; extensions not listed are not replaced. The"
+" extension case then applies to every extension."
+
+msgid "Unchanged"
+msgstr "Unchanged"
+
+msgid "Lowercase"
+msgstr "Lowercase"
+
+msgid "Uppercase"
+msgstr "Uppercase"
+
+msgid ""
+"Case given to every extension by the \"Normalize extension\" mode, after "
+"the table, whether it is listed or not"
+msgstr ""
+"Case given to every extension by the \"Normalize extension\" mode, after "
+"the table, whether it is listed or not"
+
+msgid "Extension case:"
+msgstr "Extension case:"
 
 msgid "Extension normalization table"
 msgstr "Extension normalization table"

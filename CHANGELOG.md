@@ -4,6 +4,41 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Redate…** can give each image the date it was taken or scanned, read from its
+  metadata instead of evenly spaced dates: XMP sidecar first, then EXIF
+  (`DateTimeOriginal` / `DateTimeDigitized`, with `OffsetTime*` and `SubSecTime*`),
+  then embedded XMP; raw and HEIF images through pyexiv2 when it is installed. Files
+  without such a date are left unchanged, a sidecar gets the date of its main file, and
+  this mode also works with **Recursive**. The dialog remembers the last mode and date
+  used.
+- **Extension case** setting in the *Extension Normalization* tab of the settings:
+  **Unchanged** (default, the former behaviour), **Lowercase** or **Uppercase**. The
+  *Normalize extension* mode (`--ext-mode normalize`) applies it after the table, to
+  every extension, listed in the table or not. It is shown by `--status` as
+  `extension_normalization_case`.
+
+### Changed
+
+- **Redate…** is available from one file on (the evenly spaced mode still needs two)
+  and no longer refuses to open in **Recursive** mode, where only the metadata mode is
+  offered.
+- Package metadata: the development status is now "Production/Stable" instead of
+  "Alpha".
+- Tests: pytest no longer lists each test by default; `make test ARGS="-v"` (or any
+  other pytest option, also with `make coverage`) brings the list back.
+- The "Preview: … item(s), mode=…" message, written at each preview refresh, is now
+  logged at DEBUG level instead of INFO.
+
+### Fixed
+
+- The metadata panel was empty for an image that exiv2 refuses to open (e.g. a damaged
+  Canon maker note): its EXIF and IPTC tags are now read with Pillow instead, and its
+  XMP sidecar is still shown.
+
 ## [2.9.0] - 2026-12-18
 
 ### Added

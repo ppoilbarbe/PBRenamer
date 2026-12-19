@@ -611,6 +611,7 @@ def _rule(ns: argparse.Namespace):
                 sidecar_config=_settings.get_sidecar_config(),
                 ext_mode=ns.ext_mode,
                 normalization=_settings.get_extension_normalization_map(),
+                normalization_case=_settings.get_extension_normalization_case(),
             )
         except schema.SchemaError as exc:
             print(f"error: invalid schema: {exc}", file=sys.stderr)
@@ -623,6 +624,7 @@ def _rule(ns: argparse.Namespace):
         case_insensitive=getattr(ns, "case_insensitive", False),
         ext_mode=ns.ext_mode,
         normalization=_settings.get_extension_normalization_map(),
+        normalization_case=_settings.get_extension_normalization_case(),
         spaces=_SEP_MAP[ns.sep] if ns.sep != "none" else None,
         remove_accents=ns.accent,
         remove_duplicates=ns.dup,

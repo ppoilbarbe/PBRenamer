@@ -547,16 +547,18 @@ msgstr ""
 "Ни одна часть имени файла не совпадает с историей полей."
 
 # ==AUTO== Automatically translated
+msgid "Reading the dates of the images…"
+msgstr "Чтение дат изображений…"
+
+# ==AUTO== Automatically translated
 msgid "Redate"
 msgstr "Изменение дат"
 
 # ==AUTO== Automatically translated
-msgid ""
-"Files can only be redated within a single folder.\n"
-"Uncheck “Recursive”, then try again."
+msgid "Only within a single folder: uncheck “Recursive” to use it."
 msgstr ""
-"Изменить даты можно только у файлов одной папки.\n"
-"Снимите флажок «Рекурсивно» и повторите попытку."
+"Только в пределах одной папки: снимите флажок «Рекурсивно», чтобы "
+"использовать."
 
 # ==AUTO== Automatically translated
 msgid "The dates of the files cannot be read."
@@ -3454,9 +3456,31 @@ msgid "{n} s"
 msgstr "{n} с"
 
 # ==AUTO== Automatically translated
+msgid "At least two files are needed."
+msgstr "Нужно не менее двух файлов."
+
+# ==AUTO== Automatically translated
 #, python-brace-format
 msgid "{n} file(s) to redate."
 msgstr "Файлов для изменения даты: {n}."
+
+# ==AUTO== Automatically translated
+msgid "No file has this date in its metadata."
+msgstr "Ни у одного файла нет этой даты в метаданных."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"{n} file(s) to redate from their metadata,\n"
+"from {first} to {last}."
+msgstr ""
+"Файлов для изменения даты по метаданным: {n},\n"
+"с {first} по {last}."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) without this date left unchanged."
+msgstr "Файлов без этой даты, оставленных без изменений: {n}."
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -3485,11 +3509,47 @@ msgstr "Последняя дата слишком далеко в будуще�
 
 # ==AUTO== Automatically translated
 msgid ""
-"The modification dates are set again, evenly spaced, in the order of the "
-"list: the first file gets the start date."
+"The modification dates are set again: evenly spaced in the order of the "
+"list, or to the date each image was taken."
 msgstr ""
-"Даты изменения задаются заново, с равным шагом, в порядке списка: первый "
-"файл получает начальную дату."
+"Даты изменения задаются заново: равномерно в порядке списка или по дате "
+"съёмки каждого изображения."
+
+# ==AUTO== Automatically translated
+msgid "New dates"
+msgstr "Новые даты"
+
+# ==AUTO== Automatically translated
+msgid "Evenly spaced"
+msgstr "Равномерно"
+
+# ==AUTO== Automatically translated
+msgid "In the order of the list: the first file gets the start date"
+msgstr "В порядке списка: первый файл получает начальную дату"
+
+# ==AUTO== Automatically translated
+msgid "From the metadata:"
+msgstr "По метаданным:"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Date read in the XMP sidecar, the EXIF or the XMP of each image; a "
+"sidecar gets the date of its main file"
+msgstr ""
+"Дата из XMP-файла sidecar, EXIF или XMP каждого изображения; файл sidecar"
+" получает дату своего основного файла"
+
+# ==AUTO== Automatically translated
+msgid "Shooting date"
+msgstr "Дата съёмки"
+
+# ==AUTO== Automatically translated
+msgid "Digitization date"
+msgstr "Дата оцифровки"
+
+# ==AUTO== Automatically translated
+msgid "When an image lacks this date, its other date is used"
+msgstr "Если у изображения нет этой даты, используется другая его дата"
 
 # ==AUTO== Automatically translated
 msgid "Start date"
@@ -3873,11 +3933,37 @@ msgstr "Для вступления изменения языка в силу т
 # ==AUTO== Automatically translated
 msgid ""
 "Extensions mapped here are applied by the \"Normalize extension\" mode. "
-"Matching is case-insensitive; extensions not listed are left unchanged."
+"Matching is case-insensitive; extensions not listed are not replaced. The"
+" extension case then applies to every extension."
 msgstr ""
 "Сопоставленные здесь расширения применяются режимом «Нормализовать "
 "расширение». Сравнение не учитывает регистр; расширения, отсутствующие в "
-"списке, не изменяются."
+"списке, не заменяются. Затем регистр расширения применяется ко всем "
+"расширениям."
+
+# ==AUTO== Automatically translated
+msgid "Unchanged"
+msgstr "Без изменений"
+
+# ==AUTO== Automatically translated
+msgid "Lowercase"
+msgstr "Нижний регистр"
+
+# ==AUTO== Automatically translated
+msgid "Uppercase"
+msgstr "Верхний регистр"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Case given to every extension by the \"Normalize extension\" mode, after "
+"the table, whether it is listed or not"
+msgstr ""
+"Регистр, который режим «Нормализовать расширение» задаёт каждому "
+"расширению после таблицы, есть ли оно в ней или нет"
+
+# ==AUTO== Automatically translated
+msgid "Extension case:"
+msgstr "Регистр расширения:"
 
 # ==AUTO== Automatically translated
 msgid "Extension normalization table"

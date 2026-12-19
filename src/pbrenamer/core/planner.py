@@ -31,6 +31,8 @@ class Rule:
     case_insensitive: bool = False
     ext_mode: str = "keep"
     normalization: dict[str, str] | None = None
+    # Case of a normalized extension: filetools.EXTENSION_CASES.
+    normalization_case: str = "keep"
     # Post-processing: filetools.replace_spaces / replace_capitalization
     # modes, or None when disabled.
     spaces: int | None = None
@@ -392,7 +394,9 @@ def _compute_one(
         stem, stem_path, ext = name, path, ""
     else:
         stem, stem_path, ext = _stem, _stem_path, orig_ext
-        ext = filetools.apply_extension_mode(ext, rule.ext_mode, rule.normalization)
+        ext = filetools.apply_extension_mode(
+            ext, rule.ext_mode, rule.normalization, rule.normalization_case
+        )
 
     def render(**fields) -> str | None:
         raw = _apply_rule(rule, stem, path, counter, category=category, **fields)

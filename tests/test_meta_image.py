@@ -497,14 +497,39 @@ class TestReadRawSections:
         assert ("dc.subject", "a, b") in rows
 
     @needs_pyexiv2
-    def test_pyexiv2_open_error(self, tmp_path, monkeypatch):
+    def test_pyexiv2_open_error_falls_back_to_pillow(self, tmp_path, monkeypatch):
+        """exiv2 refuses the image (damaged maker note): Pillow reads its
+        EXIF, and the sidecar is still read by pyexiv2."""
+        import pyexiv2
+
+        image = _jpeg_with_exif(tmp_path / "photo.jpg")
+        sidecar = tmp_path / "photo.xmp"
+        sidecar.write_text(_XMP_SIDECAR)
+        real = pyexiv2.Image
+
+        def image_class(path, *args):
+            if path == image:
+                raise RuntimeError("Directory Canon with 15104 entries")
+            return real(path, *args)
+
+        monkeypatch.setattr(pyexiv2, "Image", image_class)
+        sections = dict(image_meta.read_raw_sections(image, [str(sidecar)]))
+        assert sections["EXIF"] == [("Make", "ACME")]
+        assert ("dc.title", "Hello Title") in sections["XMP (sidecar)"]
+
+    @needs_pyexiv2
+    def test_pyexiv2_and_pillow_open_errors(self, tmp_path, monkeypatch):
         import pyexiv2
 
         def boom(*_a):
             raise RuntimeError("bad file")
 
         monkeypatch.setattr(pyexiv2, "Image", boom)
-        assert image_meta.read_raw_sections(str(tmp_path / "x.jpg")) == []
+        sidecar = tmp_path / "x.xmp"
+        sidecar.write_text(_XMP_SIDECAR)
+        assert (
+            image_meta.read_raw_sections(str(tmp_path / "x.jpg"), [str(sidecar)]) == []
+        )
 
     @needs_pyexiv2
     def test_pyexiv2_reader_error(self, tmp_path, monkeypatch):

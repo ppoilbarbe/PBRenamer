@@ -10,7 +10,6 @@ every listed file).
 
 from __future__ import annotations
 
-import itertools
 import logging
 import os
 
@@ -20,6 +19,7 @@ from PySide6.QtWidgets import QDialog, QMessageBox
 import pbrenamer.settings as _cfg
 from pbrenamer import profiles
 from pbrenamer.core import filetools, image_ops, redate, schema, sidecar
+from pbrenamer.core.capture_date import DateSource
 from pbrenamer.core.trash import CrossDeviceError, SessionTrash
 from pbrenamer.core.undo import (
     DeleteEntry,
@@ -445,36 +445,53 @@ class FileActions(QObject):
         return [p for p in paths if p and os.path.isfile(p)]
 
     def _can_redate(self) -> bool:
-        """True with at least 2 redate targets.  Called at each selection
-        change: stops at the second file, the others are not looked at."""
+        """True with at least 1 redate target.  Called at each selection
+        change: stops at the first file, the others are not looked at."""
         items = self._ui.tblFiles.selectedItems() or self._files.all_items()
         paths = (item.data(0, Qt.ItemDataRole.UserRole) for item in items)
-        files = (p for p in paths if p and os.path.isfile(p))
-        return len(list(itertools.islice(files, 2))) == 2
+        return any(p and os.path.isfile(p) for p in paths)
+
+    def _capture_dates(
+        self, paths: list[str]
+    ) -> dict[DateSource, list[int | None]] | None:
+        """Capture dates of *paths* (see redate.metadata_dates()), with a
+        progress window; None when cancelled."""
+        bases = list(dict.fromkeys(self._files.base_of(p) for p in paths))
+        sidecars = self._files.sidecars_map(bases)
+        label = _("Reading the dates of the images…")
+        with FileProgress(self._window, label, len(bases)) as progress:
+            return redate.metadata_dates(
+                paths, self._files.base_of, sidecars, progress.step
+            )
 
     def redate_selected(self) -> None:
         """Ask for the dates, then set them (undoable); report the failures."""
         title = _("Redate")
-        if self._ui.chkRecursive.isChecked():
-            _warn(
-                self._window,
-                title,
-                _(
-                    "Files can only be redated within a single folder.\n"
-                    "Uncheck “Recursive”, then try again."
-                ),
-            )
-            return
         paths = self.redate_targets()
-        if len(paths) < 2:
+        if not paths:
             return
+        spaced_problem = ""
+        if self._ui.chkRecursive.isChecked():
+            spaced_problem = _(
+                "Only within a single folder: uncheck “Recursive” to use it."
+            )
         # The dates of the sidecars would widen the range for no reason.
         mains = [p for p in paths if self._files.base_of(p) == p]
         limits = redate.mtimes(mains) or redate.mtimes(paths)
         if limits is None:
             _warn(self._window, title, _("The dates of the files cannot be read."))
             return
-        dialog = RedateDialog(len(paths), *limits, self._window_state, self._window)
+        metadata = self._capture_dates(paths)
+        if metadata is None:
+            return
+        dialog = RedateDialog(
+            len(paths),
+            *limits,
+            self._window_state,
+            self._window,
+            metadata=metadata,
+            spaced_problem=spaced_problem,
+        )
         accepted = _exec_dialog(dialog) == QDialog.DialogCode.Accepted
         dates = dialog.dates() if accepted else []
         dialog.deleteLater()

@@ -592,10 +592,13 @@ msgid ""
 "*Normalize extension* — the extension is looked up (case-insensitively) "
 "in the extension normalization table (**Edit → Settings… → Extension "
 "Normalization** tab) and replaced accordingly (e.g. ``.jpeg`` → "
-"``.jpg``); left unchanged if not found in the table."
+"``.jpg``); left unchanged if not found in the table.  The **Extension "
+"case** chosen in the same tab is then applied to every extension, listed "
+"in the table or not."
 msgstr ""
 "*标准化扩展名*：在扩展名标准化表（**编辑 → 设置… → 扩展名标准化** 选项卡）中查找扩展名（不区分大小写）并相应替换（例如 "
-"``.jpeg`` → ``.jpg``）；若表中没有则保持不变。"
+"``.jpeg`` → ``.jpg``）；若表中没有则保持不变。随后，在同一选项卡中选择的\\ **扩展名大小写**\\ "
+"会应用于所有扩展名，无论其是否列在表中。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -607,12 +610,30 @@ msgstr "*修改扩展名*：搜索和替换模式作用于完整的文件名，�
 msgid ""
 "The normalization table is managed from the **Extension Normalization** "
 "tab of the Settings dialog (**Edit → Settings…**): add, remove, or clear "
-"``from → to`` extension mappings (both sides without the leading dot). "
-"Changes to the table apply immediately and are kept even if the dialog is"
-" later cancelled."
+"``from → to`` extension mappings (both sides without the leading dot)."
 msgstr ""
 "标准化表在设置对话框（**编辑 → 设置…**）的 **扩展名标准化** 选项卡中管理：添加、删除或清空 ``from → to`` "
-"扩展名映射（两侧都不带前导点）。对表的修改立即生效，即使之后取消对话框也会保留。"
+"扩展名映射（两侧都不带前导点）。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Extension case** of the same tab sets the case of every extension "
+"handled by *Normalize extension*, after the table: **Unchanged** "
+"(default: the extension is kept as the table gives it, or as it is when "
+"not listed), **Lowercase** or **Uppercase**.  For instance, with ``jpeg →"
+" jpg`` and **Uppercase**, ``photo.jpeg`` becomes ``photo.JPG`` and "
+"``scan.png`` becomes ``scan.PNG``."
+msgstr ""
+"同一选项卡中的\\ **扩展名大小写**\\ 在应用对照表之后，设定 *标准化扩展名* 所处理的每个扩展名的大小写：**不变**\\ "
+"（默认：扩展名保持对照表给出的形式，若不在表中则保持原样）、\\ **小写**\\ 或\\ **大写**\\ 。例如，使用 ``jpeg → "
+"jpg`` 和\\ **大写**\\ 时，``photo.jpeg`` 变为 ``photo.JPG``，``scan.png`` 变为 "
+"``scan.PNG``。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Changes to the table and to the case apply immediately and are kept even "
+"if the dialog is later cancelled."
+msgstr "对表和大小写的修改立即生效，即使之后取消对话框也会保留。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1910,14 +1931,31 @@ msgstr "重设文件日期"
 # ==AUTO== Automatically translated
 msgid ""
 "**File → Redate…** sets the modification dates of the selected files, or "
-"of every listed file when none is selected, so that they follow the order"
-" of the list.  Use it to make other programs, which sort by date, show "
-"the files in the order you chose here.  It needs at least two files; "
-"folders are ignored. The creation date and the dates stored in the files "
-"(EXIF…) do not change."
-msgstr ""
-"**文件 → 重设日期…** "
-"设置所选文件（未选择时为列出的所有文件）的修改日期，使其符合列表顺序。这样，按日期排序的其他程序就会按您在此选择的顺序显示文件。至少需要两个文件；文件夹会被忽略。创建日期和文件内存储的日期（EXIF…）不会改变。"
+"of every listed file when none is selected, in one of two ways:"
+msgstr "**文件 → 重设日期…**\\ 以下列两种方式之一设置所选文件（未选择时为列出的所有文件）的修改日期："
+
+# ==AUTO== Automatically translated
+msgid ""
+"**Evenly spaced**: the dates follow the order of the list.  Use it to "
+"make other programs, which sort by date, show the files in the order you "
+"chose here.  It needs at least two files."
+msgstr "**均匀分布**\\ ：日期遵循列表顺序。这样，按日期排序的其他程序就会按您在此选择的顺序显示文件。至少需要两个文件。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"**From the metadata**: each image gets the date it was taken (**Shooting "
+"date**) or scanned (**Digitization date**), as stored in its metadata."
+msgstr "**根据元数据**\\ ：每张图像获得其元数据中记录的拍摄日期（\\ **拍摄日期**\\ ）或数字化日期（\\ **数字化日期**\\ ）。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Folders are ignored.  The creation date and the dates stored in the files"
+" (EXIF…) do not change."
+msgstr "文件夹会被忽略。创建日期和文件内存储的日期（EXIF…）不会改变。"
+
+# ==AUTO== Automatically translated
+msgid "Evenly spaced dates"
+msgstr "均匀分布的日期"
 
 # ==AUTO== Automatically translated
 msgid "**Start date**"
@@ -1960,8 +1998,10 @@ msgid ""
 msgstr "在附属文件模式下，Sidecar 文件的日期紧跟在其主文件之后，间隔相同；最早和最晚日期只取自主文件。"
 
 # ==AUTO== Automatically translated
-msgid "Files are redated within a single folder: uncheck **Recursive** first."
-msgstr "只能在同一文件夹内重设日期：请先取消勾选 **递归**。"
+msgid ""
+"Evenly spaced dates are set within a single folder: uncheck **Recursive**"
+" first."
+msgstr "均匀分布的日期只能在同一文件夹内设置：请先取消勾选\\ **递归**\\ 。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -1975,6 +2015,50 @@ msgid ""
 "Some file systems store less precise dates (two seconds on FAT, found on "
 "USB keys and memory cards): use a step of at least two seconds there."
 msgstr "某些文件系统存储的日期精度较低（U 盘和存储卡上常见的 FAT 为两秒）：在这些文件系统上请使用至少两秒的间隔。"
+
+# ==AUTO== Automatically translated
+msgid "Dates from the metadata"
+msgstr "根据元数据的日期"
+
+# ==AUTO== Automatically translated
+msgid "The date of each image is looked for, in this order:"
+msgstr "每张图像的日期按以下顺序查找："
+
+# ==AUTO== Automatically translated
+msgid ""
+"in its XMP sidecar (``photo.xmp`` next to ``photo.jpg``), where photo "
+"managers write the dates you corrected;"
+msgstr ""
+"在其 XMP Sidecar 文件中（\\ ``photo.jpg`` 旁的 ``photo.xmp``\\ "
+"），照片管理软件会把您修正过的日期写在这里；"
+
+# ==AUTO== Automatically translated
+msgid "in its EXIF data (``DateTimeOriginal`` or ``DateTimeDigitized``);"
+msgstr "在其 EXIF 数据中（\\ ``DateTimeOriginal`` 或 ``DateTimeDigitized``\\ ）；"
+
+# ==AUTO== Automatically translated
+msgid "in the XMP data embedded in the image."
+msgstr "在图像内嵌的 XMP 数据中。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"When an image lacks the chosen date, its other date is used.  An EXIF "
+"date has no time zone: its ``OffsetTime…`` tag is used when present, "
+"otherwise the date is read as local time.  A date without a time of day "
+"is ignored.  Raw and HEIF images are read when the optional exiv2 support"
+" is installed."
+msgstr ""
+"若图像缺少所选日期，则使用其另一个日期。EXIF 日期不含时区：若存在 ``OffsetTime…`` "
+"标签则使用它，否则按本地时间读取。不含具体时间的日期会被忽略。安装可选的 exiv2 支持后，可读取 RAW 和 HEIF 图像。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Files without a date (other files, images without metadata) are left "
+"unchanged; the dialog tells how many.  In sidecar mode, a sidecar gets "
+"the date of its main file.  This mode works in **Recursive** mode too."
+msgstr ""
+"没有日期的文件（其他文件、没有元数据的图像）保持不变；对话框会显示其数量。在附属文件模式下，Sidecar 文件获得其主文件的日期。此方式在\\ "
+"**递归**\\ 模式下同样可用。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -2203,9 +2287,9 @@ msgstr "勾选 **自动预览** 时，重新计算预览前的延迟（毫秒）
 
 # ==AUTO== Automatically translated
 msgid ""
-"*Extension Normalization* tab: the table used by the *Normalize "
-"extension* mode (see :ref:`extension-mode`)."
-msgstr "*扩展名标准化* 选项卡：*标准化扩展名* 模式使用的表（见 :ref:`extension-mode`）。"
+"*Extension Normalization* tab: the table and the extension case used by "
+"the *Normalize extension* mode (see :ref:`extension-mode`)."
+msgstr "*扩展名标准化* 选项卡：*标准化扩展名* 模式使用的表和扩展名大小写（见 :ref:`extension-mode`）。"
 
 # ==AUTO== Automatically translated
 msgid ""
@@ -3735,14 +3819,14 @@ msgid ""
 "How to handle the extension during rename (default: ``keep``; with "
 "``--schema``, the profile's Schema tab value).  ``lower`` / ``upper`` "
 "case-fold the extension; ``normalize`` maps it through the extension "
-"normalization table (managed from the GUI, **Edit → Settings… → Extension"
-" Normalization** tab); ``modify`` includes the extension in the "
-"search/replace pattern, same as *Modify extension* in the GUI; it cannot "
-"be used with ``--schema``."
+"normalization table, then applies the extension case (both managed from "
+"the GUI, **Edit → Settings… → Extension Normalization** tab); ``modify`` "
+"includes the extension in the search/replace pattern, same as *Modify "
+"extension* in the GUI; it cannot be used with ``--schema``."
 msgstr ""
 "重命名时如何处理扩展名（默认：``keep``；使用 ``--schema`` 时为配置文件中“模式结构”选项卡的值）。``lower`` / "
-"``upper`` 改变扩展名的大小写；``normalize`` 通过扩展名标准化表转换（在图形界面中管理，**编辑 → 设置… → "
-"扩展名标准化** 选项卡）；``modify`` 把扩展名纳入搜索和替换模式，与图形界面中的 *修改扩展名* 相同；不能与 "
+"``upper`` 改变扩展名的大小写；``normalize`` 通过扩展名标准化表转换，然后应用扩展名大小写（二者均在图形界面中管理，**编辑"
+" → 设置… → 扩展名标准化** 选项卡）；``modify`` 把扩展名纳入搜索和替换模式，与图形界面中的 *修改扩展名* 相同；不能与 "
 "``--schema`` 一起使用。"
 
 msgid "``--sidecar-mode`` / ``--no-sidecar-mode``"

@@ -158,12 +158,28 @@ class Ui_SettingsDialog:
             _(
                 "Extensions mapped here are applied by the"
                 ' "Normalize extension" mode. Matching is'
-                " case-insensitive; extensions not listed are left unchanged."
+                " case-insensitive; extensions not listed are not replaced. The"
+                " extension case then applies to every extension."
             ),
             tab,
         )
         lbl_intro.setWordWrap(True)
         layout.addWidget(lbl_intro)
+
+        # Data of each entry: filetools.EXTENSION_CASES value.
+        case_form = QFormLayout()
+        self.cmbExtensionCase = QComboBox(tab)
+        self.cmbExtensionCase.addItem(_("Unchanged"), "keep")
+        self.cmbExtensionCase.addItem(_("Lowercase"), "lower")
+        self.cmbExtensionCase.addItem(_("Uppercase"), "upper")
+        self.cmbExtensionCase.setToolTip(
+            _(
+                'Case given to every extension by the "Normalize extension"'
+                " mode, after the table, whether it is listed or not"
+            )
+        )
+        case_form.addRow(_("Extension case:"), self.cmbExtensionCase)
+        layout.addLayout(case_form)
 
         self.lstExtensionPairs = QListWidget(tab)
         self.lstExtensionPairs.setSelectionMode(QAbstractItemView.ExtendedSelection)

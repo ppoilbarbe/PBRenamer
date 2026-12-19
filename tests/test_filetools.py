@@ -188,6 +188,33 @@ class TestApplyExtensionMode:
     def test_normalize_empty_table_unchanged(self):
         assert filetools.apply_extension_mode("jpeg", "normalize", {}) == "jpeg"
 
+    @pytest.mark.parametrize(
+        ("ext", "case", "expected"),
+        [
+            ("JPEG", "keep", "jpg"),
+            ("JPEG", "upper", "JPG"),
+            ("jpeg", "lower", "jpg"),
+            # Not in the table: the case applies all the same.
+            ("Png", "keep", "Png"),
+            ("Png", "lower", "png"),
+            ("Png", "upper", "PNG"),
+        ],
+    )
+    def test_normalize_case(self, ext, case, expected):
+        table = {"jpeg": "jpg"}
+        assert filetools.apply_extension_mode(ext, "normalize", table, case) == expected
+
+    @pytest.mark.parametrize("table", [None, {}])
+    def test_normalize_case_without_table(self, table):
+        assert (
+            filetools.apply_extension_mode("Png", "normalize", table, "upper") == "PNG"
+        )
+
+    @pytest.mark.parametrize("mode", ["keep", "lower", "modify"])
+    def test_case_only_for_normalize(self, mode):
+        result = filetools.apply_extension_mode("Png", mode, {}, "upper")
+        assert result == filetools.apply_extension_mode("Png", mode)
+
     def test_modify_mode_unchanged(self):
         # "modify" is handled upstream by callers (extension not cut at
         # all); apply_extension_mode itself leaves ext untouched for it.

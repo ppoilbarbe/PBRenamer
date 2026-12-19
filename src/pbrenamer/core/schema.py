@@ -119,13 +119,15 @@ def compile_rule(
     sidecar_config: SidecarConfig | None = None,
     ext_mode: str = "lower",
     normalization: dict[str, str] | None = None,
+    normalization_case: str = "keep",
 ) -> planner.Rule:
     """Return the planner Rule of the schema *fields*.
 
     Renaming moves the files under *dest_root*; with *renumber* they are
     renumbered from the counter start in place, and *dest_root* is unused.
     Images and videos (and other categories) have separate counters.
-    *ext_mode* and *normalization* handle the extension as in the pattern
+    *ext_mode*, *normalization* and *normalization_case* handle the
+    extension as in the pattern
     mode; "modify" is refused: the schema replaces the whole name, the
     extension would be lost.
     """
@@ -148,6 +150,7 @@ def compile_rule(
         mode=_repl.SEARCH_PATTERN,
         ext_mode=ext_mode,
         normalization=normalization,
+        normalization_case=normalization_case,
         dest_root=None if renumber else dest_root,
         fill_gaps=fill_gaps,
         per_category=True,

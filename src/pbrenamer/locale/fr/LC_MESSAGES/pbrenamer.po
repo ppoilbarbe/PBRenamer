@@ -446,15 +446,14 @@ msgstr ""
 "Impossible de déterminer un modèle pour « {name} ».\n"
 "Aucune partie du nom de fichier ne correspond à l'historique d'un champ."
 
+msgid "Reading the dates of the images…"
+msgstr "Lecture des dates des images…"
+
 msgid "Redate"
 msgstr "Redater"
 
-msgid ""
-"Files can only be redated within a single folder.\n"
-"Uncheck “Recursive”, then try again."
-msgstr ""
-"Les fichiers ne peuvent être redatés que dans un seul dossier.\n"
-"Décochez « Récursif », puis recommencez."
+msgid "Only within a single folder: uncheck “Recursive” to use it."
+msgstr "Seulement dans un même dossier : décochez « Récursif » pour l'utiliser."
 
 msgid "The dates of the files cannot be read."
 msgstr "Les dates des fichiers ne peuvent pas être lues."
@@ -2781,9 +2780,27 @@ msgstr "{n} min"
 msgid "{n} s"
 msgstr "{n} s"
 
+msgid "At least two files are needed."
+msgstr "Il faut au moins deux fichiers."
+
 #, python-brace-format
 msgid "{n} file(s) to redate."
 msgstr "{n} fichier(s) à redater."
+
+msgid "No file has this date in its metadata."
+msgstr "Aucun fichier n'a cette date dans ses métadonnées."
+
+#, python-brace-format
+msgid ""
+"{n} file(s) to redate from their metadata,\n"
+"from {first} to {last}."
+msgstr ""
+"{n} fichier(s) à redater d'après leurs métadonnées,\n"
+"du {first} au {last}."
+
+#, python-brace-format
+msgid "{n} file(s) without this date left unchanged."
+msgstr "{n} fichier(s) sans cette date laissé(s) inchangé(s)."
 
 #, python-brace-format
 msgid ""
@@ -2806,11 +2823,39 @@ msgid "The last date is too far in the future."
 msgstr "La dernière date est trop éloignée dans le futur."
 
 msgid ""
-"The modification dates are set again, evenly spaced, in the order of the "
-"list: the first file gets the start date."
+"The modification dates are set again: evenly spaced in the order of the "
+"list, or to the date each image was taken."
 msgstr ""
-"Les dates de modification sont redéfinies, régulièrement espacées, dans "
-"l'ordre de la liste : le premier fichier reçoit la date de début."
+"Les dates de modification sont redéfinies : régulièrement espacées dans "
+"l'ordre de la liste, ou à la date de prise de vue de chaque image."
+
+msgid "New dates"
+msgstr "Nouvelles dates"
+
+msgid "Evenly spaced"
+msgstr "Régulièrement espacées"
+
+msgid "In the order of the list: the first file gets the start date"
+msgstr "Dans l'ordre de la liste : le premier fichier reçoit la date de début"
+
+msgid "From the metadata:"
+msgstr "D'après les métadonnées :"
+
+msgid ""
+"Date read in the XMP sidecar, the EXIF or the XMP of each image; a "
+"sidecar gets the date of its main file"
+msgstr ""
+"Date lue dans le sidecar XMP, l'EXIF ou le XMP de chaque image ; un "
+"sidecar reçoit la date de son fichier principal"
+
+msgid "Shooting date"
+msgstr "Date de prise de vue"
+
+msgid "Digitization date"
+msgstr "Date de numérisation"
+
+msgid "When an image lacks this date, its other date is used"
+msgstr "Si une image n'a pas cette date, son autre date est utilisée"
 
 msgid "Start date"
 msgstr "Date de début"
@@ -3119,11 +3164,32 @@ msgstr ""
 
 msgid ""
 "Extensions mapped here are applied by the \"Normalize extension\" mode. "
-"Matching is case-insensitive; extensions not listed are left unchanged."
+"Matching is case-insensitive; extensions not listed are not replaced. The"
+" extension case then applies to every extension."
 msgstr ""
 "Les extensions associées ici sont appliquées par le mode « Normaliser "
 "l'extension ». La correspondance ne tient pas compte de la casse ; les "
-"extensions absentes de la liste ne sont pas modifiées."
+"extensions absentes de la liste ne sont pas remplacées. La casse de "
+"l'extension s'applique ensuite à toutes les extensions."
+
+msgid "Unchanged"
+msgstr "Inchangée"
+
+msgid "Lowercase"
+msgstr "En minuscules"
+
+msgid "Uppercase"
+msgstr "En majuscules"
+
+msgid ""
+"Case given to every extension by the \"Normalize extension\" mode, after "
+"the table, whether it is listed or not"
+msgstr ""
+"Casse donnée à toutes les extensions par le mode « Normaliser l'extension"
+" », après la table, qu'elles y figurent ou non"
+
+msgid "Extension case:"
+msgstr "Casse de l'extension :"
 
 msgid "Extension normalization table"
 msgstr "Table de normalisation des extensions"

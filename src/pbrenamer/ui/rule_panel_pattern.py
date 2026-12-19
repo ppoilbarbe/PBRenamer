@@ -209,7 +209,7 @@ class PatternRulePanel(QObject):
         rule = self.rule()
         if rule is None:
             return None
-        _log.info(
+        _log.debug(
             "Preview: %d item(s), mode=%s, search=%r, replace=%r",
             len(paths),
             rule.mode,
@@ -250,6 +250,7 @@ class PatternRulePanel(QObject):
             case_insensitive=self._ui.chkCaseInsensitive.isChecked(),
             ext_mode=self._ui.cmbExtensionMode.currentData(),
             normalization=_cfg.get_extension_normalization_map(),
+            normalization_case=_cfg.get_extension_normalization_case(),
             spaces=sep_idx - 1 if sep_idx > 0 else None,
             remove_accents=self._ui.chkRemoveAccents.isChecked(),
             remove_duplicates=self._ui.chkRemoveDuplicates.isChecked(),

@@ -716,6 +716,14 @@ class TestPlan:
         result = _plan(entries, ns)
         assert result[0][2] == "my-file.png"
 
+    def test_normalize_mode_uses_configured_case(self, tmp_path):
+        _make_files(tmp_path, "a_1.jpeg", "b_2.png")
+        entries = [(n, str(tmp_path / n)) for n in ("a_1.jpeg", "b_2.png")]
+        _settings.set_extension_normalization([("jpeg", "jpg")])
+        _settings.set_extension_normalization_case("upper")
+        ns = _ns(search="_", replace="-", mode="plain", ext_mode="normalize")
+        assert [r[2] for r in _plan(entries, ns)] == ["a-1.JPG", "b-2.PNG"]
+
     def test_postproc_applied(self, tmp_path):
         _make_files(tmp_path, "café.txt")
         entries = [("café.txt", str(tmp_path / "café.txt"))]

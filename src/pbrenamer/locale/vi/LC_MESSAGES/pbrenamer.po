@@ -545,16 +545,16 @@ msgstr ""
 "Không phần nào của tên tệp khớp với lịch sử của trường."
 
 # ==AUTO== Automatically translated
+msgid "Reading the dates of the images…"
+msgstr "Đang đọc ngày của các ảnh…"
+
+# ==AUTO== Automatically translated
 msgid "Redate"
 msgstr "Đặt lại ngày"
 
 # ==AUTO== Automatically translated
-msgid ""
-"Files can only be redated within a single folder.\n"
-"Uncheck “Recursive”, then try again."
-msgstr ""
-"Chỉ có thể đặt lại ngày cho các tệp trong cùng một thư mục.\n"
-"Hãy bỏ chọn “Đệ quy” rồi thử lại."
+msgid "Only within a single folder: uncheck “Recursive” to use it."
+msgstr "Chỉ trong cùng một thư mục: bỏ chọn “Đệ quy” để dùng."
 
 # ==AUTO== Automatically translated
 msgid "The dates of the files cannot be read."
@@ -3430,9 +3430,31 @@ msgid "{n} s"
 msgstr "{n} s"
 
 # ==AUTO== Automatically translated
+msgid "At least two files are needed."
+msgstr "Cần ít nhất hai tệp."
+
+# ==AUTO== Automatically translated
 #, python-brace-format
 msgid "{n} file(s) to redate."
 msgstr "{n} tệp cần đặt lại ngày."
+
+# ==AUTO== Automatically translated
+msgid "No file has this date in its metadata."
+msgstr "Không tệp nào có ngày này trong siêu dữ liệu."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"{n} file(s) to redate from their metadata,\n"
+"from {first} to {last}."
+msgstr ""
+"{n} tệp cần đặt lại ngày theo siêu dữ liệu,\n"
+"từ {first} đến {last}."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) without this date left unchanged."
+msgstr "{n} tệp không có ngày này được giữ nguyên."
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -3461,11 +3483,47 @@ msgstr "Ngày cuối cùng quá xa trong tương lai."
 
 # ==AUTO== Automatically translated
 msgid ""
-"The modification dates are set again, evenly spaced, in the order of the "
-"list: the first file gets the start date."
+"The modification dates are set again: evenly spaced in the order of the "
+"list, or to the date each image was taken."
 msgstr ""
-"Ngày sửa đổi được đặt lại, cách đều nhau, theo thứ tự danh sách: tệp đầu "
-"tiên nhận ngày bắt đầu."
+"Ngày sửa đổi được đặt lại: cách đều theo thứ tự danh sách, hoặc theo ngày"
+" chụp của từng ảnh."
+
+# ==AUTO== Automatically translated
+msgid "New dates"
+msgstr "Ngày mới"
+
+# ==AUTO== Automatically translated
+msgid "Evenly spaced"
+msgstr "Cách đều"
+
+# ==AUTO== Automatically translated
+msgid "In the order of the list: the first file gets the start date"
+msgstr "Theo thứ tự danh sách: tệp đầu tiên nhận ngày bắt đầu"
+
+# ==AUTO== Automatically translated
+msgid "From the metadata:"
+msgstr "Theo siêu dữ liệu:"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Date read in the XMP sidecar, the EXIF or the XMP of each image; a "
+"sidecar gets the date of its main file"
+msgstr ""
+"Ngày đọc từ tệp sidecar XMP, EXIF hoặc XMP của từng ảnh; tệp sidecar nhận"
+" ngày của tệp chính"
+
+# ==AUTO== Automatically translated
+msgid "Shooting date"
+msgstr "Ngày chụp"
+
+# ==AUTO== Automatically translated
+msgid "Digitization date"
+msgstr "Ngày số hoá"
+
+# ==AUTO== Automatically translated
+msgid "When an image lacks this date, its other date is used"
+msgstr "Nếu ảnh không có ngày này, ngày còn lại của ảnh được dùng"
 
 # ==AUTO== Automatically translated
 msgid "Start date"
@@ -3846,11 +3904,37 @@ msgstr "Cần khởi động lại để thay đổi ngôn ngữ có hiệu lự
 # ==AUTO== Automatically translated
 msgid ""
 "Extensions mapped here are applied by the \"Normalize extension\" mode. "
-"Matching is case-insensitive; extensions not listed are left unchanged."
+"Matching is case-insensitive; extensions not listed are not replaced. The"
+" extension case then applies to every extension."
 msgstr ""
 "Các phần mở rộng được ánh xạ tại đây sẽ được áp dụng bởi chế độ \"Chuẩn "
 "hóa phần mở rộng\". Việc so khớp không phân biệt chữ hoa/thường; các phần"
-" mở rộng không có trong danh sách sẽ được giữ nguyên."
+" mở rộng không có trong danh sách sẽ không bị thay thế. Sau đó kiểu chữ "
+"của phần mở rộng được áp dụng cho mọi phần mở rộng."
+
+# ==AUTO== Automatically translated
+msgid "Unchanged"
+msgstr "Không đổi"
+
+# ==AUTO== Automatically translated
+msgid "Lowercase"
+msgstr "Viết thường"
+
+# ==AUTO== Automatically translated
+msgid "Uppercase"
+msgstr "Viết hoa"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Case given to every extension by the \"Normalize extension\" mode, after "
+"the table, whether it is listed or not"
+msgstr ""
+"Kiểu chữ mà chế độ “Chuẩn hóa phần mở rộng” áp dụng cho mọi phần mở rộng "
+"sau bảng, dù có trong bảng hay không"
+
+# ==AUTO== Automatically translated
+msgid "Extension case:"
+msgstr "Kiểu chữ của phần mở rộng:"
 
 # ==AUTO== Automatically translated
 msgid "Extension normalization table"

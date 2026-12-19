@@ -591,6 +591,15 @@ class TestConfigureSidecarIsolation:
         profiles.use("other")
         assert get_sidecar_common_suffixes() == []
 
+    def test_extension_normalization_case(self, config_dir):
+        assert settings.get_extension_normalization_case() == "keep"
+        settings.set_extension_normalization_case("upper")
+        assert settings.get_extension_normalization_case() == "upper"
+        with pytest.raises(ValueError):
+            settings.set_extension_normalization_case("title")
+        settings._settings().setValue("extensions/normalization_case", "bogus")
+        assert settings.get_extension_normalization_case() == "keep"
+
     def test_extension_normalization_file_follows_configure(self, tmp_path):
         settings.configure(tmp_path)
         try:

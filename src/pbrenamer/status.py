@@ -54,6 +54,9 @@ def collect() -> dict:
                 {"from": src, "to": dst}
                 for src, dst in settings.get_extension_normalization()
             ],
+            "extension_normalization_case": (
+                settings.get_extension_normalization_case()
+            ),
         },
         "profiles": by_name,
     }

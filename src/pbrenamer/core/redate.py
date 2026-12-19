@@ -1,4 +1,5 @@
-"""Redate files: evenly spaced modification dates, in a given order.
+"""Redate files: evenly spaced modification dates, in a given order, or the
+capture date of each image, read from its metadata.
 
 Dates are integers, in nanoseconds since the epoch (``st_mtime_ns``): a float
 would lose the last digits.
@@ -9,7 +10,10 @@ from __future__ import annotations
 import enum
 import logging
 import os
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Mapping, Sequence
+
+from pbrenamer.core import capture_date
+from pbrenamer.core.capture_date import DateSource
 
 _log = logging.getLogger(__name__)
 
@@ -80,6 +84,32 @@ def compute_dates(
     return [start_ns + i * span // (count - 1) for i in range(count)]
 
 
+def metadata_dates(
+    paths: Sequence[str],
+    base_of: Callable[[str], str],
+    sidecars: Mapping[str, Sequence[str]],
+    step: Callable[[], bool] | None = None,
+) -> dict[DateSource, list[int | None]] | None:
+    """Capture dates of *paths*, for each source, None where there is none.
+
+    A sidecar gets the dates of its base file (``base_of``); *sidecars* maps
+    each base file to its sidecars.  *step* is called before each base file
+    read: when it returns False, the reading stops and None is returned.
+    """
+    by_base: dict[str, dict[DateSource, int | None]] = {}
+    for path in paths:
+        base = base_of(path)
+        if base in by_base:
+            continue
+        if step is not None and not step():
+            return None
+        by_base[base] = capture_date.capture_dates(base, sidecars.get(base, ()))
+    return {
+        source: [by_base[base_of(path)][source] for path in paths]
+        for source in DateSource
+    }
+
+
 def set_mtime(path: str, mtime_ns: int) -> int:
     """Set the modification date of *path*, keeping its access date; return
     the previous modification date."""
@@ -89,15 +119,18 @@ def set_mtime(path: str, mtime_ns: int) -> int:
 
 
 def apply_dates(
-    paths: list[str], dates: list[int]
+    paths: list[str], dates: Sequence[int | None]
 ) -> tuple[list[tuple[str, int]], list[str]]:
-    """Give each path its date, going on after a failure.
+    """Give each path its date, going on after a failure; a path whose date
+    is None is left unchanged.
 
     Return the files done, as (path, previous date), and the error messages.
     """
     done: list[tuple[str, int]] = []
     errors: list[str] = []
     for path, date in zip(paths, dates, strict=True):
+        if date is None:
+            continue
         try:
             done.append((path, set_mtime(path, date)))
         except (OSError, OverflowError) as exc:

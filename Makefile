@@ -133,14 +133,14 @@ install: ## Install package in editable mode and register git hooks
 run: ## Launch PBRenamer from the pixi env  (usage: make run ARGS="--debug /some/dir")
 	$(CONDA_RUN) python -m pbrenamer $(ARGS)
 
-test: ## Run test suite
-	$(CONDA_RUN) pytest
+test: ## Run test suite  (usage: make test ARGS="-v" to list each test, or ARGS="-k redate")
+	$(CONDA_RUN) pytest $(ARGS)
 
 perf: ## Run the performance tests (5,000 images; slow, not part of make test)
 	$(CONDA_RUN) pytest -m perf -s --no-cov tests/perf
 
-coverage: ## Run test suite and open HTML coverage report
-	$(CONDA_RUN) pytest --cov-report=term-missing --cov-report=html
+coverage: ## Run test suite and open HTML coverage report  (usage: make coverage ARGS="-v")
+	$(CONDA_RUN) pytest --cov-report=term-missing --cov-report=html $(ARGS)
 	@printf "$(G)Report:$(R) $(Y)htmlcov/index.html$(R)\n"
 
 metrics: ## Code metrics (ruff, radon, lizard): complexity, duplication, shared keys → HTML report

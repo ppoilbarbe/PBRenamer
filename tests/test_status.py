@@ -88,6 +88,7 @@ class TestCollect:
         assert app["default_profile"] == "p"
         assert app["last_used_profile"] == "p"
         assert app["extension_normalization"] == [{"from": "jpeg", "to": "jpg"}]
+        assert app["extension_normalization_case"] == "keep"
         # Every visible profile, with its own settings; hidden ones left out.
         assert list(data["profiles"]) == ["default", "p"]
         p, default = data["profiles"]["p"], data["profiles"]["default"]

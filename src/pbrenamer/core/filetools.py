@@ -412,23 +412,35 @@ def add_extension(name: str, path: str, ext: str) -> tuple[str, str]:
     return name, path
 
 
+EXTENSION_CASES = ("keep", "lower", "upper")
+
+
 def apply_extension_mode(
-    ext: str, mode: str, normalization: dict[str, str] | None = None
+    ext: str,
+    mode: str,
+    normalization: dict[str, str] | None = None,
+    case: str = "keep",
 ) -> str:
     """Transform *ext* (no leading dot) according to *mode*.
 
     "keep": unchanged. "lower"/"upper": case-folded. "normalize": looked up
     case-insensitively in *normalization*, unchanged if absent from the
-    table or if no table is given. Any other mode (e.g. "modify", which
-    callers handle upstream by not cutting the extension at all) leaves
-    *ext* unchanged.
+    table or if no table is given; then, listed or not, put in the *case*
+    of EXTENSION_CASES ("keep" leaves it as is).  Any other mode (e.g.
+    "modify", which callers handle upstream by not cutting the extension at
+    all) leaves *ext* unchanged.
     """
     if mode == "lower":
         return ext.lower()
     if mode == "upper":
         return ext.upper()
-    if mode == "normalize" and normalization:
-        return normalization.get(ext.lower(), ext)
+    if mode == "normalize":
+        if normalization:
+            ext = normalization.get(ext.lower(), ext)
+        if case == "lower":
+            return ext.lower()
+        if case == "upper":
+            return ext.upper()
     return ext
 
 

@@ -72,6 +72,18 @@ class WindowState:
         except (TypeError, ValueError):
             return None
 
+    # ── Options of a dialog (JSON object) ─────────────────────────────────────
+
+    def save_options(self, key: str, options: dict) -> None:
+        raw = self._load_raw()
+        raw[key] = dict(options)
+        self._write(raw)
+
+    def load_options(self, key: str) -> dict:
+        """The saved options; empty when missing or damaged."""
+        value = self._load_raw().get(key)
+        return value if isinstance(value, dict) else {}
+
     # ── MainWindow state (geometry + two splitters) ───────────────────────────
 
     def save(

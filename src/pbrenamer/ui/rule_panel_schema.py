@@ -434,6 +434,7 @@ class SchemaRulePanel(QWidget):
                 sidecar_config=_cfg.get_sidecar_config(),
                 ext_mode=self._rule_extension_mode(),
                 normalization=_cfg.get_extension_normalization_map(),
+                normalization_case=_cfg.get_extension_normalization_case(),
             )
         except schema.SchemaError as exc:
             self.lblMessage.setText(str(exc))

@@ -12,7 +12,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "Marcel Spock", email = "mrspock@cardolan.net" }]
 keywords = ["renamer", "batch", "files", "gui", "qt"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
     "Environment :: X11 Applications :: Qt",
@@ -67,7 +67,6 @@ packages = ["src/pbrenamer"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts   = [
-    "-v",
     "--cov=pbrenamer",
     "--cov-report=term-missing",
     "--cov-report=xml",

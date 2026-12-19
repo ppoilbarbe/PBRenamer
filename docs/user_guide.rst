@@ -286,15 +286,25 @@ Controls how the file extension is handled during rename.  Choices:
 * *Normalize extension* — the extension is looked up (case-insensitively) in
   the extension normalization table (**Edit → Settings… → Extension
   Normalization** tab) and replaced accordingly (e.g. ``.jpeg`` → ``.jpg``);
-  left unchanged if not found in the table.
+  left unchanged if not found in the table.  The **Extension case** chosen in
+  the same tab is then applied to every extension, listed in the table or
+  not.
 * *Modify extension* — the search/replace pattern is applied to the full file
   name, including the extension.
 
 The normalization table is managed from the **Extension Normalization** tab
 of the Settings dialog (**Edit → Settings…**): add, remove, or clear
 ``from → to`` extension mappings (both sides without the leading dot).
-Changes to the table apply immediately and are kept even if the dialog is
-later cancelled.
+
+The **Extension case** of the same tab sets the case of every extension
+handled by *Normalize extension*, after the table: **Unchanged** (default:
+the extension is kept as the table gives it, or as it is when not listed),
+**Lowercase** or **Uppercase**.  For instance, with ``jpeg → jpg`` and
+**Uppercase**, ``photo.jpeg`` becomes ``photo.JPG`` and ``scan.png`` becomes
+``scan.PNG``.
+
+Changes to the table and to the case apply immediately and are kept even if
+the dialog is later cancelled.
 
 The Extension mode and the **Sidecar mode** checkbox apply to both rule
 tabs, and each tab remembers its own values: switching tabs shows the values
@@ -934,10 +944,19 @@ Redating files
 ~~~~~~~~~~~~~~
 
 **File → Redate…** sets the modification dates of the selected files, or of
-every listed file when none is selected, so that they follow the order of the
-list.  Use it to make other programs, which sort by date, show the files in
-the order you chose here.  It needs at least two files; folders are ignored.
-The creation date and the dates stored in the files (EXIF…) do not change.
+every listed file when none is selected, in one of two ways:
+
+- **Evenly spaced**: the dates follow the order of the list.  Use it to make
+  other programs, which sort by date, show the files in the order you chose
+  here.  It needs at least two files.
+- **From the metadata**: each image gets the date it was taken (**Shooting
+  date**) or scanned (**Digitization date**), as stored in its metadata.
+
+Folders are ignored.  The creation date and the dates stored in the files
+(EXIF…) do not change.
+
+Evenly spaced dates
+^^^^^^^^^^^^^^^^^^^
 
 **Start date**
     The date of the first file: the earliest current date of the files, or a
@@ -957,7 +976,8 @@ apart.  A last date in the future is only a warning.
 In sidecar mode, the sidecars are dated right after their main file, with the
 same step; the earliest and latest dates are those of the main files only.
 
-Files are redated within a single folder: uncheck **Recursive** first.
+Evenly spaced dates are set within a single folder: uncheck **Recursive**
+first.
 
 When the list is sorted **By date** and **Reversed**, the files are dated in
 the order shown, the first one getting the earliest date: the list is
@@ -965,6 +985,25 @@ therefore turned over afterwards.
 
 Some file systems store less precise dates (two seconds on FAT, found on USB
 keys and memory cards): use a step of at least two seconds there.
+
+Dates from the metadata
+^^^^^^^^^^^^^^^^^^^^^^^
+
+The date of each image is looked for, in this order:
+
+1. in its XMP sidecar (``photo.xmp`` next to ``photo.jpg``), where photo
+   managers write the dates you corrected;
+2. in its EXIF data (``DateTimeOriginal`` or ``DateTimeDigitized``);
+3. in the XMP data embedded in the image.
+
+When an image lacks the chosen date, its other date is used.  An EXIF date has
+no time zone: its ``OffsetTime…`` tag is used when present, otherwise the date
+is read as local time.  A date without a time of day is ignored.  Raw and HEIF
+images are read when the optional exiv2 support is installed.
+
+Files without a date (other files, images without metadata) are left
+unchanged; the dialog tells how many.  In sidecar mode, a sidecar gets the
+date of its main file.  This mode works in **Recursive** mode too.
 
 **Undo** gives the files their previous dates back.  To see the dates in the
 list, show the :ref:`date column <date-column>`.
@@ -1075,8 +1114,8 @@ Settings
     Delay, in milliseconds, before the preview is recomputed when
     **Auto-preview** is checked.
 
-*Extension Normalization* tab: the table used by the *Normalize extension*
-mode (see :ref:`extension-mode`).
+*Extension Normalization* tab: the table and the extension case used by the
+*Normalize extension* mode (see :ref:`extension-mode`).
 
 The settings of a profile are in **Profile → Profile configuration…** (see
 :ref:`profiles`).
@@ -1812,8 +1851,9 @@ Rename options
     How to handle the extension during rename (default: ``keep``; with
     ``--schema``, the profile's Schema tab value).  ``lower``
     / ``upper`` case-fold the extension; ``normalize`` maps it through the
-    extension normalization table (managed from the GUI, **Edit → Settings…
-    → Extension Normalization** tab); ``modify`` includes the extension in
+    extension normalization table, then applies the extension case (both
+    managed from the GUI, **Edit → Settings… → Extension Normalization**
+    tab); ``modify`` includes the extension in
     the search/replace pattern, same as *Modify extension* in the GUI; it
     cannot be used with ``--schema``.
 

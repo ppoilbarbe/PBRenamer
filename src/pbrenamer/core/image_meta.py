@@ -312,15 +312,18 @@ def _to_rows(tags: dict, *, strip: bool = True) -> list[tuple[str, str]]:
 
 
 def _read_tags_pyexiv2(path: str) -> tuple[dict, dict, dict] | None:
-    """Embedded EXIF/IPTC/XMP via pyexiv2; None if pyexiv2 is unavailable."""
+    """Embedded EXIF/IPTC/XMP via pyexiv2; None if pyexiv2 is unavailable or
+    cannot open *path* (exiv2 refuses a whole file for a damaged maker note,
+    for instance)."""
     try:
         import pyexiv2  # noqa: PLC0415
     except ImportError:
         return None
     try:
         img = pyexiv2.Image(str(path))
-    except Exception:  # noqa: BLE001
-        return {}, {}, {}
+    except Exception as exc:  # noqa: BLE001
+        _log.debug("pyexiv2 cannot open %s: %s", path, exc)
+        return None
     tags = []
     try:
         for reader in (img.read_exif, img.read_iptc, img.read_xmp):
@@ -360,7 +363,11 @@ def read_raw_sections(
     path: str, sidecars: list[str] | tuple[str, ...] = ()
 ) -> list[MetadataSection]:
     """Return the non-empty (title, rows) sections of *path*: EXIF, IPTC, XMP,
-    then the XMP of the first ``.xmp`` file of *sidecars*, if any."""
+    then the XMP of the first ``.xmp`` file of *sidecars*, if any.
+
+    The tags are read with pyexiv2, or with Pillow when pyexiv2 is missing or
+    cannot open *path* (no embedded XMP then).
+    """
     tags = _read_tags_pyexiv2(path)
     strip = tags is not None
     exif, iptc, xmp = tags if tags is not None else _read_tags_pillow(path)
@@ -370,8 +377,9 @@ def read_raw_sections(
             sections.append((title, _to_rows(data, strip=strip)))
 
     sidecar = next((s for s in sidecars if s.lower().endswith(".xmp")), None)
-    if sidecar is not None and strip:
-        _exif, _iptc, sidecar_xmp = _read_tags_pyexiv2(sidecar)
+    sidecar_tags = _read_tags_pyexiv2(sidecar) if sidecar is not None else None
+    if sidecar_tags is not None:
+        sidecar_xmp = sidecar_tags[2]
         if sidecar_xmp:
             rows = [(_("Sidecar file"), os.path.basename(sidecar))]
             sections.append((_("XMP (sidecar)"), rows + _to_rows(sidecar_xmp)))

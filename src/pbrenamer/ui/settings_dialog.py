@@ -61,6 +61,14 @@ class SettingsDialog(GeometryMixin, QDialog):
         self._ui.btnExtensionRemove.clicked.connect(self._on_remove_extension)
         self._ui.btnExtensionClear.clicked.connect(self._on_clear_extension)
         self._reload_extension_pairs()
+        case = self._ui.cmbExtensionCase
+        case.setCurrentIndex(
+            max(0, case.findData(settings.get_extension_normalization_case()))
+        )
+        # Saved at once, like the table.
+        case.currentIndexChanged.connect(
+            lambda: settings.set_extension_normalization_case(case.currentData())
+        )
 
     def _save_and_accept(self) -> None:
         i18n.set_language_override(self._ui.cmbLanguage.currentData())

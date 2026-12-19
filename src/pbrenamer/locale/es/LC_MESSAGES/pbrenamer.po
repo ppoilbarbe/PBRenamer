@@ -550,16 +550,16 @@ msgstr ""
 "Ninguna parte del nombre de archivo coincide con el historial de un campo."
 
 # ==AUTO== Automatically translated
+msgid "Reading the dates of the images…"
+msgstr "Leyendo las fechas de las imágenes…"
+
+# ==AUTO== Automatically translated
 msgid "Redate"
 msgstr "Cambiar fechas"
 
 # ==AUTO== Automatically translated
-msgid ""
-"Files can only be redated within a single folder.\n"
-"Uncheck “Recursive”, then try again."
-msgstr ""
-"Solo se pueden cambiar las fechas de archivos de una única carpeta.\n"
-"Desmarque «Recursivo» y vuelva a intentarlo."
+msgid "Only within a single folder: uncheck “Recursive” to use it."
+msgstr "Solo dentro de una misma carpeta: desmarque «Recursivo» para usarlo."
 
 # ==AUTO== Automatically translated
 msgid "The dates of the files cannot be read."
@@ -3497,9 +3497,31 @@ msgid "{n} s"
 msgstr "{n} s"
 
 # ==AUTO== Automatically translated
+msgid "At least two files are needed."
+msgstr "Se necesitan al menos dos archivos."
+
+# ==AUTO== Automatically translated
 #, python-brace-format
 msgid "{n} file(s) to redate."
 msgstr "{n} archivo(s) cuya fecha cambiar."
+
+# ==AUTO== Automatically translated
+msgid "No file has this date in its metadata."
+msgstr "Ningún archivo tiene esta fecha en sus metadatos."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid ""
+"{n} file(s) to redate from their metadata,\n"
+"from {first} to {last}."
+msgstr ""
+"{n} archivo(s) cuya fecha cambiar según sus metadatos,\n"
+"del {first} al {last}."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "{n} file(s) without this date left unchanged."
+msgstr "{n} archivo(s) sin esta fecha se dejan sin cambios."
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -3528,11 +3550,48 @@ msgstr "La última fecha está demasiado lejos en el futuro."
 
 # ==AUTO== Automatically translated
 msgid ""
-"The modification dates are set again, evenly spaced, in the order of the "
-"list: the first file gets the start date."
+"The modification dates are set again: evenly spaced in the order of the "
+"list, or to the date each image was taken."
 msgstr ""
-"Las fechas de modificación se redefinen, espaciadas uniformemente, en el "
-"orden de la lista: el primer archivo recibe la fecha inicial."
+"Las fechas de modificación se vuelven a establecer: espaciadas "
+"uniformemente en el orden de la lista, o en la fecha en que se tomó cada "
+"imagen."
+
+# ==AUTO== Automatically translated
+msgid "New dates"
+msgstr "Nuevas fechas"
+
+# ==AUTO== Automatically translated
+msgid "Evenly spaced"
+msgstr "Espaciadas uniformemente"
+
+# ==AUTO== Automatically translated
+msgid "In the order of the list: the first file gets the start date"
+msgstr "En el orden de la lista: el primer archivo recibe la fecha inicial"
+
+# ==AUTO== Automatically translated
+msgid "From the metadata:"
+msgstr "Según los metadatos:"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Date read in the XMP sidecar, the EXIF or the XMP of each image; a "
+"sidecar gets the date of its main file"
+msgstr ""
+"Fecha leída en el sidecar XMP, el EXIF o el XMP de cada imagen; un "
+"sidecar recibe la fecha de su archivo principal"
+
+# ==AUTO== Automatically translated
+msgid "Shooting date"
+msgstr "Fecha de la toma"
+
+# ==AUTO== Automatically translated
+msgid "Digitization date"
+msgstr "Fecha de digitalización"
+
+# ==AUTO== Automatically translated
+msgid "When an image lacks this date, its other date is used"
+msgstr "Si una imagen no tiene esta fecha, se usa su otra fecha"
 
 # ==AUTO== Automatically translated
 msgid "Start date"
@@ -3920,11 +3979,37 @@ msgstr "Es necesario reiniciar para que el cambio de idioma surta efecto."
 # ==AUTO== Automatically translated
 msgid ""
 "Extensions mapped here are applied by the \"Normalize extension\" mode. "
-"Matching is case-insensitive; extensions not listed are left unchanged."
+"Matching is case-insensitive; extensions not listed are not replaced. The"
+" extension case then applies to every extension."
 msgstr ""
 "Las extensiones asignadas aquí se aplican mediante el modo \"Normalizar "
 "extensión\". La coincidencia no distingue mayúsculas de minúsculas; las "
-"extensiones no listadas no se modifican."
+"extensiones no listadas no se reemplazan. Después, las "
+"mayúsculas/minúsculas de la extensión se aplican a todas las extensiones."
+
+# ==AUTO== Automatically translated
+msgid "Unchanged"
+msgstr "Sin cambios"
+
+# ==AUTO== Automatically translated
+msgid "Lowercase"
+msgstr "Minúsculas"
+
+# ==AUTO== Automatically translated
+msgid "Uppercase"
+msgstr "Mayúsculas"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Case given to every extension by the \"Normalize extension\" mode, after "
+"the table, whether it is listed or not"
+msgstr ""
+"Mayúsculas o minúsculas que el modo «Normalizar extensión» da a todas las"
+" extensiones, después de la tabla, figuren en ella o no"
+
+# ==AUTO== Automatically translated
+msgid "Extension case:"
+msgstr "Mayúsculas/minúsculas de la extensión:"
 
 # ==AUTO== Automatically translated
 msgid "Extension normalization table"

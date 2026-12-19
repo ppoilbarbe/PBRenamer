@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from PySide6.QtCore import QSettings
 
 from pbrenamer import profiles
-from pbrenamer.core import conversion, sidecar
+from pbrenamer.core import conversion, filetools, sidecar
 from pbrenamer.platform import AppDirs
 
 _log = logging.getLogger(__name__)
@@ -26,6 +26,7 @@ _PREVIEW_DELAY_DEFAULT = 500
 _PREVIEW_DELAY_MIN = 100
 _PREVIEW_DELAY_MAX = 1000
 _EXTENSION_NORMALIZATION_FILE = _dirs.config_home / "extension_normalization.json"
+_EXTENSION_CASE_KEY = "extensions/normalization_case"
 _SIDECAR_CONFIG_FILE = "sidecar_config.json"
 _CONVERSION_TABLES_FILE = "conversion_tables.json"
 
@@ -161,6 +162,19 @@ def get_extension_normalization_map() -> dict[str, str]:
     return {
         from_ext.lower(): to_ext for from_ext, to_ext in get_extension_normalization()
     }
+
+
+def get_extension_normalization_case() -> str:
+    """Case given to every extension by the "normalize" mode, after the
+    table: one of ``filetools.EXTENSION_CASES``, "keep" by default."""
+    value = _settings().value(_EXTENSION_CASE_KEY, "keep")
+    return value if value in filetools.EXTENSION_CASES else "keep"
+
+
+def set_extension_normalization_case(case: str) -> None:
+    if case not in filetools.EXTENSION_CASES:
+        raise ValueError(f"unknown extension case: {case!r}")
+    _settings().setValue(_EXTENSION_CASE_KEY, case)
 
 
 def _sidecar_config_file() -> Path:

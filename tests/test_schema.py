@@ -244,6 +244,17 @@ class TestRename:
             normalization={"jpeg": "jpg"},
         ) == ["A/A_1.jpg", "A/A_2.png"]
 
+    def test_extension_normalized_case(self, tmp_path):
+        assert _rename(
+            ["A", "#"],
+            tmp_path / "src",
+            ["x.JPEG", "y.png"],
+            tmp_path,
+            ext_mode="normalize",
+            normalization={"jpeg": "jpg"},
+            normalization_case="upper",
+        ) == ["A/A_1.JPG", "A/A_2.PNG"]
+
     def test_series_ignores_extension_case(self, tmp_path):
         _touch(tmp_path / "A", "A_1.jpg")
         assert _rename(

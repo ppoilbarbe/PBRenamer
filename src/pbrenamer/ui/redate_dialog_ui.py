@@ -33,16 +33,49 @@ class Ui_RedateDialog:
 
         lbl_intro = QLabel(
             _(
-                "The modification dates are set again, evenly spaced, in the"
-                " order of the list: the first file gets the start date."
+                "The modification dates are set again: evenly spaced in the"
+                " order of the list, or to the date each image was taken."
             ),
             dialog,
         )
         lbl_intro.setWordWrap(True)
         layout.addWidget(lbl_intro)
 
+        # ── Mode ──────────────────────────────────────────────────────────────
+        grp_mode = QGroupBox(_("New dates"), dialog)
+        mode = QGridLayout(grp_mode)
+        mode.setColumnStretch(1, 1)
+        self.radModeSpaced = QRadioButton(_("Evenly spaced"), grp_mode)
+        self.radModeSpaced.setToolTip(
+            _("In the order of the list: the first file gets the start date")
+        )
+        self.radModeSpaced.setChecked(True)
+        self.lblSpacedNote = QLabel(grp_mode)
+        self.lblSpacedNote.setWordWrap(True)
+        self.lblSpacedNote.setVisible(False)
+        self.radModeMetadata = QRadioButton(_("From the metadata:"), grp_mode)
+        self.radModeMetadata.setToolTip(
+            _(
+                "Date read in the XMP sidecar, the EXIF or the XMP of each"
+                " image; a sidecar gets the date of its main file"
+            )
+        )
+        # Data of each entry: DateSource value.
+        self.cmbSource = QComboBox(grp_mode)
+        self.cmbSource.addItem(_("Shooting date"), "original")
+        self.cmbSource.addItem(_("Digitization date"), "digitized")
+        self.cmbSource.setToolTip(
+            _("When an image lacks this date, its other date is used")
+        )
+        self.cmbSource.setEnabled(False)
+        mode.addWidget(self.radModeSpaced, 0, 0)
+        mode.addWidget(self.lblSpacedNote, 0, 1)
+        mode.addWidget(self.radModeMetadata, 1, 0)
+        mode.addWidget(self.cmbSource, 1, 1)
+        layout.addWidget(grp_mode)
+
         # ── Start ─────────────────────────────────────────────────────────────
-        grp_start = QGroupBox(_("Start date"), dialog)
+        self.grpStart = grp_start = QGroupBox(_("Start date"), dialog)
         start = QGridLayout(grp_start)
         start.setColumnStretch(1, 1)
         self.radStartEarliest = QRadioButton(_("Earliest date"), grp_start)
@@ -58,7 +91,7 @@ class Ui_RedateDialog:
         layout.addWidget(grp_start)
 
         # ── End ───────────────────────────────────────────────────────────────
-        grp_end = QGroupBox(_("End date"), dialog)
+        self.grpEnd = grp_end = QGroupBox(_("End date"), dialog)
         end = QGridLayout(grp_end)
         end.setColumnStretch(1, 1)
         self.radEndLatest = QRadioButton(_("Latest date"), grp_end)

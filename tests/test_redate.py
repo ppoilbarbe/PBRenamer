@@ -10,12 +10,14 @@ from PySide6.QtCore import QDateTime, QLocale
 from PySide6.QtWidgets import QDialog, QDialogButtonBox
 
 from pbrenamer.core import redate
+from pbrenamer.core.capture_date import DateSource
 from pbrenamer.core.redate import RedateProblem
 from pbrenamer.core.undo import RedateEntry, UndoError
 from pbrenamer.ui import file_actions
 from pbrenamer.ui.main_window import MainWindow
 from pbrenamer.ui.redate_dialog import RedateDialog, _duration_text
 from pbrenamer.ui.window_state import WindowState
+from tests.test_capture_date import jpeg, xmp_packet
 
 S = redate.NS_PER_SECOND
 T0 = 1_600_000_000 * S
@@ -97,6 +99,39 @@ class TestFiles:
         assert [_mtime(a), _mtime(b)] == before
         assert os.stat(a).st_atime_ns == T0 + 3 * S
 
+    def test_apply_skips_missing_dates(self, tmp_path):
+        a = _file(tmp_path / "a", T0 + 100)
+        b = _file(tmp_path / "b", T0 + 200)
+        done, errors = redate.apply_dates([a, b], [None, T0 + 5 * S])
+        assert (done, errors) == ([(b, T0 + 200)], [])
+        assert (_mtime(a), _mtime(b)) == (T0 + 100, T0 + 5 * S)
+
+    def test_metadata_dates(self, tmp_path):
+        a = jpeg(
+            tmp_path / "a.jpg",
+            DateTimeOriginal="2021:06:15 10:20:30",
+            OffsetTimeOriginal="+00:00",
+        )
+        a_xmp = str(tmp_path / "a.xmp")
+        (tmp_path / "a.xmp").write_bytes(
+            xmp_packet(exif_DateTimeDigitized="2022-01-01T00:00:00Z")
+        )
+        b = _file(tmp_path / "b.txt", T0)
+        base_of = {a_xmp: a}.get
+        result = redate.metadata_dates(
+            [a, a_xmp, b], lambda p: base_of(p, p), {a: [a_xmp]}
+        )
+        shot, scanned = 1_623_752_430 * S, 1_640_995_200 * S
+        assert result == {
+            DateSource.ORIGINAL: [shot, shot, None],
+            DateSource.DIGITIZED: [scanned, scanned, None],
+        }
+
+    def test_metadata_dates_cancelled(self, tmp_path):
+        paths = [_file(tmp_path / n, T0) for n in "abc"]
+        steps = iter([True, False])
+        assert redate.metadata_dates(paths, str, {}, lambda: next(steps)) is None
+
     def test_undo_reports_failures_and_goes_on(self, tmp_path):
         a = _file(tmp_path / "a", T0 + S)
         with pytest.raises(UndoError, match="gone: "):
@@ -104,10 +139,15 @@ class TestFiles:
         assert _mtime(a) == T0
 
 
-def _dialog(qtbot, count=3, earliest=T0 + 123, latest=T0 + 10 * S + 456):
-    dialog = RedateDialog(count, earliest, latest, WindowState())
+def _dialog(
+    qtbot, count=3, earliest=T0 + 123, latest=T0 + 10 * S + 456, state=None, **kw
+):
+    dialog = RedateDialog(count, earliest, latest, state or WindowState(), **kw)
     qtbot.addWidget(dialog)
     return dialog
+
+
+SHOT = {DateSource.ORIGINAL: [T0 + 5 * S, None, T0], DateSource.DIGITIZED: [None] * 3}
 
 
 def _ok(dialog):
@@ -205,6 +245,67 @@ class TestDialog:
         assert "future" in dialog._ui.lblMessage.text()
 
 
+class TestDialogMetadata:
+    def test_not_offered_without_metadata(self, qtbot):
+        dialog = _dialog(qtbot)
+        assert not dialog._ui.radModeMetadata.isEnabled()
+        assert dialog._ui.radModeSpaced.isChecked()
+
+    def test_metadata_mode(self, qtbot):
+        dialog = _dialog(qtbot, metadata=SHOT)
+        ui = dialog._ui
+        assert not ui.cmbSource.isEnabled()
+        ui.radModeMetadata.setChecked(True)
+        assert ui.cmbSource.isEnabled()
+        assert not ui.grpStart.isEnabled() and not ui.grpEnd.isEnabled()
+        assert dialog.dates() == [T0 + 5 * S, None, T0]
+        assert _ok(dialog).isEnabled()
+        summary = ui.lblSummary.text()
+        assert summary.startswith("2 file(s) to redate from their metadata")
+        assert "1 file(s) without this date left unchanged." in summary
+        ui.cmbSource.setCurrentIndex(ui.cmbSource.findData("digitized"))
+        assert not _ok(dialog).isEnabled()
+        assert "No file" in ui.lblMessage.text()
+        dialog.accept()
+        assert dialog.result() != QDialog.DialogCode.Accepted
+        ui.radModeSpaced.setChecked(True)
+        assert ui.grpStart.isEnabled() and _ok(dialog).isEnabled()
+
+    def test_future_warning(self, qtbot):
+        future = time.time_ns() + 3600 * S
+        metadata = {source: [future, None] for source in DateSource}
+        dialog = _dialog(qtbot, count=2, metadata=metadata)
+        dialog._ui.radModeMetadata.setChecked(True)
+        assert _ok(dialog).isEnabled()
+        assert "future" in dialog._ui.lblMessage.text()
+
+    @pytest.mark.parametrize(
+        ("count", "problem"), [(1, ""), (3, "Only in a single folder.")]
+    )
+    def test_spaced_not_offered(self, qtbot, count, problem):
+        metadata = {source: SHOT[source][:count] for source in DateSource}
+        dialog = _dialog(qtbot, count=count, metadata=metadata, spaced_problem=problem)
+        ui = dialog._ui
+        assert not ui.radModeSpaced.isEnabled()
+        assert ui.radModeMetadata.isChecked()
+        assert ui.lblSpacedNote.text() == (problem or "At least two files are needed.")
+        assert dialog.dates() == SHOT[DateSource.ORIGINAL][:count]
+
+    def test_options_remembered(self, qtbot, tmp_path):
+        state = WindowState(tmp_path / "state.json")
+        dialog = _dialog(qtbot, metadata=SHOT, state=state)
+        dialog._ui.radModeMetadata.setChecked(True)
+        dialog._ui.cmbSource.setCurrentIndex(1)
+        dialog._ui.cmbSource.setCurrentIndex(0)
+        dialog.accept()
+        again = _dialog(qtbot, metadata=SHOT, state=state)
+        assert again._ui.radModeMetadata.isChecked()
+        assert again._ui.cmbSource.currentData() == "original"
+        # Not offered this time: the evenly spaced mode is used.
+        third = _dialog(qtbot, state=state)
+        assert third._ui.radModeSpaced.isChecked()
+
+
 @pytest.fixture
 def window(qtbot, qapp):
     w = MainWindow()
@@ -216,14 +317,18 @@ def window(qtbot, qapp):
 @pytest.fixture
 def modal(monkeypatch):
     """Accept the dialogs with a step of 2 s, and record the modal calls."""
-    record = {"dialogs": [], "warn": [], "accept": True}
+    record = {"dialogs": [], "warn": [], "accept": True, "metadata": False}
 
     def exec_dialog(dialog):
         record["dialogs"].append((dialog._count, dialog._earliest, dialog._latest))
+        record["last"] = dialog
         if not record["accept"]:
             return QDialog.DialogCode.Rejected
-        dialog._ui.radEndStep.setChecked(True)
-        dialog._ui.spnStep.setValue(2)
+        if record["metadata"]:
+            dialog._ui.radModeMetadata.setChecked(True)
+        else:
+            dialog._ui.radEndStep.setChecked(True)
+            dialog._ui.spnStep.setValue(2)
         return QDialog.DialogCode.Accepted
 
     monkeypatch.setattr(file_actions, "_exec_dialog", exec_dialog)
@@ -282,16 +387,14 @@ class TestAction:
         window._ui.actionFileRedate.trigger()
         assert self._offsets(files) == {"b": 10, "a": 12, "c": 14}
 
-    def test_enabled_from_two_files(self, window, tmp_path, files):
+    def test_enabled_from_one_file(self, window, tmp_path, files):
         window._ui.cmbMode.setCurrentIndex(2)
         window._files.set_directory(str(tmp_path))
         action = window._ui.actionFileRedate
         assert action.isEnabled()
-        _select(window, "a.txt")
+        _select(window, "dir")
         assert not action.isEnabled()
         _select(window, "a.txt", "dir")
-        assert not action.isEnabled()
-        _select(window, "a.txt", "b.txt")
         assert action.isEnabled()
 
     def test_cancelled(self, window, tmp_path, files, modal):
@@ -302,14 +405,52 @@ class TestAction:
         assert self._offsets(files) == {"a": 30, "b": 20, "c": 10}
         assert not window._undo.can_undo()
 
-    def test_recursive_is_an_error(self, window, tmp_path, files, modal):
+    def test_recursive_offers_metadata_only(self, window, tmp_path, files, modal):
         window._files.set_directory(str(tmp_path))
         window._ui.chkRecursive.setChecked(True)
         assert window._ui.actionFileRedate.isEnabled()
         window._ui.actionFileRedate.trigger()
-        assert modal["dialogs"] == []
-        assert "single folder" in modal["warn"][0][0]
+        ui = modal["last"]._ui
+        assert not ui.radModeSpaced.isEnabled()
+        assert "single folder" in ui.lblSpacedNote.text()
+        # No capture date in text files: nothing changes.
         assert self._offsets(files) == {"a": 30, "b": 20, "c": 10}
+        assert not window._undo.can_undo()
+
+    @pytest.mark.parametrize("sidecar_mode", [True, False])
+    def test_metadata(self, window, tmp_path, modal, sidecar_mode):
+        a = jpeg(
+            tmp_path / "a.jpg",
+            DateTimeOriginal="2021:06:15 10:20:30",
+            OffsetTimeOriginal="+00:00",
+        )
+        (tmp_path / "a.xmp").write_bytes(
+            xmp_packet(exif_DateTimeOriginal="2019-12-31T23:59:59Z")
+        )
+        b = jpeg(
+            tmp_path / "b.jpg",
+            DateTimeOriginal="2020:02:02 02:02:02",
+            OffsetTimeOriginal="+00:00",
+        )
+        c = _file(tmp_path / "c.txt", T0)
+        a_xmp = str(tmp_path / "a.xmp")
+        before = {p: _mtime(p) for p in (a, a_xmp, b, c)}
+        modal["metadata"] = True
+        window._ui.chkSidecarMode.setChecked(sidecar_mode)
+        window._files.set_directory(str(tmp_path))
+        window._ui.tblFiles.clearSelection()
+        window._ui.actionFileRedate.trigger()
+        assert _mtime(a) == 1_577_836_799 * S  # from the sidecar
+        assert _mtime(b) == 1_580_608_922 * S
+        assert _mtime(c) == T0
+        # A sidecar follows its main file in sidecar mode only.
+        expected = _mtime(a) if sidecar_mode else before[a_xmp]
+        assert _mtime(a_xmp) == expected
+        assert window.statusBar().currentMessage() == (
+            f"{3 if sidecar_mode else 2} file(s) redated."
+        )
+        window._renames.undo()
+        assert {p: _mtime(p) for p in before} == before
 
     def test_failure_reported(self, window, tmp_path, files, modal, monkeypatch):
         real = redate.set_mtime
