@@ -37,6 +37,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   other pytest option, also with `make coverage`) brings the list back.
 - The "Preview: … item(s), mode=…" message, written at each preview refresh, is now
   logged at DEBUG level instead of INFO.
+- Image viewer: when the zoom shows only part of the image (actual size, fit width or
+  height, custom zoom), going to another file keeps the same spot in view, in
+  proportion to the image size, instead of centring the view; a detail can be compared
+  from photo to photo without looking for it each time.
 
 ### Fixed
 

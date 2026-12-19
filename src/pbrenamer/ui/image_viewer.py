@@ -482,6 +482,10 @@ class ImageViewer(GeometryMixin, QWidget):
             self.load_image(path)
 
     def load_image(self, path: str) -> None:
+        # Another file: the zoomed view keeps looking at the same spot, so
+        # that a detail can be compared from photo to photo.  The same file
+        # again (after a rotation) is centred.
+        anchor = self._view_anchor() if path != self._current_path else None
         self._set_video_mode(False)
         self._current_path = path
         self.setWindowTitle(os.path.basename(path))
@@ -496,7 +500,7 @@ class ImageViewer(GeometryMixin, QWidget):
         has_exif = image_ops.get_exif_orientation(path) is not None
         self._rotate_auto_btn.setEnabled(has_exif)
         self._reset_exif_btn.setEnabled(has_exif)
-        self._apply_zoom(center=True)
+        self._apply_zoom(center=True, anchor=anchor)
         self._load_metadata()
 
     def show_video(self, path: str) -> None:
@@ -756,7 +760,35 @@ class ImageViewer(GeometryMixin, QWidget):
             return 1.0
         return self._factor  # CUSTOM
 
-    def _apply_zoom(self, center: bool = False) -> None:
+    def _view_anchor(self) -> tuple[float, float] | None:
+        """Point of the image in the middle of the view, as fractions of its
+        width and height (0.5 along an axis it does not overflow); None when
+        the whole image is shown or nothing is."""
+        if self._video_mode or self._pixmap.isNull():
+            return None
+        hbar = self._scroll.horizontalScrollBar()
+        vbar = self._scroll.verticalScrollBar()
+        if not hbar.maximum() and not vbar.maximum():
+            return None
+        vp = self._scroll.viewport()
+        size = self._label.size()
+
+        def fraction(bar, view: int, length: int) -> float:
+            if not bar.maximum() or length <= 0:
+                return 0.5
+            return (bar.value() + view / 2) / length
+
+        return (
+            fraction(hbar, vp.width(), size.width()),
+            fraction(vbar, vp.height(), size.height()),
+        )
+
+    def _apply_zoom(
+        self, center: bool = False, anchor: tuple[float, float] | None = None
+    ) -> None:
+        """Show the pixmap at the zoom of the mode.  *anchor* (see
+        _view_anchor()) puts that point of the image in the middle of the
+        view; else *center* centres the axes the mode lets overflow."""
         if self._pixmap.isNull():
             return
         vp = self._scroll.viewport()
@@ -786,7 +818,11 @@ class ImageViewer(GeometryMixin, QWidget):
         self._label.setPixmap(scaled)
         self._label.resize(scaled.size())
 
-        if self._mode == _ZoomMode.CUSTOM:
+        if anchor is not None:
+            size = scaled.size()
+            hbar.setValue(round(anchor[0] * size.width() - vp.width() / 2))
+            vbar.setValue(round(anchor[1] * size.height() - vp.height() / 2))
+        elif self._mode == _ZoomMode.CUSTOM:
             hbar.setValue(int(hpct * hbar.maximum()))
             vbar.setValue(int(vpct * vbar.maximum()))
         elif center:

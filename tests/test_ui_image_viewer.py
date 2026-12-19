@@ -1190,3 +1190,87 @@ def test_apply_icon_size(qtbot, sample_png):
     settings.set_toolbar_icon_size(128)
     viewer.apply_icon_size()
     assert {b.iconSize() for b in viewer._icon_buttons} == {QSize(128, 128)}
+
+
+class TestViewKeptAcrossImages:
+    """Zoomed in on a detail, the next photo shows the same spot."""
+
+    def _photos(self, tmp_path, *sizes):
+        paths = []
+        for n, size in enumerate(sizes):
+            path = tmp_path / f"p{n}.png"
+            Image.new("RGB", size, "gray").save(path)
+            paths.append(str(path))
+        return paths
+
+    def _viewer(self, qtbot, path):
+        viewer = ImageViewer(path)
+        qtbot.addWidget(viewer)
+        viewer.resize(500, 400)
+        viewer.show()
+        qtbot.waitExposed(viewer)
+        return viewer
+
+    def _bars(self, viewer):
+        scroll = viewer._scroll
+        return scroll.horizontalScrollBar(), scroll.verticalScrollBar()
+
+    def test_one_to_one(self, qtbot, tmp_path):
+        first, second = self._photos(tmp_path, (2000, 1500), (2000, 1500))
+        viewer = self._viewer(qtbot, first)
+        viewer._act_1to1()
+        hbar, vbar = self._bars(viewer)
+        hbar.setValue(300)
+        vbar.setValue(900)
+        viewer.display(second)
+        assert (hbar.value(), vbar.value()) == (300, 900)
+
+    def test_custom_zoom(self, qtbot, tmp_path):
+        first, second = self._photos(tmp_path, (2000, 1500), (2000, 1500))
+        viewer = self._viewer(qtbot, first)
+        viewer._apply_custom(2.0)
+        hbar, vbar = self._bars(viewer)
+        hbar.setValue(1234)
+        vbar.setValue(567)
+        viewer.display(second)
+        assert (hbar.value(), vbar.value()) == (1234, 567)
+
+    def test_same_spot_of_a_larger_image(self, qtbot, tmp_path):
+        first, second = self._photos(tmp_path, (2000, 1500), (4000, 3000))
+        viewer = self._viewer(qtbot, first)
+        viewer._act_1to1()
+        hbar, vbar = self._bars(viewer)
+        hbar.setValue(300)
+        vbar.setValue(900)
+        vp = viewer._scroll.viewport()
+        before = (
+            (300 + vp.width() / 2) / 2000,
+            (900 + vp.height() / 2) / 1500,
+        )
+        viewer.display(second)
+        after = (
+            (hbar.value() + vp.width() / 2) / 4000,
+            (vbar.value() + vp.height() / 2) / 3000,
+        )
+        assert after == pytest.approx(before, abs=1e-3)
+
+    def test_same_image_again_centred(self, qtbot, tmp_path):
+        (first,) = self._photos(tmp_path, (2000, 1500))
+        viewer = self._viewer(qtbot, first)
+        viewer._act_1to1()
+        hbar, vbar = self._bars(viewer)
+        hbar.setValue(0)
+        vbar.setValue(0)
+        viewer.display(first)  # reloaded, e.g. after a rotation
+        assert hbar.value() == hbar.maximum() // 2
+        assert vbar.value() == vbar.maximum() // 2
+
+    def test_whole_image_shown_first_centres_the_next(self, qtbot, tmp_path):
+        """No spot was looked at in a fitted image: the next one is centred."""
+        first, second = self._photos(tmp_path, (300, 200), (2000, 1500))
+        viewer = self._viewer(qtbot, first)
+        viewer._act_1to1()
+        viewer.display(second)
+        hbar, vbar = self._bars(viewer)
+        assert hbar.value() == hbar.maximum() // 2
+        assert vbar.value() == vbar.maximum() // 2

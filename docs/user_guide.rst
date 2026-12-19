@@ -1066,7 +1066,10 @@ the file information window its first file).  It offers:
 * zoom modes in the toolbar: fit window (**0** or **X**), actual size
   (**1** or **Z**), fit width (**W**), fit height (**H**), and zoom in and
   out (**+** and **−**); drag to pan, double-click to centre on a point,
-  **Ctrl+click** and **Ctrl+right-click** to zoom on a point;
+  **Ctrl+click** and **Ctrl+right-click** to zoom on a point; when the zoom
+  shows only part of the image, the next file shows the same spot (at the
+  same place in proportion to its size), to compare a detail from photo to
+  photo;
 * navigation with the arrow keys: within the selection when several files
   are selected, otherwise to the previous or next file of the list; a
   toolbar button, whose icon shows the current mode, switches between linear
