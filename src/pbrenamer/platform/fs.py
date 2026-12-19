@@ -36,6 +36,21 @@ def is_case_sensitive(directory: str) -> bool:
         return sys.platform not in ("win32", "darwin")
 
 
+def change_stamp(status: os.stat_result) -> tuple[int, ...]:
+    """Values of *status* that change whenever the content of the file does.
+
+    The modification date and the size, which a program can keep unchanged
+    (exiftool -P, or PBRenamer giving a rotated image its dates back); on
+    POSIX systems also the status change date, which every write updates and
+    nothing can set back.  On Windows ``st_ctime`` is the creation date: it
+    is left out.
+    """
+    stamp: tuple[int, ...] = (status.st_mtime_ns, status.st_size)
+    if sys.platform != "win32":
+        stamp += (status.st_ctime_ns,)
+    return stamp
+
+
 def same_file_path(a: str, b: str, directory: str) -> bool:
     """Return True if *a* and *b* refer to the same filesystem entry.
 

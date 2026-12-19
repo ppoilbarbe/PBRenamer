@@ -947,7 +947,8 @@ In the **File** menu:
     delete the selected ones or all of them.
 
 **Information** (**Ctrl+I**) and **Refresh** (**F5**)
-    Show the file information window; read the folder again.
+    Show the file information window; read the folder again, with the
+    metadata of the images (useful after another program changed them).
 
 In the **Images** menu:
 

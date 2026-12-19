@@ -5,9 +5,13 @@ from __future__ import annotations
 import datetime
 import logging
 import os
+import threading
+from collections import OrderedDict
+from dataclasses import dataclass
 from typing import Any
 
 from pbrenamer.core.meta_common import FieldInfo, FieldType
+from pbrenamer.platform.fs import change_stamp
 
 _log = logging.getLogger(__name__)
 
@@ -133,6 +137,91 @@ def _fix_str_encoding(s: str) -> str:
 
 _EXIF_IFD_POINTERS = (0x8769, 0x8825)  # ExifIFD, GPS IFD
 
+# ---------------------------------------------------------------------------
+# Header cache
+# ---------------------------------------------------------------------------
+#
+# A preview reads the same fields of the same images again and again: two
+# {im:…} fields, the {newnum} probe and the real pass, then again at each
+# change of the pattern, of the event or of the selection.  Opening a JPEG and
+# parsing its EXIF costs about half a millisecond, which adds up to seconds
+# for a folder of photos; the parsed header is therefore kept, per file, as
+# long as the file keeps its change stamp (platform.fs.change_stamp).  The
+# image operations forget the files they write (forget()), the Refresh
+# action forgets everything (clear_cache()).
+
+# Files whose header is kept (least recently used dropped first).
+_CACHE_SIZE = 4096
+# Byte values longer than this (maker notes, thumbnails…) are not kept.
+_MAX_BYTES_VALUE = 1024
+
+
+@dataclass(frozen=True)
+class _Header:
+    """What the {im:…} fields need of an image: its EXIF tags (main IFD
+    first, then the Exif and GPS IFDs) and its pixel size, as stored."""
+
+    tags: dict[int, Any]
+    size: tuple[int, int]
+
+
+_headers: OrderedDict[str, tuple[tuple[int, ...], _Header | None]] = OrderedDict()
+_headers_lock = threading.Lock()
+
+
+def _load_header(path: str) -> _Header | None:
+    try:
+        with Image.open(path) as img:
+            size = img.size
+            exif = img.getexif()
+            tags = {k: v for k, v in exif.items() if k not in _EXIF_IFD_POINTERS}
+            for ptr in _EXIF_IFD_POINTERS:
+                for k, v in exif.get_ifd(ptr).items():
+                    tags.setdefault(k, v)
+    except Exception as exc:  # noqa: BLE001
+        _log.debug("Image open failed for %s: %s", path, exc)
+        return None
+    tags = {
+        k: v
+        for k, v in tags.items()
+        if not (isinstance(v, bytes | bytearray) and len(v) > _MAX_BYTES_VALUE)
+    }
+    return _Header(tags, size)
+
+
+def _header(path: str) -> _Header | None:
+    """Header of the image *path*, None if it cannot be opened; read once
+    and kept while the file keeps its change stamp."""
+    try:
+        status = os.stat(path)
+    except OSError:
+        return _load_header(path)
+    stamp = change_stamp(status)
+    with _headers_lock:
+        cached = _headers.get(path)
+        if cached is not None and cached[0] == stamp:
+            _headers.move_to_end(path)
+            return cached[1]
+    header = _load_header(path)
+    with _headers_lock:
+        _headers[path] = (stamp, header)
+        _headers.move_to_end(path)
+        while len(_headers) > _CACHE_SIZE:
+            _headers.popitem(last=False)
+    return header
+
+
+def forget(path: str | os.PathLike[str]) -> None:
+    """Forget the header of *path*, which has just been written."""
+    with _headers_lock:
+        _headers.pop(os.fspath(path), None)
+
+
+def clear_cache() -> None:
+    """Forget every image header read so far."""
+    with _headers_lock:
+        _headers.clear()
+
 
 def _read_exif(path: str, key: str) -> Any | None:
     tag_id = _EXIF_TAG_IDS.get(key)
@@ -140,18 +229,10 @@ def _read_exif(path: str, key: str) -> Any | None:
         _log.debug("Unknown EXIF key %r — skipping %s", key, path)
         return None
     _log.debug("Reading EXIF %r (tag %d) from %s", key, tag_id, path)
-    try:
-        with Image.open(path) as img:
-            exif = img.getexif()
-        raw = exif.get(tag_id)
-        if raw is None:
-            for ptr in _EXIF_IFD_POINTERS:
-                raw = exif.get_ifd(ptr).get(tag_id)
-                if raw is not None:
-                    break
-    except Exception as exc:  # noqa: BLE001
-        _log.debug("EXIF open failed for %s: %s", path, exc)
+    header = _header(path)
+    if header is None:
         return None
+    raw = header.tags.get(tag_id)
     if raw is None:
         _log.debug("EXIF tag %r absent in %s", key, path)
         return None
@@ -182,13 +263,11 @@ def _read_exif(path: str, key: str) -> Any | None:
 def _read_size(path: str, key: str) -> int | None:
     """Pixel width or height of *path* as displayed: read from the image header
     (the pixels are not decoded), swapped for a quarter-turn EXIF orientation."""
-    try:
-        with Image.open(path) as img:
-            width, height = img.size
-            orientation = img.getexif().get(_ORIENTATION_TAG)
-    except Exception as exc:  # noqa: BLE001
-        _log.debug("Image open failed for %s: %s", path, exc)
+    header = _header(path)
+    if header is None:
         return None
+    width, height = header.size
+    orientation = header.tags.get(_ORIENTATION_TAG)
     if orientation in _QUARTER_TURN_ORIENTATIONS:
         width, height = height, width
     return width if key == "width" else height

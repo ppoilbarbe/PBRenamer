@@ -7,6 +7,7 @@ resolution ({dest}, sub-directories) and the contextual {newnum} counter.
 
 from __future__ import annotations
 
+import bisect
 import logging
 import os
 import re
@@ -172,15 +173,46 @@ class NewNumState:
         self._config = config or SidecarConfig.defaults()
         self._next: dict[tuple, int] = {}
         self._used: dict[tuple, set[int]] = {}
+        # Names in each directory, listed once per batch: when every file
+        # makes its own series (a date in the name), the same directory
+        # would otherwise be listed again for each of them.
+        # Sorted (lowercase name, name) pairs, or None if unreadable.
+        self._listings: dict[str, list[tuple[str, str]] | None] = {}
+
+    def _names_in(self, directory: str, prefix: str = "") -> list[str] | None:
+        """Names in *directory* (None if unreadable), only those starting
+        with *prefix* (lowercase ASCII) when given."""
+        if directory not in self._listings:
+            try:
+                names = os.listdir(directory)
+            except OSError:
+                self._listings[directory] = None
+            else:
+                self._listings[directory] = sorted((n.lower(), n) for n in names)
+        listing = self._listings[directory]
+        if listing is None:
+            return None
+        start = bisect.bisect_left(listing, (prefix, ""))
+        names: list[str] = []
+        for low, name in listing[start:]:
+            if not low.startswith(prefix):
+                break
+            names.append(name)
+        return names
 
     def used_numbers(
-        self, directory: str, pattern: re.Pattern[str], category: str | None
+        self,
+        directory: str,
+        pattern: re.Pattern[str],
+        category: str | None,
+        prefix: str = "",
     ) -> set[int]:
         """Numbers used in *directory* by entries matching *pattern*, of
-        *category* when given, batch sources excluded."""
-        try:
-            names = os.listdir(directory)
-        except OSError:
+        *category* when given, batch sources excluded.  *prefix*, the
+        literal start of the names of the series (lowercase ASCII, or empty),
+        narrows the names to try."""
+        names = self._names_in(directory, prefix)
+        if names is None:
             return set()
         used: set[int] = set()
         for name in names:
@@ -202,13 +234,15 @@ class NewNumState:
         directory: str | None,
         pattern: re.Pattern[str] | None,
         category: str | None,
+        prefix: str = "",
     ) -> int:
-        """Return the first number to try for series *key*."""
+        """Return the first number to try for series *key*; *prefix* as in
+        used_numbers()."""
         if key not in self._next:
             used: set[int] = set()
             if not self.renumber and directory is not None and pattern is not None:
                 used = self.used_numbers(
-                    directory, pattern, category if self.per_category else None
+                    directory, pattern, category if self.per_category else None, prefix
                 )
             self._used[key] = used
             if self.fill_gaps or self.renumber or not used:
@@ -245,24 +279,28 @@ class NewNumState:
 
 def _series(
     probe_target: str, ext: str, category: str, per_category: bool
-) -> tuple[tuple, str | None, re.Pattern[str] | None]:
-    """Return (key, directory, pattern) of the series of *probe_target*.
+) -> tuple[tuple, str | None, re.Pattern[str] | None, str]:
+    """Return (key, directory, pattern, prefix) of the series of *probe_target*.
 
     *probe_target* is the target path computed with NEWNUM_MARKER in place
     of the number.  The pattern matches the names of the series whatever
     their extension.  When the number lies in a directory component, there
-    is no pattern: the counter is not contextual.
+    is no pattern: the counter is not contextual.  *prefix* is the literal
+    start of the names, in lowercase, when it is ASCII (lowercasing is then
+    sure to agree with the case-insensitive pattern), else empty.
     """
     directory, name = os.path.split(probe_target)
     cat_key = category if per_category else None
     if _repl.NEWNUM_MARKER in directory:
-        return (probe_target, cat_key), None, None
+        return (probe_target, cat_key), None, None, ""
     if ext and name.endswith("." + ext):
         name = name[: -len(ext) - 1]
-    pieces = [re.escape(p) for p in name.split(_repl.NEWNUM_MARKER)]
+    literals = name.split(_repl.NEWNUM_MARKER)
+    pieces = [re.escape(p) for p in literals]
     regex = "^" + pieces[0] + r"(\d+)" + r"\d+".join(pieces[1:]) + r"(?:\..*)?$"
     key = (filetools.path_key(os.path.join(directory, "")), regex.lower(), cat_key)
-    return key, directory, re.compile(regex, re.IGNORECASE)
+    prefix = literals[0].lower() if literals[0].isascii() else ""
+    return key, directory, re.compile(regex, re.IGNORECASE), prefix
 
 
 def compute_names(
@@ -434,8 +472,10 @@ def _compute_one(
         candidate = render(newnum=state.start)
         return entry(candidate)
     probe_target = filetools.resolve_target(path, probe, rule.dest_root)
-    key, directory, pattern = _series(probe_target, ext, category, rule.per_category)
-    number = state.first(key, directory, pattern, category)
+    key, directory, pattern, prefix = _series(
+        probe_target, ext, category, rule.per_category
+    )
+    number = state.first(key, directory, pattern, category, prefix)
     while True:
         candidate = render(newnum=number)
         target = filetools.resolve_target(path, candidate, rule.dest_root)

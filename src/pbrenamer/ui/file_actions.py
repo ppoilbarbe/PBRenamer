@@ -18,7 +18,7 @@ from PySide6.QtWidgets import QDialog, QMessageBox
 
 import pbrenamer.settings as _cfg
 from pbrenamer import profiles
-from pbrenamer.core import filetools, image_ops, redate, schema, sidecar
+from pbrenamer.core import filetools, image_meta, image_ops, redate, schema, sidecar
 from pbrenamer.core.capture_date import DateSource
 from pbrenamer.core.trash import CrossDeviceError, SessionTrash
 from pbrenamer.core.undo import (
@@ -112,7 +112,7 @@ class FileActions(QObject):
         ui.actionRotateRight.triggered.connect(lambda: self.rotate_selected(90))
         ui.actionRotateExif.triggered.connect(lambda: self.rotate_selected("auto"))
         ui.actionResetExif.triggered.connect(self.reset_exif_selected)
-        ui.actionRefresh.triggered.connect(self._files.reload)
+        ui.actionRefresh.triggered.connect(self.refresh)
         # Menus holding Orphan sidecars and Open sidecar.
         for menu in (ui.menuFile, ui.menuContext):
             menu.aboutToShow.connect(self._update_orphans_action)
@@ -511,6 +511,14 @@ class FileActions(QObject):
                 _("{n} file(s) could not be redated.").format(n=len(errors)),
                 "\n".join(errors),
             )
+
+    # ── Refresh ───────────────────────────────────────────────────────────────
+
+    def refresh(self) -> None:
+        """List the folder again, the image metadata read anew: a file
+        changed by another program may have kept its dates and size."""
+        image_meta.clear_cache()
+        self._files.reload()
 
     # ── Delete ────────────────────────────────────────────────────────────────
 

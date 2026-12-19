@@ -1199,6 +1199,16 @@ def test_refresh_action_reloads(window, tmp_path):
     assert _names(window) == ["a.png", "b.png"]
 
 
+def test_refresh_action_reads_image_metadata_again(window, tmp_path, monkeypatch):
+    from pbrenamer.core import image_meta
+
+    cleared = []
+    monkeypatch.setattr(image_meta, "clear_cache", lambda: cleared.append(1))
+    _load(window, tmp_path)
+    window._ui.actionRefresh.trigger()
+    assert cleared == [1]
+
+
 class TestSidecarGroupTargets:
     """A selected sidecar group targets its base file only (7.2 #2)."""
 

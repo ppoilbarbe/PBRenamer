@@ -1652,8 +1652,8 @@ msgid "Refresh"
 msgstr "刷新"
 
 # ==AUTO== Automatically translated
-msgid "Read the folder again and refresh the thumbnails"
-msgstr "重新读取文件夹并刷新缩略图"
+msgid "Read the folder and the image metadata again, and refresh the thumbnails"
+msgstr "重新读取文件夹和图像元数据，并刷新缩略图"
 
 # ==AUTO== Automatically translated
 msgid "Compute rename preview"

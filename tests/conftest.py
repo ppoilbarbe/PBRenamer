@@ -31,6 +31,14 @@ def _isolated_config(config_dir):
     """Ensure every test runs with an isolated config directory."""
 
 
+@pytest.fixture(autouse=True)
+def _fresh_image_headers():
+    """Start every test without image headers read by another one."""
+    from pbrenamer.core import image_meta
+
+    image_meta.clear_cache()
+
+
 @pytest.fixture
 def sample_png(tmp_path):
     """Return the path to a minimal valid 100x80 PNG image."""

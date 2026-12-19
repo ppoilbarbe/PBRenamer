@@ -2278,8 +2278,12 @@ msgid "**Information** (**Ctrl+I**) and **Refresh** (**F5**)"
 msgstr "**Информация** (**Ctrl+I**) и **Обновить** (**F5**)"
 
 # ==AUTO== Automatically translated
-msgid "Show the file information window; read the folder again."
-msgstr "Показывает окно информации о файле; заново читает папку."
+msgid ""
+"Show the file information window; read the folder again, with the "
+"metadata of the images (useful after another program changed them)."
+msgstr ""
+"Показывает окно информации о файле; заново читает папку вместе с "
+"метаданными изображений (полезно после их изменения другой программой)."
 
 # ==AUTO== Automatically translated
 msgid "In the **Images** menu:"

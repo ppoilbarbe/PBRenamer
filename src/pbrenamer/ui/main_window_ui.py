@@ -318,7 +318,10 @@ class Ui_MainWindow:
             _("Refresh"),
             "F5",
             _("Reload the file list"),
-            _("Read the folder again and refresh the thumbnails"),
+            _(
+                "Read the folder and the image metadata again,"
+                " and refresh the thumbnails"
+            ),
         )
         self.actionRefresh.setEnabled(True)
         # Return and Delete also edit text fields: only on the file list.

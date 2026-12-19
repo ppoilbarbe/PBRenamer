@@ -1,8 +1,26 @@
 """Tests for pbrenamer.platform.fs — case sensitivity, path comparison."""
 
+import os
+import sys
 from unittest.mock import patch
 
-from pbrenamer.platform.fs import conflict_key, is_case_sensitive, same_file_path
+from pbrenamer.platform.fs import (
+    change_stamp,
+    conflict_key,
+    is_case_sensitive,
+    same_file_path,
+)
+
+
+class TestChangeStamp:
+    def test_content(self, tmp_path):
+        path = tmp_path / "f"
+        path.write_text("x")
+        status = os.stat(path)
+        stamp = change_stamp(status)
+        assert stamp[:2] == (status.st_mtime_ns, status.st_size)
+        expected = 2 if sys.platform == "win32" else 3
+        assert len(stamp) == expected
 
 
 class TestIsCaseSensitive:

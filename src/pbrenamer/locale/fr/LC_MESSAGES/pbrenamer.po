@@ -1346,8 +1346,10 @@ msgstr "Mettre le tag d'orientation EXIF à 1 (0°) sans faire pivoter les pixel
 msgid "Refresh"
 msgstr "Actualiser"
 
-msgid "Read the folder again and refresh the thumbnails"
-msgstr "Relire le dossier et actualiser les miniatures"
+msgid "Read the folder and the image metadata again, and refresh the thumbnails"
+msgstr ""
+"Relire le dossier et les métadonnées des images, et actualiser les "
+"miniatures"
 
 msgid "Compute rename preview"
 msgstr "Calculer l'aperçu de renommage"

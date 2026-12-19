@@ -40,6 +40,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The preview was slow on large folders of photos with `{im:…}` fields (about 3 s for
+  1,500 photos at each change of the event, of the pattern or of the selection): the
+  header of each image is now read once and kept until the file changes, and
+  `{newnum}` lists the destination folder once per preview instead of once per
+  series. Such a change now takes about 0.4 s. A change is noticed even when the file
+  keeps its dates and size (status change date on Linux and macOS; rotations and EXIF
+  resets made by PBRenamer on every system), and **Refresh** (F5) reads the metadata of
+  the images again.
 - The metadata panel was empty for an image that exiv2 refuses to open (e.g. a damaged
   Canon maker note): its EXIF and IPTC tags are now read with Pillow instead, and its
   XMP sidecar is still shown.

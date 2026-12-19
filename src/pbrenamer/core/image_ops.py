@@ -19,6 +19,8 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+from pbrenamer.core import image_meta
+
 _log = logging.getLogger(__name__)
 
 _JPEG_EXTS = frozenset({".jpg", ".jpeg", ".jpe"})
@@ -126,11 +128,16 @@ def repair_jpeg_sos(data: bytes) -> bytes:
 @contextmanager
 def _keep_times(path: str | Path) -> Iterator[None]:
     """Give *path* back its access and modification dates once the block has
-    changed its content (even when it fails half-way)."""
+    changed its content (even when it fails half-way), and make the metadata
+    readers forget it: with its dates back, its size possibly unchanged, the
+    change could go unnoticed."""
     try:
         st = os.stat(path)
     except OSError:
-        yield
+        try:
+            yield
+        finally:
+            image_meta.forget(path)
         return
     try:
         yield
@@ -139,6 +146,7 @@ def _keep_times(path: str | Path) -> Iterator[None]:
             os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns))
         except OSError:
             _log.warning("Could not restore the dates of %s", path, exc_info=True)
+        image_meta.forget(path)
 
 
 def get_exif_orientation(path: str | Path) -> int | None:

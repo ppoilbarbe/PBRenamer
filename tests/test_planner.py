@@ -448,6 +448,39 @@ class TestNewNumState:
         pattern = re.compile(r"^A_(\d+)$")
         assert state.used_numbers(str(tmp_path / "missing"), pattern, None) == set()
 
+    def test_directory_listed_once_per_batch(self, tmp_path, monkeypatch):
+        """Every file makes its own series (its time in the name): the folder
+        is still listed once."""
+        paths = _touch(tmp_path, *(f"IMG_{i}.jpg" for i in range(5)))
+        rule = planner.Rule(search="IMG_{#}", replace="{1} - {newnum:02}")
+        listed = []
+        real = os.listdir
+        monkeypatch.setattr(
+            planner.os, "listdir", lambda d: listed.append(d) or real(d)
+        )
+        names = [e.new_name for e in planner.compute_names(rule, paths)]
+        assert names == [f"{i} - 01.jpg" for i in range(5)]
+        assert listed == [str(tmp_path)]
+
+    @pytest.mark.parametrize(
+        ("on_disk", "prefix"),
+        [("Fête_03.jpg", "fête"), ("FETE_03.jpg", "fete"), ("fete_03.jpg", "FETE")],
+    )
+    def test_existing_numbers_found_whatever_the_prefix(
+        self, tmp_path, on_disk, prefix
+    ):
+        """The literal start of the series narrows the names to try, without
+        missing any: case-insensitive, non-ASCII prefixes included."""
+        _touch(tmp_path, on_disk, "zz_09.jpg")
+        paths = _touch(tmp_path / "src", "a.jpg")
+        rule = planner.Rule(
+            search="{X}",
+            replace="{dest}/" + prefix + "_{newnum:02}",
+            dest_root=str(tmp_path),
+        )
+        (entry,) = planner.compute_names(rule, paths)
+        assert os.path.basename(entry.target) == f"{prefix}_04.jpg"
+
     def test_marker_is_private_use_character(self):
         assert NEWNUM_MARKER == ""
 

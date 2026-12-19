@@ -578,6 +578,121 @@ def test_pillow_fallback_open_error(monkeypatch):
         assert image_meta.read_raw_sections("x.jpg") == []
 
 
+class TestHeaderCache:
+    """A preview reads the same fields of the same images many times: the
+    header of each image is read once, until the file changes."""
+
+    def _image(self, path: Path, make: str = "ACME") -> str:
+        return _jpeg_with_exif(path, make)
+
+    def _count_opens(self, monkeypatch) -> list[str]:
+        opened: list[str] = []
+        real = image_meta.Image.open
+
+        def counting_open(path, *args, **kwargs):
+            opened.append(str(path))
+            return real(path, *args, **kwargs)
+
+        monkeypatch.setattr(image_meta.Image, "open", counting_open)
+        return opened
+
+    def test_read_once(self, tmp_path, monkeypatch):
+        path = self._image(tmp_path / "p.jpg")
+        opened = self._count_opens(monkeypatch)
+        for _ in range(3):
+            assert image_meta.read_field(path, "Make") == "ACME"
+            assert image_meta.read_field(path, "width") == 20
+        assert opened == [path]
+
+    def test_read_again_when_the_file_changes(self, tmp_path):
+        import os
+
+        path = self._image(tmp_path / "p.jpg", "ACME")
+        assert image_meta.read_field(path, "Make") == "ACME"
+        self._image(tmp_path / "p.jpg", "Other brand")
+        stat = os.stat(path)
+        os.utime(path, ns=(stat.st_atime_ns, stat.st_mtime_ns + 10**9))
+        assert image_meta.read_field(path, "Make") == "Other brand"
+
+    @pytest.mark.skipif(sys.platform == "win32", reason="no status change date")
+    def test_change_keeping_dates_and_size_seen(self, tmp_path):
+        """exiftool -P, or a rotation that gives the file its dates back:
+        same size, same modification date, the status change date tells."""
+        import os
+
+        path = self._image(tmp_path / "p.jpg", "ACME")
+        assert image_meta.read_field(path, "Make") == "ACME"
+        before = os.stat(path)
+        self._image(tmp_path / "p.jpg", "ACMF")  # same length
+        os.utime(path, ns=(before.st_atime_ns, before.st_mtime_ns))
+        after = os.stat(path)
+        assert (after.st_size, after.st_mtime_ns) == (
+            before.st_size,
+            before.st_mtime_ns,
+        )
+        assert image_meta.read_field(path, "Make") == "ACMF"
+
+    def test_forget(self, tmp_path, monkeypatch):
+        path = self._image(tmp_path / "p.jpg")
+        image_meta.read_field(path, "Make")
+        opened = self._count_opens(monkeypatch)
+        image_meta.forget(Path(path))
+        image_meta.read_field(path, "Make")
+        assert opened == [path]
+
+    @needs_pyexiv2
+    def test_exif_reset_forgotten(self, tmp_path, monkeypatch):
+        """Resetting the EXIF orientation keeps the dates and the size of the
+        file: the image operations make the cache forget it."""
+        from PIL import Image
+
+        from pbrenamer.core import image_ops
+
+        exif = Image.Exif()
+        exif[0x0112] = 6  # turned a quarter
+        path = str(tmp_path / "p.jpg")
+        Image.new("RGB", (20, 10)).save(path, exif=exif)
+        assert image_meta.read_field(path, "width") == 10
+        monkeypatch.setattr(image_meta, "change_stamp", lambda st: (0,))
+        image_ops.set_exif_orientation(path, 1)
+        assert image_meta.read_field(path, "width") == 20
+
+    def test_clear_cache(self, tmp_path, monkeypatch):
+        path = self._image(tmp_path / "p.jpg")
+        image_meta.read_field(path, "Make")
+        opened = self._count_opens(monkeypatch)
+        image_meta.clear_cache()
+        image_meta.read_field(path, "Make")
+        assert opened == [path]
+
+    def test_unreadable_file_remembered(self, tmp_path, monkeypatch):
+        path = tmp_path / "notes.txt"
+        path.write_text("text")
+        opened = self._count_opens(monkeypatch)
+        assert image_meta.read_field(str(path), "Make") is None
+        assert image_meta.read_field(str(path), "Model") is None
+        assert opened == [str(path)]
+
+    def test_large_byte_values_not_kept(self, tmp_path):
+        from PIL import Image
+
+        exif = Image.Exif()
+        exif[_MAKE_TAG] = "ACME"
+        exif.get_ifd(0x8769)[0x927C] = b"x" * 5000  # MakerNote
+        path = tmp_path / "p.jpg"
+        Image.new("RGB", (4, 4)).save(path, exif=exif)
+        header = image_meta._header(str(path))
+        assert header.tags[_MAKE_TAG] == "ACME"
+        assert 0x927C not in header.tags
+
+    def test_least_recently_used_dropped(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(image_meta, "_CACHE_SIZE", 2)
+        paths = [self._image(tmp_path / f"{n}.jpg") for n in "abc"]
+        for path in paths:
+            image_meta.read_field(path, "Make")
+        assert list(image_meta._headers) == paths[1:]
+
+
 class TestReadSize:
     """{im:width} / {im:height}: pixel size from the image header."""
 
