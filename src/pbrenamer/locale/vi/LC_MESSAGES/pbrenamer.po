@@ -3469,8 +3469,8 @@ msgid "{n} s"
 msgstr "{n} s"
 
 # ==AUTO== Automatically translated
-msgid "At least two files are needed."
-msgstr "Cần ít nhất hai tệp."
+msgid "1 file = 1 date"
+msgstr "1 tệp = 1 ngày"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -3494,6 +3494,11 @@ msgstr ""
 #, python-brace-format
 msgid "{n} file(s) without this date left unchanged."
 msgstr "{n} tệp không có ngày này được giữ nguyên."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "1 file to redate, to {date}."
+msgstr "1 tệp cần đặt lại ngày, thành {date}."
 
 # ==AUTO== Automatically translated
 #, python-brace-format

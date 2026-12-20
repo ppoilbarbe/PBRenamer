@@ -3540,8 +3540,8 @@ msgid "{n} s"
 msgstr "{n} s"
 
 # ==AUTO== Automatically translated
-msgid "At least two files are needed."
-msgstr "Mindestens zwei Dateien sind nötig."
+msgid "1 file = 1 date"
+msgstr "1 Datei = 1 Datum"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -3565,6 +3565,11 @@ msgstr ""
 #, python-brace-format
 msgid "{n} file(s) without this date left unchanged."
 msgstr "{n} Datei(en) ohne dieses Datum bleiben unverändert."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "1 file to redate, to {date}."
+msgstr "1 Datei neu zu datieren, auf {date}."
 
 # ==AUTO== Automatically translated
 #, python-brace-format

@@ -3538,8 +3538,8 @@ msgid "{n} s"
 msgstr "{n} s"
 
 # ==AUTO== Automatically translated
-msgid "At least two files are needed."
-msgstr "Servono almeno due file."
+msgid "1 file = 1 date"
+msgstr "1 file = 1 data"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -3563,6 +3563,11 @@ msgstr ""
 #, python-brace-format
 msgid "{n} file(s) without this date left unchanged."
 msgstr "{n} file senza questa data lasciati invariati."
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "1 file to redate, to {date}."
+msgstr "1 file da ridatare, al {date}."
 
 # ==AUTO== Automatically translated
 #, python-brace-format

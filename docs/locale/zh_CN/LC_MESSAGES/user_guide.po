@@ -1983,8 +1983,8 @@ msgstr "**文件 → 重设日期…**\\ 以下列两种方式之一设置所选
 msgid ""
 "**Evenly spaced**: the dates follow the order of the list.  Use it to "
 "make other programs, which sort by date, show the files in the order you "
-"chose here.  It needs at least two files."
-msgstr "**均匀分布**\\ ：日期遵循列表顺序。这样，按日期排序的其他程序就会按您在此选择的顺序显示文件。至少需要两个文件。"
+"chose here.  A single file simply gets the start date."
+msgstr "**均匀分布**\\ ：日期遵循列表顺序。这样，按日期排序的其他程序就会按您在此选择的顺序显示文件。单个文件直接获得开始日期。"
 
 # ==AUTO== Automatically translated
 msgid ""

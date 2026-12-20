@@ -28,9 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Redate…** is available from one file on (the evenly spaced mode still needs two)
-  and no longer refuses to open in **Recursive** mode, where only the metadata mode is
-  offered.
+- **Redate…** is available from one file on, also in the evenly spaced mode, where a
+  single file gets the start date (the end date is then disabled), and no longer
+  refuses to open in **Recursive** mode, where only the metadata mode is offered.
 - Package metadata: the development status is now "Production/Stable" instead of
   "Alpha".
 - Tests: pytest no longer lists each test by default; `make test ARGS="-v"` (or any

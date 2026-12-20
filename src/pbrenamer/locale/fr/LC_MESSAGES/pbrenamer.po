@@ -2816,8 +2816,8 @@ msgstr "{n} min"
 msgid "{n} s"
 msgstr "{n} s"
 
-msgid "At least two files are needed."
-msgstr "Il faut au moins deux fichiers."
+msgid "1 file = 1 date"
+msgstr "1 fichier = 1 date"
 
 #, python-brace-format
 msgid "{n} file(s) to redate."
@@ -2837,6 +2837,10 @@ msgstr ""
 #, python-brace-format
 msgid "{n} file(s) without this date left unchanged."
 msgstr "{n} fichier(s) sans cette date laissé(s) inchangé(s)."
+
+#, python-brace-format
+msgid "1 file to redate, to {date}."
+msgstr "1 fichier à redater, au {date}."
 
 #, python-brace-format
 msgid ""

@@ -34,6 +34,13 @@ def _mtime(path):
 
 
 class TestCompute:
+    @pytest.mark.parametrize(
+        "kwargs", [{"end_ns": T0}, {"end_ns": T0 - S}, {"step_ns": 0}], ids=str
+    )
+    def test_one_file_gets_the_start_date(self, kwargs):
+        assert redate.compute_dates(1, T0, **kwargs) == [T0]
+        assert redate.check(1, T0, **kwargs) is None
+
     def test_two_files(self):
         assert redate.compute_dates(2, T0, T0 + 5 * S) == [T0, T0 + 5 * S]
 
@@ -69,7 +76,7 @@ class TestCompute:
         assert redate.check(3, T0, **kwargs) is expected
 
     @pytest.mark.parametrize(
-        "args", [(1, T0, T0 + S), (2, T0), (2, T0, T0 + S, S)], ids=str
+        "args", [(0, T0, T0 + S), (1, T0), (2, T0), (2, T0, T0 + S, S)], ids=str
     )
     def test_invalid_calls(self, args):
         with pytest.raises(ValueError):
@@ -279,17 +286,31 @@ class TestDialogMetadata:
         assert _ok(dialog).isEnabled()
         assert "future" in dialog._ui.lblMessage.text()
 
-    @pytest.mark.parametrize(
-        ("count", "problem"), [(1, ""), (3, "Only in a single folder.")]
-    )
-    def test_spaced_not_offered(self, qtbot, count, problem):
-        metadata = {source: SHOT[source][:count] for source in DateSource}
-        dialog = _dialog(qtbot, count=count, metadata=metadata, spaced_problem=problem)
+    def test_spaced_not_offered(self, qtbot):
+        problem = "Only in a single folder."
+        dialog = _dialog(qtbot, metadata=SHOT, spaced_problem=problem)
         ui = dialog._ui
         assert not ui.radModeSpaced.isEnabled()
         assert ui.radModeMetadata.isChecked()
-        assert ui.lblSpacedNote.text() == (problem or "At least two files are needed.")
-        assert dialog.dates() == SHOT[DateSource.ORIGINAL][:count]
+        assert ui.lblSpacedNote.text() == problem
+        assert dialog.dates() == SHOT[DateSource.ORIGINAL]
+
+    def test_one_file_spaced(self, qtbot):
+        metadata = {source: SHOT[source][:1] for source in DateSource}
+        dialog = _dialog(qtbot, count=1, earliest=T0, latest=T0, metadata=metadata)
+        ui = dialog._ui
+        assert ui.radModeSpaced.isEnabled() and ui.radModeSpaced.isChecked()
+        assert ui.lblSpacedNote.text() == "1 file = 1 date"
+        assert ui.grpStart.isEnabled() and not ui.grpEnd.isEnabled()
+        assert _ok(dialog).isEnabled()
+        assert dialog.dates() == [T0]
+        assert ui.lblSummary.text().startswith("1 file to redate, to ")
+        ui.radStartCustom.setChecked(True)
+        ui.dteStart.setDateTime(QDateTime.fromMSecsSinceEpoch(T0 // 10**6 + 250))
+        assert dialog.dates() == [T0 + 250_000_000]
+        ui.radModeMetadata.setChecked(True)
+        ui.radModeSpaced.setChecked(True)
+        assert ui.grpStart.isEnabled() and not ui.grpEnd.isEnabled()
 
     def test_options_remembered(self, qtbot, tmp_path):
         state = WindowState(tmp_path / "state.json")

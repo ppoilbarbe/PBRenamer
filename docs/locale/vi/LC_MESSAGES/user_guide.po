@@ -2280,11 +2280,11 @@ msgstr ""
 msgid ""
 "**Evenly spaced**: the dates follow the order of the list.  Use it to "
 "make other programs, which sort by date, show the files in the order you "
-"chose here.  It needs at least two files."
+"chose here.  A single file simply gets the start date."
 msgstr ""
 "**Cách đều**: các ngày theo đúng thứ tự danh sách.  Hãy dùng cách này để "
 "các chương trình khác, vốn sắp xếp theo ngày, hiển thị tệp theo thứ tự "
-"bạn đã chọn ở đây.  Cần ít nhất hai tệp."
+"bạn đã chọn ở đây.  Một tệp duy nhất chỉ đơn giản nhận ngày bắt đầu."
 
 # ==AUTO== Automatically translated
 msgid ""

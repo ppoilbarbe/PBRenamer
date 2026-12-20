@@ -54,7 +54,7 @@ class RedateDialog(GeometryMixin, QDialog):
     *metadata* gives the capture date of each file, for each source (None
     where there is none); without it, the metadata mode is not offered.
     *spaced_problem*, when given, says why the evenly spaced mode is not
-    offered (it is not with fewer than two files either).
+    offered.  With a single file, this mode only takes a start date.
     """
 
     def __init__(
@@ -76,9 +76,10 @@ class RedateDialog(GeometryMixin, QDialog):
         self._earliest = earliest_ns
         self._latest = latest_ns
         self._metadata = metadata
-        if not spaced_problem and count < 2:
-            spaced_problem = _("At least two files are needed.")
         self._spaced_allowed = not spaced_problem
+        spaced_note = spaced_problem
+        if not spaced_note and count == 1:
+            spaced_note = _("1 file = 1 date")
 
         ui.lblEarliest.setText(date_text(earliest_ns))
         ui.lblLatest.setText(date_text(latest_ns))
@@ -93,8 +94,12 @@ class RedateDialog(GeometryMixin, QDialog):
             (ui.radModeMetadata, ui.cmbSource),
         ):
             radio.toggled.connect(field.setEnabled)
-        for group in (ui.grpStart, ui.grpEnd):
-            ui.radModeSpaced.toggled.connect(group.setEnabled)
+        # A single file has no end date.
+        ui.radModeSpaced.toggled.connect(ui.grpStart.setEnabled)
+        if count > 1:
+            ui.radModeSpaced.toggled.connect(ui.grpEnd.setEnabled)
+        else:
+            ui.grpEnd.setEnabled(False)
         for radio in (
             ui.radModeSpaced,
             ui.radModeMetadata,
@@ -112,10 +117,10 @@ class RedateDialog(GeometryMixin, QDialog):
         ui.cmbSource.currentIndexChanged.connect(self._refresh)
         ui.buttonBox.accepted.connect(self.accept)
         ui.buttonBox.rejected.connect(self.reject)
-        self._restore_options(spaced_problem)
+        self._restore_options(spaced_note)
         self._refresh()
 
-    def _restore_options(self, spaced_problem: str) -> None:
+    def _restore_options(self, spaced_note: str) -> None:
         """Offer the modes that apply, the last ones used selected."""
         ui = self._ui
         options = self._window_state.load_options(_OPTIONS_KEY)
@@ -124,8 +129,8 @@ class RedateDialog(GeometryMixin, QDialog):
             ui.cmbSource.setCurrentIndex(index)
         ui.radModeMetadata.setEnabled(self._metadata is not None)
         ui.radModeSpaced.setEnabled(self._spaced_allowed)
-        ui.lblSpacedNote.setText(spaced_problem)
-        ui.lblSpacedNote.setVisible(bool(spaced_problem))
+        ui.lblSpacedNote.setText(spaced_note)
+        ui.lblSpacedNote.setVisible(bool(spaced_note))
         use_metadata = self._metadata is not None and (
             not self._spaced_allowed or options.get("mode") == _MODE_METADATA
         )
@@ -214,6 +219,12 @@ class RedateDialog(GeometryMixin, QDialog):
             self._show_message(self._problem_text(problem), error=True)
             return
         dates = self.dates()
+        if self._count == 1:
+            ui.lblSummary.setText(
+                _("1 file to redate, to {date}.").format(date=date_text(dates[0]))
+            )
+            self._warn_future(dates[0])
+            return
         step = (dates[-1] - dates[0]) // (self._count - 1)
         ui.lblSummary.setText(
             _("{n} file(s) to redate, {step} apart,\nfrom {first} to {last}.").format(

@@ -3332,8 +3332,8 @@ msgid "{n} s"
 msgstr "{n} 秒"
 
 # ==AUTO== Automatically translated
-msgid "At least two files are needed."
-msgstr "至少需要两个文件。"
+msgid "1 file = 1 date"
+msgstr "1 个文件 = 1 个日期"
 
 # ==AUTO== Automatically translated
 #, python-brace-format
@@ -3357,6 +3357,11 @@ msgstr ""
 #, python-brace-format
 msgid "{n} file(s) without this date left unchanged."
 msgstr "{n} 个没有此日期的文件保持不变。"
+
+# ==AUTO== Automatically translated
+#, python-brace-format
+msgid "1 file to redate, to {date}."
+msgstr "将重设 1 个文件的日期为 {date}。"
 
 # ==AUTO== Automatically translated
 #, python-brace-format

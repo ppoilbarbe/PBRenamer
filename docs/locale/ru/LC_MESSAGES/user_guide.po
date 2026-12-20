@@ -2341,11 +2341,11 @@ msgstr ""
 msgid ""
 "**Evenly spaced**: the dates follow the order of the list.  Use it to "
 "make other programs, which sort by date, show the files in the order you "
-"chose here.  It needs at least two files."
+"chose here.  A single file simply gets the start date."
 msgstr ""
 "**Равномерно**: даты следуют порядку списка.  Это нужно, чтобы другие "
 "программы, сортирующие по дате, показывали файлы в выбранном здесь "
-"порядке.  Требуется не менее двух файлов."
+"порядке.  Единственный файл просто получает начальную дату."
 
 # ==AUTO== Automatically translated
 msgid ""

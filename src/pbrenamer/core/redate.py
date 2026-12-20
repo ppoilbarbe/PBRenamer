@@ -49,8 +49,10 @@ def _last_date(
 ) -> int:
     if (end_ns is None) == (step_ns is None):
         raise ValueError("either an end date or a step is needed")
-    if count < 2:
-        raise ValueError("at least 2 files are needed")
+    if count < 1:
+        raise ValueError("at least 1 file is needed")
+    if count == 1:
+        return start_ns
     return end_ns if end_ns is not None else start_ns + (count - 1) * step_ns
 
 
@@ -61,9 +63,12 @@ def check(
     step_ns: int | None = None,
 ) -> RedateProblem | None:
     """Return what prevents redating *count* files from *start_ns*, either to
-    *end_ns* or every *step_ns*; None when nothing does."""
+    *end_ns* or every *step_ns*; None when nothing does.
+
+    A single file gets the start date: the end date or step is ignored.
+    """
     last = _last_date(count, start_ns, end_ns, step_ns)
-    if end_ns is not None and start_ns >= end_ns:
+    if count > 1 and end_ns is not None and start_ns >= end_ns:
         return RedateProblem.START_NOT_BEFORE_END
     if last - start_ns < (count - 1) * MIN_STEP_NS:
         return RedateProblem.STEP_TOO_SHORT
@@ -79,7 +84,11 @@ def compute_dates(
     step_ns: int | None = None,
 ) -> list[int]:
     """The *count* dates, evenly spaced from *start_ns*, either to *end_ns*
-    (reached exactly by the last one) or every *step_ns*."""
+    (reached exactly by the last one) or every *step_ns*.  A single file gets
+    *start_ns*."""
+    if count == 1:
+        _last_date(count, start_ns, end_ns, step_ns)
+        return [start_ns]
     span = _last_date(count, start_ns, end_ns, step_ns) - start_ns
     return [start_ns + i * span // (count - 1) for i in range(count)]
 

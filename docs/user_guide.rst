@@ -974,7 +974,7 @@ every listed file when none is selected, in one of two ways:
 
 - **Evenly spaced**: the dates follow the order of the list.  Use it to make
   other programs, which sort by date, show the files in the order you chose
-  here.  It needs at least two files.
+  here.  A single file simply gets the start date.
 - **From the metadata**: each image gets the date it was taken (**Shooting
   date**) or scanned (**Digitization date**), as stored in its metadata.
 
