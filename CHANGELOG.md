@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.10.0] - 2026-12-23
 
 ### Added
 
@@ -12,7 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in the new **Event** field of the Pattern tab, or given with `--event` on the command
   line, so that one replacement pattern serves several series of files. It cannot
   contain `/` or `\`; when empty, the field is absent (its default applies) (#36).
-
 - **Redate…** can give each image the date it was taken or scanned, read from its
   metadata instead of evenly spaced dates: XMP sidecar first, then EXIF
   (`DateTimeOriginal` / `DateTimeDigitized`, with `OffsetTime*` and `SubSecTime*`),
