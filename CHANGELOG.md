@@ -55,6 +55,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The metadata panel was empty for an image that exiv2 refuses to open (e.g. a damaged
   Canon maker note): its EXIF and IPTC tags are now read with Pillow instead, and its
   XMP sidecar is still shown.
+- Extending a selection with Shift (click or keyboard) could also select the file before
+  the first one, or leave the first one out, when that file was scrolled out of view and
+  the list showed thumbnails together with sidecars, whose rows are smaller (#37).
 
 ## [2.9.0] - 2026-12-18
 

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from PySide6.QtCore import QMimeData, QPointF, Qt, QUrl
+from PySide6.QtCore import QMimeData, QPoint, QPointF, QSize, Qt, QUrl
 from PySide6.QtGui import QDropEvent
 from PySide6.QtWidgets import QAbstractItemView, QTreeWidgetItem
 
@@ -522,3 +522,86 @@ class TestTabAndFocus:
             "/x/a.xmp",
             "/x/b",
         ]
+
+
+# ── Shift range with rows of different heights ────────────────────────────────
+
+_SHIFT = Qt.KeyboardModifier.ShiftModifier
+_CTRL = Qt.KeyboardModifier.ControlModifier
+
+
+@pytest.fixture
+def mixed_list(qtbot):
+    """100 rows: tall ones (thumbnails) mixed with small ones (sidecars)."""
+    widget = FileListWidget()
+    qtbot.addWidget(widget)
+    widget.setRootIsDecorated(False)
+    widget.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+    for i in range(100):
+        item = QTreeWidgetItem([f"f{i}"])
+        item.setData(0, Qt.ItemDataRole.UserRole, f"/d/f{i}")
+        item.setSizeHint(0, QSize(100, 17 if i % 5 in (1, 4) else 66))
+        widget.addTopLevelItem(item)
+    widget.resize(300, 300)
+    widget.show()
+    qtbot.waitExposed(widget)
+    return widget
+
+
+def _click(qtbot, widget, row, modifier=Qt.KeyboardModifier.NoModifier) -> None:
+    rect = widget.visualItemRect(widget.topLevelItem(row))
+    pos = QPoint(20, rect.top() + 5)
+    assert widget.viewport().rect().contains(pos)
+    qtbot.mouseClick(widget.viewport(), Qt.MouseButton.LeftButton, modifier, pos)
+
+
+def _selected_rows(widget) -> list[int]:
+    return sorted(widget.indexOfTopLevelItem(i) for i in widget.selectedItems())
+
+
+@pytest.mark.parametrize("top", range(20, 25))
+@pytest.mark.parametrize("above", range(1, 6))
+def test_shift_click_with_first_row_scrolled_out(qtbot, mixed_list, top, above):
+    start = top - above
+    mixed_list.verticalScrollBar().setValue(start)
+    _click(qtbot, mixed_list, start)
+    mixed_list.verticalScrollBar().setValue(top)
+    _click(qtbot, mixed_list, top + 2, _SHIFT)
+    assert _selected_rows(mixed_list) == list(range(start, top + 3))
+    # A second Shift+click starts from the same row.
+    _click(qtbot, mixed_list, top + 1, _SHIFT)
+    assert _selected_rows(mixed_list) == list(range(start, top + 2))
+
+
+def test_shift_click_upwards(qtbot, mixed_list):
+    mixed_list.verticalScrollBar().setValue(40)
+    _click(qtbot, mixed_list, 41)
+    mixed_list.verticalScrollBar().setValue(20)
+    _click(qtbot, mixed_list, 21, _SHIFT)
+    assert _selected_rows(mixed_list) == list(range(21, 42))
+
+
+def test_shift_click_skips_hidden_rows(qtbot, mixed_list):
+    mixed_list.topLevelItem(2).setHidden(True)
+    _click(qtbot, mixed_list, 1)
+    _click(qtbot, mixed_list, 4, _SHIFT)
+    assert _selected_rows(mixed_list) == [1, 3, 4]
+
+
+def test_ctrl_click_moves_the_start_of_the_range(qtbot, mixed_list):
+    _click(qtbot, mixed_list, 0)
+    _click(qtbot, mixed_list, 2, _CTRL)
+    assert _selected_rows(mixed_list) == [0, 2]
+    _click(qtbot, mixed_list, 4, _SHIFT)
+    # Qt keeps the rows selected before the Ctrl+click; row 1 stays out.
+    assert _selected_rows(mixed_list) == [0, 2, 3, 4]
+
+
+@pytest.mark.parametrize("start", range(20, 25))
+def test_shift_down_beyond_the_visible_rows(qtbot, mixed_list, start):
+    mixed_list.verticalScrollBar().setValue(start - 1)
+    _click(qtbot, mixed_list, start - 1)
+    qtbot.keyClick(mixed_list, Qt.Key.Key_Down)
+    for end in range(start + 1, start + 16):
+        qtbot.keyClick(mixed_list, Qt.Key.Key_Down, _SHIFT)
+        assert _selected_rows(mixed_list) == list(range(start, end + 1))

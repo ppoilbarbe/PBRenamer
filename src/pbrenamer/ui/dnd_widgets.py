@@ -12,7 +12,16 @@ from __future__ import annotations
 import os
 from collections.abc import Callable
 
-from PySide6.QtCore import QEvent, QItemSelectionModel, QMimeData, Qt, QUrl, Signal
+from PySide6.QtCore import (
+    QEvent,
+    QItemSelection,
+    QItemSelectionModel,
+    QMimeData,
+    QPersistentModelIndex,
+    Qt,
+    QUrl,
+    Signal,
+)
 from PySide6.QtGui import QDrag
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -120,6 +129,8 @@ class FileListWidget(QTreeWidget):
         self.sidecars_of: Callable[[str], list[str]] = lambda _path: []
         self.is_follower: Callable[[str], bool] = lambda _path: False
         self.tab_partner: QWidget | None = None
+        # Row a Shift range starts from.
+        self._anchor = QPersistentModelIndex()
         self.setDragEnabled(True)
         self.setAcceptDrops(True)
         self.setDropIndicatorShown(True)
@@ -138,6 +149,52 @@ class FileListWidget(QTreeWidget):
 
     def event(self, e) -> bool:
         return _toggle_focus(self, e) or super().event(e)
+
+    def mousePressEvent(self, event) -> None:  # noqa: N802
+        index = self.indexAt(event.position().toPoint())
+        extending = (
+            self.selectionCommand(index, event)
+            & QItemSelectionModel.SelectionFlag.Current
+        )
+        if not extending:
+            self._anchor = QPersistentModelIndex(index)
+        elif not self._anchor.isValid():
+            self._anchor = QPersistentModelIndex(self.currentIndex())
+        super().mousePressEvent(event)
+
+    def keyPressEvent(self, event) -> None:  # noqa: N802
+        before = self.currentIndex()
+        if not self._anchor.isValid():
+            self._anchor = QPersistentModelIndex(before)
+        super().keyPressEvent(event)
+        shift = event.modifiers() & Qt.KeyboardModifier.ShiftModifier
+        if not shift and self.currentIndex() != before:
+            self._anchor = QPersistentModelIndex(self.currentIndex())
+
+    def setSelection(self, rect, command) -> None:  # noqa: N802
+        """Extend a Shift range by row numbers, from the anchor to the current
+        row (already moved by Qt).
+
+        Qt looks the first row up by its position in pixels, which is wrong
+        when that row is above the visible area and the rows have different
+        heights (thumbnails next to sidecars): the range then started one row
+        too early or too late."""
+        if (
+            not command & QItemSelectionModel.SelectionFlag.Current
+            or self.state() == QAbstractItemView.State.DragSelectingState
+            or not self._anchor.isValid()
+            or not self.currentIndex().isValid()
+        ):
+            super().setSelection(rect, command)
+            return
+        first, last = sorted((self._anchor.row(), self.currentIndex().row()))
+        selection = QItemSelection()
+        for row in range(first, last + 1):
+            item = self.topLevelItem(row)
+            if not item.isHidden():
+                index = self.indexFromItem(item)
+                selection.select(index, index)
+        self.selectionModel().select(selection, command)
 
     def moveCursor(self, action, modifiers):  # noqa: N802
         index = super().moveCursor(action, modifiers)
