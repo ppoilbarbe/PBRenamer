@@ -33,10 +33,12 @@ from pbrenamer.ui.column_sizer import ColumnSizer
 from pbrenamer.ui.dates import date_text
 from pbrenamer.ui.file_info_window import FileInfoWindow
 from pbrenamer.ui.list_follower import ListFollower
+from pbrenamer.ui.preview_delegate import PreviewDelegate
 from pbrenamer.ui.selection_memory import SelectionMemory
 from pbrenamer.ui.sidecar_filter import SidecarFilter
 from pbrenamer.ui.sidecar_groups import SidecarGroups
 from pbrenamer.ui.thumbnails import THUMB_COLUMN, ThumbnailLoader
+from pbrenamer.ui.widgets import toolbar_icon_size
 from pbrenamer.ui.window_state import WindowState
 
 _log = logging.getLogger(__name__)
@@ -53,6 +55,7 @@ _NO_SIDECAR_COLOR = QColor("#888888")
 # _SKIPPED_ROLE = informative preview of a file that is not renamed.
 _TARGET_ROLE = Qt.ItemDataRole.UserRole + 1
 _SKIPPED_ROLE = Qt.ItemDataRole.UserRole + 2
+_PREVIEW_COLUMN = 1
 _SIDECAR_COLUMN = 3
 _DATE_COLUMN = 4
 
@@ -130,6 +133,10 @@ class FileListController(QObject):
         # True when the last reload opened another folder.
         self.directory_changed = False
         self._warning_icon: QIcon | None = None
+        self._preview_delegate = PreviewDelegate(toolbar_icon_size(parent), self)
+        self._ui.tblFiles.setItemDelegateForColumn(
+            _PREVIEW_COLUMN, self._preview_delegate
+        )
 
         self._fs_watcher = QFileSystemWatcher(self)
         self._fs_watcher.directoryChanged.connect(self._on_dir_changed_external)
@@ -670,6 +677,12 @@ class FileListController(QObject):
             self._warning_icon = QIcon(resources.path("warning.svg"))
         item.setIcon(1, self._warning_icon)
         item.setToolTip(1, reason)
+
+    def apply_icon_size(self) -> None:
+        """Give the toolbar icon size of the settings to the warning icons."""
+        self._preview_delegate.icon_size = toolbar_icon_size(self._window)
+        self._sizer.fit(_PREVIEW_COLUMN)
+        self._ui.tblFiles.viewport().update()
 
     def clear_preview(self) -> None:
         root = self._ui.tblFiles.invisibleRootItem()

@@ -365,6 +365,7 @@ class MainWindow(QMainWindow):
     def _on_settings(self) -> None:
         SettingsDialog(self._window_state, self).exec()
         self._file_actions.apply_icon_size()
+        self._files.apply_icon_size()
         apply_button_icon_size(self)
         apply_toolbar_icon_size(*self._ui.fileImageToolbars)
         if self._ui.cmbExtensionMode.currentData() == "normalize":

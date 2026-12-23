@@ -58,6 +58,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Extending a selection with Shift (click or keyboard) could also select the file before
   the first one, or leave the first one out, when that file was scrolled out of view and
   the list showed thumbnails together with sidecars, whose rows are smaller (#37).
+- The warning icon of a naming conflict took the size of the thumbnails when they are
+  shown, and enlarged the rows without a thumbnail. It now has at most the toolbar icon
+  size and the height of its row, which it never enlarges (#38).
 
 ## [2.9.0] - 2026-12-18
 
