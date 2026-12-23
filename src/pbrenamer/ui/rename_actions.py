@@ -52,7 +52,7 @@ class RenameActions(QObject):
 
     def preview(self) -> None:
         """Show the new names given by the rule of the active tab."""
-        if not self._files.current_dir:
+        if not self._files.current_dir or not self._options.mode_enabled():
             return
         items = self._files.active_items()
         panel = self._schema if self._options.schema_mode() else self._pattern
@@ -167,7 +167,7 @@ class RenameActions(QObject):
 
     def renumber(self) -> None:
         """Schema mode: number the files again from 1, after confirmation."""
-        if not self._files.current_dir:
+        if not self._files.current_dir or not self._options.mode_enabled():
             return
         orphans = self._schema_orphans()
         paths = [

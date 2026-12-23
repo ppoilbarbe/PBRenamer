@@ -25,6 +25,20 @@ class Ui_ProfileDialog:
 
         layout = QVBoxLayout(dialog)
 
+        form = QFormLayout()
+        self.cmbRenameModes = QComboBox(dialog)
+        self.cmbRenameModes.addItem(_("All"), userData="all")
+        self.cmbRenameModes.addItem(_("By pattern"), userData="pattern")
+        self.cmbRenameModes.addItem(_("By schema"), userData="schema")
+        self.cmbRenameModes.setToolTip(
+            _(
+                "Renaming modes usable with this profile; the tab of a disabled"
+                " mode cannot be used to rename files"
+            )
+        )
+        form.addRow(_("Renaming modes:"), self.cmbRenameModes)
+        layout.addLayout(form)
+
         self.tabs = QTabWidget(dialog)
         self.tabs.addTab(self._make_schema_tab(dialog), _("Schema"))
         self.tabs.addTab(self._make_display_tab(dialog), _("Display"))

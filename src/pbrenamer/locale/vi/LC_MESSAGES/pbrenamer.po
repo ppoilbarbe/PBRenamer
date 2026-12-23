@@ -1356,6 +1356,10 @@ msgid "Profile “{name}” loaded."
 msgstr "Đã tải hồ sơ “{name}”."
 
 # ==AUTO== Automatically translated
+msgid "The Pattern mode is disabled in this profile."
+msgstr "Chế độ Mẫu bị tắt trong hồ sơ này."
+
+# ==AUTO== Automatically translated
 msgid "Open current folder"
 msgstr "Mở thư mục hiện tại"
 
@@ -1986,12 +1990,28 @@ msgstr ""
 "tất cả"
 
 # ==AUTO== Automatically translated
+msgid ""
+"The Pattern mode is disabled in this profile. To use it, change “Renaming"
+" modes” in Profile → Profile configuration…"
+msgstr ""
+"Chế độ Mẫu bị tắt trong hồ sơ này. Để sử dụng, hãy thay đổi “Chế độ đổi "
+"tên” trong Hồ sơ → Cấu hình hồ sơ…"
+
+# ==AUTO== Automatically translated
 msgid "Pattern"
 msgstr "Mẫu"
 
 # ==AUTO== Automatically translated
 msgid "Rename in place with search/replace patterns"
 msgstr "Đổi tên tại chỗ bằng mẫu tìm kiếm/thay thế"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The Schema mode is disabled in this profile. To use it, change “Renaming "
+"modes” in Profile → Profile configuration…"
+msgstr ""
+"Chế độ Lược đồ bị tắt trong hồ sơ này. Để sử dụng, hãy thay đổi “Chế độ "
+"đổi tên” trong Hồ sơ → Cấu hình hồ sơ…"
 
 # ==AUTO== Automatically translated
 msgid "Schema"
@@ -3092,6 +3112,30 @@ msgstr "Trường {n}"
 #, python-brace-format
 msgid "Field {n}:"
 msgstr "Trường {n}:"
+
+# ==AUTO== Automatically translated
+msgid "All"
+msgstr "Tất cả"
+
+# ==AUTO== Automatically translated
+msgid "By pattern"
+msgstr "Theo mẫu"
+
+# ==AUTO== Automatically translated
+msgid "By schema"
+msgstr "Theo lược đồ"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Renaming modes usable with this profile; the tab of a disabled mode "
+"cannot be used to rename files"
+msgstr ""
+"Các chế độ đổi tên dùng được với hồ sơ này; không thể đổi tên tệp từ thẻ "
+"của chế độ bị tắt"
+
+# ==AUTO== Automatically translated
+msgid "Renaming modes:"
+msgstr "Chế độ đổi tên:"
 
 # ==AUTO== Automatically translated
 msgid "Files"

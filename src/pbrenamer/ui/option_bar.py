@@ -47,6 +47,8 @@ class OptionBar(QObject):
         # Extension and sidecar modes of the Pattern tab while the toolbar
         # shows those of the Schema tab; None while it shows its own.
         self._pattern_values: tuple[str, bool] | None = None
+        # Whether the profile allows the mode of the active tab.
+        self._mode_enabled = True
 
         self._ui.tabRules.currentChanged.connect(self._on_mode_changed)
         self._ui.cmbExtensionMode.currentIndexChanged.connect(
@@ -58,6 +60,32 @@ class OptionBar(QObject):
 
     def schema_mode(self) -> bool:
         return self._ui.tabRules.currentIndex() == SCHEMA_TAB
+
+    def mode_enabled(self) -> bool:
+        """Whether the profile allows renaming with the active tab."""
+        return self._mode_enabled
+
+    def leave_disabled_mode(self) -> None:
+        """Show the other tab when the profile disables the active one."""
+        data = profiles.load()
+        mode = "schema" if self.schema_mode() else "pattern"
+        if not profiles.mode_enabled(data, mode):
+            self._ui.tabRules.setCurrentIndex(TAB_OF_MODE[data["rename_modes"]])
+
+    def _apply_enabled_modes(self) -> None:
+        """Disable the content of the tab whose mode the profile disables and
+        say why there; nothing can be previewed or renamed from that tab."""
+        data = profiles.load()
+        pattern = profiles.mode_enabled(data, "pattern")
+        schema = profiles.mode_enabled(data, "schema")
+        self._ui.frmPattern.setEnabled(pattern)
+        self._ui.wdgPatternDisabled.setVisible(not pattern)
+        self._schema.setEnabled(schema)
+        self._ui.wdgSchemaDisabled.setVisible(not schema)
+        self._mode_enabled = schema if self.schema_mode() else pattern
+        self._actions.set_preview_enabled(self._mode_enabled)
+        if not self._mode_enabled:
+            self._files.clear_preview()
 
     # ── Rule mode (Pattern / Schema tabs) ─────────────────────────────────────
 
@@ -73,6 +101,7 @@ class OptionBar(QObject):
         """Show the extension and sidecar modes of the active rule mode, and
         enable its controls.  Return True when the file list was reloaded
         (the sidecar mode changed)."""
+        self._apply_enabled_modes()
         schema = self.schema_mode()
         combo = self._ui.cmbExtensionMode
         # The schema replaces the whole name: modifying the extension would

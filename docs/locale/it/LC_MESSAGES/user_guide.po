@@ -1453,11 +1453,13 @@ msgstr "Un profilo contiene:"
 
 # ==AUTO== Automatically translated
 msgid ""
-"the tab shown at start-up (Pattern or Schema) and the Schema tab settings"
-" (number and titles of the fields, destination, video marker and its "
-"position, fill gaps);"
+"the :ref:`renaming modes <renaming-modes>` it allows, the tab shown at "
+"start-up (Pattern or Schema) and the Schema tab settings (number and "
+"titles of the fields, destination, video marker and its position, fill "
+"gaps);"
 msgstr ""
-"la scheda mostrata all'avvio (Pattern o Schema) e le impostazioni della "
+"le :ref:`modalità di ridenominazione <renaming-modes>` consentite, la "
+"scheda mostrata all'avvio (Pattern o Schema) e le impostazioni della "
 "scheda Schema (numero e titoli dei campi, destinazione, marcatore video e"
 " sua posizione, colmare i vuoti);"
 
@@ -1649,8 +1651,12 @@ msgid "Profile configuration"
 msgstr "Configurazione del profilo"
 
 # ==AUTO== Automatically translated
-msgid "**Profile → Profile configuration…** has four tabs."
-msgstr "**Profilo → Configurazione del profilo…** ha quattro schede."
+msgid ""
+"**Profile → Profile configuration…** has the **Renaming modes** list (see"
+" :ref:`renaming-modes`) and four tabs."
+msgstr ""
+"**Profilo → Configurazione del profilo…** ha l'elenco **Modalità di "
+"ridenominazione** (vedere :ref:`renaming-modes`) e quattro schede."
 
 # ==AUTO== Automatically translated
 msgid "**Schema**"
@@ -1714,6 +1720,47 @@ msgstr ""
 "Passo dello zoom, zoom massimo, lato del pannello dei metadati e se "
 "mostrare le immagini ruotate secondo il loro orientamento EXIF (vale "
 "anche per le miniature)."
+
+# ==AUTO== Automatically translated
+msgid "Renaming modes"
+msgstr "Modalità di ridenominazione"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Renaming modes** setting of the profile offers three choices: "
+"**All** (default), **By pattern** and **By schema**.  Limit a profile to "
+"one mode when the other one is of no use in it, to avoid renaming files "
+"from the wrong tab."
+msgstr ""
+"L'impostazione **Modalità di ridenominazione** del profilo offre tre "
+"scelte: **Tutte** (predefinita), **Per pattern** e **Per schema**. "
+"Limitare un profilo a una sola modalità quando l'altra non vi serve, per "
+"evitare di rinominare file dalla scheda sbagliata."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The tab of the disabled mode can still be opened, but its content is "
+"disabled and a message in red says why.  Nothing can be previewed or "
+"renamed from it, and PBRenamer always opens the profile on the other tab."
+"  Without the Schema mode, **Template** is disabled; without the Pattern "
+"mode, metadata fields cannot be inserted in the replacement pattern.  The"
+" values of the disabled mode are kept."
+msgstr ""
+"La scheda della modalità disattivata si può ancora aprire, ma il suo "
+"contenuto è disattivato e un messaggio in rosso spiega il motivo. Da lì "
+"non è possibile alcuna anteprima né ridenominazione, e PBRenamer apre "
+"sempre il profilo sull'altra scheda. Senza la modalità Schema, "
+"**Modello** è disattivato; senza la modalità Pattern, i campi dei "
+"metadati non possono essere inseriti nel pattern di sostituzione. I "
+"valori della modalità disattivata sono conservati."
+
+# ==AUTO== Automatically translated
+msgid ""
+"This setting does not apply to the command line, where the mode is always"
+" explicit (``--search``, ``--saved`` or ``--schema``)."
+msgstr ""
+"Questa impostazione non si applica alla riga di comando, dove la modalità"
+" è sempre esplicita (``--search``, ``--saved`` o ``--schema``)."
 
 # ==AUTO== Automatically translated
 msgid "Deleted files"

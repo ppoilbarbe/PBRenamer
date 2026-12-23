@@ -238,6 +238,7 @@ class ImageViewer(GeometryMixin, QWidget):
         video_extensions: frozenset[str] = frozenset(),
         sidecars_of: Callable[[str], list[str]] = lambda _path: [],
         confirm_deletions: bool = True,
+        template_enabled: bool = True,
     ) -> None:
         super().__init__(parent, Qt.WindowType.Window)
         self.setMinimumSize(300, 200)
@@ -256,6 +257,7 @@ class ImageViewer(GeometryMixin, QWidget):
         self._video_extensions = video_extensions
         self._sidecars_of = sidecars_of
         self._confirm_deletions = confirm_deletions
+        self._template_enabled = template_enabled
         self._video_mode = False
         self._selection_paths: list[str] = []
         self._selection_index = 0
@@ -374,6 +376,10 @@ class ImageViewer(GeometryMixin, QWidget):
         )
         self._rotate_auto_btn.setEnabled(False)
         self._reset_exif_btn.setEnabled(False)
+        self._template_btn = self._tool_button(
+            "rename-template", _("Template"), self.template_requested.emit
+        )
+        self._template_btn.setEnabled(self._template_enabled)
         file_buttons = [
             self._tool_button("open", _("Open") + "  Ctrl+O", self.open_requested.emit),
             self._tool_button(
@@ -381,9 +387,7 @@ class ImageViewer(GeometryMixin, QWidget):
                 _("Open with") + "  Ctrl+Shift+O",
                 self.open_with_requested.emit,
             ),
-            self._tool_button(
-                "rename-template", _("Template"), self.template_requested.emit
-            ),
+            self._template_btn,
             self._tool_button(
                 "delete", _("Delete") + "  Del", self.delete_requested.emit
             ),

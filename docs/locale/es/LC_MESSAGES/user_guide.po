@@ -1449,13 +1449,15 @@ msgstr "Un perfil contiene:"
 
 # ==AUTO== Automatically translated
 msgid ""
-"the tab shown at start-up (Pattern or Schema) and the Schema tab settings"
-" (number and titles of the fields, destination, video marker and its "
-"position, fill gaps);"
+"the :ref:`renaming modes <renaming-modes>` it allows, the tab shown at "
+"start-up (Pattern or Schema) and the Schema tab settings (number and "
+"titles of the fields, destination, video marker and its position, fill "
+"gaps);"
 msgstr ""
-"la pestaña mostrada al inicio (Patrón o Esquema) y los ajustes de la "
-"pestaña Esquema (número y títulos de los campos, destino, marcador de "
-"vídeo y su posición, rellenar huecos);"
+"los :ref:`modos de renombrado <renaming-modes>` que permite, la pestaña "
+"mostrada al inicio (Patrón o Esquema) y los ajustes de la pestaña Esquema"
+" (número y títulos de los campos, destino, marcador de vídeo y su "
+"posición, rellenar huecos);"
 
 # ==AUTO== Automatically translated
 msgid "the :ref:`sidecar <sidecar-files>` categories and suffixes;"
@@ -1647,8 +1649,12 @@ msgid "Profile configuration"
 msgstr "Configuración del perfil"
 
 # ==AUTO== Automatically translated
-msgid "**Profile → Profile configuration…** has four tabs."
-msgstr "**Perfil → Configuración del perfil…** tiene cuatro pestañas."
+msgid ""
+"**Profile → Profile configuration…** has the **Renaming modes** list (see"
+" :ref:`renaming-modes`) and four tabs."
+msgstr ""
+"**Perfil → Configuración del perfil…** tiene la lista **Modos de "
+"renombrado** (véase :ref:`renaming-modes`) y cuatro pestañas."
 
 # ==AUTO== Automatically translated
 msgid "**Schema**"
@@ -1712,6 +1718,47 @@ msgstr ""
 "Paso del zoom, zoom máximo, lado del panel de metadatos y si las imágenes"
 " se muestran giradas según su orientación EXIF (se aplica también a las "
 "miniaturas)."
+
+# ==AUTO== Automatically translated
+msgid "Renaming modes"
+msgstr "Modos de renombrado"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Renaming modes** setting of the profile offers three choices: "
+"**All** (default), **By pattern** and **By schema**.  Limit a profile to "
+"one mode when the other one is of no use in it, to avoid renaming files "
+"from the wrong tab."
+msgstr ""
+"El ajuste **Modos de renombrado** del perfil ofrece tres opciones: "
+"**Todos** (por defecto), **Por patrón** y **Por esquema**. Limite un "
+"perfil a un solo modo cuando el otro no sea útil en él, para evitar "
+"renombrar archivos desde la pestaña equivocada."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The tab of the disabled mode can still be opened, but its content is "
+"disabled and a message in red says why.  Nothing can be previewed or "
+"renamed from it, and PBRenamer always opens the profile on the other tab."
+"  Without the Schema mode, **Template** is disabled; without the Pattern "
+"mode, metadata fields cannot be inserted in the replacement pattern.  The"
+" values of the disabled mode are kept."
+msgstr ""
+"La pestaña del modo desactivado se puede seguir abriendo, pero su "
+"contenido está desactivado y un mensaje en rojo explica por qué. Desde "
+"ella no se puede previsualizar ni renombrar nada, y PBRenamer siempre "
+"abre el perfil en la otra pestaña. Sin el modo Esquema, **Plantilla** "
+"está desactivado; sin el modo Patrón, no se pueden insertar campos de "
+"metadatos en el patrón de reemplazo. Los valores del modo desactivado se "
+"conservan."
+
+# ==AUTO== Automatically translated
+msgid ""
+"This setting does not apply to the command line, where the mode is always"
+" explicit (``--search``, ``--saved`` or ``--schema``)."
+msgstr ""
+"Este ajuste no se aplica a la línea de comandos, donde el modo siempre es"
+" explícito (``--search``, ``--saved`` o ``--schema``)."
 
 # ==AUTO== Automatically translated
 msgid "Deleted files"

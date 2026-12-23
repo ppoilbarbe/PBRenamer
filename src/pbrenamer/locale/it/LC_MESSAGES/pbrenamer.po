@@ -1364,6 +1364,10 @@ msgid "Profile “{name}” loaded."
 msgstr "Profilo «{name}» caricato."
 
 # ==AUTO== Automatically translated
+msgid "The Pattern mode is disabled in this profile."
+msgstr "La modalità Pattern è disattivata in questo profilo."
+
+# ==AUTO== Automatically translated
 msgid "Open current folder"
 msgstr "Apri la cartella corrente"
 
@@ -2015,12 +2019,30 @@ msgstr ""
 "deselezionato per applicare a tutti"
 
 # ==AUTO== Automatically translated
+msgid ""
+"The Pattern mode is disabled in this profile. To use it, change “Renaming"
+" modes” in Profile → Profile configuration…"
+msgstr ""
+"La modalità Pattern è disattivata in questo profilo. Per usarla, "
+"modificare «Modalità di ridenominazione» in Profilo → Configurazione del "
+"profilo…"
+
+# ==AUTO== Automatically translated
 msgid "Pattern"
 msgstr "Pattern"
 
 # ==AUTO== Automatically translated
 msgid "Rename in place with search/replace patterns"
 msgstr "Rinomina sul posto con pattern di ricerca e sostituzione"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The Schema mode is disabled in this profile. To use it, change “Renaming "
+"modes” in Profile → Profile configuration…"
+msgstr ""
+"La modalità Schema è disattivata in questo profilo. Per usarla, "
+"modificare «Modalità di ridenominazione» in Profilo → Configurazione del "
+"profilo…"
 
 # ==AUTO== Automatically translated
 msgid "Schema"
@@ -3151,6 +3173,30 @@ msgstr "Campo {n}"
 #, python-brace-format
 msgid "Field {n}:"
 msgstr "Campo {n}:"
+
+# ==AUTO== Automatically translated
+msgid "All"
+msgstr "Tutte"
+
+# ==AUTO== Automatically translated
+msgid "By pattern"
+msgstr "Per pattern"
+
+# ==AUTO== Automatically translated
+msgid "By schema"
+msgstr "Per schema"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Renaming modes usable with this profile; the tab of a disabled mode "
+"cannot be used to rename files"
+msgstr ""
+"Modalità di ridenominazione utilizzabili con questo profilo; la scheda di"
+" una modalità disattivata non permette di rinominare file"
+
+# ==AUTO== Automatically translated
+msgid "Renaming modes:"
+msgstr "Modalità di ridenominazione:"
 
 # ==AUTO== Automatically translated
 msgid "Files"

@@ -37,6 +37,8 @@ _log = logging.getLogger(__name__)
 
 DEFAULT = "default"
 MODES = ("pattern", "schema")
+# rename_modes: the rule modes usable in the GUI, both or a single one.
+RENAME_MODES = ("all", *MODES)
 # files.deletion_mode: permanent removal, system trash, session trash.
 DELETION_MODES = ("delete", "system", "session")
 # schema.extension_mode: the extension modes but "modify" (the schema
@@ -55,6 +57,7 @@ _DEFAULT_KEY = "profiles/default"
 
 DEFAULTS: dict = {
     "mode": "pattern",
+    "rename_modes": "all",
     "schema": {
         "field_count": 6,
         "field_titles": [],
@@ -452,6 +455,8 @@ def read_profile(directory: Path) -> dict:
     data = merge_defaults(raw)
     if data["mode"] not in MODES:
         data["mode"] = DEFAULTS["mode"]
+    if data["rename_modes"] not in RENAME_MODES:
+        data["rename_modes"] = DEFAULTS["rename_modes"]
     files = data["files"]
     if files["deletion_mode"] not in DELETION_MODES:
         files["deletion_mode"] = DEFAULTS["files"]["deletion_mode"]
@@ -476,6 +481,18 @@ def load() -> dict:
 def save(data: dict) -> None:
     """Store *data* as the settings of the current profile."""
     write_profile(profile_dir(), data)
+
+
+def mode_enabled(data: dict, mode: str) -> bool:
+    """Whether the profile settings *data* allow the rule *mode* in the GUI."""
+    return data["rename_modes"] in ("all", mode)
+
+
+def start_mode(data: dict) -> str:
+    """Rule mode to show when the profile of settings *data* is opened: the
+    last one used or, when it is disabled, the other one."""
+    mode = data["mode"]
+    return mode if mode_enabled(data, mode) else data["rename_modes"]
 
 
 def get_schema() -> dict:

@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Renaming modes** setting in **Profile configuration…**: **All** (default), **By
+  pattern** or **By schema**. The tab of the disabled mode can still be opened, but its
+  content is disabled, a message in red says why, and nothing can be previewed or
+  renamed from it; the profile always opens on the other tab. **Template** and the
+  insertion of metadata fields follow the setting. The command line is not concerned
+  (#39).
+
 ## [2.10.0] - 2026-12-23
 
 ### Added

@@ -1326,6 +1326,10 @@ msgid "Profile “{name}” loaded."
 msgstr "已加载配置文件“{name}”。"
 
 # ==AUTO== Automatically translated
+msgid "The Pattern mode is disabled in this profile."
+msgstr "此配置文件已禁用“模式”方式。"
+
+# ==AUTO== Automatically translated
 msgid "Open current folder"
 msgstr "打开当前文件夹"
 
@@ -1931,12 +1935,24 @@ msgid ""
 msgstr "选择行以将操作限制在这些文件上；不选则应用于所有文件"
 
 # ==AUTO== Automatically translated
+msgid ""
+"The Pattern mode is disabled in this profile. To use it, change “Renaming"
+" modes” in Profile → Profile configuration…"
+msgstr "此配置文件已禁用“模式”方式。如需使用，请在 配置文件 → 配置文件设置… 中更改“重命名方式”"
+
+# ==AUTO== Automatically translated
 msgid "Pattern"
 msgstr "模式"
 
 # ==AUTO== Automatically translated
 msgid "Rename in place with search/replace patterns"
 msgstr "使用搜索/替换模式就地重命名"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The Schema mode is disabled in this profile. To use it, change “Renaming "
+"modes” in Profile → Profile configuration…"
+msgstr "此配置文件已禁用“模式结构”方式。如需使用，请在 配置文件 → 配置文件设置… 中更改“重命名方式”"
 
 # ==AUTO== Automatically translated
 msgid "Schema"
@@ -2971,6 +2987,28 @@ msgstr "字段 {n}"
 #, python-brace-format
 msgid "Field {n}:"
 msgstr "字段 {n}："
+
+# ==AUTO== Automatically translated
+msgid "All"
+msgstr "全部"
+
+# ==AUTO== Automatically translated
+msgid "By pattern"
+msgstr "按模式"
+
+# ==AUTO== Automatically translated
+msgid "By schema"
+msgstr "按模式结构"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Renaming modes usable with this profile; the tab of a disabled mode "
+"cannot be used to rename files"
+msgstr "此配置文件可用的重命名方式；无法在已禁用方式的选项卡中重命名文件"
+
+# ==AUTO== Automatically translated
+msgid "Renaming modes:"
+msgstr "重命名方式："
 
 # ==AUTO== Automatically translated
 msgid "Files"

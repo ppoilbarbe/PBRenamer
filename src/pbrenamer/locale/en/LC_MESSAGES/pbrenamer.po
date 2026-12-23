@@ -1065,6 +1065,9 @@ msgstr "Keyboard and mouse shortcuts"
 msgid "Profile “{name}” loaded."
 msgstr "Profile “{name}” loaded."
 
+msgid "The Pattern mode is disabled in this profile."
+msgstr "The Pattern mode is disabled in this profile."
+
 msgid "Open current folder"
 msgstr "Open current folder"
 
@@ -1559,11 +1562,25 @@ msgstr ""
 "unselected to apply to allSelect rows to restrict operations to those "
 "files; leave unselected to apply to all"
 
+msgid ""
+"The Pattern mode is disabled in this profile. To use it, change “Renaming"
+" modes” in Profile → Profile configuration…"
+msgstr ""
+"The Pattern mode is disabled in this profile. To use it, change “Renaming"
+" modes” in Profile → Profile configuration…"
+
 msgid "Pattern"
 msgstr "Pattern"
 
 msgid "Rename in place with search/replace patterns"
 msgstr "Rename in place with search/replace patterns"
+
+msgid ""
+"The Schema mode is disabled in this profile. To use it, change “Renaming "
+"modes” in Profile → Profile configuration…"
+msgstr ""
+"The Schema mode is disabled in this profile. To use it, change “Renaming "
+"modes” in Profile → Profile configuration…"
 
 msgid "Schema"
 msgstr "Schema"
@@ -2459,6 +2476,25 @@ msgstr "Field {n}"
 #, python-brace-format
 msgid "Field {n}:"
 msgstr "Field {n}:"
+
+msgid "All"
+msgstr "All"
+
+msgid "By pattern"
+msgstr "By pattern"
+
+msgid "By schema"
+msgstr "By schema"
+
+msgid ""
+"Renaming modes usable with this profile; the tab of a disabled mode "
+"cannot be used to rename files"
+msgstr ""
+"Renaming modes usable with this profile; the tab of a disabled mode "
+"cannot be used to rename files"
+
+msgid "Renaming modes:"
+msgstr "Renaming modes:"
 
 msgid "Files"
 msgstr "Files"

@@ -1363,6 +1363,10 @@ msgid "Profile “{name}” loaded."
 msgstr "Perfil «{name}» cargado."
 
 # ==AUTO== Automatically translated
+msgid "The Pattern mode is disabled in this profile."
+msgstr "El modo Patrón está desactivado en este perfil."
+
+# ==AUTO== Automatically translated
 msgid "Open current folder"
 msgstr "Abrir la carpeta actual"
 
@@ -2019,12 +2023,28 @@ msgstr ""
 "sin seleccionar para aplicar a todos"
 
 # ==AUTO== Automatically translated
+msgid ""
+"The Pattern mode is disabled in this profile. To use it, change “Renaming"
+" modes” in Profile → Profile configuration…"
+msgstr ""
+"El modo Patrón está desactivado en este perfil. Para usarlo, cambie "
+"«Modos de renombrado» en Perfil → Configuración del perfil…"
+
+# ==AUTO== Automatically translated
 msgid "Pattern"
 msgstr "Patrón"
 
 # ==AUTO== Automatically translated
 msgid "Rename in place with search/replace patterns"
 msgstr "Renombrar en el sitio con patrones de búsqueda y reemplazo"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The Schema mode is disabled in this profile. To use it, change “Renaming "
+"modes” in Profile → Profile configuration…"
+msgstr ""
+"El modo Esquema está desactivado en este perfil. Para usarlo, cambie "
+"«Modos de renombrado» en Perfil → Configuración del perfil…"
 
 # ==AUTO== Automatically translated
 msgid "Schema"
@@ -3152,6 +3172,30 @@ msgstr "Campo {n}"
 #, python-brace-format
 msgid "Field {n}:"
 msgstr "Campo {n}:"
+
+# ==AUTO== Automatically translated
+msgid "All"
+msgstr "Todos"
+
+# ==AUTO== Automatically translated
+msgid "By pattern"
+msgstr "Por patrón"
+
+# ==AUTO== Automatically translated
+msgid "By schema"
+msgstr "Por esquema"
+
+# ==AUTO== Automatically translated
+msgid ""
+"Renaming modes usable with this profile; the tab of a disabled mode "
+"cannot be used to rename files"
+msgstr ""
+"Modos de renombrado utilizables con este perfil; la pestaña de un modo "
+"desactivado no permite renombrar archivos"
+
+# ==AUTO== Automatically translated
+msgid "Renaming modes:"
+msgstr "Modos de renombrado:"
 
 # ==AUTO== Automatically translated
 msgid "Files"

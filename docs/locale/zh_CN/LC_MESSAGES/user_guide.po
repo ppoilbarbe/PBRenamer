@@ -1214,10 +1214,13 @@ msgstr "配置文件包含："
 
 # ==AUTO== Automatically translated
 msgid ""
-"the tab shown at start-up (Pattern or Schema) and the Schema tab settings"
-" (number and titles of the fields, destination, video marker and its "
-"position, fill gaps);"
-msgstr "启动时显示的选项卡（模式或模式结构）以及“模式结构”选项卡的设置（字段数量和标题、目标、视频标记及其位置、填补编号空缺）；"
+"the :ref:`renaming modes <renaming-modes>` it allows, the tab shown at "
+"start-up (Pattern or Schema) and the Schema tab settings (number and "
+"titles of the fields, destination, video marker and its position, fill "
+"gaps);"
+msgstr ""
+"允许的\\ :ref:`重命名方式 <renaming-modes>`\\ "
+"、启动时显示的选项卡（模式或模式结构）以及“模式结构”选项卡的设置（字段数量和标题、目标、视频标记及其位置、填补编号空缺）；"
 
 # ==AUTO== Automatically translated
 msgid "the :ref:`sidecar <sidecar-files>` categories and suffixes;"
@@ -1382,8 +1385,10 @@ msgid "Profile configuration"
 msgstr "配置文件设置"
 
 # ==AUTO== Automatically translated
-msgid "**Profile → Profile configuration…** has four tabs."
-msgstr "**配置文件 → 配置文件设置…** 有四个选项卡。"
+msgid ""
+"**Profile → Profile configuration…** has the **Renaming modes** list (see"
+" :ref:`renaming-modes`) and four tabs."
+msgstr "**配置文件 → 配置文件设置…** 包含 **重命名方式** 列表（参见 :ref:`renaming-modes`\\ ）和四个选项卡。"
 
 # ==AUTO== Automatically translated
 msgid "**Schema**"
@@ -1437,6 +1442,41 @@ msgid ""
 "are shown turned as their EXIF orientation says (also applies to the "
 "thumbnails)."
 msgstr "缩放步长、最大缩放、元数据面板所在的一侧，以及是否按 EXIF 方向旋转显示图像（也适用于缩略图）。"
+
+# ==AUTO== Automatically translated
+msgid "Renaming modes"
+msgstr "重命名方式"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Renaming modes** setting of the profile offers three choices: "
+"**All** (default), **By pattern** and **By schema**.  Limit a profile to "
+"one mode when the other one is of no use in it, to avoid renaming files "
+"from the wrong tab."
+msgstr ""
+"配置文件中的 **重命名方式** 设置提供三种选择： **全部**\\ （默认）、 **按模式** 和 **按模式结构**\\ "
+"。当某种方式在配置文件中没有用处时，可将其限制为另一种方式，以免从错误的选项卡重命名文件。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The tab of the disabled mode can still be opened, but its content is "
+"disabled and a message in red says why.  Nothing can be previewed or "
+"renamed from it, and PBRenamer always opens the profile on the other tab."
+"  Without the Schema mode, **Template** is disabled; without the Pattern "
+"mode, metadata fields cannot be inserted in the replacement pattern.  The"
+" values of the disabled mode are kept."
+msgstr ""
+"已禁用方式的选项卡仍可打开，但其内容被禁用，并以红色消息说明原因。在该选项卡中无法预览或重命名，PBRenamer "
+"始终在另一个选项卡上打开该配置文件。禁用“模式结构”方式时， **模板** "
+"不可用；禁用“模式”方式时，无法将元数据字段插入替换模式。已禁用方式的值会被保留。"
+
+# ==AUTO== Automatically translated
+msgid ""
+"This setting does not apply to the command line, where the mode is always"
+" explicit (``--search``, ``--saved`` or ``--schema``)."
+msgstr ""
+"此设置不适用于命令行，因为命令行中的方式始终是明确指定的（\\ ``--search``, ``--saved`` 或 "
+"``--schema``\\ ）。"
 
 # ==AUTO== Automatically translated
 msgid "Deleted files"

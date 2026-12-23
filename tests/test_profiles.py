@@ -333,8 +333,9 @@ class TestProfileData:
         assert data["files"]["other"] is True
 
     def test_unknown_mode_falls_back(self):
-        self._write({"mode": "bogus"})
+        self._write({"mode": "bogus", "rename_modes": "bogus"})
         assert profiles.load()["mode"] == "pattern"
+        assert profiles.load()["rename_modes"] == "all"
 
     def test_deletion_mode_default_is_system_trash(self):
         assert profiles.load()["files"]["deletion_mode"] == "system"

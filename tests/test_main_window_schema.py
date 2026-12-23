@@ -424,7 +424,7 @@ class TestRecursiveWarning:
         assert warning.isHidden()
         window._ui.chkRecursive.setChecked(True)
         assert not warning.isHidden()
-        assert "collide" in window._schema.lblRecursiveWarning.text()
+        assert "collide" in window._schema.wdgRecursiveWarning.label.text()
         window._ui.chkRecursive.setChecked(False)
         assert warning.isHidden()
 
@@ -580,6 +580,119 @@ class TestSwitchProfile:
         window._switch_profile("p")
         assert window._ui.cmbExtensionMode.currentData() == "upper"
         assert not window._ui.chkSidecarMode.isChecked()
+
+
+# ---------------------------------------------------------------------------
+# Renaming modes allowed by the profile
+# ---------------------------------------------------------------------------
+
+
+def _set_rename_modes(value, **values):
+    data = profiles.load()
+    data.update(rename_modes=value, **values)
+    profiles.save(data)
+
+
+class TestRenameModes:
+    @pytest.fixture
+    def configure(self, window, monkeypatch):
+        """Change the renaming modes through Profile configuration…"""
+
+        def run(value):
+            def accept(_dialog):
+                _set_rename_modes(value)
+                return QDialog.DialogCode.Accepted
+
+            monkeypatch.setattr(_mwmod.ProfileDialog, "exec", accept)
+            window._on_profile_config()
+
+        return run
+
+    @pytest.mark.parametrize(
+        ("modes", "pattern", "schema"),
+        [("all", True, True), ("pattern", True, False), ("schema", False, True)],
+    )
+    def test_tab_content(self, window, configure, modes, pattern, schema):
+        configure(modes)
+        ui = window._ui
+        assert ui.cmbPatternSearch.isEnabled() is pattern
+        assert ui.wdgPatternDisabled.isHidden() is pattern
+        assert window._schema.edtDest.isEnabled() is schema
+        assert ui.wdgSchemaDisabled.isHidden() is schema
+        # The message stays readable, and its tab can be opened.
+        assert ui.wdgPatternDisabled.isEnabled()
+        assert ui.wdgSchemaDisabled.isEnabled()
+        assert ui.tabRules.isTabEnabled(0)
+        assert ui.tabRules.isTabEnabled(_SCHEMA_TAB)
+
+    @pytest.mark.parametrize(("modes", "tab"), [("pattern", 0), ("schema", 1)])
+    def test_starts_on_enabled_mode(self, qtbot, modes, tab):
+        _set_rename_modes(modes, mode="schema" if tab == 0 else "pattern")
+        w = MainWindow()
+        qtbot.addWidget(w)
+        assert w._ui.tabRules.currentIndex() == tab
+        assert w._ui.btnPreview.isEnabled()
+
+    def test_profile_switch(self, window):
+        profiles.create("p")
+        profiles.use("p", remember=False)
+        _set_rename_modes("pattern", mode="schema")
+        profiles.use("default", remember=False)
+        window._switch_profile("p")
+        assert window._ui.tabRules.currentIndex() == 0
+        assert not window._schema.isEnabled()
+        window._switch_profile("default")
+        assert window._schema.isEnabled()
+
+    def test_nothing_renamed_from_disabled_tab(self, window, configure, photos):
+        configure("pattern")
+        window._actions.set_auto_preview(True)
+        _schema_window(window, photos, photos, "Paris", "###")
+        ui = window._ui
+        assert ui.tabRules.currentIndex() == _SCHEMA_TAB
+        assert not ui.btnPreview.isEnabled()
+        assert not ui.actionPreview.isEnabled()
+        assert not ui.btnRename.isEnabled()
+        assert not ui.btnRenumber.isEnabled()
+        assert window._files.pending_renames() == []
+        window._renames.renumber()
+        assert (photos / "IMG_1.JPG").exists()
+        ui.tabRules.setCurrentIndex(0)
+        assert ui.btnPreview.isEnabled()
+
+    def test_disabling_the_shown_mode(self, window, configure, photos, tmp_path):
+        _schema_window(window, photos, tmp_path / "out", "Paris", "###")
+        assert window._ui.btnRename.isEnabled()
+        configure("pattern")
+        assert window._ui.tabRules.currentIndex() == 0
+        assert not window._ui.btnRename.isEnabled()
+        # The values are back with the mode.
+        configure("all")
+        assert window._schema.fields()[:2] == ["Paris", "###"]
+        assert window._schema.dest() == str(tmp_path / "out")
+
+    def test_template_needs_schema_mode(self, window, configure, photos):
+        window._files.set_directory(str(photos))
+        window._files.select_paths([str(photos / "IMG_2.jpg")])
+        action = window._ui.actionFileTemplate
+        assert action.isEnabled()
+        configure("pattern")
+        assert not action.isEnabled()
+        viewer = window._file_actions._create_viewer()
+        assert not viewer._template_btn.isEnabled()
+        configure("all")
+        assert action.isEnabled()
+
+    def test_metadata_field_needs_pattern_mode(self, window, configure):
+        edit = window._ui.cmbPatternDest.lineEdit()
+        edit.clear()
+        configure("schema")
+        window._files.field_requested.emit("{date}")
+        assert edit.text() == ""
+        assert "disabled" in window.statusBar().currentMessage()
+        configure("all")
+        window._files.field_requested.emit("{date}")
+        assert edit.text() == "{date}"
 
 
 # ---------------------------------------------------------------------------

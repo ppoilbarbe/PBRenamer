@@ -24,6 +24,8 @@ class ProfileDialog(GeometryMixin, QDialog):
         )
 
         self._data = profiles.load()
+        modes = self._ui.cmbRenameModes.findData(self._data["rename_modes"])
+        self._ui.cmbRenameModes.setCurrentIndex(max(0, modes))
         schema_cfg = self._data["schema"]
         self._title_edits: list[QLineEdit] = []
         self._saved_titles: list[str] = list(schema_cfg["field_titles"])
@@ -101,6 +103,7 @@ class ProfileDialog(GeometryMixin, QDialog):
             self._title_edits.append(edit)
 
     def _save_and_accept(self) -> None:
+        self._data["rename_modes"] = self._ui.cmbRenameModes.currentData()
         schema_cfg = self._data["schema"]
         schema_cfg["field_count"] = self._ui.spnFieldCount.value()
         schema_cfg["field_titles"] = [

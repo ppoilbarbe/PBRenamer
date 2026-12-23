@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
 from pbrenamer.resources import path as _resource
 from pbrenamer.ui.dnd_widgets import DirectoryTreeView, FileListWidget
 from pbrenamer.ui.focus_marker import mark_focus
-from pbrenamer.ui.widgets import disable_inline_completion
+from pbrenamer.ui.widgets import WarningBanner, disable_inline_completion
 
 # Open the current folder in the file manager.  "Enter" comes first so that
 # menus show "Ctrl+Enter"; "Return" (main keyboard) is the usual key.
@@ -669,13 +669,39 @@ class Ui_MainWindow:
         row.setContentsMargins(0, 0, 0, 0)
 
         self.tabRules = QTabWidget(panel)
-        self.tabRules.addTab(self._make_rename_frame(self.tabRules), _("Pattern"))
+        # Each tab has a banner shown when the profile disables its mode, above
+        # the panel to disable: the banner itself stays enabled.
+        self.tabPattern = QWidget(self.tabRules)
+        col = QVBoxLayout(self.tabPattern)
+        col.setContentsMargins(0, 0, 0, 0)
+        self.wdgPatternDisabled = WarningBanner(
+            _(
+                "The Pattern mode is disabled in this profile. To use it, change"
+                " “Renaming modes” in Profile → Profile configuration…"
+            ),
+            self.tabPattern,
+            error=True,
+        )
+        col.addWidget(self.wdgPatternDisabled)
+        self.frmPattern = self._make_rename_frame(self.tabPattern)
+        col.addWidget(self.frmPattern, 1)
+        self.tabRules.addTab(self.tabPattern, _("Pattern"))
         self.tabRules.setTabToolTip(
             0, _("Rename in place with search/replace patterns")
         )
         # Filled by MainWindow with the schema rule panel (dynamic fields).
         self.tabSchema = QWidget(self.tabRules)
-        QVBoxLayout(self.tabSchema).setContentsMargins(0, 0, 0, 0)
+        col = QVBoxLayout(self.tabSchema)
+        col.setContentsMargins(0, 0, 0, 0)
+        self.wdgSchemaDisabled = WarningBanner(
+            _(
+                "The Schema mode is disabled in this profile. To use it, change"
+                " “Renaming modes” in Profile → Profile configuration…"
+            ),
+            self.tabSchema,
+            error=True,
+        )
+        col.addWidget(self.wdgSchemaDisabled)
         self.tabRules.addTab(self.tabSchema, _("Schema"))
         self.tabRules.setTabToolTip(
             1, _("Sort files into a destination tree built from schema fields")

@@ -8,6 +8,7 @@ from PySide6.QtCore import QEvent, QObject, QPointF, QRect, QSize, Qt
 from PySide6.QtGui import (
     QColor,
     QFontDatabase,
+    QIcon,
     QKeySequence,
     QPainter,
     QTextLayout,
@@ -17,6 +18,8 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QCompleter,
+    QHBoxLayout,
+    QLabel,
     QLineEdit,
     QRadioButton,
     QStyle,
@@ -28,6 +31,34 @@ from PySide6.QtWidgets import (
 )
 
 from pbrenamer import settings
+from pbrenamer.resources import path as _resource
+
+ERROR_LABEL_STYLE = "QLabel { color: #cc0000; }"
+_WARNING_ICON_SIZE = 24
+
+
+class WarningBanner(QWidget):
+    """Hidden by default: *text*, wrapped, beside the warning icon; in red
+    with *error*."""
+
+    def __init__(self, text: str, parent=None, *, error: bool = False) -> None:
+        super().__init__(parent)
+        row = QHBoxLayout(self)
+        row.setContentsMargins(4, 4, 4, 4)
+        icon = QLabel(self)
+        icon.setPixmap(
+            QIcon(_resource("warning.svg")).pixmap(
+                _WARNING_ICON_SIZE, _WARNING_ICON_SIZE
+            )
+        )
+        icon.setAlignment(Qt.AlignmentFlag.AlignTop)
+        row.addWidget(icon)
+        self.label = QLabel(text, self)
+        self.label.setWordWrap(True)
+        if error:
+            self.label.setStyleSheet(ERROR_LABEL_STYLE)
+        row.addWidget(self.label, 1)
+        self.setVisible(False)
 
 
 def disable_inline_completion(combo: QComboBox) -> None:

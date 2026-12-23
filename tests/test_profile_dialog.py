@@ -33,6 +33,7 @@ def test_loads_profile(dialog):
     assert ui.edtVideoMarker.text() == ""
     assert not ui.chkRenameDirs.isChecked()
     assert ui.spnHistoryMax.value() == 20
+    assert ui.cmbRenameModes.currentData() == "all"
 
 
 def test_field_count_keeps_typed_titles(dialog):
@@ -55,6 +56,7 @@ def test_ok_saves(dialog):
     ui.edtVideoMarker.setText(" vid ")
     ui.chkRenameDirs.setChecked(True)
     ui.spnHistoryMax.setValue(5)
+    ui.cmbRenameModes.setCurrentIndex(ui.cmbRenameModes.findData("pattern"))
     ui.buttonBox.accepted.emit()
     assert dialog.result() == QDialog.DialogCode.Accepted
     data = profiles.load()
@@ -63,6 +65,7 @@ def test_ok_saves(dialog):
     assert data["schema"]["video_marker"] == "vid"
     assert data["schema"]["rename_dirs"] is True
     assert data["display"]["history_max"] == 5
+    assert data["rename_modes"] == "pattern"
 
 
 def test_cancel_writes_nothing(dialog):

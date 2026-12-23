@@ -86,6 +86,11 @@ class ActionBar(QObject):
         if self.auto_preview() and not self._held:
             self._preview_timer.start(_cfg.get_preview_delay())
 
+    def set_preview_enabled(self, enabled: bool) -> None:
+        """Allow asking for a preview: not with a disabled rule mode."""
+        for widget in (self._ui.btnPreview, self._ui.actionPreview):
+            widget.setEnabled(enabled)
+
     def set_rename_count(self, n: int) -> None:
         """Show the number of files Rename would rename; 0 disables it."""
         text = _("Rename ({n})").format(n=n) if n else _("Rename")

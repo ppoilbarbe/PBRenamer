@@ -591,7 +591,8 @@ switches all of this at once.
 
 A profile holds:
 
-* the tab shown at start-up (Pattern or Schema) and the Schema tab settings
+* the :ref:`renaming modes <renaming-modes>` it allows, the tab shown at
+  start-up (Pattern or Schema) and the Schema tab settings
   (number and titles of the fields, destination, video marker and its
   position, fill gaps);
 * the :ref:`sidecar <sidecar-files>` categories and suffixes;
@@ -662,7 +663,8 @@ chosen.  Renaming the default profile from the menu updates the setting.
 Profile configuration
 ~~~~~~~~~~~~~~~~~~~~~
 
-**Profile → Profile configuration…** has four tabs.
+**Profile → Profile configuration…** has the **Renaming modes** list (see
+:ref:`renaming-modes`) and four tabs.
 
 **Schema**
     Number of fields of the schema, the title of each field (shown above it
@@ -689,6 +691,24 @@ Profile configuration
     Zoom step, maximum zoom, side of the metadata panel, and whether images
     are shown turned as their EXIF orientation says (also applies to the
     thumbnails).
+
+.. _renaming-modes:
+
+Renaming modes
+~~~~~~~~~~~~~~
+
+The **Renaming modes** setting of the profile offers three choices: **All**
+(default), **By pattern** and **By schema**.  Limit a profile to one mode when
+the other one is of no use in it, to avoid renaming files from the wrong tab.
+
+The tab of the disabled mode can still be opened, but its content is disabled
+and a message in red says why.  Nothing can be previewed or renamed from it, and
+PBRenamer always opens the profile on the other tab.  Without the Schema mode,
+**Template** is disabled; without the Pattern mode, metadata fields cannot be
+inserted in the replacement pattern.  The values of the disabled mode are kept.
+
+This setting does not apply to the command line, where the mode is always
+explicit (``--search``, ``--saved`` or ``--schema``).
 
 .. _deletion-modes:
 

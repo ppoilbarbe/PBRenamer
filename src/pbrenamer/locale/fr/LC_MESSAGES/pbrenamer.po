@@ -1071,6 +1071,9 @@ msgstr "Raccourcis clavier et souris"
 msgid "Profile “{name}” loaded."
 msgstr "Profil « {name} » chargé."
 
+msgid "The Pattern mode is disabled in this profile."
+msgstr "Le mode Motif est désactivé dans ce profil."
+
 msgid "Open current folder"
 msgstr "Ouvrir le dossier courant"
 
@@ -1598,11 +1601,25 @@ msgstr ""
 "Sélectionnez des lignes pour restreindre les opérations à ces fichiers ; "
 "laissez vide pour appliquer à tous"
 
+msgid ""
+"The Pattern mode is disabled in this profile. To use it, change “Renaming"
+" modes” in Profile → Profile configuration…"
+msgstr ""
+"Le mode Motif est désactivé dans ce profil. Pour l'utiliser, modifiez « "
+"Modes de renommage » dans Profil → Configuration du profil…"
+
 msgid "Pattern"
 msgstr "Motif"
 
 msgid "Rename in place with search/replace patterns"
 msgstr "Renommer sur place avec des motifs de recherche et remplacement"
+
+msgid ""
+"The Schema mode is disabled in this profile. To use it, change “Renaming "
+"modes” in Profile → Profile configuration…"
+msgstr ""
+"Le mode Schéma est désactivé dans ce profil. Pour l'utiliser, modifiez « "
+"Modes de renommage » dans Profil → Configuration du profil…"
 
 msgid "Schema"
 msgstr "Schéma"
@@ -2510,6 +2527,25 @@ msgstr "Champ {n}"
 #, python-brace-format
 msgid "Field {n}:"
 msgstr "Champ {n} :"
+
+msgid "All"
+msgstr "Tous"
+
+msgid "By pattern"
+msgstr "Par motif"
+
+msgid "By schema"
+msgstr "Par schéma"
+
+msgid ""
+"Renaming modes usable with this profile; the tab of a disabled mode "
+"cannot be used to rename files"
+msgstr ""
+"Modes de renommage utilisables avec ce profil ; l'onglet d'un mode "
+"désactivé ne permet pas de renommer des fichiers"
+
+msgid "Renaming modes:"
+msgstr "Modes de renommage :"
 
 msgid "Files"
 msgstr "Fichiers"

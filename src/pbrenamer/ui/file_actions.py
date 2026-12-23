@@ -98,6 +98,7 @@ class FileActions(QObject):
         self._window_state = window_state
         self._window = parent
         self._viewer: ImageViewer | None = None
+        self._read_schema_enabled()
 
         ui.actionFileOpen.triggered.connect(self.open_selected)
         ui.actionFileOpenWith.triggered.connect(self.open_with_selected)
@@ -129,6 +130,10 @@ class FileActions(QObject):
             on_reload=lambda: self._redisplay_viewer(),
         )
         files.view_requested.connect(self.show_in_viewer)
+
+    def _read_schema_enabled(self) -> None:
+        """Template only makes sense when the profile allows the Schema mode."""
+        self._schema_enabled = profiles.mode_enabled(profiles.load(), "schema")
 
     # ── Targets ───────────────────────────────────────────────────────────────
 
@@ -173,7 +178,7 @@ class FileActions(QObject):
         ):
             act.setEnabled(bool(paths))
         ui.actionImageView.setEnabled(bool(self._media(paths)))
-        ui.actionFileTemplate.setEnabled(len(paths) == 1)
+        ui.actionFileTemplate.setEnabled(self._schema_enabled and len(paths) == 1)
         ui.actionFileRedate.setEnabled(self._can_redate())
         rotatable = self._rotatable(self._images(paths))
         for act in (ui.actionRotateLeft, ui.actionRotate180, ui.actionRotateRight):
@@ -338,6 +343,7 @@ class FileActions(QObject):
             video_extensions=self._extensions("video"),
             sidecars_of=lambda p: self._files.sidecars_map([p])[p],
             confirm_deletions=profiles.load()["files"]["confirm_deletions"],
+            template_enabled=self._schema_enabled,
         )
         viewer.navigate_prev.connect(lambda: self._navigate_viewer(-1))
         viewer.navigate_next.connect(lambda: self._navigate_viewer(+1))
@@ -366,6 +372,8 @@ class FileActions(QObject):
 
     def apply_profile(self) -> None:
         """Profile changed: the viewer is rebuilt with its settings."""
+        self._read_schema_enabled()
+        self.update_enabled()
         if self._viewer is not None:
             self._viewer.close()
             self._viewer.deleteLater()

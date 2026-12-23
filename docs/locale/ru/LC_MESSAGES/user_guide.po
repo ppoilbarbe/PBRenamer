@@ -1435,12 +1435,14 @@ msgstr "Профиль содержит:"
 
 # ==AUTO== Automatically translated
 msgid ""
-"the tab shown at start-up (Pattern or Schema) and the Schema tab settings"
-" (number and titles of the fields, destination, video marker and its "
-"position, fill gaps);"
+"the :ref:`renaming modes <renaming-modes>` it allows, the tab shown at "
+"start-up (Pattern or Schema) and the Schema tab settings (number and "
+"titles of the fields, destination, video marker and its position, fill "
+"gaps);"
 msgstr ""
-"вкладку, показываемую при запуске («Шаблон» или «Схема»), и настройки "
-"вкладки «Схема» (число и заголовки полей, назначение, видеомаркер и его "
+"разрешённые :ref:`режимы переименования <renaming-modes>`, вкладку, "
+"показываемую при запуске («Шаблон» или «Схема»), и настройки вкладки "
+"«Схема» (число и заголовки полей, назначение, видеомаркер и его "
 "положение, заполнение пропусков);"
 
 # ==AUTO== Automatically translated
@@ -1630,8 +1632,12 @@ msgid "Profile configuration"
 msgstr "Настройка профиля"
 
 # ==AUTO== Automatically translated
-msgid "**Profile → Profile configuration…** has four tabs."
-msgstr "Окно **Профиль → Настройка профиля…** содержит четыре вкладки."
+msgid ""
+"**Profile → Profile configuration…** has the **Renaming modes** list (see"
+" :ref:`renaming-modes`) and four tabs."
+msgstr ""
+"Окно **Профиль → Настройка профиля…** содержит список **Режимы "
+"переименования** (см. :ref:`renaming-modes`) и четыре вкладки."
 
 # ==AUTO== Automatically translated
 msgid "**Schema**"
@@ -1695,6 +1701,46 @@ msgstr ""
 "Шаг масштабирования, максимальный масштаб, сторона панели метаданных и "
 "показ изображений повёрнутыми согласно их ориентации EXIF (действует и на"
 " миниатюры)."
+
+# ==AUTO== Automatically translated
+msgid "Renaming modes"
+msgstr "Режимы переименования"
+
+# ==AUTO== Automatically translated
+msgid ""
+"The **Renaming modes** setting of the profile offers three choices: "
+"**All** (default), **By pattern** and **By schema**.  Limit a profile to "
+"one mode when the other one is of no use in it, to avoid renaming files "
+"from the wrong tab."
+msgstr ""
+"Параметр профиля **Режимы переименования** предлагает три варианта: "
+"**Все** (по умолчанию), **По шаблону** и **По схеме**. Ограничьте профиль"
+" одним режимом, если другой в нём не нужен, чтобы не переименовать файлы "
+"с неправильной вкладки."
+
+# ==AUTO== Automatically translated
+msgid ""
+"The tab of the disabled mode can still be opened, but its content is "
+"disabled and a message in red says why.  Nothing can be previewed or "
+"renamed from it, and PBRenamer always opens the profile on the other tab."
+"  Without the Schema mode, **Template** is disabled; without the Pattern "
+"mode, metadata fields cannot be inserted in the replacement pattern.  The"
+" values of the disabled mode are kept."
+msgstr ""
+"Вкладку отключённого режима по-прежнему можно открыть, но её содержимое "
+"отключено, а сообщение красного цвета объясняет причину. Предварительный "
+"просмотр и переименование с неё невозможны, и PBRenamer всегда открывает "
+"профиль на другой вкладке. Без режима «Схема» команда **Шаблон** "
+"отключена; без режима «Шаблон» поля метаданных нельзя вставить в шаблон "
+"замены. Значения отключённого режима сохраняются."
+
+# ==AUTO== Automatically translated
+msgid ""
+"This setting does not apply to the command line, where the mode is always"
+" explicit (``--search``, ``--saved`` or ``--schema``)."
+msgstr ""
+"Этот параметр не действует в командной строке, где режим всегда указан "
+"явно (``--search``, ``--saved`` или ``--schema``)."
 
 # ==AUTO== Automatically translated
 msgid "Deleted files"

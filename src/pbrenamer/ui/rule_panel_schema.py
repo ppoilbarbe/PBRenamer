@@ -30,11 +30,13 @@ from pbrenamer.core import planner, schema
 from pbrenamer.resources import path as _resource
 from pbrenamer.ui.file_list import PreviewEntry
 from pbrenamer.ui.rule_panel_pattern import error_text
-from pbrenamer.ui.widgets import disable_inline_completion
+from pbrenamer.ui.widgets import (
+    ERROR_LABEL_STYLE,
+    WarningBanner,
+    disable_inline_completion,
+)
 
 _log = logging.getLogger(__name__)
-_MESSAGE_STYLE = "QLabel { color: #cc0000; }"
-_WARNING_ICON_SIZE = 24
 
 
 class ForbiddenCharValidator(QValidator):
@@ -140,7 +142,7 @@ class SchemaRulePanel(QWidget):
         outer.addLayout(self._make_compiled_row())
         outer.addWidget(self._make_recursive_warning())
         self.lblMessage = QLabel(self)
-        self.lblMessage.setStyleSheet(_MESSAGE_STYLE)
+        self.lblMessage.setStyleSheet(ERROR_LABEL_STYLE)
         self.lblMessage.setWordWrap(True)
         outer.addWidget(self.lblMessage)
         outer.addStretch()
@@ -240,28 +242,14 @@ class SchemaRulePanel(QWidget):
 
     def _make_recursive_warning(self) -> QWidget:
         """Warning shown while the Recursive option is checked."""
-        self.wdgRecursiveWarning = QWidget(self)
-        row = QHBoxLayout(self.wdgRecursiveWarning)
-        row.setContentsMargins(4, 4, 4, 4)
-        icon = QLabel(self.wdgRecursiveWarning)
-        icon.setPixmap(
-            QIcon(_resource("warning.svg")).pixmap(
-                _WARNING_ICON_SIZE, _WARNING_ICON_SIZE
-            )
-        )
-        icon.setAlignment(Qt.AlignmentFlag.AlignTop)
-        row.addWidget(icon)
-        self.lblRecursiveWarning = QLabel(
+        self.wdgRecursiveWarning = WarningBanner(
             _(
                 "Recursive mode: the files of every sub-directory are moved into"
                 " the same destination tree, so files coming from different"
                 " directories may collide or be numbered together."
             ),
-            self.wdgRecursiveWarning,
+            self,
         )
-        self.lblRecursiveWarning.setWordWrap(True)
-        row.addWidget(self.lblRecursiveWarning, 1)
-        self.wdgRecursiveWarning.setVisible(False)
         return self.wdgRecursiveWarning
 
     def set_recursive(self, recursive: bool) -> None:

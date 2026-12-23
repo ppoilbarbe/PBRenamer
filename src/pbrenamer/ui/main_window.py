@@ -86,7 +86,7 @@ class MainWindow(QMainWindow):
         self._geometry_restored = False
 
         self._schema = SchemaRulePanel(self._ui.tabSchema)
-        self._ui.tabSchema.layout().addWidget(self._schema)
+        self._ui.tabSchema.layout().addWidget(self._schema, 1)
         self._files = FileListController(self._ui, self._window_state, self)
         self._drops = FileDrops(self._ui, self._files, self._undo, self)
         # Like the Pattern tab, the schema rule reads the extension mode in
@@ -114,7 +114,9 @@ class MainWindow(QMainWindow):
         )
         self._profile_menu = ProfileMenu(self._ui, self)
 
-        self._ui.tabRules.setCurrentIndex(TAB_OF_MODE[profiles.load()["mode"]])
+        self._ui.tabRules.setCurrentIndex(
+            TAB_OF_MODE[profiles.start_mode(profiles.load())]
+        )
         self._dirs = DirectoryPanel(self._ui, self._files, self._window_state, self)
         self._connect_signals()
         self._options.apply_mode_state()
@@ -221,7 +223,7 @@ class MainWindow(QMainWindow):
         self._files.rename_count_changed.connect(self._update_renumber_button)
         self._drops.undo_stack_changed.connect(self._actions.refresh_undo)
         self._drops.current_dir_removed.connect(self._dirs.leave_removed_dir)
-        self._files.field_requested.connect(self._pattern.insert_field)
+        self._files.field_requested.connect(self._on_field_requested)
         self._file_actions.undo_stack_changed.connect(self._actions.refresh_undo)
         self._file_actions.status_message.connect(self.statusBar().showMessage)
         self._file_actions.current_dir_removed.connect(self._dirs.leave_removed_dir)
@@ -484,7 +486,9 @@ class MainWindow(QMainWindow):
         self._schema.reload_profile()
         self._pattern.revalidate()
         self._ui.tabRules.blockSignals(True)
-        self._ui.tabRules.setCurrentIndex(TAB_OF_MODE[profiles.load()["mode"]])
+        self._ui.tabRules.setCurrentIndex(
+            TAB_OF_MODE[profiles.start_mode(profiles.load())]
+        )
         self._ui.tabRules.blockSignals(False)
         if _cfg.get_restore_toolbar_state():
             self._options.restore_state()
@@ -513,10 +517,20 @@ class MainWindow(QMainWindow):
             return
         self._schema.reload_profile()
         self._schema.set_fields(values)
+        self._options.leave_disabled_mode()
         self._options.apply_mode_state()
         self._file_actions.apply_profile()
         self._files.apply_display()
         self._actions.request_auto_preview()
+
+    def _on_field_requested(self, field: str) -> None:
+        """Insert a metadata *field* in the replacement pattern."""
+        if not profiles.mode_enabled(profiles.load(), "pattern"):
+            self.statusBar().showMessage(
+                _("The Pattern mode is disabled in this profile.")
+            )
+            return
+        self._pattern.insert_field(field)
 
     def _on_template_accepted(self, fields: list[str]) -> None:
         """Template: fill the schema fields and switch to the Schema tab."""
