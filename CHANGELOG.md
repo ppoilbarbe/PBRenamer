@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   renamed from it; the profile always opens on the other tab. **Template** and the
   insertion of metadata fields follow the setting. The command line is not concerned
   (#39).
+- **CI**: failed jobs are re-run automatically when GitHub had no runner
+  available (frequent with macOS arm64), up to 10 attempts in total.
 
 ## [2.10.0] - 2026-12-23
 

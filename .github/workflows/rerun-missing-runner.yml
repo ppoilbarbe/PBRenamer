@@ -1,0 +1,50 @@
+# Re-runs the failed jobs of a CI run when GitHub had no runner available,
+# which happens frequently with macOS arm64. Genuine failures (compilation,
+# tests, unsupported runner label...) are never retried.
+#
+# A run cannot restart itself, hence this separate workflow. GitHub only takes
+# "workflow_run" workflows into account from the default branch.
+name: Re-run on missing runner
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: write  # re-run jobs
+  checks: read    # read job annotations
+
+jobs:
+  rerun:
+    name: Re-run jobs that got no runner
+    # Attempts are capped at 10 in total, including the initial one.
+    # Cancelled runs are left alone: re-running one superseded by a newer push
+    # would cancel the newer run (same concurrency group in ci.yml).
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt < 10
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+    steps:
+      - name: Re-run failed jobs if a runner was missing
+        run: |
+          set -euo pipefail
+          # Jobs that never got a runner have no steps.
+          jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs?per_page=100" \
+            --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled")
+                          | select(.steps | length == 0) | .id')
+          for job in $jobs; do
+            messages=$(gh api "repos/$GH_REPO/check-runs/$job/annotations" --jq '.[].message')
+            if [[ "$messages" == *"was not acquired by Runner"* ]]; then
+              echo "Job $job got no runner on attempt $RUN_ATTEMPT: re-running failed jobs."
+              gh run rerun "$RUN_ID" --failed
+              exit 0
+            fi
+          done
+          echo "No job failed for lack of a runner: nothing to re-run."
